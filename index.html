@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Nguyên Lý Hệ Điều Hành — Học Hiểu & Thi Kết Thúc Học Phần</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand" id="brandHomeBtn" type="button">
+          <span class="brand-icon" aria-hidden="true">OS</span>
+          <span class="brand-text">
+            <strong>Nguyên Lý Hệ Điều Hành</strong>
+            <small>Ôn tập bản chất &amp; Thi kết thúc học phần</small>
+          </span>
+        </button>
+
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <button class="nav-btn active" data-view="home" type="button">Tổng quan</button>
+          <button class="nav-btn" data-view="study" type="button">Ôn kiến thức các chương</button>
+          <button class="nav-btn" data-view="exam" type="button">Thi kết thúc học phần</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" id="themeToggleBtn" type="button" title="Đổi giao diện Sáng/Tối" aria-label="Đổi giao diện Sáng/Tối">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content" id="mainContent">
+      <!-- Views rendered dynamically by app.js -->
+    </main>
+  </div>
+
+  <!-- Confirmation / Info Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modalTitle">Xác nhận</h3>
+      <p id="modalMessage"></p>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script src="data/quiz_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
