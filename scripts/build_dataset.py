@@ -727,18 +727,21 @@ def sanitize_and_fix_question(q):
             q["correct"] = ["C"]
             q["explanation"] = "Không gian 2^m cần m bit địa chỉ; mỗi trang 2^n cần n bit thấp cho offset; m − n bit cao còn lại biểu diễn số hiệu trang."
 
-        # Fix Q0446: Best-fit typo 426K->300K -> 426K->600K
+        # Fix Q0442: Best-fit typo 426K->300K -> 426K->600K (only option C had 212K->300K; keep B distinct!)
         if "600k, 500k, 200k, 300k" in qt_low and "best-fit" in qt_low:
             for o in q["options"]:
-                if "426k->300k" in o["text"].lower():
+                if o["key"] == "C" and "426k->300k" in o["text"].lower():
                     o["text"] = "212K->300K, 417K->500K, 112K->200K, 426K->600K"
             q["correct"] = ["C"]
             q["explanation"] = "Best-fit chọn vùng trống nhỏ nhất đủ chứa: 212K→300K, 417K→500K, 112K→200K, 426K→600K."
 
-        # Fix Q0455: EAT = (1-p)*ma + p*(swapin+swapout)
+        # Fix Q0451: EAT = (1-p)*ma + p*(swapin+swapout)
         if "gọi p là xác suất xảy ra 1 lỗi trang" in qt_low:
+            for o in q["options"]:
+                if o["key"] == "B" and "swapout+swapout" in o["text"].lower():
+                    o["text"] = "EAT= (1-p)*ma + p*(swapin+swapout);"
             q["correct"] = ["B"]
-            q["explanation"] = "Khi không lỗi trang (xác suất 1 − p) chỉ mất thời gian truy xuất RAM (ma); khi xảy ra lỗi trang (xác suất p) mất thời gian swap trang."
+            q["explanation"] = "Công thức Effective Access Time (Silberschatz): EAT = (1 − p)×ma + p×(page_fault_time). Khi xảy ra lỗi trang (xác suất p) tốn thời gian hoán chuyển trang (swapout + swapin); bản PDF gốc gõ nhầm lặp 'swapout+swapout'."
 
         # Fix Q0457: clean leaked table digits from D option
         if "7,0,1,2,0,3" in qt_low:
@@ -855,6 +858,130 @@ def sanitize_and_fix_question(q):
                 "(Ngắt cứng `interrupt` phát sinh bất đồng bộ từ thiết bị I/O hoặc timer, không phải lệnh do tiến trình gọi dịch vụ thực thi)."
             )
 
+    # 13. First-principles OS audit fixes & textbook vs course-note clarifications
+    if "tuyến (thread) là gì" in qt_low:
+        q["correct"] = ["A"]
+        q["explanation"] = (
+            "Theo giáo trình Silberschatz (Chương 4): Thread là đơn vị xử lý cơ bản của CPU, gồm thread ID, "
+            "con trỏ lệnh (PC), tập thanh ghi và stack riêng; đồng thời chia sẻ vùng code/data/file với các thread cùng tiến trình. "
+            "(Lưu ý: PDF tổng hợp BKHN in nhầm đáp án B không đầy đủ)."
+        )
+
+    if "xoá thư mục tên" in qt_low and "operating system" in qt_low:
+        valid_bash = [
+            o["key"] for o in q["options"]
+            if o["text"].strip() in ('rm -r "Operating System"', 'rm -r Operating\\ System')
+        ]
+        if len(valid_bash) > 1:
+            q["correct"] = valid_bash
+            q["explanation"] = (
+                "Trong Bash, tên thư mục có dấu cách bắt buộc phải bọc trong ngoặc kép (`\"Operating System\"`) "
+                "hoặc escape dấu cách bằng dấu gạch chéo ngược (`Operating\\ System`). Cả A và D đều hợp lệ."
+            )
+
+    if "allocation unit = 4 byte" in qt_low and "32n" in qt_low:
+        q["explanation"] = (
+            "1 allocation unit = 4 byte = 32 bit được đại diện bởi 1 bit trong bitmap → kích thước bitmap chiếm 1/32 tổng bộ nhớ. "
+            "(Nếu bộ nhớ 32n bit thì có n đơn vị cấp phát nên bitmap dài n bit = 1/32 bộ nhớ; phương án B '1/32 n' trong đề gốc là cách viết rút gọn '1/32 bộ nhớ')."
+        )
+
+    if "trong linux, system call nào sau sẽ được gọi" in qt_low and qt.startswith("…"):
+        q["explanation"] = (
+            "Đề gốc từ file thi bị khuyết phần dẫn (`…`), nội dung hỏi về lời gọi hệ thống kết thúc tiến trình bình thường trong Linux (`_exit`/`exit`), "
+            "phân biệt với Win32 API `ExitProcess` trên Windows."
+        )
+
+    if qt_low.startswith("shell là"):
+        q["explanation"] = (
+            "Theo đáp án đề thi giữa kỳ (nhóm quan điểm Silberschatz), Shell là thành phần thông dịch lệnh giao tiếp với người dùng thuộc hệ thống HĐH (chọn C). "
+            "Lưu ý theo Tanenbaum (Chương 1): nhân HĐH (kernel) chạy ở kernel mode, còn shell thực chất là chương trình hệ thống chạy ở user mode."
+        )
+
+    if "thành phần nào không phải là thành phần của hệ điều hành" in qt_low:
+        q["explanation"] = (
+            "Theo slide BKHN cổ điển (bối cảnh MS-DOS/IBM PC), trình điều khiển phần cứng thiết bị (device driver) được tách riêng khỏi nhân quản lý bộ nhớ/CPU/file (chọn B). "
+            "Lưu ý trên HĐH hiện đại (Linux/Windows, Silberschatz — xem thêm câu 'quản lý giao tiếp I/O và CPU'), device driver nằm trong kernel và LÀ một phần của HĐH."
+        )
+
+    if "phân vùng cố định sử dụng phương pháp nào để quản lí bộ nhớ tự do" in qt_low:
+        q["explanation"] = (
+            "Theo giáo trình/đáp án BKHN chọn A (Danh sách các vùng bộ nhớ tự do). "
+            "Về mặt lý thuyết chung (Tanenbaum Ch.3), quản lý vùng trống có thể dùng Danh sách liên kết hoặc Bitmap (chia theo đơn vị cấp phát cố định)."
+        )
+
+    if "phân vùng động, cách thức quản lí bộ nhớ tự do bằng" in qt_low:
+        q["explanation"] = (
+            "Theo giáo trình/đáp án BKHN chọn A (Bản đồ bitmap). "
+            "Lưu ý theo Tanenbaum (Ch.3): với phân vùng kích thước động (variable partitions), hệ điều hành thường dùng Danh sách liên kết các đoạn trống/đã cấp phát để hỗ trợ First-fit/Best-fit, còn Bitmap gắn với đơn vị cấp phát cố định."
+        )
+
+    if "giảm bớt số phần tử của bảng trang" in qt_low and "nhiều cấp" in qt_low:
+        q["explanation"] = (
+            "Theo ví dụ trong slide BKHN (tương ứng kiến trúc phân trang 4 cấp như x86-64: PML4 → PDPT → PD → PT) nên chọn C (4). "
+            "Tổng quát trên thực tế, phân trang nhiều cấp có thể dùng 2 cấp (x86 32-bit), 3, 4 hoặc 5 cấp tùy CPU."
+        )
+
+    if "tài nguyên của hệ thống bao gồm" in qt_low:
+        q["explanation"] = (
+            "Theo slide BKHN, tài nguyên hệ thống gồm: Bộ xử lý, Bộ nhớ (trong/ngoài), Thiết bị vào/ra VÀ Thông tin/Tệp tin/Chương trình; các phương án A–C đều thiếu hoặc lẫn HĐH nên chọn D."
+        )
+
+    if "phần tử trong bảng fat16 là bao nhiêu thì chỉ ra cluster kết thúc" in qt_low:
+        q["explanation"] = (
+            "Theo đặc tả FAT16 của Microsoft, mọi giá trị từ `0xFFF8` đến `0xFFFF` đều báo hiệu kết thúc chuỗi cluster (End-Of-Chain), trong đó `0xFFFF` là giá trị chuẩn phổ biến nhất."
+        )
+
+    if ("không phải là vai trò của phòng đệm" in qt_low or "đâu không phải là vai trò của spool" in qt_low):
+        q["explanation"] = (
+            "Theo bảng liệt kê vai trò chuẩn trong giáo trình BKHN, 'Tăng hiệu suất hệ thống' không nằm trong danh sách gạch đầu dòng định nghĩa riêng của kỹ thuật này nên được chọn làm đáp án loại trừ. "
+            "Trên thực tế vận hành HĐH, cả buffering và SPOOL đều giúp tăng thông lượng/hiệu suất chung nhờ chồng lấn CPU và I/O."
+        )
+
+    if "không có chuyển đổi từ trạng thái blocked sang trạng thái running" in qt_low:
+        q["explanation"] = (
+            "Khi sự kiện I/O hoàn tất, tiến trình mới có dữ liệu chờ nhưng vẫn CHƯA có CPU (nên chọn B theo đề BKHN) — nó phải quay về hàng đợi `Ready` để bộ lập lịch phân phối CPU rồi mới sang `Running`."
+        )
+
+    if "52454144 4d4252" in qt_low and "thời điểm (h/m/s) tạo file" in qt_low:
+        q["explanation"] = (
+            "Byte 14–15 (Creation Time, little-endian) là `86 5B` → `0x5B86` = `01011_011100_00110₂` → Giờ `11`, Phút `28`, Giây `6×2 = 12` → giá trị giải mã đúng là `11h28m12s`. "
+            "(Lưu ý: đề gốc BKHN gõ nhầm phương án B thành `12h28m12s` lệch 1 giờ, còn A quên nhân 2 số giây)."
+        )
+
+    if "chương trình mồi là như nhau với mỗi hệ điều hành" in qt_low:
+        q["explanation"] = (
+            "Đề BKHN chọn Đúng (A) với hàm ý chương trình mồi phần cứng trong BIOS ROM (POST/IPL đọc MBR) là giống nhau bất kể cài HĐH nào. "
+            "Lưu ý nếu xét Bootloader của từng HĐH (GRUB cho Linux, Windows Boot Manager, MS-DOS IO.SYS) thì mỗi HĐH có bootloader riêng (Sai)."
+        )
+
+    if "bộ nhớ logic bị giới hạn về kích thước" in qt_low:
+        q["explanation"] = (
+            "Đề BKHN chọn Sai (A) với ý bộ nhớ logic không bị giới hạn bởi dung lượng RAM vật lý thực tế (nhờ bộ nhớ ảo). "
+            "Về mặt kiến trúc CPU, không gian địa chỉ logic vẫn có giới hạn tối đa theo số bit địa chỉ (ví dụ 2^32 = 4GB ở 32-bit)."
+        )
+
+    if "khi một tiến trình kết thúc xử lí, hệ điều hành huỷ bỏ nó" in qt_low:
+        q["explanation"] = (
+            "Theo ngân hàng câu hỏi gốc chọn A: tài nguyên và mục trong danh sách điều phối phải thu hồi ngay, còn PCB bị hủy (kéo theo giải phóng PID) sau khi tiến trình cha nhận trạng thái kết thúc qua `wait()` (nếu chưa gọi `wait()`, tiến trình thành zombie giữ lại PID/exit code)."
+        )
+
+    if "chức năng điều phối tác vụ của hệ điều hành được kích hoạt khi" in qt_low:
+        q["explanation"] = (
+            "'Điều phối tác vụ' (Job Scheduling / Long-term scheduler) quyết định nạp thêm tiến trình vào bộ nhớ/hàng đợi sẵn sàng, nên được kích hoạt khi hệ thống tạo tiến trình mới hoặc khi một tiến trình kết thúc (khác với Short-term CPU scheduler chạy khi có ngắt/chờ I/O)."
+        )
+
+    if "liên lạc trực tiếp giữa hai tiến trình" in qt_low and "đường ống" in all_low:
+        q["explanation"] = (
+            "Theo giáo trình nguồn ngân hàng 414 câu, Đường ống vô danh (Anonymous Pipe) nối trực tiếp luồng dữ liệu giữa hai tiến trình quan hệ cha-con (chọn A). "
+            "Lưu ý theo thuật ngữ chặt chẽ của Silberschatz (Chương 3): Direct communication thuộc mô hình Message Passing (`send(P, msg)`/`receive(Q, msg)`), còn Pipe là kênh đệm FIFO qua nhân HĐH."
+        )
+
+    if "đĩa 20m kích thước một khối là 1k" in qt_low and "dslk" in qt_low:
+        q["explanation"] = (
+            "Đĩa 20 MB với khối 1 KB có 20 × 1024 = 20.480 khối (< 2^16 = 65.536), nên mỗi con trỏ khối cần 16 bit = 2 byte. "
+            "Tổng dung lượng quản lý theo danh sách/bảng = 20.480 × 2 byte = 40 KB = 40 khối (1 KB/khối)."
+        )
+
     valid_keys = {o["key"] for o in q["options"]}
     if not q["correct"] or not all(k in valid_keys for k in q["correct"]):
         return None
@@ -873,6 +1000,8 @@ def classify_chapter(q_text: str, opts_text: str) -> tuple[int, str]:
         "kiến trúc von neumann", "nhận xét nào sau đây đúng về ram", "ba bước cpu",
         "thanh ghi trỏ đến đỉnh ngăn xếp", "nghĩ rằng chúng có riêng cpu/ram",
         "phân vùng chính trong master boot", "lưu trữ thông tin về các phân vùng chính",
+        "nguyên lí nào của hđh", "nguyên lí giá trị chuẩn", "nguyên lí hai loại tham số",
+        "tài nguyên của hệ thống bao gồm",
     ]):
         return 1, "Tổng quan HĐH, System Call & Phần cứng"
 
@@ -884,23 +1013,33 @@ def classify_chapter(q_text: str, opts_text: str) -> tuple[int, str]:
         "sinh ra tiểu trình", "trao đổi thông tin giữa các tiến trình",
         "liên lạc trực tiếp giữa hai tiến trình", "giải pháp đồng bộ tiến trình",
         "câu nào sau đây là không chính xác", "chế độ user và gọi",
-        "srtf", "hệ thống phân tán" if "đường ống" in t else "__never__",
+        "srtf", "biến dùng chung, ghi vào tập tin", "yêu cầu cpu đầu tiên",
+        "fork(): trạng thái nào",
+        "hệ thống phân tán" if "đường ống" in t else "__never__",
     ]):
-        if "semaphore" in t or "đồng bộ" in t or "chia sẻ" in t or "pipe" in t or "đường ống" in t:
+        if "semaphore" in t or "đồng bộ" in t or "chia sẻ" in t or "pipe" in t or "đường ống" in t or "vùng găng" in t:
             return 2, "Đồng bộ tiến trình & IPC"
-        if "srtf" in t or "danh sách sẵn sàng" in t:
+        if "srtf" in t or "danh sách sẵn sàng" in t or "fcfs" in t:
             return 2, "Lập lịch CPU (Scheduling)"
         if "thread" in t or "luồng" in t or "tiểu trình" in t:
             return 2, "Luồng (Threads) & Đa luồng"
         return 2, "Tiến trình, PCB & Trạng thái"
 
-    if any(k in qt for k in ["lỗi trang (page fault)", "phân mảnh ngoại vi"]):
-        return 4, "Bộ nhớ ảo & Thay thế trang"
+    if any(k in qt for k in [
+        "lỗi trang (page fault)", "phân mảnh ngoại vi",
+        "phân vùng cố định sử dụng phương pháp nào",
+        "phân vùng động, cách thức quản lí",
+    ]) and "tập tin" not in qt:
+        return 4, "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn" if "phân vùng" in qt else "Bộ nhớ ảo & Thay thế trang"
 
-    if any(k in qt for k in ["giao tiếp của thiết bị i/o và cpu"]):
-        return 5, "Nguyên lý I/O, DMA & 4 lớp phần mềm"
+    if any(k in qt for k in ["giao tiếp của thiết bị i/o và cpu", "phát biểu nào sau đây về cmos"]):
+        return 5, "Nguyên lý I/O, DMA & 4 lớp phần mềm" if "i/o" in qt else "Phần cứng đĩa cứng & Tính dung lượng"
 
-    if any(k in qt for k in ["đọc dữ liệu của file thì thứ tự truy nhập", "không phải của fat"]):
+    if any(k in qt for k in [
+        "đọc dữ liệu của file thì thứ tự truy nhập", "không phải của fat",
+        "bitdiskerror", "bitshutdown", "fat là tập hợp các phần tử",
+        "cách cài đặt hệ thống tập tin nào không bị lãng phí",
+    ]):
         return 6, "Cấp phát file, FAT, I-node & Bitmap"
 
     # Chapter 3: Deadlock
