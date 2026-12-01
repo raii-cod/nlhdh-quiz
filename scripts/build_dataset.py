@@ -816,6 +816,17 @@ def sanitize_and_fix_question(q):
         if "bảo vệ trang tính ra" in o["text"].lower():
             o["text"] = o["text"].replace("tính ra", "sinh ra")
 
+    # 10. Standardize user-mode -> OS service transition to "một lệnh trap" across all variants
+    if "chuyển điều khiển sang" in qt_low and ("dịch vụ" in qt_low or "system service" in qt_low):
+        trap_opt = next((o for o in q["options"] if "lệnh trap" in o["text"].lower() and "ngắt hoặc" not in o["text"].lower()), None)
+        if trap_opt:
+            q["correct"] = [trap_opt["key"]]
+            q["explanation"] = (
+                "Khi tiến trình ở User mode chủ động gọi dịch vụ của HĐH (system call), CPU phải thực thi "
+                "lệnh `trap` (ngắt mềm / software interrupt) để chuyển sang Kernel mode một cách đồng bộ. "
+                "(Ngắt cứng `interrupt` phát sinh bất đồng bộ từ thiết bị I/O hoặc timer, không phải lệnh do tiến trình gọi dịch vụ thực thi)."
+            )
+
     # Ensure every option still exists for every correct key
     valid_keys = {o["key"] for o in q["options"]}
     if not q["correct"] or not all(k in valid_keys for k in q["correct"]):
