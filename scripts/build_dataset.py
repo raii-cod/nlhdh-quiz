@@ -681,11 +681,12 @@ def sanitize_and_fix_question(q):
     """Fix verified typos, broken options, wrong answer keys, and missing tables."""
     qt = q["question"]
     qt_low = qt.lower()
+    all_low = (qt + " " + " ".join(o["text"] for o in q["options"])).lower()
 
     # 1. Remove defective/broken questions from ngan_hang_414.pdf
     if "ngan_hang_414.pdf" in q.get("sources", []) or q.get("source") == "ngan_hang_414.pdf":
         # Q0419: all A-D are true, key 'd' makes no sense
-        if "tiến trình xử lí tín hiệu theo cách riêng" in qt_low:
+        if "tiến trình xử lí tín hiệu theo cách riêng" in all_low:
             return None
         # Q0436: First-fit/Best-fit/Worst-fit marked "Không câu nào đúng"
         if "thuật toán chọn đoạn trống để thoã mãn" in qt_low:
@@ -693,6 +694,12 @@ def sanitize_and_fix_question(q):
         # Q0439: wrong STBR+s+d segmentation formula
         if "thanh ghi nền stbr" in qt_low:
             return None
+
+        # Clean inline PDF watermark in Q0402
+        if "cấu trúc phân lớp, tập hợp các lời gọi hệ thống" in qt_low:
+            q["question"] = "Ở hệ điều hành có cấu trúc phân lớp, tập hợp các lời gọi hệ thống được tạo ra bởi:"
+            qt = q["question"]
+            qt_low = qt.lower()
 
         # Fix Q0400: parallel/multiprocessor system
         if "loại có nhiều bộ xử lí cùng chia sẽ hệ thống đường truyền" in qt_low:
@@ -770,21 +777,30 @@ def sanitize_and_fix_question(q):
         if "98,183,37,122,14,122,65,67" in qt_low:
             q["question"] = qt.replace("98,183,37,122,14,122,65,67", "98, 183, 37, 122, 14, 124, 65, 67")
 
-    # 2. Fix Q0093 (All_DeLH_HDHcki1.txt Câu 43): 16384 sector/toàn bộ đĩa -> 8MB (D)
+    # 2. Fix Q0121 (All_midtermexam): Kernel multithreading benefits per Slide 30 Ch2 (A, B, C; D is a disadvantage!)
+    if "lợi ích của multithread trong kernel" in qt_low:
+        q["correct"] = ["A", "B", "C"]
+        q["explanation"] = (
+            "Theo Slide 30 Chương 2 (Tiến trình & Luồng): Đa luồng mức kernel do HĐH quản lý trực tiếp (C), "
+            "tận dụng tốt kiến trúc đa bộ xử lý (B), và khi một luồng bị chặn sẽ không làm các luồng khác bị chặn (A). "
+            "Việc khởi tạo và quản lý luồng kernel tốn kém/chậm hơn user thread nên D không phải lợi ích."
+        )
+
+    # 3. Fix Q0093 (All_DeLH_HDHcki1.txt Câu 43): 16384 sector/toàn bộ đĩa -> 8MB (D)
     if "16384 sector/toàn bộ đĩa" in qt_low:
         q["correct"] = ["D"]
         q["explanation"] = "Đề bài ghi rõ 16384 sector trên *toàn bộ đĩa* (không phải mỗi head/side). Do đó dung lượng = 16384 × 512 byte = 8,388,608 byte = 8 MB."
 
-    # 3. Clean Q0106 meta tag
+    # 4. Clean Q0106 meta tag
     if "(đã sửa để khớp đáp án)" in qt_low:
         q["question"] = re.sub(r"^\(ĐÃ SỬA để khớp đáp án\)\s*", "", q["question"], flags=re.I).strip()
 
-    # 4. Fix Q0186 (GG_Form): Cylinder 15 typo -> Cylinder 8 so 293 matches (8*2+0)*18+5 = 293
+    # 5. Fix Q0186 (GG_Form): Cylinder 15 typo -> Cylinder 8 so 293 matches (8*2+0)*18+5 = 293
     if "cylinder 15, head 0, sector 5" in qt_low and "293" in " ".join(o["text"] for o in q["options"]):
         q["question"] = qt.replace("Cylinder 15", "Cylinder 8")
         q["explanation"] = "Số sector mỗi cylinder = 2 heads × 18 sectors/track = 36. Địa chỉ (C=8, H=0, S=5) ứng với sector logic (đánh số từ 1) = (8 × 2 + 0) × 18 + 5 = 293."
 
-    # 5. Fix Q0169 (GG_Form): fork(); fork() answer 3 vs 4
+    # 6. Fix Q0169 (GG_Form): fork(); fork() answer 3 vs 4
     if "fork();" in qt_low and "tạo ra bao nhiêu tiến trình" in qt_low and q["correct"] == ["C"]:
         if any(o["key"] == "C" and o["text"].strip() == "3" for o in q["options"]):
             q["question"] = qt.replace(
@@ -793,13 +809,13 @@ def sanitize_and_fix_question(q):
             )
             q["explanation"] = "2 lệnh fork() liên tiếp tạo tổng cộng 2^2 = 4 tiến trình (gồm 1 tiến trình cha ban đầu và 3 tiến trình con mới được sinh ra)."
 
-    # 6. Fix Q0184 (GG_Form): duplicate/typo option C
-    if "trông tin theo dãy các ký tự" in qt_low:
+    # 7. Fix Q0184 (GG_Form): duplicate/typo option C
+    if "trông tin theo dãy các ký tự" in all_low:
         for o in q["options"]:
             if "trông tin" in o["text"].lower():
                 o["text"] = "Không có bất cứ thao tác tìm kiếm (seek) nào"
 
-    # 7. Embed missing Page Table / TLB / Turn code for self-contained questions
+    # 8. Embed missing Page Table / TLB / Turn code for self-contained questions
     if "1001 0000 0000 0100" in qt_low and "virtual page" not in qt_low:
         q["question"] = qt + "\n" + EMBEDDED_PAGE_TABLE
     if "trang ảo thứ 25" in qt_low and "valid" not in qt_low and "protection = r x" not in qt_low:
@@ -807,16 +823,28 @@ def sanitize_and_fix_question(q):
     if "được mô tả như hình" in qt_low and "turn = 0" in qt_low and "while" not in qt_low:
         q["question"] = qt + "\n" + EMBEDDED_TURN_CODE
 
-    # 8. Add explanatory note for Q0379 (tonghop Q161: 23.0 ms exact vs 25.33 BKHN key)
+    # 9. Add explanatory note for Q0379 (tonghop Q161: 23.0 ms exact vs 25.33 BKHN key)
     if "37" in qt and "20" in qt and "14" in qt and "25.33" in " ".join(o["text"] for o in q["options"]):
         q["explanation"] = "Lưu ý tính chuẩn theo công thức Waiting = Turnaround − Burst: P1(3..23, 43..60) chờ 20 ms; P2(23..43) chờ 13 ms; P3(60..74) chờ 36 ms → TB = 23.0 ms. Theo đáp án gốc bộ đề BKHN chọn D (25.33 ms, do tính P2 từ t=3)."
 
-    # 9. Clean minor typo "Lệnh bảo vệ trang tính ra" -> "sinh ra"
+    # 10. Clarify Q0048/Q0218 contiguous allocation CD-ROM nuance & Q0223 HN14 LRU sequence
+    if "cấp phát liên tục" in qt_low and "cd-rom" in all_low:
+        q["explanation"] = (
+            "Theo bộ đề ôn thi (All_DeQ, HN14, Hn33), đáp án được chọn là C (trong ngữ cảnh CD-ROM chỉ đọc, chiều dài cố định nên không bị phân mảnh). "
+            "Lưu ý lý thuyết tổng quát: trên ổ đĩa ghi/xóa nhiều lần, cấp phát liên tục CÓ thể gây phân mảnh ngoài khi tạo/xóa file."
+        )
+    if "1, 2, 4, 5, 2, 4" in qt_low and "lru" in qt_low:
+        q["explanation"] = (
+            "Với 3 khung trang, nạp sẵn 1, 2: khi nạp mới 4 (lỗi), 5 (lỗi) cộng với 2 lần nạp ban đầu (1, 2) tổng là 4 lỗi trang "
+            "(lưu ý nguồn HN14.docx gõ thiếu ', 1, 2' trước ', 4' so với bản đầy đủ 1, 2, 4, 5, 2, 1, 2, 4)."
+        )
+
+    # 11. Clean minor typo "Lệnh bảo vệ trang tính ra" -> "sinh ra"
     for o in q["options"]:
         if "bảo vệ trang tính ra" in o["text"].lower():
             o["text"] = o["text"].replace("tính ra", "sinh ra")
 
-    # 10. Standardize user-mode -> OS service transition to "một lệnh trap" across all variants
+    # 12. Standardize user-mode -> OS service transition to "một lệnh trap" across all variants
     if "chuyển điều khiển sang" in qt_low and ("dịch vụ" in qt_low or "system service" in qt_low):
         trap_opt = next((o for o in q["options"] if "lệnh trap" in o["text"].lower() and "ngắt hoặc" not in o["text"].lower()), None)
         if trap_opt:
@@ -827,7 +855,6 @@ def sanitize_and_fix_question(q):
                 "(Ngắt cứng `interrupt` phát sinh bất đồng bộ từ thiết bị I/O hoặc timer, không phải lệnh do tiến trình gọi dịch vụ thực thi)."
             )
 
-    # Ensure every option still exists for every correct key
     valid_keys = {o["key"] for o in q["options"]}
     if not q["correct"] or not all(k in valid_keys for k in q["correct"]):
         return None
@@ -835,13 +862,46 @@ def sanitize_and_fix_question(q):
 
 
 def classify_chapter(q_text: str, opts_text: str) -> tuple[int, str]:
+    qt = q_text.lower()
     t = (q_text + " " + opts_text).lower()
 
-    if "loại có nhiều bộ xử lí cùng chia sẽ" in t or "phân loại mô hình hệ điều hành" in t:
+    # Exact stem-first rules so distractor words like "bộ nhớ" or "file" don't hijack chapter
+    if any(k in qt for k in [
+        "chức năng chính", "thành phần nào không phải là thành phần của hệ điều hành",
+        "hệ điều hành là chương trình hoạt động", "mainframe", "superscalar",
+        "hệ điều hành server", "client-server", "loại có nhiều bộ xử lí cùng chia sẽ",
+        "kiến trúc von neumann", "nhận xét nào sau đây đúng về ram", "ba bước cpu",
+        "thanh ghi trỏ đến đỉnh ngăn xếp", "nghĩ rằng chúng có riêng cpu/ram",
+        "phân vùng chính trong master boot", "lưu trữ thông tin về các phân vùng chính",
+    ]):
         return 1, "Tổng quan HĐH, System Call & Phần cứng"
 
-    if "hệ thống phân tán" in t and ("đường ống" in t or "pipe" in t):
-        return 2, "Đồng bộ tiến trình & IPC"
+    if any(k in qt for k in [
+        "vai trò của semaphore", "giữa các thread", "giữa hai tiến trình",
+        "đồng bộ hóa giữa các tiến trình", "phát biểu nào sau đây về tiến trình",
+        "tạo tiến trình mới bằng fork", "mỗi luồng đều có không gian địa chỉ riêng",
+        "chuyển trạng thái nào sau đây", "danh sách sẵn sàng", "dcb là một vùng nhớ",
+        "sinh ra tiểu trình", "trao đổi thông tin giữa các tiến trình",
+        "liên lạc trực tiếp giữa hai tiến trình", "giải pháp đồng bộ tiến trình",
+        "câu nào sau đây là không chính xác", "chế độ user và gọi",
+        "srtf", "hệ thống phân tán" if "đường ống" in t else "__never__",
+    ]):
+        if "semaphore" in t or "đồng bộ" in t or "chia sẻ" in t or "pipe" in t or "đường ống" in t:
+            return 2, "Đồng bộ tiến trình & IPC"
+        if "srtf" in t or "danh sách sẵn sàng" in t:
+            return 2, "Lập lịch CPU (Scheduling)"
+        if "thread" in t or "luồng" in t or "tiểu trình" in t:
+            return 2, "Luồng (Threads) & Đa luồng"
+        return 2, "Tiến trình, PCB & Trạng thái"
+
+    if any(k in qt for k in ["lỗi trang (page fault)", "phân mảnh ngoại vi"]):
+        return 4, "Bộ nhớ ảo & Thay thế trang"
+
+    if any(k in qt for k in ["giao tiếp của thiết bị i/o và cpu"]):
+        return 5, "Nguyên lý I/O, DMA & 4 lớp phần mềm"
+
+    if any(k in qt for k in ["đọc dữ liệu của file thì thứ tự truy nhập", "không phải của fat"]):
+        return 6, "Cấp phát file, FAT, I-node & Bitmap"
 
     # Chapter 3: Deadlock
     if any(k in t for k in [
