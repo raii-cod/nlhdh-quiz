@@ -214,9 +214,10 @@ KNOWLEDGE_CARDS = {
             ],
         },
         {
-            "title": "Hình học đĩa cứng & Thuật toán lập lịch đĩa",
+            "title": "Hình học đĩa cứng, Đổi CHS ↔ LBA & Thuật toán lập lịch đĩa",
             "points": [
                 "**Dung lượng đĩa (Bytes)** = `Cylinders × Heads (surfaces) × Sectors/track × Bytes/sector` (hoặc `Tổng số sector toàn đĩa × Bytes/sector`). Ghi nhớ quy đổi: `1 KB = 2^10`, `1 MB = 2^20`, `1 GB = 2^30`.",
+                "**Đổi địa chỉ vật lý CHS `(C, H, S)` ↔ Sector logic/tuyệt đối (LBA)**: `LBA (từ 0) = (C × Số_Head + H) × Sectors_per_track + (S - 1)` (nếu đề đánh số sector logic từ `1` thì cộng thêm `1`, tức dùng `+ S`). Chuẩn đĩa mềm 1.44MB: `2 Heads, 80 Cylinders, 18 Sectors/track`; chuẩn IDE trong bài tập: `63 Sectors/track`.",
                 "**Lệnh `RECALIBRATE`** (đĩa mềm): Di chuyển đầu từ về **cylinder 0**.",
                 "**Format mức thấp**: Tạo các **sector dự phòng (spare sectors)** thay thế bad sector; dung lượng khả dụng giảm ~20% vì sector dự phòng không tính vào dung lượng logic.",
                 "**Lập lịch đĩa**: **FCFS** (đúng thứ tự đến); **SSTF/SSF** (chọn cylinder gần vị trí hiện tại nhất); **SCAN (Elevator)** (quét một chiều tới tận biên `0` hoặc `max-1` rồi đảo chiều); **LOOK** (giống SCAN nhưng chỉ đi tới yêu cầu xa nhất ở mỗi chiều rồi quay đầu); **C-SCAN** (quét 1 chiều tới biên `max-1`, nhảy về `0` không phục vụ lúc về, rồi quét tiếp cùng chiều).",
@@ -228,19 +229,19 @@ KNOWLEDGE_CARDS = {
             "title": "Cấu trúc File, Cấp phát & Bảng FAT / I-node / Bitmap",
             "points": [
                 "**Magic Number**: Nằm đầu file thực thi (VD ELF: `0x7F E L F`) giúp HĐH nhận diện định dạng hợp lệ và ngăn chạy nhầm file không thực thi.",
-                "**4 phương pháp cấp phát file**: **Contiguous (Liên tục)** (đọc tuần tự/ngẫu nhiên cực nhanh nhưng gây **phân mảnh ngoài**); **Linked List** (không phân mảnh ngoài, truy cập tuần tự chậm); **FAT** (tách con trỏ vào bảng FAT trong RAM); **I-node** (lưu thuộc tính file + địa chỉ block đĩa — *không* lưu tên file trong i-node).",
-                "**Thứ tự đọc dữ liệu trên hệ thống FAT**: **Root → FAT → Data** (tìm tên file ở Root để lấy cluster đầu → tra chuỗi cluster trong FAT → đọc nội dung ở Data).",
-                "**Bảng FAT12 / FAT16 / FAT32**: Khác nhau ở **kích thước mỗi phần tử FAT** (12 bit / 16 bit / 32 bit). Trong đề thi: với block 4KB và giả thiết `2^32` cluster, dung lượng tối đa FAT32 = `2^32 × 4KB = 16 TB` (lưu ý thực tế FAT32 chỉ dùng 28 bit hiệu dụng nên ~1 TB).",
+                "**4 phương pháp cấp phát file**: **Contiguous (Liên tục)** (đọc tuần tự/ngẫu nhiên cực nhanh nhưng gây **phân mảnh ngoài**); **Linked List** (không phân mảnh ngoài, không cần bảng FAT nhưng truy cập ngẫu nhiên chậm); **FAT** (tách con trỏ vào bảng FAT trong RAM); **I-node / Bảng chỉ mục** (lưu thuộc tính file + địa chỉ block đĩa — *không* cần bảng FAT, *không* lưu tên file trong i-node, hiệu quả cho hệ thống lớn).",
+                "**Thứ tự đọc dữ liệu trên hệ thống FAT**: **Root → FAT → Data** (tìm tên file ở Root để lấy cluster đầu → tra chuỗi cluster trong FAT → đọc nội dung ở Data). Hai phần tử `FAT[0]` và `FAT[1]` mô tả định dạng/trạng thái đĩa (ở FAT16: bit cao nhất `BitShutdown=1` là tắt máy chuẩn, bit kế `BitDiskError=1` là không lỗi đĩa); từ **phần tử thứ 2** trở đi ứng với các cluster dữ liệu.",
+                "**Bảng FAT12 / FAT16 / FAT32**: Khác nhau ở **kích thước mỗi phần tử FAT** (12 bit = 3 chữ số hex / 16 bit / 32 bit). Trong đề thi: với block 4KB và giả thiết `2^32` cluster, dung lượng đĩa tối đa FAT32 = `2^32 × 4KB = 16 TB` (thực tế 28 bit hiệu dụng ứng với `2^28 × 4KB = 1 TB`), còn **kích thước 1 file tối đa trên FAT32 là `4 GB`** (`2^32 - 1` byte).",
                 "**Bitmap**: Bit `1` = block đã dùng, bit `0` = block trống. Khi cấp phát liên tục, phải tìm đủ `k` bit `0` **liên tiếp nhau**.",
             ],
         },
         {
-            "title": "Giải mã phần tử Root (32B) & Hệ thống tệp Linux/UNIX",
+            "title": "Giải mã phần tử Root (32B), Partition (16B) & Hệ thống tệp Linux/UNIX",
             "points": [
-                "**Phần tử Root chuẩn FAT (32 bytes)**: Byte `0..7` = Tên file (8 ASCII), Byte `8..10` = Phần mở rộng (3 ASCII), Byte `22..25` = giờ/ngày ghi cuối, Byte `26..27` = cluster đầu, Byte `28..31` = **Kích thước file (4 byte Little-Endian — đảo ngược thứ tự byte khi tính)**!",
-                "**Cấu trúc thư mục**: Hầu hết HĐH hiện đại (Windows, Linux) dùng **cấu trúc thư mục dạng cây (Tree)**. Thư mục đơn cấp dễ trùng tên, hai cấp không hỗ trợ thư mục con lồng nhau.",
-                "**Đường dẫn Linux**: `/` là thư mục gốc (tuyệt đối); `~` là home của user (`/home/userx`); `..` là thư mục cha; `.` là thư mục hiện tại. Khoảng trắng trong tên file phải escape bằng `\\` hoặc đặt trong dấu nháy.",
-                "**Quyền & Phân biệt hoa/thường UNIX**: Có **3 loại quyền** (`r` đọc, `w` ghi, `x` thực thi) cho **3 nhóm** (`User/Owner`, `Group`, `Others`). **UNIX/Linux phân biệt chữ hoa và chữ thường** trong tên tập tin; Windows/MS-DOS thì không.",
+                "**Phần tử Root chuẩn FAT (32 bytes)**: Byte `0..7` = Tên file (8 ASCII), Byte `8..10` = Phần mở rộng (3 ASCII), Byte `14..15` = Giờ tạo, Byte `16..17` = Ngày tạo, Byte `18..19` = Ngày truy cập cuối, Byte `22..23` = Giờ ghi cuối, Byte `24..25` = Ngày ghi cuối, Byte `26..27` = Cluster bắt đầu (2B Little-Endian), Byte `28..31` = **Kích thước file (4B Little-Endian — đảo ngược thứ tự byte trước khi đổi hệ 10)**!",
+                "**Giải mã Giờ & Ngày 16-bit MS-DOS (Little-Endian)**: Đảo 2 byte rồi đổi sang 16 bit nhị phân: **Giờ (5-6-5)** = `[5 bit Giờ | 6 bit Phút | 5 bit (Giây ÷ 2)]` (nhớ nhân 2 phần giây!); **Ngày (7-4-5)** = `[7 bit (Năm − 1980) | 4 bit Tháng | 5 bit Ngày]`.",
+                "**Bảng phân vùng MBR (offset `1BEh`, 4 phần tử × 16B)**: Byte đầu `80h` = phân vùng Active; CHS dùng `6 bit sector / 10 bit cylinder`; **4 byte cuối (`12..15`, Little-Endian)** lưu **tổng số sector của phân vùng**.",
+                "**Đường dẫn & Phân quyền Linux/UNIX**: `/` là gốc tuyệt đối; `~` là home (`/home/userx`); `..` là thư mục cha. Tên chứa dấu cách phải đặt trong `\"...\"` hoặc escape `\\ `. Có **3 loại quyền** (`r`, `w`, `x`) cho **3 nhóm** (`Owner`, `Group`, `Others`); **UNIX/Linux phân biệt chữ hoa/thường**, MS-DOS/Windows thì không.",
             ],
         },
     ],
@@ -886,16 +887,85 @@ def sanitize_and_fix_question(q):
         )
 
     if "trong linux, system call nào sau sẽ được gọi" in qt_low and qt.startswith("…"):
+        q["question"] = (
+            "Sau khi một tiến trình được khởi tạo, bắt đầu được lập lịch và thực hiện công việc của nó, ngay sau đó nó sẽ kết thúc. "
+            "Hầu hết các tiến trình kết thúc vì đã hoàn tất công việc. Nếu một chương trình đang sử dụng compiler, compiler thực hiện xong việc compile, "
+            "tiếp theo compiler thực hiện một system call để báo cho hệ điều hành biết rằng nó đã thực hiện xong. "
+            "Trong Linux, system call nào sau sẽ được gọi?"
+        )
+        qt = q["question"]
+        qt_low = qt.lower()
         q["explanation"] = (
-            "Đề gốc từ file thi bị khuyết phần dẫn (`…`), nội dung hỏi về lời gọi hệ thống kết thúc tiến trình bình thường trong Linux (`_exit`/`exit`), "
-            "phân biệt với Win32 API `ExitProcess` trên Windows."
+            "Khi tiến trình hoàn tất công việc bình thường trong Linux/UNIX, nó gọi system call `exit` (`_exit` / `exit_group`) để thông báo cho HĐH thu hồi tài nguyên "
+            "(phân biệt với `ExitProcess` là Win32 API trên Windows, còn `kill` dùng để gửi tín hiệu tới tiến trình)."
         )
 
     if qt_low.startswith("shell là"):
+        sw_opt = next((o for o in q["options"] if "software" in o["text"].lower() or "phần mềm" in o["text"].lower()), None)
+        if sw_opt:
+            q["correct"] = [sw_opt["key"]]
         q["explanation"] = (
-            "Theo đáp án đề thi giữa kỳ (nhóm quan điểm Silberschatz), Shell là thành phần thông dịch lệnh giao tiếp với người dùng thuộc hệ thống HĐH (chọn C). "
-            "Lưu ý theo Tanenbaum (Chương 1): nhân HĐH (kernel) chạy ở kernel mode, còn shell thực chất là chương trình hệ thống chạy ở user mode."
+            "Theo giáo trình gốc của câu hỏi này — Tanenbaum (*Modern Operating Systems*, Chương 1, trang 2, đoạn 2): "
+            "HĐH là phần chạy ở kernel mode, còn **Shell (hay GUI) là phần mềm hệ thống ở user mode cung cấp giao diện cho người dùng** chứ không nằm trong nhân HĐH "
+            "(*'a piece of software that essentially provides an interface for users'* → chọn đáp án có `software`). "
+            "(Lưu ý: một số bản chép đề giữa kỳ từng khoanh nhầm 'một phần của HĐH' do Slide tổng hợp liệt kê Hệ vỏ vào các thành phần đi kèm HĐH)."
         )
+
+    if "phát biểu nào sau đây về bios là đúng? (chọn đáp án đúng nhất)" in qt_low and len(q["correct"]) > 1:
+        q["question"] = qt.replace("(chọn đáp án đúng nhất)", "(chọn nhiều đáp án)")
+        qt = q["question"]
+        qt_low = qt.lower()
+
+    if "4 threads" in qt_low and "3 threads" in qt_low and "local scheduling" in qt_low:
+        q["explanation"] = (
+            "Với **Local scheduling** (lập lịch cục bộ cho user-level threads), kernel cấp cả lượng tử `50ms` cho một tiến trình; thư viện thread bên trong tiến trình đó mới chia tiếp mỗi đợt `10ms/CPU burst` (tức **5 lượt thread liên tiếp thuộc cùng 1 tiến trình** trước khi chuyển sang tiến trình kia, loại bỏ B và C vốn đan xen kiểu Global scheduling). "
+            "Nếu A được cấp CPU trước thì chạy `A1, A2, A3, A4, A1` rồi đến B chạy `B1, B2, B3, B1, B2` (chọn A). "
+            "*(Lưu ý thêm: ở bản câu hỏi chọn nhiều đáp án trên LMS thì cả A và D [trường hợp B chạy trước] đều hợp lệ; mặt khác về lý thuyết chặt chẽ, ở chu kỳ 50ms thứ hai của A, bộ lập lịch vòng tròn của A sẽ tiếp tục từ `A2, A3...`)*."
+        )
+
+    if "không cần dùng bảng fat" in qt_low and "bảng chỉ mục" in all_low:
+        for o in q["options"]:
+            if o["key"] == "D" and "a,b" in o["text"].lower():
+                o["text"] = "Cả a, b, c đều đúng (bản gốc 414 câu in thiếu c là 'Câu a,b là đúng')"
+        q["explanation"] = (
+            "Cả 3 kỹ thuật: **Cấp phát liên tục (A)**, **Danh sách liên kết trực tiếp trên các khối (B)** và **Bảng chỉ mục / I-node (C)** đều **KHÔNG** sử dụng bảng FAT. "
+            "(Lưu ý: tài liệu gốc ngân hàng 414 câu in sót ý `c` ở phương án D 'Câu a,b là đúng')."
+        )
+
+    # Clean verified OCR / spelling typos in raw Vietnamese exam banks without changing semantics
+    stem_replacements = [
+        ("??", "?"),
+        ("chia sẽ", "chia sẻ"),
+        ("nhập/xuẩt", "nhập/xuất"),
+        ("thoã mãn", "thỏa mãn"),
+        ("thoã ", "thỏa "),
+        ("miền giăng", "miền găng"),
+        ("Critical Session", "Critical Section"),
+        ("DCB là một vùng nhớ", "PCB (tài liệu gốc in nhầm DCB) là một vùng nhớ"),
+    ]
+    for old_s, new_s in stem_replacements:
+        if old_s in q["question"]:
+            q["question"] = q["question"].replace(old_s, new_s)
+
+    opt_replacements = [
+        ("boottrap loader", "bootstrap loader"),
+        ("Cyclinder", "Cylinder"),
+        ("adjcency points", "adjacency points"),
+        ("Cấu trúc Servicer-client", "Cấu trúc Client-Server"),
+        ("không sử chung không sử chung", "không sử dụng chung"),
+        ("không sử chung", "không sử dụng chung"),
+        ("Semaphone", "Semaphore"),
+        ("15bit(215bit)", "15 bit (không gian 2^15 byte)"),
+        ("EAT= p*ma +(1-p)*(swapout+swapout);", "EAT= p*ma + (1-p)*(swapin+swapout);"),
+        ("Tranfer time", "Transfer time"),
+        ("miền giăng", "miền găng"),
+        ("thoã mãn", "thỏa mãn"),
+        ("chia sẽ", "chia sẻ"),
+    ]
+    for o in q["options"]:
+        for old_s, new_s in opt_replacements:
+            if old_s in o["text"]:
+                o["text"] = o["text"].replace(old_s, new_s)
 
     if "thành phần nào không phải là thành phần của hệ điều hành" in qt_low:
         q["explanation"] = (
@@ -996,12 +1066,13 @@ def classify_chapter(q_text: str, opts_text: str) -> tuple[int, str]:
     if any(k in qt for k in [
         "chức năng chính", "thành phần nào không phải là thành phần của hệ điều hành",
         "hệ điều hành là chương trình hoạt động", "mainframe", "superscalar",
-        "hệ điều hành server", "client-server", "loại có nhiều bộ xử lí cùng chia sẽ",
+        "hệ điều hành server", "client-server", "loại có nhiều bộ xử lí cùng chia",
         "kiến trúc von neumann", "nhận xét nào sau đây đúng về ram", "ba bước cpu",
         "thanh ghi trỏ đến đỉnh ngăn xếp", "nghĩ rằng chúng có riêng cpu/ram",
         "phân vùng chính trong master boot", "lưu trữ thông tin về các phân vùng chính",
-        "nguyên lí nào của hđh", "nguyên lí giá trị chuẩn", "nguyên lí hai loại tham số",
-        "tài nguyên của hệ thống bao gồm",
+        "nguyên lí nào của hđh", "nguyên lí nào:", "minh hoạ cho nguyên lí nào",
+        "nguyên lí giá trị chuẩn", "nguyên lí hai loại tham số",
+        "tài nguyên của hệ thống bao gồm", "cpu thường thực thi tiến trình dịch vụ ngắt",
     ]):
         return 1, "Tổng quan HĐH, System Call & Phần cứng"
 
@@ -1010,19 +1081,21 @@ def classify_chapter(q_text: str, opts_text: str) -> tuple[int, str]:
         "đồng bộ hóa giữa các tiến trình", "phát biểu nào sau đây về tiến trình",
         "tạo tiến trình mới bằng fork", "mỗi luồng đều có không gian địa chỉ riêng",
         "chuyển trạng thái nào sau đây", "danh sách sẵn sàng", "dcb là một vùng nhớ",
+        "pcb (tài liệu gốc in nhầm dcb)", "bộ nhớ chưa đủ chỗ nó sẽ được chèn vào danh sách",
         "sinh ra tiểu trình", "trao đổi thông tin giữa các tiến trình",
         "liên lạc trực tiếp giữa hai tiến trình", "giải pháp đồng bộ tiến trình",
         "câu nào sau đây là không chính xác", "chế độ user và gọi",
         "srtf", "biến dùng chung, ghi vào tập tin", "yêu cầu cpu đầu tiên",
-        "fork(): trạng thái nào",
+        "fork(): trạng thái nào", "trong linux, system call nào sau sẽ được gọi",
         "hệ thống phân tán" if "đường ống" in t else "__never__",
     ]):
+        if "thread" in qt or "luồng" in qt or "tiểu trình" in qt:
+            return 2, "Luồng (Threads) & Đa luồng"
         if "semaphore" in t or "đồng bộ" in t or "chia sẻ" in t or "pipe" in t or "đường ống" in t or "vùng găng" in t:
-            return 2, "Đồng bộ tiến trình & IPC"
+            if "fork()" not in qt and "system call nào sau sẽ được gọi" not in qt:
+                return 2, "Đồng bộ tiến trình & IPC"
         if "srtf" in t or "danh sách sẵn sàng" in t or "fcfs" in t:
             return 2, "Lập lịch CPU (Scheduling)"
-        if "thread" in t or "luồng" in t or "tiểu trình" in t:
-            return 2, "Luồng (Threads) & Đa luồng"
         return 2, "Tiến trình, PCB & Trạng thái"
 
     if any(k in qt for k in [
@@ -1039,8 +1112,14 @@ def classify_chapter(q_text: str, opts_text: str) -> tuple[int, str]:
         "đọc dữ liệu của file thì thứ tự truy nhập", "không phải của fat",
         "bitdiskerror", "bitshutdown", "fat là tập hợp các phần tử",
         "cách cài đặt hệ thống tập tin nào không bị lãng phí",
+        "nhận biết file đang đến", "thông báo một file đang đến",
     ]):
+        if "file đang đến" in qt:
+            return 6, "Cấu trúc File & Hệ thống tập tin"
         return 6, "Cấp phát file, FAT, I-node & Bitmap"
+
+    if "cấu trúc một phần tử root" in qt or "một phần tử root có nội dung" in qt:
+        return 6, "Cấu trúc Root, Boot Sector & Hex"
 
     # Chapter 3: Deadlock
     if any(k in t for k in [
@@ -1215,27 +1294,294 @@ def generate_hint_and_explanation(q):
         exp = existing_exp or f"Trong lúc đầu từ nhảy track, đĩa vẫn quay. Số sector lệch = seek_time / sector_time → {correct_summary}."
         return hint, exp
 
-    m_rbits = re.search(r"\b([01]{6,10})\b", t)
+    m_rbits = re.search(r"\b([01](?:\s*[01]){5,9})\b", t)
     if ("second chance" in t or "cơ hội thứ hai" in t) and m_rbits:
-        bits = m_rbits.group(1)
-        hint = "Duyệt lần lượt từ trang đầu hàng đợi FIFO: nếu R = 1 thì đặt lại R = 0 và chuyển xuống cuối hàng đợi (tha mạng); trang ĐẦU TIÊN gặp có R = 0 sẽ bị thay thế."
-        exp = existing_exp or f"Với dãy bit R = {bits}: duyệt từ đầu hàng đợi, đặt R=0 cho các trang có R=1 rồi chuyển xuống cuối; trang đầu tiên có R=0 bị thay thế là {correct_summary}."
+        bits_clean = re.sub(r"\s+", "", m_rbits.group(1))
+        zero_idx = bits_clean.find("0")
+        page_lbl = chr(ord("A") + zero_idx) if 0 <= zero_idx < 8 and "abcdefgh" in re.sub(r"\s+", "", t) else correct_summary
+        hint = "Duyệt lần lượt từ trang đầu hàng đợi FIFO: nếu `R = 1` thì đặt lại `R = 0` và chuyển xuống cuối hàng đợi (tha mạng); trang **đầu tiên** gặp có `R = 0` sẽ bị thay thế."
+        exp = existing_exp or (
+            f"Dãy bit R theo thứ tự nạp là `{bits_clean}`: các trang đầu có `R = 1` lần lượt được hạ xuống `R = 0` và đưa về cuối hàng đợi; "
+            f"trang đầu tiên có `R = 0` ngay khi xét tới là vị trí thứ {zero_idx + 1} (`{page_lbl}`) → Đáp án: **{correct_summary}**."
+        )
         return hint, exp
 
-    if any(k in t for k in ["sstf", "ssf", "elevator", "c-scan", "scan", "look"]) and any(k in t for k in ["đầu từ", "đầu đọc", "cylinder"]):
+    # Specific calculation, hex decoding & algorithm trace handlers
+    qt_low = qt.lower()
+
+    if "65536 khung trang" in qt_low and "4096" in qt_low:
+        if "1 từ = 8 byte" in qt_low or "từ nhớ" in qt_low:
+            return (
+                "Đổi tổng số đơn vị đánh địa chỉ (từ nhớ) ra lũy thừa của 2: `Số khung × (Kích thước khung ÷ Kích thước 1 từ)`.",
+                existing_exp or "Có `65536 = 2^16` khung trang; mỗi khung `4096 B / 8 B = 512 = 2^9` từ nhớ. Tổng không gian vật lý = `2^16 × 2^9 = 2^25` từ nhớ → cần **25 bits** địa chỉ vật lý.",
+            )
+        return (
+            "Địa chỉ vật lý (theo byte) = `log2(Số khung trang) + log2(Kích thước 1 khung trang)`.",
+            existing_exp or "Có `65536 = 2^16` khung trang, mỗi khung `4096 B = 2^12 B` → tổng dung lượng vật lý `2^16 × 2^12 = 2^28 B` → địa chỉ vật lý dài **28 bits**.",
+        )
+
+    if "32 khung trang" in qt_low and "2048 words" in qt_low:
+        return (
+            "Số bit địa chỉ vật lý (theo word) = `log2(Số khung trang) + log2(Số word mỗi khung)`.",
+            existing_exp or "Có `32 = 2^5` khung trang, mỗi khung `2048 = 2^11` words → tổng `2^5 × 2^11 = 2^16` words → địa chỉ vật lý cần **16 bits**.",
+        )
+
+    if "4096 pages" in qt_low and "4096 bytes" in qt_low:
+        return (
+            "Độ dài địa chỉ ảo = `log2(Số trang ảo) + log2(Kích thước 1 trang)`.",
+            existing_exp or "Số trang = `4096 = 2^12` (12 bit số hiệu trang); kích thước trang = `4096 B = 2^12 B` (12 bit offset) → độ dài địa chỉ ảo = `12 + 12 = 24 bits`.",
+        )
+
+    if "8 trang" in qt_low and "1k" in qt_low and "32 khung trang" in qt_low:
+        if "logic" in qt_low:
+            return (
+                "Số bit địa chỉ logic = `log2(Số trang logic) + log2(Kích thước 1 trang)`.",
+                existing_exp or "Không gian logic gồm `8 = 2^3` trang (3 bit trang), mỗi trang `1 KB = 2^10 B` (10 bit offset) → cần `3 + 10 = 13 bit`.",
+            )
+        return (
+            "Số bit địa chỉ vật lý = `log2(Số khung trang vật lý) + log2(Kích thước 1 khung)`.",
+            existing_exp or "Bộ nhớ vật lý có `32 = 2^5` khung trang (5 bit khung), mỗi khung `1 KB = 2^10 B` (10 bit offset) → cần `5 + 10 = 15 bit`.",
+        )
+
+    if "0 2 1 3 2 0 1 3" in qt_low and "lru" in qt_low:
+        return (
+            "LRU (Least Recently Used) thay thế trang có lần tham chiếu gần nhất nằm xa hiện tại nhất (lâu chưa được dùng nhất).",
+            existing_exp or "Xét 4 trang đang nằm trong khung trước khi lỗi trang (`... 2, 0, 1, 3`): trang `3` vừa dùng gần nhất, tiếp theo là `1`, `0`, còn **Trang 2** lâu chưa được truy cập nhất nên bị thay thế.",
+        )
+
+    if "1, 2, 4, 5, 2, 1, 2, 4" in qt_low and "lru" in qt_low:
+        return (
+            "Theo dõi 3 frame ban đầu đã có `[1, 2, _]`: mỗi lần trang chưa có trong RAM gây 1 page fault; khi đầy thì đuổi trang lâu chưa dùng nhất.",
+            existing_exp or "Ban đầu RAM có `[1, 2, _]`: `1`(hit), `2`(hit), `4`(lỗi #1 → `[1,2,4]`), `5`(lỗi #2, đuổi `1` → `[2,4,5]`), `2`(hit), `1`(lỗi #3, đuổi `4` → `[5,2,1]`), `2`(hit), `4`(lỗi #4, đuổi `5` → `[1,2,4]`). Tổng cộng **4 lỗi trang**.",
+        )
+
+    if "1,2,3,4,1,2" in qt_low and "fifo" in qt_low:
+        return (
+            "Với 3 khung trống ban đầu theo FIFO, trang nào vào RAM sớm nhất sẽ bị đuổi ra trước.",
+            existing_exp or "Lần lượt với 3 khung trống: `1`(lỗi 1: `[1]`), `2`(lỗi 2: `[1,2]`), `3`(lỗi 3: `[1,2,3]`), `4`(lỗi 4, thay `1`: `[4,2,3]`), `1`(lỗi 5, thay `2`: `[4,1,3]`), `2`(lỗi 6, thay `3`: `[4,1,2]`) → **6 lỗi trang**.",
+        )
+
+    if "7,0,1,2,0,3" in qt_low and "lru" in qt_low:
+        return (
+            "Theo dõi 3 khung trống ban đầu theo LRU: trang hit sẽ được cập nhật thành vừa dùng gần nhất.",
+            existing_exp or "Với 3 khung trống: `7`(lỗi 1), `0`(lỗi 2), `1`(lỗi 3 → `[7,0,1]`), `2`(lỗi 4, thay `7` → `[2,0,1]`), `0`(hit!), `3`(lỗi 5, thay `1` lâu dùng nhất → `[2,0,3]`) → tổng **5 lỗi trang**.",
+        )
+
+    if "5457" in qt_low and "4kb" in qt_low:
+        return (
+            "Chia địa chỉ logic cho `4096` (`4KB`): `Số trang p = Địa chỉ // 4096`, `Offset d = Địa chỉ % 4096`; sau đó `Địa chỉ vật lý = Khung × 4096 + d`.",
+            existing_exp or "Ta có `5457 = 1 × 4096 + 1361` → Trang `1`, offset `1361`. Tra bảng trang: Trang `1` nằm ở Khung `7` → Địa chỉ vật lý = `7 × 4096 + 1361 = 28672 + 1361 = 30033`.",
+        )
+
+    if "6456" in qt_low and "4kb" in qt_low:
+        return (
+            "Chia địa chỉ logic cho `4096` (`4KB`): `p = 6456 // 4096`, `d = 6456 % 4096`, rồi ánh xạ sang khung trang tương ứng.",
+            existing_exp or "Ta có `6456 = 1 × 4096 + 2360` → Trang `1`, offset `2360`. Tra bảng trang: Trang `1` thuộc Khung `6` → Địa chỉ vật lý = `6 × 4096 + 2360 = 24576 + 2360 = 26936`.",
+        )
+
+    if "overlay" in qt_low and "lớp 0: 80k" in qt_low:
+        return (
+            "Trong cấu trúc Overlay, mỗi lớp chỉ nạp tối đa 1 module lớn nhất tại một thời điểm → Tổng bộ nhớ cần = Tổng `max(kích thước module)` của từng lớp.",
+            existing_exp or "Cộng kích thước module lớn nhất ở mỗi lớp: `80K (Lớp 0) + 100K (Lớp 1) + 80K (Lớp 2) + 70K (Lớp 3) + 90K (Lớp 4) = 420K`.",
+        )
+
+    if "100k, 250k, 260k, 300k, 200k, 260k" in qt_low and "210k" in qt_low:
+        if "first fit" in qt_low:
+            return (
+                "First Fit duyệt từ đầu danh sách vùng trống và chọn **vùng đầu tiên** có kích thước `≥ 210K`.",
+                existing_exp or "Duyệt từ trái sang phải: `100K` (< 210K, bỏ qua) → gặp **`250K`** (≥ 210K, chọn ngay theo First Fit).",
+            )
+        if "worst fit" in qt_low:
+            return (
+                "Worst Fit duyệt toàn bộ danh sách vùng trống và chọn **vùng lớn nhất** để phần dư còn lại đủ lớn.",
+                existing_exp or "Trong các vùng trống `100K, 250K, 260K, 300K, 200K, 260K`, vùng lớn nhất đủ chứa `210K` là **`300K`**.",
+            )
+
+    if "p1(at=0,bt=5), p2(at=1,bt=7), p3(at=3,bt=4)" in qt_low.replace(" ", ""):
+        return (
+            "Vẽ trục thời gian: FCFS chạy hết từng tiến trình theo thứ tự đến; RR (`q=2`) cắt mỗi lượt tối đa 2 đơn vị và xếp tiến trình mới đến vào hàng đợi trước khi đẩy tiến trình vừa hết quantum về cuối.",
+            existing_exp or (
+                "**FCFS**: `P1[0..5]` → `P2[5..12]` → `P3[12..16]` (kết thúc: `P1, P2, P3`).\n"
+                "**RR (q=2)**: `P1[0..2]`(còn 3) → `P2[2..4]`(còn 5, P3 đã đến ở t=3) → `P1[4..6]`(còn 1) → `P3[6..8]`(còn 2) → `P2[8..10]`(còn 3) → `P1[10..11]`(**P1 xong**) → `P3[11..13]`(**P3 xong**) → `P2[13..16]`(**P2 xong**). Thứ tự kết thúc RR: `P1, P3, P2`."
+            ),
+        )
+
+    if "10, 6, 5, 8" in qt_low and "15" in qt_low and "thời gian chờ trung bình" in qt_low:
+        return (
+            "Định lý SJF (Shortest Job First): Sắp xếp các tiến trình theo thời gian CPU burst **tăng dần** luôn cho thời gian chờ trung bình nhỏ nhất.",
+            existing_exp or "Theo nguyên lý Shortest Job First (SJF), xếp tiến trình ngắn chạy trước dài chạy sau (`5, 6, 8, 10, 15`) giúp tổng thời gian các tiến trình sau phải chờ là nhỏ nhất.",
+        )
+
+    if "(0, 14)" in qt_low and "(2, 4)" in qt_low and "srtf" in qt_low:
+        return (
+            "SRTF (Preemptive SJF): Mỗi khi có tiến trình mới đến, so sánh thời gian *còn lại* để nhường CPU cho tiến trình có phần còn lại ngắn nhất.",
+            existing_exp or (
+                "Biểu đồ chạy SRTF: `P1[0..2]`(còn 12) → `P2` đến (BT=4 < 12) chiếm CPU `P2[2..6]`(**P2 xong ở 6**, chờ `0ms`) → `P3` (đến ở 3, BT=6 < 12) chạy `P3[6..12]`(**P3 xong ở 12**, chờ `12−3−6 = 3ms`) → `P4` (đến ở 8, BT=5 < 12) chạy `P4[12..17]`(**P4 xong ở 17**, chờ `17−8−5 = 4ms`) → `P1[17..29]`(**P1 xong ở 29**, chờ `29−0−14 = 15ms`). "
+                "Thời gian chờ trung bình = `(15 + 0 + 3 + 4) / 4 = 22 / 4 = 5.5 ms`."
+            ),
+        )
+
+    if "thời điểm kích hoạt" in qt_low and "p0" in qt_low:
+        if "fcfs" in qt_low:
+            return (
+                "FCFS: `Waiting = Start − Arrival`. Lần lượt cộng dồn thời gian chạy của p0, p1, p2, p3 rồi tính trung bình.",
+                existing_exp or "Chạy theo FCFS: `p0[0..7]`(chờ `0`), `p1[7..12]`(chờ `7−2 = 5`), `p2[12..18]`(chờ `12−5 = 7`), `p3[18..22]`(chờ `18−8 = 10`). Trung bình = `(0 + 5 + 7 + 10) / 4 = 5.5`.",
+            )
+        if "sjf" in qt_low:
+            return (
+                "SJF độc quyền (non-preemptive): `p0` đến ở `t=0` chạy hết `[0..7]`; tại `t=7` chọn tiến trình đã đến có thời gian hoạt động ngắn nhất chạy tiếp.",
+                existing_exp or "`p0[0..7]`(chờ `0`); ở `t=7` cả p1(5), p2(6), p3(4) đã đến → chạy `p3[7..11]`(chờ `7−5 = 2`) → `p1[11..16]`(chờ `11−2 = 9`) → `p2[16..22]`(chờ `16−4 = 12`). Trung bình = `(0 + 9 + 12 + 2) / 4 = 23 / 4 = 5.75`.",
+            )
+        if "round robin" in qt_low and "lượng tử là 3" in qt_low:
+            return (
+                "Vẽ Gantt cho RR (`q=3`): chú ý thời điểm `p1` đến (`t=2`) và `p2` đến (`t=5`) để xếp hàng đợi chính xác; `Waiting = Finish − Arrival − Burst`.",
+                existing_exp or "Gantt RR (`q=3`): `p0[0..3]`(còn 4) → `p1[3..6]`(còn 2, `p2` đến ở 5) → `p0[6..9]`(còn 1) → `p2[9..12]`(còn 3) → `p1[12..14]`(**xong ở 14**, chờ `14−2−5 = 7`) → `p0[14..15]`(**xong ở 15**, chờ `15−0−7 = 8`) → `p2[15..18]`(**xong ở 18**, chờ `18−5−6 = 7`). TB = `(8 + 7 + 7) / 3 = 7.33`.",
+            )
+
+    if ("head 0, track 8, sector 5" in qt_low or "cylinder 8, head 0, sector 5" in qt_low):
+        return (
+            "Công thức sector logic (đánh số từ 1) trên đĩa mềm 1.44MB (`2 heads`, `18 sectors/track`): `(Cylinder × 2 + Head) × 18 + Sector`.",
+            existing_exp or "Áp dụng công thức (đánh số từ 1): `(8 × 2 + 0) × 18 + 5 = 16 × 18 + 5 = 288 + 5 = 293`.",
+        )
+
+    if "chs (1,0,1)" in qt_low and "ổ đĩa mềm" in qt_low:
+        return (
+            "Đĩa mềm chuẩn có `2 heads`, `18 sectors/track`. Địa chỉ tuyệt đối (LBA tính từ 0) = `(C × 2 + H) × 18 + (S − 1)`.",
+            existing_exp or "Với `CHS = (1, 0, 1)` trên đĩa mềm (`2 head`, `18 sector/track`): `LBA = (1 × 2 + 0) × 18 + (1 − 1) = 36`.",
+        )
+
+    if "địa chỉ tuyệt đối là 66" in qt_low or "địa chỉ tuyệt đối 4960" in qt_low:
+        lba = 66 if "66" in qt_low else 4960
+        trk = lba // 63
+        sec = (lba % 63) + 1
+        return (
+            "Chuẩn IDE có `63 sectors/track` (256 heads): chia địa chỉ tuyệt đối `LBA` cho `63`: thương là tổng số track `(C × 256 + H)`, số dư `+ 1` là `Sector S`.",
+            existing_exp or f"Với chuẩn IDE (`63 sector/track`): `{lba} = {trk} × 63 + {lba % 63}` → `C = 0`, `H = {trk}`, `S = {lba % 63} + 1 = {sec}` → **0,{trk},{sec}**.",
+        )
+
+    if "214, 154, 49, 126, 4, 23" in qt_low and "ssf" in qt_low:
+        return (
+            "Tính tổng quãng đường đầu từ theo SSTF xuất phát từ `50`: luôn nhảy tới cylinder gần nhất rồi cộng dồn `|vị trí mới − vị trí cũ|`.",
+            existing_exp or "Thứ tự SSTF từ `50`: `50 → 49 → 70 → 23 → 4 → 126 → 154 → 214`. Tổng quãng đường = `1 + 21 + 47 + 19 + 122 + 28 + 60 = 298` cylinders (không khớp 300, 310 hay 320) → **Tất cả đều sai**.",
+        )
+
+    if "200, 171, 47, 126, 4, 124, 23, 500, 76" in qt_low:
+        return (
+            "Theo Elevator (LOOK) hướng tăng từ `50`: đi thẳng tới yêu cầu lớn nhất (`500`), rồi đảo chiều đi thẳng về yêu cầu nhỏ nhất (`4`).",
+            existing_exp or "Đầu từ đi từ `50` lên cực đại `500` (`500 − 50 = 450`), rồi quay đầu về cực tiểu `4` (`500 − 4 = 496`). Tổng quãng đường = `450 + 496 = 946` cylinders.",
+        )
+
+    if "800001f9 0bfebf30 b9093d00 387b4c00" in qt_low:
+        return (
+            "Trong phần tử Partition Table 16 byte, **4 byte cuối cùng** (Little-Endian) biểu diễn tổng số sector của phân vùng.",
+            existing_exp or "4 byte cuối là `38 7B 4C 00` đọc theo Little-Endian (đảo ngược thứ tự byte) thành `0x004C7B38` = `4×16^5 + 12×16^4 + 7×16^3 + 11×16^2 + 3×16 + 8 = 5,012,280` sectors.",
+        )
+
+    if "424f4f54 20202020 494e4900" in qt_low:
+        if "kích thước" in qt_low:
+            return (
+                "Kích thước file nằm ở **4 byte cuối (byte 28..31)** của phần tử Root 32B, lưu theo chuẩn **Little-Endian** (đảo ngược byte trước khi đổi sang hệ 10).",
+                existing_exp or "4 byte cuối `29 A2 00 00` đọc theo Little-Endian là `0x0000A229` = `10×4096 + 2×256 + 2×16 + 9 = 41,513` bytes (`41513B`).",
+            )
+        return (
+            "Tên file chuẩn 8.3 nằm ở **11 byte đầu** (`8 byte tên + 3 byte phần mở rộng`) mã ASCII (`0x20` là dấu cách).",
+            existing_exp or "8 byte đầu `42 4F 4F 54 20 20 20 20` = `\"BOOT    \"`; 3 byte tiếp `49 4E 49` = `\"INI\"` → Tên file là **`BOOT.INI`**.",
+        )
+
+    if "52454144 4d425220 43202020" in qt_low:
+        if "kích thước" in qt_low:
+            return (
+                "Lấy **4 byte cuối (`BD 0A 00 00`)** đảo ngược theo Little-Endian rồi đổi từ hệ 16 sang hệ 10.",
+                existing_exp or "4 byte cuối `BD 0A 00 00` theo Little-Endian là `0x00000ABD` = `10×256 + 11×16 + 13 = 2749B`.",
+            )
+        if "cluster bắt đầu" in qt_low:
+            return (
+                "Số hiệu cluster bắt đầu (2 byte thấp) nằm ngay trước trường kích thước file (**byte 26..27**: `40 2E`), đọc theo Little-Endian.",
+                existing_exp or "Byte 26..27 là `40 2E` → đảo Little-Endian thành `0x2E40` = `2×4096 + 14×256 + 4×16 = 11,840`.",
+            )
+        if "tên file" in qt_low:
+            return (
+                "Đổi 8 byte đầu (tên chính) và 3 byte kế (phần mở rộng) từ mã hex ASCII sang ký tự (`0x20` là khoảng trắng).",
+                existing_exp or "`52 45 41 44 4D 42 52 20` = `\"READMBR \"`; phần mở rộng `43 20 20` = `\"C  \"` → Tên file là **`READMBR.C`**.",
+            )
+        if "cập nhật cuối" in qt_low and "thời điểm" in qt_low:
+            return (
+                "Giờ cập nhật cuối nằm ở **byte 22..23 (`CF 79`)**: đảo Little-Endian thành `0x79CF`, tách 16 bit theo `5 bit Giờ | 6 bit Phút | 5 bit (Giây/2)`.",
+                existing_exp or "Byte 22..23 `CF 79` → `0x79CF` = `01111_001110_01111₂` → Giờ `01111₂ = 15`, Phút `001110₂ = 14`, Giây/2 `01111₂ = 15` (`×2 = 30s`) → **`15h14m30s`**.",
+            )
+        if "ngày (d/m/y)" in qt_low:
+            return (
+                "Trường ngày (`A5 3E`) đọc theo Little-Endian là `0x3EA5`; tách 16 bit theo `7 bit (Năm−1980) | 4 bit Tháng | 5 bit Ngày`.",
+                existing_exp or "2 byte ngày `A5 3E` → `0x3EA5` = `0011111_0101_00101₂` → Năm = `31 + 1980 = 2011`, Tháng = `5`, Ngày = `5` → **`05/05/2011`**.",
+            )
+
+    if "18 bytes đầu tiên của bảng fat12" in qt_low:
+        if "ff0 fff 006" in qt_low:
+            return (
+                "Trong FAT12, mỗi phần tử chiếm **12 bit (3 chữ số hex)** đánh chỉ số từ `0, 1, 2...`. Từ cluster đầu, tra giá trị tại chỉ số đó để nhảy tiếp tới khi gặp `FFF` (EOC).",
+                existing_exp or "Đánh chỉ số các phần tử 12-bit từ 0: `[0]=FF0, [1]=FFF, [2]=006, [3]=FFF, [4]=002, [5]=000, [6]=00A, ..., [10]=003`. Xuất phát từ `4`: `FAT[4]=2 → FAT[2]=6 → FAT[6]=10(00A) → FAT[10]=3 → FAT[3]=FFF` (kết thúc) → Chuỗi: **`4-2-6-10-3`**.",
+            )
+        if "ff0 fff ff0 005" in qt_low:
+            return (
+                "Đánh số thứ tự từng cụm 3 chữ số hex từ `0` (`FAT[0], FAT[1], ...`), bắt đầu từ `FAT[6]` và lần theo con trỏ tới khi gặp `FFF`.",
+                existing_exp or "Chỉ số FAT12: `[3]=005, [4]=FFF, [5]=004, [6]=009, [7]=003, [8]=007, [9]=008`. Bắt đầu từ `6`: `FAT[6]=9 → FAT[9]=8 → FAT[8]=7 → FAT[7]=3 → FAT[3]=5 → FAT[5]=4 → FAT[4]=FFF` (EOC) → Chuỗi: **`6-9-8-7-3-5-4`**.",
+            )
+
+    if "đĩa 1 gb" in qt_low and "4k" in qt_low and "vector bit" in qt_low:
+        return (
+            "Tính tổng số khối trên đĩa (`Dung lượng đĩa ÷ Kích thước khối`), mỗi khối tốn `1 bit` → đổi kích thước bitmap ra byte rồi chia cho `4KB`.",
+            existing_exp or "Số khối đĩa = `1 GB / 4 KB = 2^30 / 2^12 = 2^18` khối → Bitmap cần `2^18 bits = 2^15 bytes = 32 KB` = `32 KB / 4 KB = 8 khối`.",
+        )
+
+    if any(k in t for k in ["sstf", "ssf", "elevator", "c-scan", "scan", "look", "fcfs"]) and any(k in t for k in ["đầu từ", "đầu đọc", "cylinder"]):
         if "sstf" in t or "ssf" in t:
-            hint = "SSTF: Ở mỗi bước, tính khoảng cách |vị trí hiện tại − ứng viên| và luôn chọn yêu cầu gần đầu từ nhất."
+            hint = "SSTF: Ở mỗi bước, tính khoảng cách `|vị trí hiện tại − ứng viên|` và luôn chọn yêu cầu gần đầu từ nhất."
         elif "c-scan" in t:
-            hint = "C-SCAN: Quét một chiều tới tận biên đĩa (VD 199), nhảy về biên đầu kia (0) không phục vụ lúc về, rồi quét tiếp cùng chiều."
+            hint = "C-SCAN: Quét một chiều tới biên đĩa, nhảy vòng về biên đầu kia không phục vụ lúc về, rồi quét tiếp cùng chiều."
+        elif "fcfs" in qt_low:
+            hint = "FCFS lập lịch đĩa: phục vụ các yêu cầu theo đúng thứ tự xuất hiện trong hàng đợi."
         else:
             hint = "SCAN / Elevator / LOOK: Phục vụ hết các yêu cầu theo hướng đang đi trước (SCAN đi tới biên, LOOK dừng ở yêu cầu xa nhất), sau đó mới đảo chiều."
-        exp = existing_exp or f"Theo quy tắc lập lịch đĩa tương ứng, kết quả đúng là: {correct_summary}."
+        exp = existing_exp or f"Theo quy tắc lập lịch đầu đọc đĩa tương ứng, trình tự/kết quả đúng là: **{correct_summary}**."
         return hint, exp
 
     if "bitmap" in t and "file a" in t:
-        hint = "Vẽ 20 bit (bit 0 = 1 cho Root). Khi ghi file liên tục, tìm cụm bit 0 liên tiếp ĐẦU TIÊN đủ độ dài; khi xóa file, trả các bit của file đó về 0."
-        exp = existing_exp or f"Ban đầu: 1 + 19 số 0. Ghi A(6) → bit 1..6; ghi B(5) → bit 7..11; xóa A → bit 1..6 trống (chỉ 6 ô, không đủ cho C=8!); ghi C(8) → bit 12..19; xóa B → bit 7..11 về 0. Kết quả: {correct_summary}."
+        hint = "Vẽ 20 bit (bit 0 = `1` cho Root). Khi ghi file liên tục, tìm cụm bit `0` liên tiếp **đầu tiên** đủ độ dài; khi xóa file, trả các bit của file đó về `0`."
+        exp = existing_exp or f"Ban đầu: `1` + 19 số `0`. Ghi A(6) → bit 1..6; ghi B(5) → bit 7..11; xóa A → bit 1..6 trống (chỉ 6 ô, không đủ cho C=8!); ghi C(8) → bit 12..19; xóa B → bit 7..11 về 0. Kết quả: **{correct_summary}**."
         return hint, exp
+
+    # Fix specific cross-chapter concept collisions before generic rules
+    if "khối dữ liệu có kích thước cố định của bộ nhớ vật lý" in qt_low:
+        return (
+            "Phân biệt trong Paging: không gian địa chỉ ảo chia thành **Page (trang)**, còn bộ nhớ vật lý (RAM) chia thành các khung kích thước tương ứng.",
+            existing_exp or "Trong kỹ thuật phân trang, bộ nhớ vật lý được chia thành các khối cố định gọi là **Page frame (khung trang)** có cùng kích thước với Page của bộ nhớ logic.",
+        )
+
+    if "nối cột a và cột b" in qt_low and "buddy system" in qt_low:
+        return (
+            "Ghép từng khái niệm: Swapping hoán đổi tiến trình với đĩa; Thrashing làm tụt hiệu suất do lỗi trang liên tục; C-SCAN/Elevator là lập lịch đĩa; Buddy system cấp phát bộ nhớ.",
+            existing_exp or "`(1) Swapping` → `(d)` chuyển dữ liệu đến/đi ở đĩa; `(2) Thrashing` → `(a)` giảm hiệu suất nghiêm trọng; `(3) Disk scheduling` → `(b)` C-SCAN/Elevator; `(4) Buddy system` → `(c)` quản lý bộ nhớ.",
+        )
+
+    if "xoá thư mục" in qt_low or "xóa thư mục" in qt_low or "xem danh sách tất cả tập tin" in qt_low:
+        return (
+            "Trong Bash: xóa thư mục cần cờ đệ quy `-r` và phải bọc ngoặc kép hoặc escape `\\ ` nếu tên có dấu cách; xem cả file ẩn (`.`) dùng `ls -a` kết hợp `-l`.",
+            existing_exp or f"Cú pháp lệnh Linux/Bash chính xác là: **{correct_summary}** (lưu ý `rm` xóa thư mục phải có `-r`, khoảng trắng phải escape bằng `\\ ` hoặc dấu nháy kép; `ls -la` liệt kê chi tiết gồm cả file ẩn).",
+        )
+
+    if ("open được gọi" in qt_low or "file đang đến" in qt_low):
+        return (
+            "Phân biệt: `CREATE` báo hệ thống tạo file mới & thiết lập thuộc tính ban đầu; `OPEN` nạp thuộc tính và danh sách địa chỉ đĩa của file vào RAM để truy cập nhanh.",
+            existing_exp or (
+                "`CREATE` dùng để khai báo tạo tập tin mới và gắn thuộc tính; còn `OPEN` tìm file và nạp thuộc tính + bảng địa chỉ khối đĩa vào bộ nhớ chính (bảng open-file) giúp các lệnh đọc/ghi kế tiếp không phải tra lại thư mục trên đĩa."
+            ),
+        )
+
+    if "cách cài đặt hệ thống tập tin nào" in qt_low:
+        return (
+            "So sánh 4 cách cấp phát file: Liên tục (nhanh, bị phân mảnh ngoài); Danh sách liên kết (không phân mảnh ngoài, không cần FAT, truy cập ngẫu nhiên chậm); FAT (bảng ở RAM); I-node/chỉ mục (tốt cho hệ thống lớn).",
+            existing_exp or f"Trong quản lý không gian tập tin trên đĩa: phương pháp phù hợp với mô tả của đề là **{correct_summary}**.",
+        )
 
     concept_rules = [
         (["chống phân mảnh", "defragmentation"],
@@ -1247,7 +1593,7 @@ def generate_hint_and_explanation(q):
         (["chuyển đổi giữa các tiến trình", "context switch", "chuyển ngữ cảnh"],
          "Khi chuyển ngữ cảnh (Context Switch) giữa hai tiến trình, HĐH phải lưu trạng thái thanh ghi CPU (PC, SP, PSW...), còn TLB/bộ đệm hay dữ liệu không cần lưu vào PCB.",
          "Context switch lưu trạng thái CPU hiện tại (thanh ghi, PC, SP, PSW) vào PCB của tiến trình cũ và nạp từ PCB của tiến trình mới; TLB sẽ được flush/gắn ASID chứ không cần lưu."),
-        (["thông dịch", "shell", "command interpreter", "bash"],
+        (["thông dịch", "shell", "command interpreter"],
          "Trong Linux/UNIX, chương trình giao diện dòng lệnh nhận và thông dịch lệnh người dùng gửi cho kernel thực thi được gọi là gì?",
          "Shell (như Bash, sh, zsh) là bộ thông dịch lệnh (command interpreter) nhận lệnh từ người dùng và gọi thực thi chương trình/system call tương ứng."),
         (["chế độ kép", "dual-mode", "kernel mode", "user mode", "mode bit", "system call", "lời gọi hệ thống", "trap"],
@@ -1271,7 +1617,7 @@ def generate_hint_and_explanation(q):
         (["fcfs", "sjf", "srtf", "round robin", "lập lịch", "điều phối", "starvation", "lottery"],
          "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
          "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian."),
-        (["semaphore", "semaphone", "mutex", "test-and-set", "tsl", "sleep", "wakeup", "vùng găng", "miền giăng", "critical", "race", "triết gia", "busy"],
+        (["semaphore", "mutex", "test-and-set", "tsl", "sleep", "wakeup", "vùng găng", "miền găng", "critical", "race", "triết gia", "busy"],
          "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
          "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ."),
         (["deadlock", "bế tắc", "tắc nghẽn", "coffman", "banker", "ngân hàng", "phòng ngừa"],
@@ -1283,12 +1629,15 @@ def generate_hint_and_explanation(q):
         (["modified", "dirty", "reference", "present", "lỗi trang", "page fault", "second chance", "nru", "aging", "belady", "bảng trang", "eat"],
          "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
          "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging."),
-        (["dma", "driver", "độc lập", "character", "block", "vào/ra", "vào ra", "xuất nhập", "recalibrate", "format"],
+        (["dma", "driver", "độc lập", "thiết bị character", "thiết bị block", "vào/ra", "vào ra", "xuất nhập", "recalibrate", "format ở mức thấp", "format mức thấp"],
          "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-         "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek)."),
-        (["root", "fat", "cluster", "i-node", "inode", "magic number", "thư mục", "directory", "cd ", "ls ", "unix", "ext4", "open", "hoa, thường"],
+         "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập."),
+        (["cd /", "cd ~", "cd .."],
+         "Đường dẫn bắt đầu bằng `/` tính từ gốc hệ thống (root); `~` là thư mục home của user (`/home/userx`); `..` lùi lên thư mục cha 1 cấp.",
+         "Trong cây thư mục Linux, `/Pictures/...` là sai nếu `Pictures` nằm trong `/home/userx/Pictures`; các đường dẫn `../`, `~/Pictures/...` và `/home/userx/Pictures/...` đều trỏ đúng đích."),
+        (["root", "fat", "cluster", "i-node", "inode", "magic number", "thư mục", "directory", "unix", "ext4", "hoa, thường", "thường, hoa"],
          "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
-         "Hầu hết HĐH dùng cây thư mục (Tree). Lời gọi OPEN nạp thuộc tính & địa chỉ đĩa vào bộ nhớ chính. UNIX dùng 3 loại quyền (r, w, x) cho 3 nhóm và phân biệt hoa/thường."),
+         "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file."),
     ]
 
     qt_low = qt.lower()

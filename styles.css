@@ -774,6 +774,34 @@ button {
   gap: 0.45rem;
 }
 
+.hint-box code,
+.explanation-box code {
+  font-family: var(--font-mono);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.08rem 0.36rem;
+  border-radius: 5px;
+  font-size: 0.86em;
+}
+
+.kbd-hint {
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.76rem;
+  color: var(--text-soft);
+}
+
+.kbd-hint kbd {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.08rem 0.35rem;
+  border-radius: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
 /* Study Question Mini Map */
 .q-minimap {
   display: grid;

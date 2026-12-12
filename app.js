@@ -79,30 +79,32 @@
   function formatInlineMd(str) {
     return esc(str)
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/`([^`]+)`/g, "<code>$1</code>");
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
   }
 
   function formatQuestionStem(raw) {
     const lines = String(raw || "").split("\n");
-    // Detect if question contains a tree / table / code block
-    const hasStructuredBlock = lines.some(
-      (l) => l.includes("|--") || l.includes(" | ") || /^\s*\/$/.test(l) || /^\s{2,}[|+]/.test(l)
-    );
-    if (!hasStructuredBlock && lines.length <= 2) {
-      return `<div class="q-stem">${esc(raw)}</div>`;
-    }
-
-    // Group contiguous structured/table lines into .q-code-block
-    let html = "";
-    let textBuf = [];
-    let codeBuf = [];
-
     const isCodeLine = (l) =>
       l.includes("|--") ||
       l.includes(" | ") ||
       /^\s*\/\s*$/.test(l) ||
-      /^\s*\|/.test(l) ||
+      /^\s*[|+]/.test(l) ||
+      /^\s*(?:#include|int\s+main|void\s+|fork\s*\(|pthread_|while\s*\(|return\s+|[\{\}]\s*$)/.test(l) ||
+      /\b[0-9A-F]{8}\s+[0-9A-F]{8}\b/.test(l) ||
+      /(?:[0-9A-F]{3}\s+){4,}[0-9A-F]{3}/.test(l) ||
+      /\S\s{4,}\S/.test(l) ||
       (/\t/.test(l) && l.trim().length > 0);
+
+    const hasStructuredBlock = lines.some(isCodeLine);
+    if (!hasStructuredBlock && lines.length <= 2) {
+      return `<div class="q-stem">${esc(raw)}</div>`;
+    }
+
+    // Group contiguous structured/table/code/hex lines into .q-code-block
+    let html = "";
+    let textBuf = [];
+    let codeBuf = [];
 
     const flushText = () => {
       if (textBuf.length) {
@@ -132,9 +134,17 @@
   }
 
   function shouldShuffleOptions(q) {
-    const combined = q.options.map((o) => o.text.toLowerCase()).join(" | ");
-    // Do not shuffle if options reference other option letters or "all of the above"
-    return !/(tất cả|cả 3|cả ba|cả hai|cả 2|câu [a-e]|ý trên|cả [a-e] và [a-e]|không có ý nào|phương án trên)/.test(
+    const texts = q.options.map((o) => o.text.trim().toLowerCase());
+    if (
+      texts.length === 2 &&
+      texts.every((t) => t === "đúng" || t === "sai" || t === "đúng." || t === "sai." || t === "có" || t === "không")
+    ) {
+      return false;
+    }
+    const combined = texts.join(" | ");
+    // Do not shuffle if options reference other option letters, "all/none of the above", or "other"
+    if (texts.some((t) => t === "khác" || t === "khác.")) return false;
+    return !/(tất cả|cả 3|cả ba|cả hai|cả 2|câu [a-f]|ý trên|ý kiến trên|cả [a-f] và [a-f]|\b[a-f]\s*,\s*[a-f]\b|\b[a-f]\s+và\s+[a-f]\b|không có ý nào|không câu nào|không đáp án nào|không ý nào|không phải những|phương án trên)/.test(
       combined
     );
   }
@@ -355,7 +365,7 @@
   function computeStudyFilteredIds() {
     const qStr = state.studySearch.trim().toLowerCase();
     const list = DATA.questions.filter((q) => {
-      if (q.chapter !== state.studyChapter) return false;
+      if (state.studyChapter !== 0 && q.chapter !== state.studyChapter) return false;
       if (state.studyTopic !== "all" && q.topic !== state.studyTopic) return false;
       const p = state.progress[q.id];
       if (state.studyStatus === "unseen" && p) return false;
@@ -363,11 +373,15 @@
       if (state.studyStatus === "bookmarked" && (!p || !p.bookmarked)) return false;
       if (qStr) {
         const hay = (
+          q.id +
+          " " +
           q.question +
           " " +
           q.options.map((o) => o.text).join(" ") +
           " " +
-          q.topic
+          q.topic +
+          " " +
+          (q.sources || []).join(" ")
         ).toLowerCase();
         if (!hay.includes(qStr)) return false;
       }
@@ -388,17 +402,35 @@
   }
 
   function renderStudy() {
+    if (state.studyChapter === 0 && state.studyTab === "notes") {
+      state.studyTab = "quiz";
+    }
     computeStudyFilteredIds();
-    const chap = CHAPTERS_BY_ID[state.studyChapter];
-    const chapTopics = [
-      ...new Set(DATA.questions.filter((q) => q.chapter === state.studyChapter).map((q) => q.topic)),
-    ];
+    const isAllChaps = state.studyChapter === 0;
+    const chap = isAllChaps
+      ? { id: 0, code: "Tất cả chương", shortTitle: "Toàn bộ 6 chương", title: "Tổng hợp 6 Chương", color: "var(--primary)", description: "" }
+      : CHAPTERS_BY_ID[state.studyChapter];
+    const scopeQuestions = isAllChaps
+      ? DATA.questions
+      : DATA.questions.filter((q) => q.chapter === state.studyChapter);
+    const chapTopics = [...new Set(scopeQuestions.map((q) => q.topic))];
+    const totalMasteredAll = Object.values(state.progress).filter((p) => p.status === "correct").length;
+    const allPct = DATA.questions.length ? Math.round((totalMasteredAll / DATA.questions.length) * 100) : 0;
 
     const sidebarHtml = `
       <aside class="study-sidebar">
         <div class="card" style="padding:1rem">
           <div style="font-weight:700;margin-bottom:0.65rem;font-size:0.95rem">Chọn Chương ôn tập</div>
           <div class="chapter-list">
+            <button type="button" class="chapter-item-btn ${isAllChaps ? "active" : ""}" data-study-chap="0">
+              <div class="chapter-item-top">
+                <span>📚 Tất cả 6 chương</span>
+                <span class="badge">${totalMasteredAll}/${DATA.questions.length}</span>
+              </div>
+              <div class="progress-bar" style="height:5px">
+                <div class="progress-fill" style="width:${allPct}%;background:var(--primary)"></div>
+              </div>
+            </button>
             ${DATA.chapters
               .map((c) => {
                 const st = getChapterProgress(c.id);
@@ -417,9 +449,13 @@
               })
               .join("")}
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="resetChapterProgressBtn" style="width:100%;margin-top:0.85rem">
-            ↺ Đặt lại tiến độ ${esc(chap.code)}
-          </button>
+          ${
+            !isAllChaps
+              ? `<button type="button" class="btn btn-secondary btn-sm" id="resetChapterProgressBtn" style="width:100%;margin-top:0.85rem">
+                  ↺ Đặt lại tiến độ ${esc(chap.code)}
+                </button>`
+              : ""
+          }
         </div>
 
         ${
@@ -485,7 +521,7 @@
         <div class="card" style="padding:0.9rem 1rem;margin-bottom:1rem">
           <div class="filter-bar" style="margin-bottom:0">
             <select id="studyTopicSelect" class="select" aria-label="Lọc theo chủ đề">
-              <option value="all">Tất cả chủ đề (${DATA.questions.filter((q) => q.chapter === state.studyChapter).length})</option>
+              <option value="all">Tất cả chủ đề (${scopeQuestions.length})</option>
               ${chapTopics
                 .map(
                   (tp) =>
@@ -499,7 +535,7 @@
               <option value="wrong" ${state.studyStatus === "wrong" ? "selected" : ""}>Hay làm sai</option>
               <option value="bookmarked" ${state.studyStatus === "bookmarked" ? "selected" : ""}>Đã đánh dấu ⭐</option>
             </select>
-            <input type="search" id="studySearchInput" class="input" style="flex:1;min-width:170px" placeholder="Tìm từ khóa (VD: DMA, FAT32, Banker...)" value="${esc(state.studySearch)}" />
+            <input type="search" id="studySearchInput" class="input" style="flex:1;min-width:170px" placeholder="Tìm mã câu (Q0118) hoặc từ khóa (DMA, FAT32...)" value="${esc(state.studySearch)}" />
             <label class="toggle-label">
               <input type="checkbox" id="studyShuffleToggle" ${state.studyShuffle ? "checked" : ""} />
               Trộn đáp án
@@ -519,6 +555,7 @@
       } else {
         const qid = state.studyFilteredIds[state.studyIndex];
         const q = QUESTIONS_BY_ID[qid];
+        const qChap = CHAPTERS_BY_ID[q.chapter];
         const dispOpts = getStudyOptionsForQuestion(q);
         const checked = state.studyCheckedNow[qid];
         const tempSel = state.studyTempSelection[qid] || (checked ? checked.selected : []);
@@ -532,6 +569,8 @@
             <div class="q-header">
               <div class="q-badges">
                 <span class="badge badge-primary">Câu ${state.studyIndex + 1}/${state.studyFilteredIds.length}</span>
+                <span class="badge" style="font-family:var(--font-mono)">#${esc(q.id)}</span>
+                ${isAllChaps ? `<span class="badge" style="border-color:${qChap.color};color:${qChap.color}">${esc(qChap.code)}</span>` : ""}
                 <span class="badge">${esc(q.topic)}</span>
                 ${q.multi ? '<span class="badge badge-warning">Chọn nhiều đáp án</span>' : ""}
                 ${
@@ -576,7 +615,7 @@
                 ? `
               <div class="hint-box">
                 <strong>💡 Gợi ý tư duy (Không lộ đáp án):</strong>
-                <span>${esc(q.hint)}</span>
+                <span>${formatInlineMd(q.hint)}</span>
               </div>
             `
                 : ""
@@ -589,7 +628,7 @@
                 <div class="explanation-title">
                   ${checked.isCorrect ? "✅ Chính xác! Hiểu rõ bản chất:" : "❌ Chưa chính xác — Đáp án đúng & Giải thích:"}
                 </div>
-                <div>${esc(q.explanation)}</div>
+                <div>${formatInlineMd(q.explanation)}</div>
               </div>
             `
                 : ""
@@ -616,6 +655,7 @@
                 <button type="button" class="btn btn-primary" id="studyNextBtn" ${state.studyIndex >= state.studyFilteredIds.length - 1 ? "disabled" : ""}>Tiếp →</button>
               </div>
             </div>
+            <div class="kbd-hint">Phím tắt: <kbd>1</kbd>–<kbd>6</kbd> hoặc <kbd>A</kbd>–<kbd>F</kbd> chọn đáp án • <kbd>H</kbd> gợi ý • <kbd>S</kbd> lưu đánh dấu • <kbd>Enter</kbd> kiểm tra/tiếp • <kbd>←</kbd> <kbd>→</kbd> chuyển câu</div>
           </div>
         `;
       }
@@ -627,8 +667,12 @@
         <div>
           <div class="study-tabs">
             <div class="tab-group">
-              <button type="button" class="tab-btn ${state.studyTab === "notes" ? "active" : ""}" data-study-tab="notes">📘 Tóm tắt Kiến thức &amp; Công thức</button>
-              <button type="button" class="tab-btn ${state.studyTab === "quiz" ? "active" : ""}" data-study-tab="quiz">🧠 Luyện tập có Gợi ý (${DATA.questions.filter((q) => q.chapter === state.studyChapter).length} câu)</button>
+              ${
+                !isAllChaps
+                  ? `<button type="button" class="tab-btn ${state.studyTab === "notes" ? "active" : ""}" data-study-tab="notes">📘 Tóm tắt Kiến thức &amp; Công thức</button>`
+                  : ""
+              }
+              <button type="button" class="tab-btn ${state.studyTab === "quiz" ? "active" : ""}" data-study-tab="quiz">🧠 Luyện tập có Gợi ý (${scopeQuestions.length} câu)</button>
             </div>
             <span class="badge" style="border-color:${chap.color};color:${chap.color}">${esc(chap.code)}: ${esc(chap.shortTitle)}</span>
           </div>
@@ -677,30 +721,33 @@
       });
     }
 
-    document.getElementById("resetChapterProgressBtn").addEventListener("click", () => {
-      openModal(
-        "Đặt lại tiến độ chương?",
-        `Bạn có chắc muốn xóa lịch sử đúng/sai của Chương ${state.studyChapter} để ôn lại từ đầu?`,
-        [
-          { label: "Hủy", cls: "btn-secondary" },
-          {
-            label: "Đặt lại",
-            cls: "btn-danger",
-            onClick: () => {
-              DATA.questions
-                .filter((q) => q.chapter === state.studyChapter)
-                .forEach((q) => {
-                  delete state.progress[q.id];
-                  delete state.studyCheckedNow[q.id];
-                  delete state.studyTempSelection[q.id];
-                });
-              saveJSON(STORAGE_KEYS.progress, state.progress);
-              render();
+    const resetChapBtn = document.getElementById("resetChapterProgressBtn");
+    if (resetChapBtn) {
+      resetChapBtn.addEventListener("click", () => {
+        openModal(
+          "Đặt lại tiến độ chương?",
+          `Bạn có chắc muốn xóa lịch sử đúng/sai của Chương ${state.studyChapter} để ôn lại từ đầu?`,
+          [
+            { label: "Hủy", cls: "btn-secondary" },
+            {
+              label: "Đặt lại",
+              cls: "btn-danger",
+              onClick: () => {
+                DATA.questions
+                  .filter((q) => q.chapter === state.studyChapter)
+                  .forEach((q) => {
+                    delete state.progress[q.id];
+                    delete state.studyCheckedNow[q.id];
+                    delete state.studyTempSelection[q.id];
+                  });
+                saveJSON(STORAGE_KEYS.progress, state.progress);
+                render();
+              },
             },
-          },
-        ]
-      );
-    });
+          ]
+        );
+      });
+    }
 
     document.querySelectorAll("[data-study-jump]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -936,6 +983,16 @@
       if (ok) correctCount++;
       chapStats[q.chapter].total++;
       if (ok) chapStats[q.chapter].correct++;
+
+      // Sync exam outcome into study progress so mistakes show up in "Hay làm sai"
+      const prev = state.progress[q.id] || { attempts: 0, bookmarked: false };
+      state.progress[q.id] = {
+        ...prev,
+        status: ok ? "correct" : "wrong",
+        selected: sel.slice(),
+        attempts: (prev.attempts || 0) + 1,
+      };
+
       return {
         q,
         displayOptions: item.options,
@@ -944,6 +1001,7 @@
         flagged: !!ex.flagged[item.id],
       };
     });
+    saveJSON(STORAGE_KEYS.progress, state.progress);
 
     const totalCount = ex.items.length;
     const score10 = totalCount ? Math.round((correctCount / totalCount) * 100) / 10 : 0;
@@ -1065,6 +1123,23 @@
           <button type="button" class="btn btn-primary" id="startRandomExamBtn" style="width:100%">
             🚀 Bắt đầu làm bài (${state.examPresetCount} câu${state.examUseTimer ? ` • ${state.examPresetMinutes} phút` : ""})
           </button>
+
+          ${(() => {
+            const weakIds = DATA.questions
+              .filter((q) => {
+                const p = state.progress[q.id];
+                return p && (p.status === "wrong" || p.bookmarked);
+              })
+              .map((q) => q.id);
+            if (!weakIds.length) return "";
+            return `
+              <div style="margin-top:0.85rem;padding-top:0.85rem;border-top:1px dashed var(--border)">
+                <button type="button" class="btn btn-hint" id="startWeaknessExamBtn" style="width:100%">
+                  🎯 Thi khắc phục điểm yếu (${weakIds.length} câu từng sai / đã đánh dấu ⭐)
+                </button>
+              </div>
+            `;
+          })()}
         </div>
 
         <div class="card">
@@ -1128,6 +1203,7 @@
           <div class="q-header">
             <div class="q-badges">
               <span class="badge badge-primary">Câu ${ex.currentIdx + 1}/${ex.items.length}</span>
+              <span class="badge" style="font-family:var(--font-mono)">#${esc(q.id)}</span>
               <span class="badge">${esc(chap.code)}</span>
               ${q.multi ? '<span class="badge badge-warning">Chọn nhiều đáp án</span>' : '<span class="badge">Chọn 1 đáp án</span>'}
             </div>
@@ -1161,6 +1237,7 @@
               <button type="button" class="btn btn-primary" id="examNextBtn" ${ex.currentIdx >= ex.items.length - 1 ? "disabled" : ""}>Câu tiếp →</button>
             </div>
           </div>
+          <div class="kbd-hint">Phím tắt: <kbd>1</kbd>–<kbd>6</kbd> hoặc <kbd>A</kbd>–<kbd>F</kbd> chọn đáp án • <kbd>S</kbd> đánh dấu xem lại • <kbd>←</kbd> <kbd>→</kbd> chuyển câu</div>
         </div>
 
         <aside class="card exam-nav-panel">
@@ -1243,6 +1320,11 @@
           </p>
           <div style="display:flex;gap:0.65rem;flex-wrap:wrap">
             <button type="button" class="btn btn-primary" id="backToLobbyBtn">← Chọn đề thi khác</button>
+            ${
+              res.totalCount - res.correctCount > 0
+                ? `<button type="button" class="btn btn-hint" id="retryWrongExamBtn">🔄 Làm lại ${res.totalCount - res.correctCount} câu vừa sai</button>`
+                : ""
+            }
             <button type="button" class="btn btn-secondary" id="goStudyFromResultBtn">🧠 Vào ôn kiến thức các chương</button>
           </div>
         </div>
@@ -1270,15 +1352,20 @@
                   .map((item, idx) => {
                     const q = item.q;
                     const chap = CHAPTERS_BY_ID[q.chapter];
+                    const isBm = !!(state.progress[q.id] && state.progress[q.id].bookmarked);
                     return `
                     <div class="card" style="background:var(--surface-2);border-left:4px solid ${item.isCorrect ? "var(--success)" : "var(--danger)"}">
                       <div class="q-header">
                         <div class="q-badges">
                           <span class="badge ${item.isCorrect ? "badge-success" : "badge-danger"}">${item.isCorrect ? "✓ Đúng" : "✕ Sai"}</span>
+                          <span class="badge" style="font-family:var(--font-mono)">#${esc(q.id)}</span>
                           <span class="badge">${esc(chap.code)}: ${esc(q.topic)}</span>
                           ${item.flagged ? '<span class="badge badge-warning">🚩 Đã đánh dấu</span>' : ""}
                         </div>
-                        <span style="font-size:0.8rem;color:var(--text-soft)">#${idx + 1}</span>
+                        <div style="display:flex;align-items:center;gap:0.5rem">
+                          <button type="button" class="btn btn-secondary btn-sm" data-review-bookmark="${esc(q.id)}">${isBm ? "⭐ Đã lưu" : "☆ Lưu ôn"}</button>
+                          <span style="font-size:0.8rem;color:var(--text-soft)">#${idx + 1}</span>
+                        </div>
                       </div>
 
                       ${formatQuestionStem(q.question)}
@@ -1304,7 +1391,7 @@
 
                       <div class="explanation-box ${item.isCorrect ? "is-correct" : "is-wrong"}">
                         <div class="explanation-title">💡 Giải thích bản chất:</div>
-                        <div>${esc(q.explanation)}</div>
+                        <div>${formatInlineMd(q.explanation)}</div>
                       </div>
                     </div>
                   `;
@@ -1345,6 +1432,26 @@
           shuffleOpts: state.examShuffleOpts,
         });
       });
+
+      const weakBtn = document.getElementById("startWeaknessExamBtn");
+      if (weakBtn) {
+        weakBtn.addEventListener("click", () => {
+          const weakQs = shuffleArray(
+            DATA.questions.filter((q) => {
+              const p = state.progress[q.id];
+              return p && (p.status === "wrong" || p.bookmarked);
+            })
+          );
+          if (!weakQs.length) return;
+          startExam({
+            title: `Đề Khắc Phục Điểm Yếu (${weakQs.length} câu)`,
+            questions: weakQs,
+            durationMin: Math.max(10, Math.ceil(weakQs.length * 1.1)),
+            useTimer: state.examUseTimer,
+            shuffleOpts: state.examShuffleOpts,
+          });
+        });
+      }
 
       document.querySelectorAll("[data-start-examset]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1459,6 +1566,22 @@
         state.examResult = null;
         render();
       });
+      const retryWrongBtn = document.getElementById("retryWrongExamBtn");
+      if (retryWrongBtn && state.examResult) {
+        retryWrongBtn.addEventListener("click", () => {
+          const wrongQs = shuffleArray(
+            state.examResult.reviewItems.filter((x) => !x.isCorrect).map((x) => x.q)
+          );
+          if (!wrongQs.length) return;
+          startExam({
+            title: `Làm lại câu sai — ${state.examResult.title} (${wrongQs.length} câu)`,
+            questions: wrongQs,
+            durationMin: Math.max(10, Math.ceil(wrongQs.length * 1.2)),
+            useTimer: state.examUseTimer,
+            shuffleOpts: state.examShuffleOpts,
+          });
+        });
+      }
       document.getElementById("goStudyFromResultBtn").addEventListener("click", () => {
         setView("study");
       });
@@ -1475,30 +1598,116 @@
           render();
         });
       });
+      document.querySelectorAll("[data-review-bookmark]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.reviewBookmark;
+          const prev = state.progress[qid] || {};
+          state.progress[qid] = { ...prev, bookmarked: !prev.bookmarked };
+          saveJSON(STORAGE_KEYS.progress, state.progress);
+          render();
+        });
+      });
     }
   }
 
-  // Keyboard navigation
+  // Keyboard navigation & fast answer shortcuts
   document.addEventListener("keydown", (e) => {
-    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") {
+    if (
+      e.target.tagName === "INPUT" ||
+      e.target.tagName === "TEXTAREA" ||
+      e.target.tagName === "SELECT" ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      !document.getElementById("modalBackdrop").classList.contains("hidden")
+    ) {
       return;
     }
+
+    const keyUp = e.key.toUpperCase();
+    const optIndex =
+      "123456".includes(e.key) ? Number(e.key) - 1 : "ABCDEF".includes(keyUp) && keyUp.length === 1 ? "ABCDEF".indexOf(keyUp) : -1;
+
     if (state.view === "study" && state.studyTab === "quiz" && state.studyFilteredIds.length) {
+      const qid = state.studyFilteredIds[state.studyIndex];
+      const q = QUESTIONS_BY_ID[qid];
+      const dispOpts = getStudyOptionsForQuestion(q);
+      const checked = state.studyCheckedNow[qid];
+
       if (e.key === "ArrowLeft" && state.studyIndex > 0) {
+        e.preventDefault();
         state.studyIndex--;
         render();
       } else if (e.key === "ArrowRight" && state.studyIndex < state.studyFilteredIds.length - 1) {
+        e.preventDefault();
         state.studyIndex++;
         render();
+      } else if (keyUp === "H" && optIndex === -1) {
+        e.preventDefault();
+        state.studyRevealedHint[qid] = !state.studyRevealedHint[qid];
+        render();
+      } else if (keyUp === "S" && optIndex === -1) {
+        e.preventDefault();
+        const prev = state.progress[qid] || {};
+        state.progress[qid] = { ...prev, bookmarked: !prev.bookmarked };
+        saveJSON(STORAGE_KEYS.progress, state.progress);
+        render();
+      } else if (optIndex >= 0 && optIndex < dispOpts.length && !checked) {
+        e.preventDefault();
+        const chosen = dispOpts[optIndex].origKey;
+        if (q.multi) {
+          const cur = state.studyTempSelection[qid] || [];
+          state.studyTempSelection[qid] = cur.includes(chosen)
+            ? cur.filter((x) => x !== chosen)
+            : [...cur, chosen];
+          render();
+        } else {
+          state.studyTempSelection[qid] = [chosen];
+          submitStudyAnswer(qid, [chosen]);
+          render();
+        }
+      } else if (e.key === "Enter") {
+        if (!checked) {
+          const sel = state.studyTempSelection[qid] || [];
+          if (sel.length) {
+            e.preventDefault();
+            submitStudyAnswer(qid, sel);
+            render();
+          }
+        } else if (state.studyIndex < state.studyFilteredIds.length - 1) {
+          e.preventDefault();
+          state.studyIndex++;
+          render();
+        }
       }
     } else if (state.view === "exam" && state.examMode === "running" && state.activeExam) {
       const ex = state.activeExam;
+      const item = ex.items[ex.currentIdx];
+      const q = QUESTIONS_BY_ID[item.id];
       if (e.key === "ArrowLeft" && ex.currentIdx > 0) {
+        e.preventDefault();
         ex.currentIdx--;
         saveJSON(STORAGE_KEYS.activeExam, ex);
         render();
       } else if (e.key === "ArrowRight" && ex.currentIdx < ex.items.length - 1) {
+        e.preventDefault();
         ex.currentIdx++;
+        saveJSON(STORAGE_KEYS.activeExam, ex);
+        render();
+      } else if (keyUp === "S" && optIndex === -1) {
+        e.preventDefault();
+        ex.flagged[q.id] = !ex.flagged[q.id];
+        saveJSON(STORAGE_KEYS.activeExam, ex);
+        render();
+      } else if (optIndex >= 0 && optIndex < item.options.length) {
+        e.preventDefault();
+        const chosen = item.options[optIndex].origKey;
+        const cur = ex.answers[q.id] || [];
+        ex.answers[q.id] = q.multi
+          ? cur.includes(chosen)
+            ? cur.filter((x) => x !== chosen)
+            : [...cur, chosen]
+          : [chosen];
         saveJSON(STORAGE_KEYS.activeExam, ex);
         render();
       }
