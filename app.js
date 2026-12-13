@@ -80,7 +80,8 @@
     return esc(str)
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/`([^`]+)`/g, "<code>$1</code>")
-      .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+      .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
+      .replace(/\n/g, "<br>");
   }
 
   function renderExtendedKnowledge(q, mode = "study", autoOpen = true) {

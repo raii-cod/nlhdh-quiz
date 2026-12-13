@@ -867,7 +867,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Shell là “command interpreter” (bộ thông dịch lệnh) của Linux.",
+      "explanation": "Shell (như bash, sh, zsh) là bộ thông dịch lệnh (command interpreter) nhận lệnh từ người dùng, phân tích cú pháp và gọi các lời gọi hệ thống (fork/exec) để thực thi chương trình tương ứng.\n📌 **Kiến thức liên quan:** Trong Tanenbaum Ch1, Shell chạy ở user mode (không thuộc nhân kernel) và đóng vai trò giao diện dòng lệnh (CLI) giữa người dùng với HĐH.",
       "examSets": [
         "thick",
         "midterm_k22_k23"
@@ -943,7 +943,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "PCB lưu thông tin quản lý tiến trình (trạng thái, PC, thanh ghi, thông tin lập lịch, vùng nhớ…), không chứa “bootstrap program”.",
+      "explanation": "PCB (Process Control Block) là cấu trúc dữ liệu trong nhân HĐH lưu thông tin quản lý của từng tiến trình (PID, trạng thái, thanh ghi, PC, thông tin lập lịch và con trỏ/thông tin quản lý các phân đoạn bộ nhớ Code, Data, Stack...). Ngược lại, **Bootstrap program** là chương trình mồi lưu trong ROM/BIOS/UEFI dùng để khởi động phần cứng và nạp nhân HĐH khi bật máy, hoàn toàn không nằm trong PCB.\n📌 **Kiến thức liên quan:** Một tiến trình trong bộ nhớ gồm không gian địa chỉ (Text/Code, Data, Heap, Stack) và một bản ghi PCB tương ứng trong Process Table của kernel.",
       "examSets": [
         "thick",
         "de_lh_cki1",
@@ -1062,7 +1062,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Phải chuẩn bị tham số (3) trước, rồi trap vào kernel (2), kernel xử lý (1), trả về user (4), tiếp tục chạy sau system call (5).",
+      "explanation": "Khi tiến trình user gọi system call, thư viện chuẩn phải đưa tham số vào stack/thanh ghi trước (3), sau đó phát lệnh TRAP để chuyển sang kernel mode (2), kernel tra bảng system call để xác định và thực thi (1), trả CPU về user mode (4), rồi trả điều khiển về lệnh kế tiếp trong chương trình (5).\n📌 **Kiến thức liên quan:** Cơ chế bảo vệ Dual-Mode (User/Kernel) giúp ngăn tiến trình người dùng truy cập trực tiếp phần cứng.",
       "examSets": [
         "thick"
       ],
@@ -1293,7 +1293,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Sector 0 của *toàn bộ đĩa* thường chứa MBR (bootstrap code + bảng phân vùng). “Boot block” thường nói về block/sector đầu của *partition/hệ thống file*.",
+      "explanation": "Master Boot Record (MBR) nằm ở Sector 0 (512 byte đầu tiên) của toàn bộ đĩa cứng, chứa mã bootstrap ngắn và bảng phân vùng (partition table) dùng để khởi động máy tính. Khác với Boot block (nằm ở đầu mỗi phân vùng/hệ thống file).\n📌 **Kiến thức liên quan:** Quy trình khởi động chuẩn BIOS → POST → đọc MBR (Sector 0) → tìm phân vùng Active → nạp Boot Sector của HĐH.",
       "examSets": [
         "thick",
         "gg_form",
@@ -1371,7 +1371,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Thông thường CPU chỉ chuyển sang ISR *giữa các lệnh* (sau khi hoàn tất lệnh hiện tại), không “cắt ngang” giữa chừng 1 lệnh.",
+      "explanation": "Trong chu kỳ lệnh (Fetch → Decode → Execute → Check Interrupt), CPU kiểm tra tín hiệu/thanh ghi ngắt ngay sau khi hoàn tất thực thi câu lệnh hiện tại để đảm bảo tính nguyên tử của lệnh và lưu ngữ cảnh (PC, PSW) sạch sẽ trước khi nhảy sang ISR.\n📌 **Kiến thức liên quan:** Sau khi ISR xử lý xong ngắt, lệnh IRET khôi phục ngữ cảnh để chương trình bị gián đoạn tiếp tục chạy.",
       "examSets": [
         "thick"
       ],
@@ -1485,7 +1485,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "/Pictures/Dog là đường dẫn tuyệt đối từ root, nhưng Pictures nằm dưới /home/userx nên B sai.",
+      "explanation": "`/Pictures/Dog` là đường dẫn tuyệt đối bắt đầu từ thư mục gốc (`/`), nhưng trong cây thư mục đã cho `Pictures` nằm dưới `/home/userx` chứ không nằm ở `/`, nên lệnh **B sai**. Các lệnh `cd ~/Pictures/Dog` (`~` = `/home/userx`), `cd /home/userx/Pictures/Dog` và `cd ../Dog` (`..` = thư mục cha `Pictures`) đều chuyển đúng sang `Dog`.\n📌 **Kiến thức liên quan:** Đường dẫn tuyệt đối bắt đầu bằng `/`; đường dẫn tương đối dựa trên thư mục hiện hành (`.` là hiện tại, `..` là thư mục cha, `~` là thư mục home của người dùng).",
       "examSets": [
         "thick"
       ],
@@ -1522,7 +1522,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Phải chuẩn bị tham số trước (2) → trap/ngắt vào kernel (3) → kernel xử lý (1) → quay lại user (4) → tiếp tục sau lời gọi (5).",
+      "explanation": "Thứ tự chuẩn của một system call: đẩy tham số vào stack (2) → phát lệnh trap/ngắt chuyển sang kernel mode (3) → kernel xác định mã system call và thực thi dịch vụ (1) → chuyển ngược lại user mode (4) → trả quyền điều khiển về ngay sau lời gọi system call (5).\n📌 **Kiến thức liên quan:** Ví dụ lệnh read(fd, buffer, nbytes) trong POSIX (Tanenbaum Ch1) trải qua 11 bước chi tiết xoay quanh 5 giai đoạn cốt lõi này.",
       "examSets": [
         "thick",
         "midterm_k22_k23"
@@ -1637,7 +1637,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Giảm tải cho CPU khi gặp yêu cầu Vào/Ra..",
+      "explanation": "Kỹ thuật DMA (Direct Memory Access) cho phép bộ điều khiển DMA truyền trực tiếp cả khối dữ liệu giữa thiết bị I/O và RAM mà không cần CPU sao chép từng byte, chỉ gửi 1 ngắt khi truyền xong → giúp **giảm tải cho CPU** để CPU làm việc khác. DMA không làm tăng tốc độ tính toán của CPU hay tốc độ truy cập RAM (thậm chí cơ chế cycle stealing còn chiếm chu kỳ bus bộ nhớ của CPU).\n📌 **Kiến thức liên quan:** 3 kỹ thuật thực hiện I/O trong HĐH: (1) Programmed I/O (Polling — CPU bận chờ), (2) Interrupt-driven I/O (ngắt mỗi byte/word), (3) DMA (ngắt mỗi block, giảm tải CPU tối đa).",
       "examSets": [
         "de_q",
         "de_lh_cki1",
@@ -1719,7 +1719,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Không gian địa chỉ ảo: 4096*4096 = 2^12*2^12 = 2^24\n2^Số ^bít^ của ^địa ^chỉ = 2^24  độ dài địa chỉ ảo: 24 bits",
+      "explanation": "Số trang ảo = 4096 = 2^12 (cần 12 bit cho số hiệu trang); kích thước mỗi trang = 4096 byte = 2^12 byte (cần 12 bit cho offset). Tổng không gian địa chỉ ảo = 2^12 × 2^12 = 2^24 byte ⇒ độ dài địa chỉ ảo là **24 bits**.\n📌 **Kiến thức liên quan:** Độ dài địa chỉ ảo = log2(số trang ảo) + log2(kích thước trang).",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -1759,7 +1759,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Ghi chú:\n- Elevator = SCAN: Đi tới 2 biên, gặp thằng nào phục vụ thằng đó.\n- C-SCAN: Đi tới biên đầu tiên, lăn về biên thứ 2 không phục vụ bất cứ thằng nào.\n- FCFS: Theo thứ tự của đề bài.",
+      "explanation": "Sắp xếp các yêu cầu: `4, 23, 47, [50], 76, 111, 126, 151, 500`. Với thuật toán **Elevator (SCAN/LOOK)** xuất phát ở `50` theo hướng **UP** (tăng dần cylinder):\n- Chiều UP: `50 → 76 → 111 → 126 → 151 → 500`.\n- Đảo chiều DOWN: `500 → 47 → 23 → 4`.\n⇒ Thứ tự phục vụ: **50, 76, 111, 126, 151, 500, 47, 23, 4** (chọn A).\n📌 **Kiến thức liên quan:** Thuật toán Elevator giữ nguyên một hướng di chuyển (UP hoặc DOWN) cho đến khi hết yêu cầu theo hướng đó mới đảo chiều, giúp tránh tình trạng bỏ đói (starvation) của SSTF.",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -1798,7 +1798,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Ghi chú: Các bit Modified/Referenced thường dùng trong phần thuật toán thay thế trang.",
+      "explanation": "Bit **Present/Absent** (hay Valid/Invalid) trong Page Table Entry cho biết trang ảo đó hiện có đang nằm trong RAM hay không. Nếu bit này bằng 0 khi CPU truy cập, MMU sẽ phát sinh ngắt **lỗi trang (Page Fault)** để HĐH nạp trang từ đĩa vào RAM.\n📌 **Kiến thức liên quan:** Các bit trong PTE: Present/Absent (phát hiện page fault), Protection (kiểm tra quyền R/W/X), Referenced R và Modified M (hỗ trợ thay thế trang).",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -1837,7 +1837,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Ghi chú: Nếu thời gian để disk quay tới đúng sector thì đó là độ trễ quay (rotational delay).",
+      "explanation": "Thời gian tìm kiếm (Seek time) là thời gian cơ học để di chuyển cánh tay đĩa (disk arm) đưa đầu đọc/ghi đến đúng rãnh (track/cylinder) chứa dữ liệu. Sau đó mới đến độ trễ quay (Rotational delay) để đĩa quay đúng sector và thời gian truyền (Transfer time).\n📌 **Kiến thức liên quan:** Tổng thời gian truy cập đĩa (Access time) = Seek time + Rotational delay + Transfer time, trong đó Seek time thường chiếm tỷ trọng lớn nhất.",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -1919,7 +1919,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Ghi chú: Ưu tiên thay thế theo (R, M): 00 -> 01 -> 10 -> 11.",
+      "explanation": "Thuật toán **NRU (Not Recently Used)** phân các trang thành 4 lớp theo cặp (R, M) và ưu tiên thay thế trang ở lớp nhỏ nhất khác rỗng:\n- Lớp 0 (R=0, M=0): **Trang 1**\n- Lớp 1 (R=0, M=1): Trang 2\n- Lớp 2 (R=1, M=0): Trang 0\n- Lớp 3 (R=1, M=1): Trang 3\nVậy **Trang 1** (thuộc Lớp 0) sẽ bị thay thế.\n📌 **Kiến thức liên quan:** NRU chỉ dùng 2 bit R và M (không dùng Loaded hay Last Ref); ưu tiên đuổi trang chưa tham chiếu và chưa bị sửa (để không tốn I/O ghi ra đĩa).",
       "examSets": [
         "de_q"
       ],
@@ -1957,7 +1957,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: không lãng phí thời gian của CPU; làm cho tiến trình bị chờ lại khi không thể vào CS cho đến khi tiến trình khác thức nó dậy.",
+      "explanation": "Cơ chế **Sleep và Wakeup** giải quyết nhược điểm chờ tích cực (busy waiting): khi tiến trình không thể vào vùng găng (CS), nó gọi `sleep()` để chuyển sang trạng thái Blocked và nhường CPU (không lãng phí CPU — **B**), rồi chờ đến khi tiến trình khác gọi `wakeup()` để đánh thức (**C**). Phương án A là nhược điểm của busy waiting (Priority Inversion Problem), không phải của sleep/wakeup.\n📌 **Kiến thức liên quan:** Sleep/Wakeup sơ khai trong bài toán Producer–Consumer có thể gặp lỗi **Lost Wakeup** (tín hiệu đánh thức bị mất do race condition), từ đó Dijkstra đề xuất **Semaphore** để khắc phục.",
       "examSets": [
         "de_q"
       ],
@@ -1994,7 +1994,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Ghi chú: Lúc format sẽ tìm ra các sector bị lỗi và thay thế nó bằng sector dự phòng mà các sector dự phòng này lại không được tính vào dung lượng định dạng -> Thiếu hụt dung lượng của các sector bad đó.",
+      "explanation": "Khi format mức thấp (low-level format), mỗi sector phải chứa thêm các trường điều khiển (Preamble, ECC, khoảng trống giữa các sector) và một số **sector dự phòng (spare sectors)** để thay thế các sector hỏng (bad sectors). Theo Tanenbaum (MOS Ch.5), các sector dự phòng này **không được tính vào dung lượng đã định dạng** nhằm đảm bảo mọi ổ đĩa cùng loại có dung lượng xuất xưởng giống hệt nhau → dung lượng sau format thường giảm khoảng 20%.\n📌 **Kiến thức liên quan:** Cấu trúc sector vật lý gồm: `Preamble | Data (512B/4KB) | ECC`, ngăn cách nhau bởi intersector gap; kỹ thuật cylinder skew dùng để bù thời gian nhảy track.",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -2035,7 +2035,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "Ghi chú: Text segment là nơi lưu code và có kích thước cố định.",
+      "explanation": "Text segment (code segment) lưu mã máy thực thi của chương trình do trình biên dịch (compiler) và hợp dịch (assembler) tạo ra; vùng này có kích thước cố định và thường đặt ở chế độ chỉ đọc (read-only) để tránh chương trình tự ghi đè mã lệnh và cho phép nhiều tiến trình dùng chung. Do đó A, B, C đúng; D sai vì text segment không tăng kích thước khi chạy.\n📌 **Kiến thức liên quan:** Bố cục bộ nhớ tiến trình gồm Text (cố định), Data/BSS, Heap (tăng lên) và Stack (tăng xuống).",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -2073,10 +2073,10 @@ window.OS_QUIZ_DATA = {
         }
       ],
       "correct": [
-        "B",
+        "A",
         "D"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: tìm qua danh sách liên kết vòng và thay thế khi gặp trang đầu tiên có bit Reference bằng 0; dựa vào bit Reference để xác định trang nào cần thay.",
+      "explanation": "Thuật toán **Second-Chance** (Tanenbaum Ch. 3.4.4) là cải tiến của FIFO: dùng hàng đợi FIFO và kiểm tra **bit Reference (R)** của trang đầu hàng đợi. Nếu R = 0 thì thay thế ngay; nếu R = 1 thì đặt lại R = 0 và **di chuyển trang đó xuống cuối hàng đợi FIFO** để cho cơ hội thứ hai.\n📌 **Kiến thức liên quan:** Biến thể dùng danh sách liên kết vòng (circular list) và kim đồng hồ để tránh di chuyển node là thuật toán **Clock** (mục 3.4.5).",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -2116,7 +2116,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Ghi chú: Nhân hết lại -> 2^36 -> 64 GB.",
+      "explanation": "Áp dụng công thức dung lượng đĩa `C × H × S × kích thước sector`:\n- `65,536 × 16 × 128 × 512 bytes = 2^16 × 2^4 × 2^7 × 2^9 = 2^36 bytes`.\n- Đổi sang GB (`1 GB = 2^30 bytes`): `2^36 / 2^30 = 2^6 = 64 GB` (chọn C).\n📌 **Kiến thức liên quan:** Công thức chuẩn tính dung lượng HDD theo hình học CHS: `Dung lượng = Cylinders × Heads × Sectors/Track × Bytes/Sector` (1 KB = 2^10, 1 MB = 2^20, 1 GB = 2^30 bytes).",
       "examSets": [
         "de_q"
       ],
@@ -2153,7 +2153,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Ghi chú:\n- First-fit (tìm vùng nhớ đủ rộng đầu tiên), Best-fit (tìm vùng nhớ nhỏ nhất đủ rộng) -> bị phân mảnh ngoài.\n- Paging -> phân mảnh trong.",
+      "explanation": "Phân trang (Paging) chia bộ nhớ thành các khung kích thước cố định nên loại bỏ hoàn toàn phân mảnh ngoài (external fragmentation), nhưng gây ra **phân mảnh nội (internal fragmentation)** do trang cuối cùng của tiến trình thường không được dùng hết (lãng phí trung bình 1/2 kích thước trang cho mỗi tiến trình).\n📌 **Kiến thức liên quan:** Phân mảnh ngoài xuất hiện ở cấp phát liên tục động (First/Best/Worst Fit) và Phân đoạn (Segmentation).",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -2193,7 +2193,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Làm giảm thời gian thay thế trang khi lỗi trang xảy ra..",
+      "explanation": "Bit **Modified (M / Dirty bit)** đánh dấu trang đã bị ghi sửa kể từ khi nạp vào RAM. Khi cần thay thế trang: nếu M = 0 thì có thể ghi đè trực tiếp mà không cần ghi ngược ra đĩa; nếu M = 1 mới phải ghi ra đĩa — giúp **giảm thời gian xử lý lỗi trang**.\n📌 **Kiến thức liên quan:** Bit R (Referenced) đánh dấu mọi thao tác đọc/ghi; bit P/A xác định page fault.",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -2233,7 +2233,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Không gian địa chỉ ảo: A = 48 bits  2^48 địa chỉ.\nKích thước 1 trang: B = 8KB = 8*2^10 = 2^13.\nSố trang ảo: A/B = 2^35.",
+      "explanation": "Không gian địa chỉ ảo = 2^48 byte. Kích thước 1 trang = 8 KB = 2^3 × 2^10 = 2^13 byte (13 bit offset). Do đó số trang ảo = 2^48 / 2^13 = 2^(48−13) = **2^35** trang.\n📌 **Kiến thức liên quan:** Số trang ảo chỉ phụ thuộc vào độ dài địa chỉ ảo và kích thước trang, không phụ thuộc kích thước RAM vật lý.",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -2273,7 +2273,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Thuật toán Second Chance:\nThuật toán Second Chance là một biến thể của thuật toán FIFO (First In, First Out). Cách thức hoạt động của thuật toán này như sau:\nCác trang được nạp vào bộ nhớ theo thứ tự.\nMỗi trang có một bit R (Reference Bit). Khi trang được tham chiếu (đọc hoặc ghi), bit R của nó sẽ được đặt thành 1.\nKhi bộ nhớ đầy và cần thay thế một trang, thuật toán sẽ kiểm tra các trang theo thứ tự FIFO.\nNếu trang đầu tiên có bit R = 1, trang đó sẽ được \"cho một cơ hội thứ hai\" (tức là, bit R sẽ được reset về 0 và nó sẽ bị xem như chưa được kiểm tra).\nNếu trang đó có bit R = 0, trang đó sẽ bị thay thế.\nCách làm:\nA B C D E F G H\n1 1 1 1 0 0 1 1",
+      "explanation": "Dãy trang trong hàng đợi FIFO kèm bit R là: A(1), B(1), C(1), D(1), E(0), F(0), G(1), H(1).\nTheo thuật toán **Second-Chance**, duyệt từ đầu hàng đợi:\n- A, B, C, D đều có R = 1 ⇒ lần lượt đặt R = 0 và đưa xuống cuối hàng đợi.\n- Gặp **E** có R = 0 đầu tiên ⇒ **E bị thay thế**.\n📌 **Kiến thức liên quan:** Nếu tất cả các trang đều có R = 1, thuật toán sẽ quét hết một vòng (đặt tất cả về 0) rồi thay trang đầu tiên A (suy biến thành FIFO).",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -2313,7 +2313,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Thuật toán Worst Fit chọn vùng nhớ trống có kích thước lớn nhất để nạp tiến trình.\nChỉ có 3 tiến trình: 212KB, 417KB, 112KB.\nThuật toán First Fit chọn vùng nhớ trống đầu tiên đủ lớn để nạp tiến trình.\nChỉ có 3 tiến trình: 212KB, 417KB, 112KB và 1 vùng nhớ dư: 88KB.\nThuật toán Best Fit chọn vùng nhớ trống có kích thước nhỏ nhất mà vẫn đủ để nạp tiến trình.\nChỉ có 3 tiến trình: 212KB, 417KB, 112KB và 1 vùng nhớ dư: 83KB.\nSử dụng Best Fit.",
+      "explanation": "Các vùng trống ban đầu: `[100, 500, 200, 300, 600]` KB. Các tiến trình: `212, 417, 112, 426` KB.\n- **First Fit**: 212→500 (dư 288), 417→600 (dư 183), 112→288 (dư 176), 426→**không nạp được** (vùng lớn nhất còn lại là 300KB) ⇒ chỉ nạp được 3 tiến trình.\n- **Best Fit**: 212→300 (dư 88), 417→500 (dư 83), 112→200 (dư 88), 426→600 (dư 174) ⇒ **nạp được cả 4 tiến trình!**\n- **Worst Fit**: 212→600 (dư 388), 417→500 (dư 83), 112→388 (dư 276), 426→**không nạp được** ⇒ chỉ nạp được 3 tiến trình.\nVậy **Best Fit** hiệu quả nhất trong trường hợp này.\n📌 **Kiến thức liên quan:** Đây là ví dụ kinh điển (Silberschatz) cho thấy Best Fit vượt trội hơn First/Worst Fit với bộ dữ liệu cụ thể này, dù trên thực tế Best Fit thường chậm hơn và dễ tạo nhiều mảnh vụn nhỏ.",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -2354,7 +2354,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "D"
       ],
-      "explanation": "Ghi chú: Aging ~ Approximate LRU; Second-chance dùng R để quyết định “cho thêm cơ hội”.",
+      "explanation": "Bit **Reference (R)** được dùng trong:\n- **Aging**: sau mỗi nhịp đồng hồ, dịch phải bộ đếm của mỗi trang và chèn bit R vào bit cao nhất (xấp xỉ LRU).\n- **Second-Chance**: kiểm tra R = 1 để cho trang cơ hội thứ hai (đưa về cuối hàng đợi FIFO).\nNgược lại, FIFO chỉ dựa vào thứ tự nạp, còn Optimal dựa vào chuỗi tham chiếu tương lai.\n📌 **Kiến thức liên quan:** Các thuật toán dùng bit R phổ biến trong Tanenbaum Ch. 3: NRU, Second-Chance, Clock, Aging, WSClock.",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -2395,7 +2395,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "Ghi chú: Thiết bị character là truy cập tuần tự, không “seek” ngẫu nhiên.",
+      "explanation": "Thiết bị **character** (bàn phím, chuột, máy in, card mạng) truyền/nhận dữ liệu tuần tự theo dòng các ký tự liên tiếp (C đúng) với các thao tác cơ bản là `get`/`put` (hoặc `read`/`write`) (B đúng). Thiết bị character không đánh địa chỉ từng khối và **không có thao tác tìm kiếm (seek)** ngẫu nhiên → A, D sai.\n📌 **Kiến thức liên quan:** Phân loại thiết bị I/O: (1) **Block device** (đĩa cứng, SSD, USB): khối cố định 512B–64KB, đọc/ghi độc lập, có `seek`; (2) **Character device**: luồng ký tự tuần tự, không `seek`.",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -2472,7 +2472,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Ghi chú ngắn: Ban đầu [1,2,_]. Tham chiếu 4 (fault1) -> [1,2,4]; 5 (fault2, đuổi 1) -> [5,2,4]; 1 (fault3, đuổi 4) -> [5,2,1]; 4 (fault4, đuổi 5) -> [4,2,1].",
+      "explanation": "Ban đầu 3 khung đã nạp sẵn `[1, 2, _]` (1 cũ hơn 2). Mô phỏng **LRU** với chuỗi `1, 2, 4, 5, 2, 1, 2, 4` (xếp theo thứ tự cũ → mới):\n1. `1`: Hit → `[2, 1]`\n2. `2`: Hit → `[1, 2]`\n3. `4`: **Lỗi 1** → `[1, 2, 4]`\n4. `5`: **Lỗi 2** (thay 1) → `[2, 4, 5]`\n5. `2`: Hit → `[4, 5, 2]`\n6. `1`: **Lỗi 3** (thay 4) → `[5, 2, 1]`\n7. `2`: Hit → `[5, 1, 2]`\n8. `4`: **Lỗi 4** (thay 5) → `[1, 2, 4]`\nTổng cộng có **4 lỗi trang**.\n📌 **Kiến thức liên quan:** LRU (Least Recently Used) luôn thay thế trang có lần truy cập gần nhất nằm xa nhất trong quá khứ.",
       "examSets": [
         "de_q"
       ],
@@ -2509,7 +2509,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: Một kỹ thuật khắc phục phân mảnh ngoài (external fragmentation)..",
+      "explanation": "**Nén bộ nhớ (Memory Compaction)** là kỹ thuật dồn các tiến trình đang nằm rải rác về một phía của RAM để gom các lỗ trống nhỏ rời rạc thành một vùng trống lớn liên tục — nhằm khắc phục **phân mảnh ngoài (external fragmentation)**.\n📌 **Kiến thức liên quan:** Compaction đòi hỏi cơ chế tái định vị động (dynamic relocation, ví dụ thanh ghi Base-Limit) và tốn nhiều thời gian CPU sao chép dữ liệu.",
       "examSets": [
         "de_q"
       ],
@@ -2547,7 +2547,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Ghi chú: Test-and-Set/spinlock có thể không công bằng -> có tiến trình bị chờ vô hạn (starvation), kèm busy-wait.",
+      "explanation": "Lệnh phần cứng **Test-and-Set (TSL)** là thao tác nguyên tử giúp đảm bảo Mutual Exclusion và Progress, nhưng bản thân nó không có hàng đợi công bằng (không đảm bảo Bounded Waiting). Khi nhiều tiến trình cùng tranh chấp vào Critical Section, một tiến trình kém may mắn có thể bị trì hoãn vô hạn — gọi là **starvation** (đói tài nguyên).\n📌 **Kiến thức liên quan:** TSL vừa gây busy waiting (lãng phí CPU) vừa có nguy cơ starvation; để khắc phục cần kết hợp hàng đợi FIFO hoặc dùng Semaphore/Mutex ngủ chờ.",
       "examSets": [
         "de_q"
       ],
@@ -2732,7 +2732,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: Đồng bộ truy cập của nhiều tiến trình tới tài nguyên dùng chung.",
+      "explanation": "**Semaphore** là cơ chế đồng bộ do Dijkstra đề xuất (gồm một biến số nguyên và hai phép toán nguyên tử `down`/`wait`/`P` và `up`/`signal`/`V`), dùng để điều phối và đồng bộ quyền truy cập của nhiều tiến trình/luồng tới tài nguyên dùng chung hoặc vùng găng.\n📌 **Kiến thức liên quan:** Có 2 loại là Binary Semaphore (0/1, dùng cho mutual exclusion) và Counting Semaphore (quản lý nhiều bản sao tài nguyên hữu hạn).",
       "examSets": [
         "de_q"
       ],
@@ -2770,7 +2770,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Giải thích ngắn: Sau cùng chỉ còn block 0 và các block 12..19 được dùng => 1000 0000 0000 1111 1111.",
+      "explanation": "Ban đầu bitmap 20 bit (chỉ số 0..19): `1000 0000 0000 0000 0000` (block 0 dùng cho Root). Thực hiện tuần tự theo cấp phát liên tục (chọn block trống nhỏ nhất đủ chỗ): (1) Ghi A (6 block) → chiếm 1..6 (`1111 1110 0000 0000 0000`); (2) Ghi B (5 block) → chiếm 7..11 (`1111 1111 1111 0000 0000`); (3) Xóa A → giải phóng 1..6 (`1000 0001 1111 0000 0000`); (4) Ghi C (8 block) → khoảng trống 1..6 chỉ có 6 block < 8 nên không đủ, C phải chiếm 12..19 (`1000 0001 1111 1111 1111`); (5) Xóa B → giải phóng 7..11. Kết quả cuối cùng: **`1000 0000 0000 1111 1111`** (D).\n📌 **Kiến thức liên quan:** Cấp phát liên tục đòi hỏi một vùng block liên tiếp đủ lớn, nên dễ gây phân mảnh ngoài (khoảng trống 6 block ở 1..6 bị bỏ trống dù tổng số block trống đủ).",
       "examSets": [
         "de_q"
       ],
@@ -2881,7 +2881,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Các thread cùng tiến trình chia sẻ không gian địa chỉ (code, data, file) nhưng bắt buộc có Stack và thanh ghi riêng để thực thi độc lập.\n→ Đáp án đúng: Ngăn xếp (Stack).",
+      "explanation": "Các thread trong cùng một tiến trình chia sẻ chung không gian địa chỉ (vùng **Code/Text**, vùng **Data/Heap**, và bảng **tệp đang mở**), nhưng mỗi thread bắt buộc phải có **Ngăn xếp (Stack)**, con trỏ lệnh (PC) và tập thanh ghi riêng để theo dõi lời gọi hàm và biến cục bộ độc lập.\n📌 **Kiến thức liên quan:** Theo Tanenbaum (MOS Ch.2), tài nguyên riêng của mỗi thread gồm: PC, Registers, Stack, State; tài nguyên dùng chung của tiến trình gồm: Address space, Global variables, Open files, Child processes, Signals.",
       "examSets": [
         "de_q"
       ],
@@ -2918,7 +2918,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Dung lượng = 32 × 65536 × 512 = 1,073,741,824 bytes = 1 GB.",
+      "explanation": "Mỗi head đọc/ghi trên 1 mặt đĩa (side), nên tổng số sector = `32 × 65,536`. Dung lượng đĩa:\n- `32 × 65,536 × 512 = 2^5 × 2^16 × 2^9 = 2^30 bytes = 1 GB` (chọn C).\n📌 **Kiến thức liên quan:** Cần phân biệt rõ đơn vị đề bài cho là `sector/track`, `sector/side` hay `sector/toàn bộ đĩa` để tránh nhân thừa hoặc thiếu số head/cylinder.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -2955,7 +2955,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: cd /Pictures/Dog.",
+      "explanation": "`cd /Pictures/Dog` là **SAI** vì dấu `/` ở đầu chỉ đường dẫn tuyệt đối từ root (`/`), trong khi cây thư mục chỉ có `/home` và `/var` ở root (`Pictures` nằm trong `/home/userx`). Ba lệnh còn lại đều đúng: `cd ~/Pictures/Dog` (`~` trỏ về `/home/userx`), `cd ../Dog` (lên thư mục cha `Pictures` rồi vào `Dog`), và `cd /home/userx/Pictures/Dog` (đường dẫn tuyệt đối đúng).\n📌 **Kiến thức liên quan:** Phân biệt đường dẫn tuyệt đối (bắt đầu bằng `/`) và tương đối (`.`, `..`, `~`) trong Linux.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -2992,7 +2992,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: P1.",
+      "explanation": "Với biến `turn` khởi tạo bằng `1`: điều kiện chờ của P1 là `while (turn != 1);` lập tức sai nên **P1** vượt qua vòng lặp và vào CS ngay lập tức. Trong khi đó, P0 bị kẹt ở `while (turn != 0);` cho đến khi P1 ra khỏi CS và gán `turn = 0`.\n📌 **Kiến thức liên quan:** Đây là giải pháp **Strict Alternation (luân phiên chặt)** — đảm bảo loại trừ tương hỗ nhưng vi phạm điều kiện Progress vì một tiến trình ngoài CS có thể chặn tiến trình kia.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3029,7 +3029,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: I, II và III.",
+      "explanation": "Cả 3 nhận xét đều đúng:\n- **I đúng**: SRTF luôn ưu tiên tiến trình có thời gian còn lại ngắn nhất nên tiến trình dài có thể bị đói CPU (starvation) nếu các tiến trình ngắn liên tục đến.\n- **II đúng**: Các thuật toán lập lịch preemptive (như SRTF, Preemptive Priority) có thể gây starvation cho tiến trình ưu tiên thấp hoặc dài.\n- **III đúng**: Round Robin chia sẻ CPU theo lượng tử thời gian nên mọi tiến trình đều sớm được phục vụ, cho thời gian phản hồi (response time) tốt hơn FCFS (vốn dễ bị hiệu ứng đoàn tàu — convoy effect).\n📌 **Kiến thức liên quan:** Kỹ thuật **Aging** (tăng dần độ ưu tiên theo thời gian chờ) được dùng để khắc phục starvation.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3066,7 +3066,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: Tăng.",
+      "explanation": "Trong phân trang, mỗi tiến trình lãng phí trung bình **1/2 kích thước trang** ở trang cuối cùng (phân mảnh nội). Do đó khi kích thước trang tăng, mức lãng phí trung bình này cũng **tăng** tỷ lệ thuận.\n📌 **Kiến thức liên quan:** Chọn kích thước trang là sự đánh đổi: trang nhỏ giảm phân mảnh nội nhưng làm bảng trang lớn hơn; trang lớn giảm kích thước bảng trang và tăng tỷ lệ TLB hit nhưng tăng phân mảnh nội.",
       "examSets": [
         "de_lh_cki1",
         "gg_form"
@@ -3179,7 +3179,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: Master Boot Record (MBR).",
+      "explanation": "Sector 0 của đĩa cứng là Master Boot Record (MBR, kích thước 512B, kết thúc bằng chữ ký 55AA), chứa đoạn mã khởi động (bootstrap) và bảng phân vùng (4 mục × 16B). Boot block là khối đầu của một phân vùng; Super block lưu siêu dữ liệu hệ thống file (như ext2/3/4).\n📌 **Kiến thức liên quan:** Khi bật nguồn, BIOS nạp MBR vào RAM và chuyển quyền điều khiển để tìm phân vùng Active.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3216,7 +3216,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Context switch lưu trạng thái CPU hiện tại (thanh ghi, PC, SP, PSW) vào PCB của tiến trình cũ và nạp từ PCB của tiến trình mới; TLB sẽ được flush/gắn ASID chứ không cần lưu.\n→ Đáp án đúng: Bộ đệm TLB (Translation Lookaside Buffer).",
+      "explanation": "Khi chuyển đổi ngữ cảnh (context switch) giữa các tiến trình, HĐH phải lưu **Program Counter (PC)** và **các thanh ghi CPU** vào PCB để sau này khôi phục chạy tiếp. Riêng **TLB (Translation Lookaside Buffer)** là bộ đệm dịch địa chỉ phần cứng nên sẽ bị xóa/vô hiệu hóa (flush) hoặc phân biệt bằng thẻ ASID/PCID, không cần lưu lại vào PCB.\n📌 **Kiến thức liên quan:** Context switch là chi phí thuần túy (overhead); chuyển đổi giữa các thread cùng tiến trình nhanh hơn vì không cần đổi bảng trang hay flush TLB.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3253,7 +3253,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: Ít xảy ra lỗi trang (page fault) hơn.",
+      "explanation": "Tăng dung lượng RAM đồng nghĩa với tăng số khung trang (page frame) vật lý có sẵn, giúp tiến trình giữ được nhiều trang hơn trong bộ nhớ chính ⇒ **giảm tần suất lỗi trang (page fault)** ⇒ giảm mạnh thời gian chờ đọc/ghi đĩa (swap I/O).\n📌 **Kiến thức liên quan:** Tốc độ truy xuất đĩa chậm hơn RAM hàng chục nghìn lần, nên giảm tỷ lệ page fault `p` làm giảm mạnh thời gian truy xuất hiệu dụng (EAT).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3290,7 +3290,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "System call là cầu nối giữa tiến trình User mode và dịch vụ của HĐH. Lệnh trap chuyển CPU từ User mode sang Kernel mode để kernel thực thi dịch vụ an toàn.\n→ Đáp án đúng: 2, 3, 1, 4, 5.",
+      "explanation": "Trình tự thực thi system call phải chuẩn bị tham số trước khi vào nhân: đẩy tham số vào stack (2) → trap chuyển từ user mode sang kernel mode (3) → kernel tra bảng và thực thi dịch vụ (1) → trở về user mode (4) → trả điều khiển cho tiến trình gọi (5).\n📌 **Kiến thức liên quan:** Mọi thao tác đặc quyền (đọc/ghi file, tạo tiến trình, cấp phát bộ nhớ) đều phải đi qua giao diện System Call.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3327,7 +3327,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo quy tắc lập lịch đầu đọc đĩa tương ứng, trình tự/kết quả đúng là: **60, 71, 76, 30, 23, 4, 124, 147, 200**.",
+      "explanation": "Thuật toán **SSTF / SSF** (Shortest Seek First) luôn chọn yêu cầu có khoảng cách cylinder gần vị trí đầu từ hiện tại nhất:\n- Từ `60`: gần nhất là `71` (|71−60|=11 < |30−60|=30) → **71**.\n- Từ `71`: gần nhất là `76` (5) → **76**.\n- Từ `76`: so sánh `30` (|30−76|=46) và `124` (|124−76|=48) → chọn **30**.\n- Từ `30` → **23** (7) → **4** (19) → **124** (120) → **147** (23) → **200** (53).\n⇒ Thứ tự: **60, 71, 76, 30, 23, 4, 124, 147, 200** (chọn A).\n📌 **Kiến thức liên quan:** SSTF giảm đáng kể tổng quãng đường di chuyển so với FCFS nhưng có nhược điểm là có thể gây bỏ đói (starvation) cho các yêu cầu ở xa.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3365,7 +3365,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "C"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Lưu trữ thông tin theo dãy các ký tự; Lệnh mức thấp thường là get, put.",
+      "explanation": "Đề hỏi phát biểu **SAI** về thiết bị **block**:\n- **A (Sai → Chọn)** & **C (Sai → Chọn):** Lưu trữ theo dãy ký tự liên tiếp và lệnh mức thấp `get`, `put` là đặc trưng của thiết bị **character**.\n- **B (Đúng)** & **D (Đúng):** Thiết bị block lưu thông tin theo khối kích thước cố định (512B – 64KB) và cho phép đọc/ghi độc lập từng block.\n📌 **Kiến thức liên quan:** Phân biệt Block device (đĩa cứng, USB: fixed-size block 512B–64KB, địa chỉ hóa, có `seek`) vs Character device (bàn phím, máy in: stream ký tự, `get`/`put`, không `seek`).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3402,7 +3402,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: kiểm tra sau khi kết thúc việc thực hiện câu lệnh hiện tại.",
+      "explanation": "CPU không ngắt ngang giữa chừng một câu lệnh máy mà kiểm tra cờ/thanh ghi ngắt ngay sau khi hoàn tất bước Execute của câu lệnh hiện tại, rồi mới lưu trạng thái (PC, PSW) để gọi trình phục vụ ngắt (ISR).\n📌 **Kiến thức liên quan:** Cơ chế này đảm bảo trạng thái thanh ghi và bộ nhớ luôn nhất quán trong mô hình xử lý ngắt (Interrupt-driven I/O).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3439,7 +3439,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: rm -r \"Operating System\".",
+      "explanation": "Lệnh đúng là **`rm -r \"Operating System\"`** (A): cờ `-r` (recursive) bắt buộc để xóa thư mục cùng nội dung bên trong, và dấu ngoặc kép `\"...\"` giúp Bash hiểu khoảng trắng là một phần của tên thư mục. Phương án B/C tách thành 2 đối số `Operating` và `System`; phương án D (`Operating\\System`) thiếu dấu cách sau `\\` nên bị hiểu thành `OperatingSystem`.\n📌 **Kiến thức liên quan:** Trong Bash, tên file/thư mục có khoảng trắng phải đặt trong ngoặc kép `\"...\"`, ngoặc đơn `'...'` hoặc escape bằng `\\ ` (dấu gạch chéo ngược kèm khoảng trắng).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3476,7 +3476,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: FCFS: P1, P2, P3;   RR: P1, P3, P2.",
+      "explanation": "Tính từng thuật toán với `P1(AT=0, BT=5)`, `P2(AT=1, BT=7)`, `P3(AT=3, BT=4)`:\n- **FCFS**: `P1[0..5]` (xong ở 5) → `P2[5..12]` (xong ở 12) → `P3[12..16]` (xong ở 16). Thứ tự kết thúc: **P1, P2, P3**.\n- **RR (q=2)**: `P1[0..2]` (còn 3; P2 đến ở 1) → `P2[2..4]` (còn 5; P3 đến ở 3) → `P1[4..6]` (còn 1) → `P3[6..8]` (còn 2) → `P2[8..10]` (còn 3) → `P1[10..11]` (**P1 xong ở 11**) → `P3[11..13]` (**P3 xong ở 13**) → `P2[13..16]` (**P2 xong ở 16**). Thứ tự kết thúc: **P1, P3, P2**.\n📌 **Kiến thức liên quan:** Trong RR, tiến trình mới đến ở thời điểm `t` được xếp vào cuối hàng đợi Ready trước khi tiến trình hết quantum tại cùng thời điểm (hoặc ngay trong lát cắt đó) quay lại hàng đợi.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3513,7 +3513,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Disk.",
+      "explanation": "**Disk (Đĩa cứng)** là thiết bị ngoại vi I/O nên cần **device driver** đóng vai trò bộ phiên dịch (translator) giữa các lệnh chuẩn của HĐH và các thanh ghi/tín hiệu đặc thù của phần cứng điều khiển đĩa. Ngược lại, **Register, Cache và RAM** được CPU truy cập trực tiếp qua bus bộ nhớ/nội bộ mà không cần device driver.\n📌 **Kiến thức liên quan:** Device driver nằm ở tầng thứ 2 trong 4 lớp phần mềm I/O (ngay trên Interrupt Handler), là nơi duy nhất trong HĐH hiểu chi tiết thanh ghi phần cứng của từng thiết bị.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3550,7 +3550,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Phần mềm độc lập với thiết bị (device-independent I/O software).",
+      "explanation": "Việc kiểm tra quyền truy cập (bảo vệ — protection), đặt tên thiết bị thống nhất, định kích thước khối, quản lý bộ đệm (buffering) và cấp phát thiết bị thuộc trách nhiệm của lớp **Phần mềm độc lập với thiết bị (Device-Independent I/O Software)** (chọn D).\n📌 **Kiến thức liên quan:** 4 lớp phần mềm I/O (từ thấp lên cao): (1) Interrupt handlers → (2) Device drivers → (3) Device-independent I/O software (naming, protection, buffering, error reporting) → (4) User-space I/O software (thư viện C, spooling).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3587,7 +3587,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Thiết lập các thanh ghi điều khiển, kiểm tra trạng thái thiết bị, kiểm tra kết quả.",
+      "explanation": "**Device driver** làm việc trực tiếp với bộ điều khiển phần cứng: chuyển yêu cầu trừu tượng thành lệnh cụ thể, **thiết lập các thanh ghi điều khiển**, kiểm tra trạng thái thiết bị và kiểm tra kết quả sau khi thực hiện (chọn B). Định khối/bộ đệm/đặt tên/bảo vệ thuộc lớp độc lập thiết bị; lời gọi I/O mức người dùng thuộc lớp user-space.\n📌 **Kiến thức liên quan:** 4 lớp phần mềm I/O: Interrupt handlers ↔ Device drivers (thanh ghi phần cứng) ↔ Device-independent I/O software ↔ User-space I/O software.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3624,7 +3624,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Giảm thời gian thay thế trang khi lỗi trang xảy ra (biết trang “bẩn” cần ghi ra đĩa).",
+      "explanation": "Bit **Modified (M / Dirty bit)** cho biết trang đã bị ghi sửa hay chưa. Khi lỗi trang cần thay trang, nếu M = 0 (trang sạch) thì HĐH bỏ qua bước ghi ngược trang ra đĩa, giúp **giảm đáng kể thời gian thay thế trang**.\n📌 **Kiến thức liên quan:** Bit R đánh dấu mọi lần tham chiếu; bit P/A xác định trang có trong RAM hay không.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3773,7 +3773,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "D"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: NRU (Second Chance mở rộng); Second Chance.",
+      "explanation": "Bit **Reference (R)** được dùng trong **NRU** (phân 4 lớp theo R và M) và **Second Chance** (cho cơ hội thứ hai khi R = 1). FIFO chỉ dùng thời điểm nạp, Optimal dùng thông tin tương lai.\n📌 **Kiến thức liên quan:** Ngoài NRU và Second Chance, bit R còn được dùng trong Clock, Aging và WSClock.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3847,7 +3847,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Text segment do compiler/assembler tạo ra chứa mã thực thi nên thường chỉ đọc (read-only) và không tăng kích thước; Data segment lưu dữ liệu biến/mảng/chuỗi.\n→ Đáp án đúng: Data segment chứa các biến toàn cục/tĩnh, string, array và các dữ liệu khác của chương trình.",
+      "explanation": "Data segment dùng để lưu các biến toàn cục, biến tĩnh (static), chuỗi hằng, mảng và dữ liệu của chương trình; nó cho phép đọc/ghi, có thể mở rộng (qua sbrk/brk ở phần heap liền kề) và có thể bị swap ra đĩa khi thiếu RAM. Các ý A, B, C đều sai.\n📌 **Kiến thức liên quan:** Trong không gian địa chỉ tiến trình, Text segment là read-only còn Data/Heap/Stack là read-write.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3885,7 +3885,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "C"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Xác định file có thể thực thi / đúng định dạng; Ngăn chặn việc thực thi ngẫu nhiên tệp không đúng định dạng.",
+      "explanation": "Theo Tanenbaum (MOS Ch. 4), phần đầu (header) của tập tin thực thi (như ELF trên Linux, PE trên Windows) bắt đầu bằng **magic number** gồm hai mục đích: **(A) xác định file là file thực thi đúng định dạng** và **(C) ngăn chặn việc thực thi ngẫu nhiên một file không đúng định dạng**.\n📌 **Kiến thức liên quan:** Các hệ điều hành UNIX/Linux nhận diện loại file thực thi dựa vào magic number ở đầu file (ví dụ `0x7F 'E' 'L' 'F'` cho ELF, `#!` cho script) chứ không chỉ dựa vào phần mở rộng tên file.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4033,7 +4033,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: Tạo cấu trúc hệ thống file (boot block, root directory, free-space structure…).",
+      "explanation": "**Format mức cao (high-level format)** được thực hiện trên từng partition để khởi tạo cấu trúc logic của hệ thống tập tin: ghi boot block, cấu trúc quản lý không gian trống (FAT/bitmap), thư mục gốc (root directory) và hệ thống tập tin trống. (B và D là format mức thấp — low-level format; C là thao tác nạp hệ điều hành của MBR).\n📌 **Kiến thức liên quan:** Quy trình chuẩn bị đĩa cứng gồm 3 bước theo thứ tự: Low-level format (tạo track/sector) → Partitioning (chia phân vùng, ghi MBR) → High-level format (tạo File System trên từng phân vùng).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4070,7 +4070,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Địa chỉ 0x00804005 ở hệ nhị phân 32 bit tách thành [10 bit PT1 | 10 bit PT2 | 12 bit offset]: PT1 = 2, PT2 = 4, offset = 5.",
+      "explanation": "Đổi `0x00804005` sang nhị phân 32 bit và tách `[10 bit PT1 | 10 bit PT2 | 12 bit offset]`:\n`0000 0000 10 | 00 0000 0100 | 0000 0000 0101`\n- PT1 = `0000000010`₂ = **2**\n- PT2 = `0000000100`₂ = **4**\n- offset = `000000000101`₂ = **5**\n📌 **Kiến thức liên quan:** Bảng trang 2 mức giúp tiết kiệm RAM vì không cần cấp phát bảng trang mức 2 cho các vùng địa chỉ ảo chưa sử dụng.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4107,7 +4107,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Lỗi trang (page fault).",
+      "explanation": "Bảng trang có 16 trang ảo (0..15) ⇒ 4 bit đầu là số hiệu trang ảo (VPN), 12 bit sau là offset. Địa chỉ ảo `1001 0000 0000 0100` có VPN = `1001`₂ = **9**. Tra bảng: trang 9 có bit `P/A = 0` (vắng mặt trong RAM) ⇒ phát sinh **Lỗi trang (page fault)**.\n📌 **Kiến thức liên quan:** Chỉ khi `P/A = 1`, MMU mới ghép `Page frame number` (3 bit) với `offset` (12 bit) để tạo địa chỉ vật lý 15 bit.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4144,7 +4144,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Lệnh bảo vệ trang sinh ra (protection fault).",
+      "explanation": "Trang ảo 25 đang hợp lệ trong bộ nhớ nhưng chỉ có quyền `R X` (Read & Execute — chỉ đọc và thực thi, không có quyền Write). Khi CPU thực hiện lệnh ghi (`write`), MMU phát sinh **lỗi bảo vệ trang (protection fault)**.\n📌 **Kiến thức liên quan:** Phân biệt Protection Fault (vi phạm quyền R/W/X) với Page Fault (trang có bit P/A = 0, chưa nạp vào RAM).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4181,7 +4181,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Danh sách liên kết và bitmap.",
+      "explanation": "Theo Tanenbaum (MOS Ch. 4.4.2), hai phương pháp phổ biến để quản lý các khối đĩa trống (free blocks) là **Danh sách liên kết (Linked list of disk blocks)** và **Bitmap (Bit vector)** → chọn **C**.\n📌 **Kiến thức liên quan:** Bitmap dùng 1 bit/block (tốn không gian cố định tỉ lệ với dung lượng đĩa, tìm chuỗi block liên tiếp nhanh); Linked list lưu địa chỉ các block trống ngay trong các block trống (không tốn thêm không gian khi đĩa đầy).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4294,7 +4294,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Đảm bảo quyền truy xuất độc lập tới đoạn chương trình/vùng nhớ dùng chung (mutual exclusion); Phối hợp giữa các tiến trình để hoàn tất tác vụ; Chia sẻ tài nguyên phần cứng một cách đúng đắn.",
+      "explanation": "Đồng bộ hóa tiến trình (Process Synchronization) nhằm cả 3 mục đích: đảm bảo truy xuất độc quyền vào vùng găng/vùng nhớ dùng chung (**A** — mutual exclusion), phối hợp thứ tự thực thi giữa các tiến trình hợp tác để hoàn tất tác vụ (**B**), và chia sẻ tài nguyên phần cứng/phần mềm an toàn, tránh race condition (**C**).\n📌 **Kiến thức liên quan:** Đồng bộ tiến trình giải quyết 2 bài toán cốt lõi: loại trừ tương hỗ (Mutual Exclusion) và phối hợp thứ tự (Ordering/Coordination).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4331,7 +4331,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo nguyên lý Shortest Job First (SJF), xếp tiến trình ngắn chạy trước dài chạy sau (`5, 6, 8, 10, 15`) giúp tổng thời gian các tiến trình sau phải chờ là nhỏ nhất.",
+      "explanation": "Theo định lý tối ưu của **Shortest Job First (SJF)**, khi các tiến trình sẵn sàng cùng lúc, xếp theo thứ tự CPU burst tăng dần `5, 6, 8, 10, 15` cho thời gian chờ trung bình nhỏ nhất: `(0 + 5 + 11 + 19 + 29) / 5 = 64 / 5 = 12.8 ms`.\n📌 **Kiến thức liên quan:** SJF (non-preemptive) và SRTF (preemptive) là hai thuật toán cho thời gian chờ trung bình tối ưu nhất.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4368,7 +4368,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Thư mục (directory).",
+      "explanation": "Để đọc một tập tin, hệ điều hành (như MS-DOS) trước tiên phải mở **thư mục (directory)** để lần theo đường dẫn, tra cứu tên tập tin và lấy thông tin ánh xạ sang vị trí lưu trữ trên đĩa (như cluster đầu tiên trong FAT).\n📌 **Kiến thức liên quan:** Trình tự truy cập file trong MS-DOS/FAT là: **Thư mục (Root/Subdir) → Bảng FAT → Vùng dữ liệu (Data area)**.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4405,7 +4405,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Thư mục (directory).",
+      "explanation": "**Thư mục (directory)** bản chất là một loại tập tin đặc biệt chứa danh sách các mục (directory entries) ánh xạ tên tập tin tới thuộc tính và địa chỉ lưu trữ của tập tin đó trên đĩa.\n📌 **Kiến thức liên quan:** Trong UNIX/Linux và nhiều HĐH, có 4 loại tập tin chính: tập tin thường (regular), thư mục (directory), tập tin thiết bị ký tự (character special), và tập tin thiết bị khối (block special).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4442,7 +4442,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Một chương trình đang thực thi.",
+      "explanation": "**Tiến trình (Process)** là một **chương trình đang thực thi** (thực thể động), bao gồm mã lệnh, dữ liệu, stack, heap, con trỏ lệnh PC, thanh ghi và PCB. Ngược lại, một chương trình lưu trên đĩa hay mã nguồn chỉ là thực thể tĩnh.\n📌 **Kiến thức liên quan:** Nhiều tiến trình có thể cùng chạy từ một chương trình duy nhất trên đĩa nhưng có không gian dữ liệu và trạng thái thực thi riêng biệt.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4479,7 +4479,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: Round Robin.",
+      "explanation": "**Round Robin (RR)** là thuật toán lập lịch **preemptive** (không độc quyền / có trưng dụng): khi tiến trình đang chạy dùng hết lượng tử thời gian (time quantum), ngắt đồng hồ sẽ thu hồi CPU để chuyển cho tiến trình tiếp theo. FCFS và SJF bản chuẩn là non-preemptive.\n📌 **Kiến thức liên quan:** Các thuật toán preemptive phổ biến gồm Round Robin, SRTF (SJF preemptive), Preemptive Priority và Multilevel Feedback Queue.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4516,7 +4516,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Transaction processing, batch, time-sharing.",
+      "explanation": "Theo Tanenbaum (Modern Operating Systems, mục 1.4.1), hệ điều hành máy tính lớn (Mainframe OS) cung cấp 3 loại dịch vụ chính: xử lý theo lô (Batch), xử lý giao dịch (Transaction processing) và chia sẻ thời gian (Time-sharing).\n📌 **Kiến thức liên quan:** Mainframe tập trung tối ưu hóa năng lực I/O khổng lồ cho ngân hàng, hàng không và doanh nghiệp lớn, khác với Real-time OS chuyên về ràng buộc thời gian thực.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4553,7 +4553,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Banker kiểm tra trạng thái an toàn trước khi cấp tài nguyên (Dự báo & Tránh - áp dụng khi xác suất nhỏ, tổn thất lớn). Phòng ngừa phá 1 điều kiện Coffman (khi bế tắc hay xảy ra).\n→ Đáp án đúng: Mutual exclusion.",
+      "explanation": "Điều kiện loại trừ tương hỗ (Mutual Exclusion) phát biểu rằng mỗi tài nguyên tại một thời điểm chỉ có thể được cấp phát cho đúng một tiến trình (không thể chia sẻ đồng thời). Các điều kiện khác gồm: Hold-and-Wait (giữ và chờ thêm), No Preemption (không thu hồi cưỡng bức) và Circular Wait (chờ đợi vòng tròn).\n📌 **Kiến thức liên quan:** Bế tắc (Deadlock) chỉ xảy ra khi đồng thời thỏa mãn cả 4 điều kiện Coffman.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4592,7 +4592,7 @@ window.OS_QUIZ_DATA = {
         "C",
         "D"
       ],
-      "explanation": "System call là cầu nối giữa tiến trình User mode và dịch vụ của HĐH. Lệnh trap chuyển CPU từ User mode sang Kernel mode để kernel thực thi dịch vụ an toàn.\n→ Đáp án đúng: Một user yêu cầu tạo ra tiến trình mới; Hoàn thành công việc xử lý lô / một job mới được nạp; Một tiến trình đang chạy tạo tiến trình con (thực hiện system call tạo tiến trình).",
+      "explanation": "Theo Tanenbaum (MOS Ch.2), có 4 sự kiện chính tạo lập tiến trình mới: (1) Khởi tạo hệ thống (boot), (2) Một tiến trình đang chạy gọi system call tạo tiến trình con như `fork()` (**D**), (3) Người dùng yêu cầu chạy chương trình/tạo tiến trình mới (**B**), và (4) Khởi tạo một công việc xử lý lô (batch job) mới (**C**). **Shutdown hệ thống** (A) là tắt/kết thúc tiến trình, không phải tạo lập.\n📌 **Kiến thức liên quan:** Trong UNIX/Linux, tiến trình mới được tạo qua `fork()` (tạo bản sao tiến trình cha) thường kết hợp `exec()` để nạp chương trình mới.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4629,7 +4629,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo quy tắc lập lịch đầu đọc đĩa tương ứng, trình tự/kết quả đúng là: **50, 76, 124, 126, 171, 500, 47, 23, 4**.",
+      "explanation": "Sắp xếp hàng đợi: `4, 23, 47, [50], 76, 124, 126, 171, 500`. Với thuật toán **Elevator (SCAN/LOOK)** bắt đầu ở `50`, hướng tăng dần (UP) trước:\n- Chiều UP: `50 → 76 → 124 → 126 → 171 → 500`.\n- Đảo chiều DOWN: `500 → 47 → 23 → 4`.\n⇒ Thứ tự phục vụ: **50, 76, 124, 126, 171, 500, 47, 23, 4** (chọn A).\n📌 **Kiến thức liên quan:** Elevator (SCAN) phục vụ mọi yêu cầu trên đường đi theo một chiều rồi mới đảo chiều, cân bằng tốt giữa thời gian seek và tính công bằng.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4666,7 +4666,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo quy tắc lập lịch đầu đọc đĩa tương ứng, trình tự/kết quả đúng là: **Di chuyển đầu đọc/ghi và đặt lại cylinder về số 0**.",
+      "explanation": "Khi bộ điều khiển đĩa mềm (floppy controller) phát hiện sai lệch vị trí đầu từ (seek error), driver sẽ gửi lệnh **RECALIBRATE** để kéo cánh tay đọc/ghi ra sát biên ngoài cùng và **đặt lại bộ đếm cylinder nội bộ về 0** (chọn B).\n📌 **Kiến thức liên quan:** Trong đĩa cứng/đĩa mềm (Tanenbaum MOS Ch.5.4.3), lỗi phần cứng như sai vị trí đầu từ được xử lý bằng RECALIBRATE; các lỗi sector hỏng được xử lý bằng ECC hoặc thay thế bằng spare sector.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4740,7 +4740,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Thời gian seek (cánh tay tìm đến cylinder phù hợp).",
+      "explanation": "Tổng thời gian đọc/ghi một khối trên đĩa HDD gồm 3 thành phần: `T = Seek time + Rotational latency + Transfer time`. Trong đó **Seek time** (thời gian di chuyển cơ học của cánh tay đọc/ghi tới đúng cylinder, thường 5–10 ms) lớn nhất và **ảnh hưởng mạnh nhất** đến hiệu năng đĩa (so với độ trễ quay ~2–4 ms và thời gian truyền <0.1 ms).\n📌 **Kiến thức liên quan:** Vì seek time chiếm ưu thế tuyệt đối, các thuật toán lập lịch đĩa (SSTF, SCAN, C-SCAN, LOOK) đều tập trung tối ưu quãng đường di chuyển đầu từ.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4778,7 +4778,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "B"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: File là tập hợp các thông tin có liên quan mật thiết với nhau; File bao gồm các file đặc biệt liên quan đến thiết bị block và character (device files).",
+      "explanation": "- **A (Đúng):** File là một đơn vị lưu trữ logic chứa tập hợp các thông tin có liên quan mật thiết với nhau.\n- **B (Đúng):** Trong UNIX/Linux, mọi thiết bị I/O đều được mô hình hóa như file đặc biệt (**block special files** và **character special files** trong `/dev`).\n- **C (Sai):** Nơi lưu giữ/nhóm các file là định nghĩa của **thư mục (Directory)**.\n- **D (Sai):** File là khái niệm trừu tượng logic, không nhất thiết chỉ nằm tuyệt đối trên ổ cứng (có thể ở RAM, mạng, thiết bị ngoại vi).\n📌 **Kiến thức liên quan:** UNIX thống nhất giao diện truy cập file và thiết bị I/O thông qua các lời gọi hệ thống chung (`open`, `read`, `write`, `close`).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4815,7 +4815,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: Có thể chạy chương trình có kích thước lớn hơn nhiều so với kích thước bộ nhớ vật lý.",
+      "explanation": "Ý tưởng cốt lõi của **bộ nhớ ảo (Virtual Memory)** là tách biệt không gian địa chỉ logic của tiến trình khỏi dung lượng RAM vật lý: chỉ các trang đang cần dùng mới phải nằm trong RAM, nhờ đó hệ thống **có thể chạy chương trình lớn hơn nhiều so với kích thước bộ nhớ vật lý**.\n📌 **Kiến thức liên quan:** Bộ nhớ ảo được triển khai thông qua phân trang theo yêu cầu (demand paging) và cơ chế thay thế trang/hoán đổi (swapping).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4852,7 +4852,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: 5 ông triết gia và 5 chiếc đũa.",
+      "explanation": "Bài toán **Bữa tối của các triết gia (Dining Philosophers Problem)** do Dijkstra đặt ra mô tả **5 ông triết gia** ngồi quanh bàn tròn với **5 chiếc đũa (hoặc 5 chiếc nĩa)** đặt xen kẽ; mỗi triết gia cần cầm đồng thời cả 2 chiếc đũa bên trái và bên phải mới có thể ăn.\n📌 **Kiến thức liên quan:** Đây là bài toán kinh điển minh họa cho vấn đề tranh chấp nhiều tài nguyên dùng chung, **deadlock** (nếu cả 5 cùng cầm đũa trái) và **starvation**.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -4889,7 +4889,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: thực thi nhiều chỉ lệnh trên một chu kỳ clock.",
+      "explanation": "Kiến trúc Superscalar CPU tích hợp nhiều đơn vị thực thi (nhiều ALU, FPU) và cơ chế nạp/giải mã song song để có thể phát hành và thực thi nhiều chỉ lệnh trong cùng một chu kỳ xung nhịp (IPC > 1).\n📌 **Kiến thức liên quan:** Khác với Pipeline thông thường (tối đa 1 lệnh/chu kỳ khi đầy ống), Superscalar kết hợp pipeline với thực thi ngoài thứ tự (out-of-order execution) để tăng thông lượng CPU.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -4928,7 +4928,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Hệ điều hành Server chạy trên các Server là các PC, workstation hay thậm chí cả các máy mainframe.; Các Websites sử dụng Server để lưu các trang Web và xử lý các yêu cầu đến.; Hệ điều hành Server phục vụ nhiều user cùng một lúc thông qua network và cho phép các user chia sẻ tài nguyên phần cứng và tài nguyên phần mềm..",
+      "explanation": "Hệ điều hành Server (như Linux, Windows Server, FreeBSD) có thể chạy trên PC mạnh, workstation hoặc mainframe (A), phục vụ nhiều người dùng qua mạng để chia sẻ tài nguyên phần cứng/phần mềm (C) và lưu trữ/xử lý yêu cầu cho các trang Web (B). Ý D sai vì dịch vụ in, file và Web chính là các dịch vụ cốt lõi của Server.\n📌 **Kiến thức liên quan:** Phân loại HĐH theo Tanenbaum Ch1 gồm Mainframe, Server, Multiprocessor, PC, Handheld, Embedded, Sensor-node, Real-time và Smart Card.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5039,7 +5039,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "System call là cầu nối giữa tiến trình User mode và dịch vụ của HĐH. Lệnh trap chuyển CPU từ User mode sang Kernel mode để kernel thực thi dịch vụ an toàn.\n→ Đáp án đúng: daemon processes.",
+      "explanation": "Các tiến trình chạy nền (background) không gắn với terminal người dùng, chuyên phục vụ các dịch vụ hệ thống như email, web server, in ấn, cron... trong UNIX/Linux được gọi là **daemon processes** (trên Windows gọi là Services).\n📌 **Kiến thức liên quan:** Daemon thường được khởi tạo khi hệ thống boot (System initialization) và tên thường kết thúc bằng chữ `d` (như `sshd`, `httpd`, `cupsd`).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5076,7 +5076,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Trong mô hình Client-Server, các server chạy ở chế độ user và giao tiếp với client bằng truyền thông điệp (message passing) qua kernel, phù hợp cho hệ phân tán.\n→ Đáp án đúng: message passing.",
+      "explanation": "Trong kiến trúc Client-Server (gắn liền với Microkernel), các tiến trình client và server đều chạy trong không gian người dùng tách biệt và giao tiếp với nhau bằng cơ chế truyền thông điệp (message passing) thông qua nhân kernel.\n📌 **Kiến thức liên quan:** Nhờ dùng message passing thay vì dùng chung bộ nhớ trực tiếp, mô hình Client-Server dễ mở rộng sang hệ thống phân tán qua mạng.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5114,7 +5114,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: BIOS chứa phần mềm Vào/Ra ở mức thấp.; BIOS xác định boot device bằng cách tìm trong danh sách các thiết bị được lưu trong CMOS memory..",
+      "explanation": "- **B (Đúng):** BIOS (Basic Input/Output System) chứa các thủ tục phần mềm I/O mức thấp để khởi tạo phần cứng và đọc/ghi cơ bản (bàn phím, màn hình, đĩa) trước khi nạp HĐH.\n- **C (Đúng):** BIOS tham chiếu thứ tự thiết bị khởi động (boot device) lưu trong bộ nhớ CMOS.\n- **A (Sai):** BIOS hiện đại được lưu trong Flash ROM/RAM (không mất dữ liệu khi tắt nguồn).\n- **D (Sai):** BIOS hoàn toàn có thể cập nhật (flash/update) khi phát hiện lỗi.\n📌 **Kiến thức liên quan:** Quy trình khởi động máy tính: `Power On → BIOS (Flash ROM) đọc cấu hình CMOS → POST → Nạp MBR (Sector 0) → Nạp Boot Sector → Khởi chạy Kernel HĐH`.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5188,7 +5188,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: ps.",
+      "explanation": "Trong Linux/UNIX, lệnh **`ps`** (viết tắt của *process status*) dùng để liệt kê danh sách các tiến trình đang chạy (ví dụ `ps aux`, `ps -ef`). Lệnh `ls` dùng để liệt kê tập tin/thư mục; `list` và `pe` không phải lệnh chuẩn xem tiến trình.\n📌 **Kiến thức liên quan:** Ngoài `ps` (chụp ảnh tĩnh tại một thời điểm), Linux còn có lệnh `top`/`htop` để theo dõi tiến trình theo thời gian thực.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5226,7 +5226,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "D"
       ],
-      "explanation": "Các thread cùng tiến trình chia sẻ không gian địa chỉ (code, data, file) nhưng bắt buộc có Stack và thanh ghi riêng để thực thi độc lập.\n→ Đáp án đúng: Khối điều khiển luồng (TCB) lưu trữ trạng thái của user thread.; Kernel không biết sự hiện diện của user thread..",
+      "explanation": "Với **User-level threads (luồng mức người dùng)**: toàn bộ thư viện luồng chạy trong không gian người dùng nên **Kernel không biết sự hiện diện của user thread** (**D**), và hệ thống runtime ở user space tự duy trì bảng luồng / **TCB (Thread Control Block)** để lưu trạng thái từng luồng (**A**). Phương án B sai vì text và data thuộc về tiến trình chứ không riêng từng thread; phương án C mô tả Kernel-level thread.\n📌 **Kiến thức liên quan:** Ưu điểm của user thread là chuyển ngữ cảnh rất nhanh (không cần trap vào kernel); nhược điểm là nếu một thread gọi blocking system call thì toàn bộ tiến trình bị chặn.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5302,7 +5302,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo nguyên lý Shortest Job First (SJF), xếp tiến trình ngắn chạy trước dài chạy sau (`5, 6, 8, 10, 15`) giúp tổng thời gian các tiến trình sau phải chờ là nhỏ nhất.",
+      "explanation": "Theo thuật toán **Shortest Job First (SJF)**, sắp xếp các tiến trình theo thời gian CPU burst tăng dần `5, 6, 8, 10, 15` (ms) cho thời gian chờ trung bình nhỏ nhất: `(0 + 5 + 11 + 19 + 29) / 5 = 12.8 ms`.\n📌 **Kiến thức liên quan:** SJF tối ưu về thời gian chờ trung bình nhưng yêu cầu biết trước (hoặc dự đoán) độ dài CPU burst.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5339,7 +5339,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: Bộ nhớ CMOS có thể lưu giữ các lệnh Assembly..",
+      "explanation": "Đề hỏi phát biểu **KHÔNG ĐÚNG** về **CMOS**:\n- **B (Sai → Chọn):** CMOS là bộ nhớ RAM dung lượng nhỏ nuôi bằng pin, chỉ dùng để lưu **dữ liệu cấu hình** và **đồng hồ thời gian thực (RTC)**, **không lưu các lệnh Assembly** (mã lệnh khởi động nằm trong BIOS Flash ROM).\n- **A, C, D (Đúng):** CMOS lưu tham số cấu hình (như thứ tự đĩa boot), lưu ngày giờ hiện hành và có thể thay đổi được.\n📌 **Kiến thức liên quan:** Phân biệt **BIOS** (chứa mã chương trình I/O mức thấp & POST, lưu trong Flash ROM) với **CMOS** (chứa dữ liệu cấu hình phần cứng & đồng hồ, lưu trong RAM nuôi bằng pin).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5376,7 +5376,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: starvation.",
+      "explanation": "Lệnh phần cứng **Test-and-Set (TSL)** đảm bảo loại trừ tương hỗ nhưng không có cơ chế xếp hàng công bằng giữa các tiến trình đang chờ; do đó khi nhiều tiến trình liên tục tranh chấp vào Critical Section, một số tiến trình có thể bị chờ vô hạn dẫn đến **starvation**.\n📌 **Kiến thức liên quan:** Bên cạnh starvation, TSL còn gây **busy waiting** (chờ tích cực, tiêu tốn chu kỳ CPU) và có thể dẫn tới **priority inversion** trên hệ thống ưu tiên.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5450,7 +5450,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: Vùng găng (Critical section).",
+      "explanation": "**Vùng găng (Critical Section / Critical Region)** là đoạn mã trong tiến trình nơi tiến trình truy cập hoặc thay đổi tài nguyên dùng chung (biến toàn cục, bảng dữ liệu, tập tin...). Tại một thời điểm chỉ được phép tối đa một tiến trình ở trong vùng găng.\n📌 **Kiến thức liên quan:** Nếu hai hay nhiều tiến trình cùng truy cập vùng găng mà không đồng bộ sẽ xảy ra **Race Condition** (tình trạng tương tranh).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5491,7 +5491,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Cơ chế hoán đổi.",
+      "explanation": "Khi dung lượng RAM có giới hạn không đủ chứa đồng thời tất cả các tiến trình, HĐH dùng **cơ chế hoán đổi (Swapping)** để đưa tạm các tiến trình đang chờ/chưa chạy ra đĩa (swap out) và nạp tiến trình khác vào RAM (swap in).\n📌 **Kiến thức liên quan:** Swapping là kỹ thuật cơ bản (Tanenbaum Ch. 3.2.1) tiền đề cho bộ nhớ ảo (Demand Paging chỉ hoán đổi từng trang thay vì cả tiến trình).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5532,7 +5532,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: FCFS.",
+      "explanation": "**FCFS (First-Come, First-Served)** là thuật toán lập lịch CPU cấp phát CPU cho tiến trình yêu cầu CPU sớm nhất (đến trước phục vụ trước). Trong lập lịch CPU, tên chuẩn của thuật toán là FCFS (và nó được cài đặt bằng cấu trúc hàng đợi FIFO).\n📌 **Kiến thức liên quan:** FCFS là thuật toán non-preemptive, đơn giản, không gây starvation nhưng dễ gặp **hiệu ứng đoàn tàu (convoy effect)** làm tăng thời gian chờ trung bình.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5569,7 +5569,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Tiến trình Linux kết thúc bình thường qua system call exit(). Tiến trình chạy nền xử lý dịch vụ (in ấn, web, email) gọi là daemon.\n→ Đáp án đúng: Phân đoạn bộ nhớ chia sẻ (dùng chung).",
+      "explanation": "Khi gọi `fork()`, tiến trình con được tạo bản sao độc lập (logic, tối ưu bằng Copy-on-Write) của **Stack**, **Heap** và có thanh ghi **PC** riêng. Thành phần thực sự được **chia sẻ** trực tiếp giữa cha và con là các **phân đoạn bộ nhớ chia sẻ (shared memory segments)** (và bảng mô tả tệp đang mở).\n📌 **Kiến thức liên quan:** Vì Stack và Heap độc lập, thay đổi biến thường ở tiến trình con không làm thay đổi giá trị biến tương ứng ở tiến trình cha.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5606,7 +5606,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Tiến trình Linux kết thúc bình thường qua system call exit(). Tiến trình chạy nền xử lý dịch vụ (in ấn, web, email) gọi là daemon.\n→ Đáp án đúng: PARENT: value = 16.",
+      "explanation": "Sau lệnh `fork()`, tiến trình cha và tiến trình con có **không gian địa chỉ riêng biệt** (sao chép giá trị biến `value = 16`). Tiến trình con tăng `value += 4` thành `20` chỉ trên bản sao của riêng nó; khi cha đợi con kết thúc (`wait()`) và in ra, biến `value` của tiến trình cha vẫn nguyên vẹn là **`16`** (`PARENT: value = 16`).\n📌 **Kiến thức liên quan:** Đây là bài tập kinh điển trong giáo trình Silberschatz (Ch.3) minh họa sự tách biệt không gian bộ nhớ giữa tiến trình cha và con sau `fork()`.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5643,7 +5643,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: CPU cấp phát cho tiến trình có độ ưu tiên cao nhất.",
+      "explanation": "Trong **Priority Scheduling** (lập lịch theo độ ưu tiên), mỗi tiến trình được gán một mức ưu tiên và **CPU luôn được cấp phát cho tiến trình sẵn sàng có độ ưu tiên cao nhất**. Nếu nhiều tiến trình cùng độ ưu tiên, chúng thường được lập lịch theo FCFS hoặc Round Robin.\n📌 **Kiến thức liên quan:** Priority scheduling có cả phiên bản preemptive và non-preemptive; nhược điểm lớn nhất là **starvation** cho tiến trình ưu tiên thấp, khắc phục bằng **Aging**.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5672,7 +5672,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "System call là cầu nối giữa tiến trình User mode và dịch vụ của HĐH. Lệnh trap chuyển CPU từ User mode sang Kernel mode để kernel thực thi dịch vụ an toàn.\n→ Đáp án đúng: Đúng.",
+      "explanation": "Phát biểu Đúng. Tiến trình chạy ở user mode không được phép thực hiện các lệnh đặc quyền (như truy cập trực tiếp đĩa hay quản lý bộ nhớ vật lý), nên bắt buộc phải dùng lời gọi hệ thống (system call) để yêu cầu kernel thực hiện hộ một cách an toàn.\n📌 **Kiến thức liên quan:** System call chính là giao diện lập trình chính thức giữa chương trình ứng dụng và hạt nhân HĐH.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5701,7 +5701,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "Phát biểu Đúng. HĐH sử dụng cơ chế bộ nhớ ảo và lập lịch CPU để cấp cho mỗi tiến trình một không gian địa chỉ riêng biệt, tạo ảo giác rằng tiến trình đang độc chiếm CPU và bộ nhớ, đồng thời cô lập lỗi giữa các tiến trình.\n📌 **Kiến thức liên quan:** Đây là một trong hai vai trò nền tảng của HĐH theo Tanenbaum: tạo máy ảo/mở rộng (Extended Machine) và quản lý tài nguyên (Resource Manager).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5738,7 +5738,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: SP.",
+      "explanation": "SP (Stack Pointer) là thanh ghi chuyên dụng trỏ tới đỉnh hiện tại của ngăn xếp (stack) trong bộ nhớ để quản lý các lời gọi hàm, biến cục bộ và địa chỉ trả về. Còn PC (Program Counter) trỏ tới lệnh kế tiếp, IR (Instruction Register) giữ lệnh đang thực thi, PSW lưu trạng thái CPU và cờ điều kiện.\n📌 **Kiến thức liên quan:** Khi chuyển ngữ cảnh (context switch), HĐH phải lưu lại toàn bộ các thanh ghi này vào PCB.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5776,7 +5776,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "Cú pháp lệnh Linux/Bash chính xác là: **ls -la /home; ls -l -a /home** (lưu ý `rm` xóa thư mục phải có `-r`, khoảng trắng phải escape bằng `\\ ` hoặc dấu nháy kép; `ls -la` liệt kê chi tiết gồm cả file ẩn).",
+      "explanation": "Lệnh liệt kê chi tiết TẤT CẢ tập tin (kể cả tập tin ẩn bắt đầu bằng dấu `.`) trong `/home` là **`ls -la /home`** (B) và **`ls -l -a /home`** (C) — các tùy chọn ngắn trong Bash có thể gộp (`-la`) hoặc tách (`-l -a`). A sai vì không có lệnh `list`; D sai vì liệt kê thư mục `~` thay vì `/home` và dùng `-s` (kích thước block) chứ không phải `-a` (tất cả file ẩn).\n📌 **Kiến thức liên quan:** Các cờ phổ biến của `ls`: `-a` (all, gồm cả file ẩn), `-l` (long format: quyền, chủ sở hữu, kích thước, thời gian), `-h` (human-readable).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5813,7 +5813,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Shell (như Bash, sh, zsh) là bộ thông dịch lệnh (command interpreter) nhận lệnh từ người dùng và gọi thực thi chương trình/system call tương ứng.\n→ Đáp án đúng: Tất cả 3 cách.",
+      "explanation": "Trên Windows, cả 3 công cụ đều dùng để xem và thu thập thông tin các tiến trình đang chạy: **Task Manager** (giao diện đồ họa), **`tasklist`** (dòng lệnh CMD), và **`Get-Process`** (PowerShell).\n📌 **Kiến thức liên quan:** Tương ứng trên Linux là `ps`, `top`/`htop` (CLI) và System Monitor (GUI).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5850,7 +5850,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Quản lý tài nguyên trong máy tính.",
+      "explanation": "Xét về bản chất cốt lõi nhất, chức năng chính của hệ điều hành là quản lý tài nguyên máy tính (CPU, bộ nhớ, thiết bị I/O, tập tin) nhằm phân bổ công bằng, an toàn và tối ưu hiệu suất cho các chương trình.\n📌 **Kiến thức liên quan:** Tanenbaum Ch1 tóm lược hai vai trò của HĐH: góc nhìn từ trên xuống là Máy mở rộng (dễ dùng), góc nhìn từ dưới lên là Bộ quản lý tài nguyên (Resource Manager).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5887,7 +5887,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Shell (như Bash, sh, zsh) là bộ thông dịch lệnh (command interpreter) nhận lệnh từ người dùng và gọi thực thi chương trình/system call tương ứng.\n→ Đáp án đúng: Get-Process | Sort CPU -descending | Select -first 1 -Property ID,ProcessName,CPU.",
+      "explanation": "Trong PowerShell, `Get-Process` lấy danh sách tiến trình, `Sort CPU -descending` sắp xếp theo thời gian CPU giảm dần, và `Select -first 1 -Property ID,ProcessName,CPU` chọn tiến trình đứng đầu (dùng nhiều CPU nhất) với 3 thuộc tính cần hiển thị.\n📌 **Kiến thức liên quan:** Phương án D sai vì sắp xếp theo `RAM` thay vì `CPU`; phương án A không phải cú pháp PowerShell hợp lệ.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5929,7 +5929,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "D"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: Nó giúp giải quyết các vấn đề khó giải quyết với các phương pháp lập lịch khác; Nó dựa theo độ quan trọng mà phát vé số cho tiến trình.",
+      "explanation": "Theo Tanenbaum (MOS Ch.2 — Lottery Scheduling): bộ lập lịch phát **vé số (tickets)** cho các tiến trình **tỷ lệ theo độ quan trọng/mức ưu tiên** (**D** — không phải chia đều như A), rồi bốc thăm ngẫu nhiên một vé để chọn tiến trình chạy tiếp (không duyệt danh sách ưu tiên như C). Ưu điểm nổi bật là tính đáp ứng cao và **giải quyết tốt nhiều bài toán khó** với các phương pháp lập lịch truyền thống (như phân bổ tỷ lệ băng thông/FPS cho video server — **B**).\n📌 **Kiến thức liên quan:** Nếu một tiến trình nắm giữ phần trăm `p` tổng số vé, xác suất nó được cấp CPU xấp xỉ `p`; các tiến trình hợp tác còn có thể trao đổi vé cho nhau.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5967,7 +5967,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Xử lý ngắt; Quét dò định kỳ.",
+      "explanation": "Có 2 cơ chế cơ bản giúp CPU nhận biết trạng thái/tín hiệu từ thiết bị I/O:\n- **A. Xử lý ngắt (Interrupt-driven I/O):** Thiết bị chủ động gửi tín hiệu ngắt (IRQ) báo cho CPU khi sẵn sàng hoặc hoàn tất.\n- **D. Quét dò định kỳ (Polling / Programmed I/O):** CPU chủ động đọc thanh ghi trạng thái thiết bị lặp đi lặp lại để kiểm tra.\n📌 **Kiến thức liên quan:** Polling tốn chu kỳ CPU (busy waiting) nhưng đơn giản; Interrupt giúp CPU làm việc khác trong lúc chờ I/O; DMA kết hợp Interrupt để giảm số lần ngắt xuống còn 1 lần/block.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5996,7 +5996,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Các thread cùng tiến trình chia sẻ không gian địa chỉ (code, data, file) nhưng bắt buộc có Stack và thanh ghi riêng để thực thi độc lập.\n→ Đáp án đúng: Sai.",
+      "explanation": "Phát biểu này là **Sai**. Các luồng (threads) thuộc cùng một tiến trình **dùng chung một không gian địa chỉ** của tiến trình cha, không có không gian địa chỉ riêng từ 0 đến max (đặc điểm không gian địa chỉ riêng từ 0 đến max là của **tiến trình — process**).\n📌 **Kiến thức liên quan:** Do dùng chung không gian địa chỉ, các luồng trao đổi dữ liệu rất nhanh nhưng thiếu cơ chế bảo vệ bộ nhớ lẫn nhau (một luồng có thể ghi đè lên stack/dữ liệu của luồng khác).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6034,7 +6034,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "D"
       ],
-      "explanation": "Các thread cùng tiến trình chia sẻ không gian địa chỉ (code, data, file) nhưng bắt buộc có Stack và thanh ghi riêng để thực thi độc lập.\n→ Đáp án đúng: Bộ nhớ heap (Heap memory); Biến toàn cục.",
+      "explanation": "Trong một tiến trình đa luồng, **bộ nhớ Heap (B)** và **biến toàn cục (D)** (cùng vùng Code và tệp mở) được chia sẻ chung giữa tất cả các luồng. Ngược lại, **giá trị thanh ghi (A)** và **bộ nhớ Stack (C)** là tài nguyên riêng của từng luồng.\n📌 **Kiến thức liên quan:** Vì biến toàn cục và Heap được chia sẻ, truy cập đồng thời vào chúng giữa các luồng phải được đồng bộ bằng Mutex/Semaphore để tránh Race Condition.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6071,7 +6071,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Cú pháp lệnh Linux/Bash chính xác là: **rm -r Operating\\ System** (lưu ý `rm` xóa thư mục phải có `-r`, khoảng trắng phải escape bằng `\\ ` hoặc dấu nháy kép; `ls -la` liệt kê chi tiết gồm cả file ẩn).",
+      "explanation": "Chỉ có **`rm -r Operating\\ System`** (B) đúng: cờ `-r` dùng để xóa thư mục đệ quy, và `\\ ` escape khoảng trắng trong tên thư mục. A/D không escape khoảng trắng nên bị tách thành 2 tên `Operating` và `System`; C thiếu cờ `-r` nên không thể xóa thư mục.\n📌 **Kiến thức liên quan:** `rm` mặc định chỉ xóa tập tin thường; để xóa thư mục cần `rm -r` (hoặc `rmdir` nếu thư mục rỗng).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6100,7 +6100,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "Phát biểu Đúng theo quan điểm thiết kế phần mềm nguồn mở (định luật Linus: 'Given enough eyeballs, all bugs are shallow'). Việc công khai mã nguồn cho phép cộng đồng lớn kiểm tra, phát hiện lỗ hổng và vá lỗi nhanh chóng.\n📌 **Kiến thức liên quan:** Các HĐH nguồn mở tiêu biểu như Linux, FreeBSD được dùng rộng rãi trên máy chủ nhờ tính minh bạch, ổn định và khả năng tùy biến cao.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6137,7 +6137,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "43 ) Có 5 tiến trình: P1=10ms, P2=9ms, P3=5ms, P4=8ms, P5=20ms. Thứ tự nào để thời gian chờ trung bình nhỏ nhất?\n=> Đáp án đúng: P3 → P4 → P2 → P1 → P5",
+      "explanation": "Trong kiến trúc von Neumann, CPU, bộ nhớ chính và các thiết bị vào/ra (I/O) được kết nối và trao đổi thông tin với nhau thông qua hệ thống đường truyền chung gọi là Bus (gồm Bus địa chỉ, Bus dữ liệu và Bus điều khiển).\n📌 **Kiến thức liên quan:** Vì lệnh và dữ liệu dùng chung bộ nhớ và bus, kiến trúc này có thể gặp hiện tượng 'nút cổ chai von Neumann' (von Neumann bottleneck), được khắc phục một phần nhờ bộ nhớ đệm Cache.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6174,7 +6174,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: binary và counting.",
+      "explanation": "Hai loại semaphore chuẩn là **Binary Semaphore** (chỉ nhận giá trị `0` hoặc `1`, thường dùng làm khóa loại trừ tương hỗ tương tự Mutex) và **Counting Semaphore** (nhận giá trị số nguyên không âm bất kỳ, dùng để quản lý số lượng tài nguyên hữu hạn gồm nhiều thực thể).\n📌 **Kiến thức liên quan:** Hai thao tác nguyên tử trên semaphore là `wait()`/`P()`/`down()` (giảm giá trị, ngủ nếu `<= 0`) và `signal()`/`V()`/`up()` (tăng giá trị, đánh thức tiến trình chờ).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6211,7 +6211,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: RAM là bộ nhớ dữ liệu tạm thời và không thể lưu dữ liệu sau khi mất điện.",
+      "explanation": "RAM (Random Access Memory) là bộ nhớ truy cập ngẫu nhiên, thuộc loại bộ nhớ khả biến (volatile) nên dữ liệu sẽ mất hoàn toàn khi tắt nguồn/mất điện. Ý A sai vì Cache nhanh hơn RAM; ý D sai vì RAM đọc ngẫu nhiên theo địa chỉ chứ không phải tuần tự.\n📌 **Kiến thức liên quan:** Phân cấp bộ nhớ từ nhanh đến chậm (và đắt đến rẻ): Thanh ghi → Cache (L1/L2/L3) → RAM → SSD/HDD.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6250,7 +6250,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: cd ../Dog; cd ~/Pictures/Dog; cd /home/userx/Pictures/Dog.",
+      "explanation": "Từ `/home/userx/Pictures/Cat` sang `Dog`, có 3 cách đúng: **(A) `cd ../Dog`** (đường dẫn tương đối: lùi về cha `Pictures` rồi vào `Dog`), **(B) `cd ~/Pictures/Dog`** (`~` tương đương `/home/userx`), và **(C) `cd /home/userx/Pictures/Dog`** (đường dẫn tuyệt đối). Phương án D (`cd /Pictures/Dog`) sai vì không có `/Pictures` ngay dưới root `/`.\n📌 **Kiến thức liên quan:** Trong Linux, `/` ở đầu luôn là thư mục gốc (root directory), còn `~` đại diện cho thư mục home của người dùng hiện hành.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6287,7 +6287,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: biến số nguyên.",
+      "explanation": "**Semaphore** là một **biến số nguyên** (được khởi tạo giá trị không âm) chỉ có thể truy cập thông qua hai thao tác nguyên tử `wait`/`P` và `signal`/`V` do HĐH hỗ trợ để giải quyết bài toán đồng bộ và tranh chấp tài nguyên.\n📌 **Kiến thức liên quan:** Khác với biến cờ thông thường ở user space, phép toán trên semaphore đảm bảo tính nguyên tử (atomic) và cho phép tiến trình ngủ chờ (block) thay vì busy waiting.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6324,7 +6324,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Tiến trình Linux kết thúc bình thường qua system call exit(). Tiến trình chạy nền xử lý dịch vụ (in ấn, web, email) gọi là daemon.\n→ Đáp án đúng: kill -TSTP 1010.",
+      "explanation": "Trong Linux, lệnh **`kill -TSTP 1010`** gửi tín hiệu `SIGTSTP` (Terminal Stop — tương đương nhấn `Ctrl+Z`) để **tạm ngừng (suspend)** tiến trình có PID = 1010. Phân biệt các lệnh còn lại:\n- `kill -CONT 1010`: tiếp tục chạy tiến trình đang tạm ngừng.\n- `kill -KILL 1010` (`-9`): buộc dừng ngay lập tức không thể chặn.\n- `kill 1010`: gửi `SIGTERM` (`-15`) yêu cầu kết thúc bình thường.\n📌 **Kiến thức liên quan:** Ngoài `SIGTSTP` (có thể bắt/bỏ qua bởi tiến trình), Linux còn có `SIGSTOP` để tạm ngừng bắt buộc không thể chặn.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6361,7 +6361,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: Preemptive scheduling.",
+      "explanation": "**Round Robin (RR)** thuộc loại **Preemptive scheduling** (lập lịch không độc quyền / có trưng dụng) vì mỗi tiến trình chỉ được chạy tối đa một lượng tử thời gian (time quantum `q`); hết `q` mà chưa xong sẽ bị ngắt đồng hồ thu hồi CPU và đưa về cuối hàng đợi Ready.\n📌 **Kiến thức liên quan:** Chọn `q` quá lớn thì RR suy biến thành FCFS; chọn `q` quá nhỏ thì chi phí context switch tăng cao làm giảm hiệu suất CPU.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6408,7 +6408,7 @@ window.OS_QUIZ_DATA = {
         "E",
         "F"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Sử dụng ALU… (thực hiện phép toán/logic); Di chuyển dữ liệu từ bộ nhớ sang vị trí khác; Nhảy sang các địa chỉ khác (theo lệnh rẽ nhánh/nhảy).",
+      "explanation": "Chu kỳ hoạt động của CPU gồm 3 bước: Fetch (nạp lệnh từ RAM), Decode (giải mã lệnh) và Execute (thực thi). Ở bước Execute, CPU thực hiện một trong các thao tác: tính toán số học/logic bằng ALU (D), di chuyển dữ liệu giữa thanh ghi và bộ nhớ (E), hoặc thay đổi PC để nhảy tới địa chỉ khác theo lệnh rẽ nhánh (F).\n📌 **Kiến thức liên quan:** Các bước Fetch và Decode do Control Unit (CU) điều phối dựa trên thanh ghi PC và IR.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6445,7 +6445,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Tiến trình Linux kết thúc bình thường qua system call exit(). Tiến trình chạy nền xử lý dịch vụ (in ấn, web, email) gọi là daemon.\n→ Đáp án đúng: Phân đoạn bộ nhớ chia sẻ (dùng chung).",
+      "explanation": "Sau lệnh `fork()`, tiến trình cha và tiến trình con có bản sao riêng biệt của **Stack**, **Heap** và **thanh ghi PC**; chỉ các **phân đoạn bộ nhớ chia sẻ (shared memory segments)** (và các open file descriptions) là được chia sẻ chung giữa cha và con.\n📌 **Kiến thức liên quan:** Linux dùng kỹ thuật **Copy-on-Write (COW)** để cha và con tạm dùng chung trang vật lý cho đến khi một bên ghi dữ liệu thì mới sao chép trang riêng.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6486,7 +6486,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Cơ chế hoán đổi.",
+      "explanation": "Khi RAM có giới hạn, HĐH sử dụng **cơ chế hoán đổi (Swapping)** để chuyển tạm tiến trình chưa cần thực thi từ RAM ra vùng swap trên đĩa, nhường chỗ nạp các chương trình khác vào bộ nhớ chính.\n📌 **Kiến thức liên quan:** Swapping kết hợp với lập lịch trung hạn (medium-term scheduler) để kiểm soát mức độ đa chương.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6523,7 +6523,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Tổng sector: 65536*16*128*512 = A\nKích thước: A/2^30 = 64 GB.",
+      "explanation": "Áp dụng công thức dung lượng đĩa `C × H × S × Bytes/sector`:\n- Tổng số sector: `65,536 × 16 × 128 = 2^16 × 2^4 × 2^7 = 2^27 sectors`.\n- Tổng số byte: `2^27 × 512 = 2^27 × 2^9 = 2^36 bytes`.\n- Đổi sang GB (`1 GB = 2^30 bytes`): `2^36 / 2^30 = 2^6 = 64 GB` (chọn C).\n📌 **Kiến thức liên quan:** Lưu ý không nhầm giữa **tổng số sector** (`C × H × S`) và **tổng số byte** (`C × H × S × 512`).",
       "examSets": [
         "chi_thao"
       ],
@@ -6562,7 +6562,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: không lãng phí thời gian của CPU; làm cho tiến trình bị chặn lại khi không thể vào CS cho đến khi tiến trình khác thức nó dậy.",
+      "explanation": "Giải pháp **Sleep và Wakeup** giúp **không lãng phí thời gian CPU** (**B**) bằng cách **chặn (block/sleep) tiến trình khi không thể vào vùng găng cho đến khi tiến trình khác đánh thức nó dậy** (**C**), thay vì chạy vòng lặp chờ tích cực (busy waiting).\n📌 **Kiến thức liên quan:** Lưu ý rằng Sleep/Wakeup nếu không kết hợp cơ chế nguyên tử (như Semaphore) có thể gặp lỗi **Lost Wakeup**.",
       "examSets": [
         "chi_thao"
       ],
@@ -6600,7 +6600,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Trang 1.",
+      "explanation": "Theo thuật toán **NRU**, phân lớp theo (R, M): Trang 1 có `(0, 0)` → Lớp 0; Trang 2 có `(0, 1)` → Lớp 1; Trang 0 có `(1, 0)` → Lớp 2; Trang 3 có `(1, 1)` → Lớp 3. Chọn lớp thấp nhất khác rỗng là Lớp 0 ⇒ thay thế **Trang 1**.\n📌 **Kiến thức liên quan:** NRU định kỳ xóa bit R về 0 sau mỗi chu kỳ ngắt đồng hồ để phân biệt trang mới dùng gần đây.",
       "examSets": [
         "chi_thao"
       ],
@@ -6637,7 +6637,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Lệnh bảo vệ trang sinh ra..",
+      "explanation": "Tra TLB tại dòng `Virtual page = 25`: `Valid = 1`, `Protection = R X` (chỉ đọc và thực thi, không có quyền ghi `W`), `Page frame = 45`. Do CPU thực hiện lệnh `write`, MMU báo lỗi vi phạm quyền ⇒ **Lệnh bảo vệ trang sinh ra (Protection fault)**.\n📌 **Kiến thức liên quan:** Nếu là lệnh đọc hoặc thực thi mã trên trang 25 thì hợp lệ và truy cập khung trang 45.",
       "examSets": [
         "chi_thao"
       ],
@@ -6674,7 +6674,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: starvation.",
+      "explanation": "Khi nhiều tiến trình cùng chờ vào Critical Section bằng lệnh **Test-and-Set (TSL)** cơ bản, vì không có hàng đợi đảm bảo thứ tự công bằng (vi phạm Bounded Waiting), một tiến trình có thể bị chờ mãi không được vào vùng găng — hiện tượng **starvation**.\n📌 **Kiến thức liên quan:** Ba điều kiện kinh điển của bài toán vùng găng (Silberschatz) là Mutual Exclusion, Progress và Bounded Waiting; TSL cơ bản chỉ thỏa 2 điều kiện đầu.",
       "examSets": [
         "chi_thao"
       ],
@@ -6749,7 +6749,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Địa chỉ 0x00801005 ở hệ nhị phân 32 bit tách thành [10 bit PT1 | 10 bit PT2 | 12 bit offset]: PT1 = 2, PT2 = 1, offset = 5.",
+      "explanation": "Đổi `0x00801005` sang nhị phân 32 bit và tách `[10 bit PT1 | 10 bit PT2 | 12 bit offset]`:\n`0000 0000 10 | 00 0000 0001 | 0000 0000 0101`\n- PT1 = `10`₂ = **2**\n- PT2 = `1`₂ = **1**\n- offset = `101`₂ = **5**\n📌 **Kiến thức liên quan:** Cách tính nhanh bằng hex: 3 ký tự hex cuối (`005`) là 12 bit offset = 5; 20 bit đầu là `0x00801` = `0000000010` (2) và `0000000001` (1).",
       "examSets": [
         "gg_form"
       ],
@@ -6786,7 +6786,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "System call là cầu nối giữa tiến trình User mode và dịch vụ của HĐH. Lệnh trap chuyển CPU từ User mode sang Kernel mode để kernel thực thi dịch vụ an toàn.\n→ Đáp án đúng: 2,3,1,4,5.",
+      "explanation": "Để gọi một system call từ user mode, chương trình phải đẩy các tham số vào stack trước (2), sau đó kích hoạt trap/ngắt chuyển sang kernel mode (3), nhân HĐH xác định và thực hiện dịch vụ (1), rồi chuyển lại user mode (4) và trả quyền điều khiển về sau lời gọi (5).\n📌 **Kiến thức liên quan:** Các bước chuyển chế độ (mode switch) có chi phí cao hơn lời gọi hàm thông thường nhưng cần thiết để bảo vệ hệ thống.",
       "examSets": [
         "gg_form"
       ],
@@ -6860,7 +6860,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo quy tắc lập lịch đầu đọc đĩa tương ứng, trình tự/kết quả đúng là: **60, 71, 76, 30, 23, 4, 124, 147, 200**.",
+      "explanation": "Thuật toán **SSF (SSTF — Shortest Seek First)** luôn chọn cylinder gần đầu từ hiện tại nhất:\n- Từ `60` → **71** (11) → **76** (5).\n- Từ `76`: khoảng cách đến `30` là `46`, đến `124` là `48` → chọn **30**.\n- Từ `30` → **23** (7) → **4** (19) → **124** (120) → **147** (23) → **200** (53).\n⇒ Thứ tự: **60, 71, 76, 30, 23, 4, 124, 147, 200** (chọn C).\n📌 **Kiến thức liên quan:** SSTF/SSF tối ưu khoảng cách cục bộ tại mỗi bước nhưng có nguy cơ gây bỏ đói (starvation) nếu liên tục có yêu cầu mới gần vị trí hiện tại.",
       "examSets": [
         "gg_form"
       ],
@@ -6898,7 +6898,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Lệnh mức thấp thường là get, put; Lưu trữ thông tin theo dãy các ký tự.",
+      "explanation": "Đề hỏi phát biểu **SAI** về thiết bị **block**:\n- **B (Sai → Chọn)** & **C (Sai → Chọn):** Lệnh `get`, `put` và lưu trữ theo dãy ký tự liên tiếp là đặc điểm của thiết bị **character**.\n- **A, D (Đúng):** Thiết bị block có kích thước khối từ 512B đến 64KB và có thể đọc/ghi độc lập từng block.\n📌 **Kiến thức liên quan:** Block device (HDD, SSD, USB) truy cập ngẫu nhiên theo khối (có `seek`); Character device (bàn phím, chuột, máy in) truy cập tuần tự theo dòng ký tự (không `seek`).",
       "examSets": [
         "gg_form"
       ],
@@ -7010,7 +7010,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "B"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Kích thước các block trong phạm vi từ 512 Bytes đến 64KB; Có thể đọc hoặc ghi trên từng block riêng biệt.",
+      "explanation": "Thiết bị **block** (như đĩa cứng, SSD, USB) có hai đặc trưng cơ bản:\n- **A (Đúng):** Lưu thông tin thành các khối kích thước cố định, thường từ 512 Bytes đến 64 KB.\n- **B (Đúng):** Mỗi block có địa chỉ riêng nên có thể đọc hoặc ghi độc lập từng block.\n- **C, D (Sai):** Là đặc điểm của thiết bị **character**.\n📌 **Kiến thức liên quan:** Phân loại thiết bị I/O theo Tanenbaum (MOS Ch.5.1.1): Block devices vs Character devices.",
       "examSets": [
         "gg_form"
       ],
@@ -7084,7 +7084,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: 1,2,3.",
+      "explanation": "Cả 3 nhận xét đều đúng:\n- **1 đúng**: SRTF luôn ưu tiên tiến trình có thời gian còn lại ngắn nhất nên tiến trình dài có thể bị starvation.\n- **2 đúng**: Priority scheduling luôn ưu tiên tiến trình mức ưu tiên cao nên tiến trình mức ưu tiên thấp có thể bị starvation.\n- **3 đúng**: Kỹ thuật **Aging** tăng dần độ ưu tiên của các tiến trình phải chờ lâu trong hàng đợi Ready, đảm bảo cuối cùng chúng sẽ được cấp CPU.\n📌 **Kiến thức liên quan:** FCFS và Round Robin không bị starvation vì mọi tiến trình đều lần lượt đến lượt phục vụ.",
       "examSets": [
         "gg_form"
       ],
@@ -7122,7 +7122,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "D"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: BIOS xác định thiết bị boot bằng cách cố gắng tìm danh sách các thiết bị được lưu trong bộ nhớ CMOS; BIOS chứa phần mềm I/O mức thấp, bao gồm các procedure để read bàn phím, write màn hình, và thực hiện I/O Disk.",
+      "explanation": "- **A (Đúng):** BIOS xác định thiết bị boot bằng cách đọc danh sách thiết bị lưu trong bộ nhớ CMOS.\n- **D (Đúng):** BIOS chứa các thủ tục I/O mức thấp (đọc bàn phím, xuất màn hình, đọc/ghi đĩa).\n- **B, C (Sai):** BIOS được lưu trong Flash ROM/RAM và có thể cập nhật (flash) để sửa lỗi.\n📌 **Kiến thức liên quan:** Phân biệt BIOS (mã I/O mức thấp & khởi động, lưu trong Flash ROM) và CMOS (tham số cấu hình & đồng hồ, lưu trong RAM có pin nuôi).",
       "examSets": [
         "gg_form"
       ],
@@ -7159,7 +7159,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Context switch lưu trạng thái CPU hiện tại (thanh ghi, PC, SP, PSW) vào PCB của tiến trình cũ và nạp từ PCB của tiến trình mới; TLB sẽ được flush/gắn ASID chứ không cần lưu.\n→ Đáp án đúng: Bộ đệm TLB (Translation Lookaside Buffer).",
+      "explanation": "Khi chuyển đổi ngữ cảnh (context switch), HĐH phải lưu **Program Counter (PC)** và **các thanh ghi** vào PCB; còn **bộ đệm TLB (Translation Lookaside Buffer)** không cần lưu lại vào PCB mà sẽ được xóa (flush) hoặc phân biệt bằng ASID/PCID khi đổi không gian địa chỉ.\n📌 **Kiến thức liên quan:** Việc mất hiệu lực TLB sau context switch gây ra nhiều TLB miss ban đầu cho tiến trình mới, là một phần chi phí gián tiếp của chuyển đổi tiến trình.",
       "examSets": [
         "gg_form"
       ],
@@ -7196,7 +7196,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: I, II và III.",
+      "explanation": "Cả 3 nhận xét I, II, III đều đúng: **SRTF** có thể gây starvation cho tiến trình dài (**I**); lập lịch **preemptive** (như SRTF, Preemptive Priority) có thể gây starvation (**II**); và **Round Robin** chia đều lát cắt CPU nên có thời gian phản hồi tốt hơn **FCFS** (**III**).\n📌 **Kiến thức liên quan:** Thời gian phản hồi (Response Time) là khoảng thời gian từ khi tiến trình đến cho đến lần đầu tiên nó được cấp CPU — tiêu chí đặc biệt quan trọng ở hệ thống tương tác.",
       "examSets": [
         "gg_form"
       ],
@@ -7233,7 +7233,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: cd /Pictures/Cat.",
+      "explanation": "`cd /Pictures/Cat` (B) là **SAI** vì bắt đầu bằng `/` (đường dẫn tuyệt đối từ root `/`), trong khi `Pictures` nằm dưới `/home/userx`. Các lệnh A (`cd ../Cat`), C (`cd ~/Pictures/Cat`), và D (`cd /home/userx/Pictures/Cat`) đều trỏ chính xác tới `/home/userx/Pictures/Cat`.\n📌 **Kiến thức liên quan:** Đường dẫn tuyệt đối luôn xuất phát từ `/`; đường dẫn tương đối xuất phát từ thư mục hiện hành (`.`, `..`).",
       "examSets": [
         "gg_form"
       ],
@@ -7270,7 +7270,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: cd /Pictures/Dog.",
+      "explanation": "`cd /Pictures/Dog` (A) là **SAI** vì `/Pictures` không tồn tại ở thư mục gốc `/` (nó nằm trong `/home/userx`). Các lệnh B (`cd ~/Pictures/Dog`), C (`cd /home/userx/Pictures/Dog`), và D (`cd ../Dog`) đều hợp lệ.\n📌 **Kiến thức liên quan:** `..` chỉ thư mục cha trực tiếp; `~` chỉ thư mục home (`/home/userx`).",
       "examSets": [
         "gg_form"
       ],
@@ -7307,7 +7307,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: Partition active cần phải được đánh dấu active trong partition table.",
+      "explanation": "Trong Master Boot Record (512 byte) có chứa bảng phân vùng (partition table, 64 byte gồm 4 mục cho 4 phân vùng chính). Mỗi mục có một byte cờ trạng thái (0x80 đánh dấu active), nhờ đó mã bootstrap trong MBR biết phân vùng nào đang active để nạp boot sector của phân vùng đó.\n📌 **Kiến thức liên quan:** Một đĩa dùng chuẩn MBR chỉ có tối đa 4 phân vùng chính (primary partition) và 1 phân vùng được đánh dấu active để khởi động.",
       "examSets": [
         "gg_form",
         "de_album"
@@ -7347,7 +7347,7 @@ window.OS_QUIZ_DATA = {
         "C",
         "D"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: ngăn chặn việc thực thi ngẫu nhiên tệp không ở định dạng này; xác định file có thể thực thi.",
+      "explanation": "Theo Tanenbaum (MOS Ch. 4.1.2), **magic number** nằm ở đầu header của tập tin thực thi nhằm **(D) xác định file có thể thực thi (đúng định dạng)** và **(C) ngăn chặn việc thực thi ngẫu nhiên tệp không ở định dạng này**.\n📌 **Kiến thức liên quan:** Ví dụ magic number của file ELF trên Linux là `7F 45 4C 46`, của file PE/EXE trên Windows là `4D 5A` (`MZ`).",
       "examSets": [
         "gg_form"
       ],
@@ -7384,7 +7384,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Dung lượng = 32 × 65536 × 512 = 1,073,741,824 bytes = 1 GB.",
+      "explanation": "Mỗi head tương ứng 1 mặt đĩa (side), mỗi sector = 512 bytes:\n- Dung lượng = `32 × 65,536 × 512 = 2^5 × 2^16 × 2^9 = 2^30 bytes = 1 GB` (chọn C).\n📌 **Kiến thức liên quan:** Khi tính dung lượng đĩa, luôn quy về lũy thừa của 2: `1 KB = 2^10`, `1 MB = 2^20`, `1 GB = 2^30` bytes.",
       "examSets": [
         "gg_form"
       ],
@@ -7422,7 +7422,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "B"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: NRU; Second Chance.",
+      "explanation": "Bit **Reference (R)** được sử dụng trong **NRU** (kết hợp R và M chia 4 lớp) và **Second Chance** (giữ lại trang có R = 1 bằng cách xóa R = 0 và đưa về cuối hàng đợi). FIFO và Optimal không dùng bit R.\n📌 **Kiến thức liên quan:** Các thuật toán khác cũng dùng bit R: Clock, Aging, WSClock.",
       "examSets": [
         "gg_form",
         "de_album"
@@ -7498,7 +7498,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: P1.",
+      "explanation": "Với `turn` khởi tạo bằng `1`: ở tiến trình P1, điều kiện `while (turn != 1);` là **sai** nên **P1** vào Critical Section ngay lập tức. Ở P0, điều kiện `while (turn != 0);` là **đúng** nên P0 phải chờ tích cực cho đến khi P1 xong và đặt `turn = 0`.\n📌 **Kiến thức liên quan:** Đây là thuật toán **Strict Alternation (luân phiên chặt)**, buộc hai tiến trình phải vào CS xen kẽ nhau `P1 → P0 → P1...` nên kém hiệu quả nếu một tiến trình chạy chậm ngoài CS.",
       "examSets": [
         "gg_form"
       ],
@@ -7609,7 +7609,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Tất cả đều đúng.",
+      "explanation": "Cả 3 phát biểu A, B, C đều mô tả đúng bản chất thiết bị **character** (bàn phím, chuột, máy in, card mạng): lưu/truyền dãy ký tự liên tiếp, thao tác cơ bản `put`/`get`, không có thao tác tìm kiếm (`seek`) → chọn **D (Tất cả đều đúng)**.\n📌 **Kiến thức liên quan:** Ngược lại với character device, **block device** (đĩa cứng, USB) chia dữ liệu thành khối cố định 512B–64KB, có địa chỉ riêng và hỗ trợ `seek`.",
       "examSets": [
         "gg_form",
         "de_album"
@@ -7722,7 +7722,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo quy tắc lập lịch đầu đọc đĩa tương ứng, trình tự/kết quả đúng là: **50, 76, 111, 126, 151, 500, 47, 23, 4**.",
+      "explanation": "Sắp xếp các yêu cầu: `4, 23, 47, [50], 76, 111, 126, 151, 500`. Thuật toán **Elevator (SCAN/LOOK)** xuất phát ở `50`, hướng **UP**:\n- Đi lên (UP): `50 → 76 → 111 → 126 → 151 → 500`.\n- Đảo chiều đi xuống (DOWN): `500 → 47 → 23 → 4`.\n⇒ Thứ tự: **50, 76, 111, 126, 151, 500, 47, 23, 4** (chọn D).\n📌 **Kiến thức liên quan:** Thuật toán Elevator giữ 1 bit trạng thái hướng (UP/DOWN), phục vụ hết các yêu cầu theo hướng hiện tại trước khi đổi chiều.",
       "examSets": [
         "gg_form"
       ],
@@ -7759,7 +7759,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "System call là cầu nối giữa tiến trình User mode và dịch vụ của HĐH. Lệnh trap chuyển CPU từ User mode sang Kernel mode để kernel thực thi dịch vụ an toàn.\n→ Đáp án đúng: bằng cách kiểm tra thanh ghi ngắt sau khi kết thúc việc thực hiện câu lệnh hiện tại.",
+      "explanation": "Để không làm hỏng trạng thái thực thi dở dang của một lệnh máy, CPU kiểm tra tín hiệu/thanh ghi ngắt ngay sau khi hoàn tất việc thực hiện câu lệnh hiện tại; nếu có ngắt hợp lệ, CPU mới lưu ngữ cảnh (PC, PSW) và chuyển sang thực thi ISR tương ứng qua bảng vector ngắt.\n📌 **Kiến thức liên quan:** Cơ chế ngắt (Interrupt) là nền tảng cho I/O không đồng bộ, đa nhiệm chia sẻ thời gian (timer interrupt) và lời gọi hệ thống (trap).",
       "examSets": [
         "gg_form"
       ],
@@ -7796,7 +7796,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: 2,1,3.",
+      "explanation": "Thứ tự chuẩn bị đĩa cứng trước khi sử dụng là **2 → 1 → 3** (C): **(2) Format mức thấp (low-level format)** tạo các track/sector vật lý trên từng platter → **(1) Phân vùng (partitioning)** chia đĩa thành các vùng logic và ghi bảng phân vùng vào MBR → **(3) Format mức cao (high-level format)** tạo cấu trúc hệ thống tập tin (boot block, FAT/i-node, root directory) trên từng phân vùng.\n📌 **Kiến thức liên quan:** Đĩa cứng hiện đại thường được nhà sản xuất format mức thấp sẵn; người dùng chủ yếu thực hiện bước phân vùng và format mức cao.",
       "examSets": [
         "gg_form"
       ],
@@ -7833,7 +7833,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 1/32.",
+      "explanation": "Mỗi đơn vị cấp phát là `4 bytes = 32 bits` và chỉ cần `1 bit` trong bitmap để biểu diễn trạng thái trống/đã dùng. Với tổng bộ nhớ `32n bits`, số đơn vị cấp phát là `32n / 32 = n`, nên bitmap tốn `n bits`. Tỉ lệ bộ nhớ bitmap chiếm dụng là `n / (32n) = 1/32` tổng bộ nhớ → chọn **B (`1/32`)**.\n📌 **Kiến thức liên quan:** Đơn vị cấp phát càng nhỏ thì bitmap càng lớn nhưng giảm phân mảnh trong; đơn vị cấp phát càng lớn thì bitmap càng gọn nhưng tăng phân mảnh trong.",
       "examSets": [
         "gg_form"
       ],
@@ -7899,7 +7899,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Di chuyển cánh tay trỏ ra xa và thiết lập lại cylinder về 0.",
+      "explanation": "Lệnh **RECALIBRATE** của bộ điều khiển đĩa mềm dùng để đưa cánh tay đầu từ ra biên ngoài cùng và **thiết lập lại chỉ số cylinder về 0** nhằm đồng bộ lại vị trí vật lý khi xảy ra lỗi seek (chọn B).\n📌 **Kiến thức liên quan:** Đây là cơ chế xử lý lỗi định vị đầu từ kinh điển ở bộ điều khiển đĩa mềm (Tanenbaum MOS Ch.5.4.3).",
       "examSets": [
         "gg_form"
       ],
@@ -7936,7 +7936,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Disk.",
+      "explanation": "**Disk (Đĩa)** là thiết bị ngoại vi I/O cần **device driver** đóng vai trò bộ chuyển dịch (translator) giữa các lời gọi I/O chuẩn của HĐH/ứng dụng và giao diện thanh ghi phần cứng của bộ điều khiển đĩa (chọn B). RAM, Register và Cache được CPU truy xuất trực tiếp bằng phần cứng.\n📌 **Kiến thức liên quan:** Device driver là lớp thứ 2 trong kiến trúc 4 lớp phần mềm I/O, giúp cô lập sự khác biệt phần cứng khỏi phần còn lại của HĐH.",
       "examSets": [
         "gg_form"
       ],
@@ -7973,7 +7973,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: đặt boot block, phần quản trị không gian free, root directory, và hệ thống file lên partition đó.",
+      "explanation": "**Format mức cao (high-level format)** trên mỗi partition có nhiệm vụ khởi tạo hệ thống tập tin logic: đặt **boot block**, cấu trúc quản trị không gian trống (FAT/bitmap), **root directory**, và các bảng siêu dữ liệu của hệ thống file lên partition đó → chọn **B**. (A và C là format mức thấp; D là tác vụ của MBR khi khởi động).\n📌 **Kiến thức liên quan:** Thứ tự định dạng đĩa: Low-level format → Partitioning → High-level format.",
       "examSets": [
         "gg_form"
       ],
@@ -8010,7 +8010,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Text segment do compiler/assembler tạo ra chứa mã thực thi nên thường chỉ đọc (read-only) và không tăng kích thước; Data segment lưu dữ liệu biến/mảng/chuỗi.\n→ Đáp án đúng: Data segment là nơi chứa tất cả các biến, string, array, và các dữ liệu khác của chương trình.",
+      "explanation": "Data segment chứa các dữ liệu của chương trình như biến toàn cục, biến tĩnh, chuỗi và mảng; nó cho phép đọc/ghi, có thể mở rộng khi chạy và có thể được swap ra đĩa trong quản lý bộ nhớ ảo. Các phương án A, B, C đều sai vì mô tả nhầm đặc điểm của Text segment hoặc bộ nhớ kernel cố định.\n📌 **Kiến thức liên quan:** Không gian địa chỉ chuẩn của một tiến trình UNIX gồm 3 phân đoạn chính: Text, Data (gồm cả Heap) và Stack.",
       "examSets": [
         "gg_form"
       ],
@@ -8084,7 +8084,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Địa chỉ 0x00804005 ở hệ nhị phân 32 bit tách thành [10 bit PT1 | 10 bit PT2 | 12 bit offset]: PT1 = 2, PT2 = 4, offset = 5.",
+      "explanation": "Đổi `0x00804005` sang nhị phân 32 bit và tách `[10 bit PT1 | 10 bit PT2 | 12 bit offset]`:\n`0000 0000 10 | 00 0000 0100 | 0000 0000 0101`\n- PT1 = **2**, PT2 = **4**, offset = **5**.\n📌 **Kiến thức liên quan:** 3 chữ số hex cuối (`005`) luôn là 12 bit offset khi kích thước trang là 4KB (2^12 byte).",
       "examSets": [
         "gg_form"
       ],
@@ -8121,7 +8121,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Lệnh bảo vệ trang sinh ra.",
+      "explanation": "Trong TLB, trang ảo 25 có `Valid = 1` và quyền `Protection = R X` (chỉ đọc/thực thi, không cho phép ghi). Khi CPU cố thực hiện lệnh `write`, MMU phát sinh **lỗi bảo vệ trang (Protection fault)**.\n📌 **Kiến thức liên quan:** TLB lưu cả bit Valid, Modified và Protection để MMU kiểm tra quyền truy cập ngay lập tức mà không cần tra bảng trang trong RAM.",
       "examSets": [
         "gg_form"
       ],
@@ -8158,7 +8158,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Lỗi trang.",
+      "explanation": "Địa chỉ ảo 16 bit gồm 4 bit số hiệu trang ảo (vì có 16 trang 0..15) và 12 bit offset. Với `1001 0000 0000 0100`, VPN = `1001`₂ = **9**. Tra bảng trang thấy trang 9 có `P/A = 0` ⇒ trang chưa có trong RAM ⇒ **Lỗi trang (Page fault)**.\n📌 **Kiến thức liên quan:** Nếu trang có `P/A = 1`, địa chỉ vật lý = `[Page frame number (3 bit) | offset (12 bit)]`.",
       "examSets": [
         "gg_form"
       ],
@@ -8195,7 +8195,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: làm giảm thời gian thay thế trang khi lỗi trang xảy ra.",
+      "explanation": "Bit **Modified (M / Dirty bit)** đánh dấu trang có bị thay đổi nội dung hay không. Khi lỗi trang xảy ra và cần đuổi trang, nếu M = 0 thì không cần ghi trang ra đĩa, giúp **làm giảm thời gian thay thế trang**.\n📌 **Kiến thức liên quan:** Ghi một trang bẩn ra đĩa tốn thêm một thao tác disk I/O rất chậm so với chỉ đọc trang mới vào.",
       "examSets": [
         "gg_form"
       ],
@@ -8232,7 +8232,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo quy tắc lập lịch đầu đọc đĩa tương ứng, trình tự/kết quả đúng là: **60, 71, 76, 30, 23, 4, 124, 147, 200.**.",
+      "explanation": "Thuật toán **SSTF** (Shortest Seek Time First) từ `60`:\n- `60 → 71` (|71−60|=11) → `76` (5).\n- Từ `76`: so sánh `30` (46) < `124` (48) → chọn `30`.\n- `30 → 23` (7) → `4` (19) → `124` (120) → `147` (23) → `200` (53).\n⇒ Thứ tự: **60, 71, 76, 30, 23, 4, 124, 147, 200** (chọn D).\n📌 **Kiến thức liên quan:** SSTF luôn chọn yêu cầu gần vị trí hiện tại nhất, giảm thời gian tìm kiếm trung bình so với FCFS nhưng có thể gây bỏ đói (starvation).",
       "examSets": [
         "de_album"
       ],
@@ -8269,7 +8269,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Trong mô hình Client-Server, các server chạy ở chế độ user và giao tiếp với client bằng truyền thông điệp (message passing) qua kernel, phù hợp cho hệ phân tán.\n→ Đáp án đúng: Mô hình Client-Server không thích hợp áp dụng cho các hệ phân tán..",
+      "explanation": "Phát biểu C là KHÔNG đúng vì mô hình Client-Server cực kỳ thích hợp cho hệ phân tán: client và server giao tiếp qua truyền thông điệp (message passing) nên có thể đặt trên các máy khác nhau nối mạng mà không cần thay đổi cơ chế giao tiếp. Các ý A, B, D đều là đặc trưng đúng của mô hình Client-Server/Microkernel.\n📌 **Kiến thức liên quan:** Ưu điểm lớn của Client-Server là nếu một server (như file server) gặp lỗi thì không làm sập toàn bộ kernel.",
       "examSets": [
         "de_album"
       ],
@@ -8306,7 +8306,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "(Ghi chú: “data segment” thường nói tới biến global/static; không phải mọi biến; nhưng trong đề kiểu cơ bản thường chọn A.)",
+      "explanation": "Data segment là phân đoạn bộ nhớ chứa dữ liệu chương trình (biến toàn cục/tĩnh, chuỗi, mảng...). Nó có thể đọc/ghi (C sai), có thể thay đổi kích thước (B sai) và có thể bị swap ra đĩa khi cần giải phóng RAM (D sai).\n📌 **Kiến thức liên quan:** Trong thực tế biên dịch C/C++, biến toàn cục đã khởi tạo nằm ở Data segment, biến chưa khởi tạo nằm ở BSS, còn biến cục bộ nằm trên Stack.",
       "examSets": [
         "de_album"
       ],
@@ -8343,7 +8343,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Trong lúc đầu từ nhảy track, đĩa vẫn quay. Số sector lệch = seek_time / sector_time → 40 sectors.",
+      "explanation": "Khi đầu từ di chuyển sang track kế tiếp (`track-to-track seek time = 800 μs`), đĩa vẫn tiếp tục quay. Cứ mỗi `20 μs` có 1 sector mới đi qua dưới đầu từ, nên số sector đã trôi qua trong lúc nhảy track là:\n- `Cylinder skew = 800 μs / 20 μs = 40 sectors` (chọn D).\n📌 **Kiến thức liên quan:** **Cylinder skew** (độ lệch sector 0 giữa các track kề nhau) giúp đọc liên tục nhiều track mà không phải chờ thêm gần một vòng quay đĩa (ví dụ trực tiếp từ Tanenbaum MOS Ch.5.4.1).",
       "examSets": [
         "de_album"
       ],
@@ -8417,7 +8417,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Lưu ý thực tế FAT32 dùng số cluster “hiệu dụng” ~28-bit => với 4KB ~ 1TB, nhưng đáp án đề này thường lấy 16TB.",
+      "explanation": "Với giả thiết mỗi phần tử FAT32 đánh địa chỉ `2^32` cluster và kích thước 1 block/cluster = `4 KB = 2^12 bytes`, dung lượng tối đa lý thuyết là `2^32 × 2^12 = 2^44 bytes = 16 TB` → chọn **B**. *(Lưu ý thực tế: FAT32 chỉ dùng 28 bit hiệu dụng để đánh địa chỉ cluster nên với cluster 4 KB thực tế tối đa khoảng `2^28 × 4 KB = 1 TB`, còn 16 TB là kết quả theo công thức lý thuyết 32-bit thường dùng trong đề thi).*\n📌 **Kiến thức liên quan:** Dung lượng tối đa = (Số cluster tối đa) × (Kích thước 1 cluster).",
       "examSets": [
         "de_album"
       ],
@@ -8454,7 +8454,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Block càng lớn thì hiệu quả sử dụng không gian disk càng kém..",
+      "explanation": "Kích thước block đĩa càng lớn thì phần không gian thừa ở block cuối cùng của mỗi tệp (phân mảnh nội - internal fragmentation) càng lớn, dẫn đến hiệu quả sử dụng không gian đĩa càng kém (B đúng). Ngược lại, block lớn giúp tăng tốc độ đọc/ghi dữ liệu vì giảm số lần tìm kiếm (seek) và độ trễ quay (D sai).\n📌 **Kiến thức liên quan:** Thiết kế hệ thống file luôn phải đánh đổi (trade-off) giữa tốc độ truy xuất (block lớn) và hiệu quả không gian lưu trữ (block nhỏ).",
       "examSets": [
         "de_album"
       ],
@@ -8529,7 +8529,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "(50→500 = 450; 500→47 = 453; 47→23 = 24; 23→4 = 19; tổng 946)",
+      "explanation": "Sắp xếp hàng đợi: `4, 23, 47, [50], 76, 124, 126, 171, 200, 500`. Đầu từ ở `50`, hướng ra xa (UP — tăng dần cylinder) theo thuật toán **Elevator/LOOK**:\n- Chiều UP: `50 → 76 → 124 → 126 → 171 → 200 → 500`, quãng đường = `500 − 50 = 450` cylinders.\n- Đảo chiều DOWN: `500 → 47 → 23 → 4`, quãng đường = `500 − 4 = 496` cylinders.\n- Tổng quãng đường = `450 + 496 = 946` cylinders (chọn C).\n📌 **Kiến thức liên quan:** Với LOOK/Elevator, đầu từ chỉ đi tới yêu cầu xa nhất (500) rồi quay đầu ngay mà không cần đi tới biên vật lý cuối cùng của đĩa.",
       "examSets": [
         "de_album"
       ],
@@ -8566,7 +8566,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: ext4.",
+      "explanation": "Ubuntu 22.x LTS (và các bản Ubuntu từ 9.10 đến nay) sử dụng hệ thống tập tin mặc định là **`ext4`** (Fourth Extended File System) — hỗ trợ journaling, dung lượng phân vùng tới 1 EiB và kích thước file tới 16 TiB, thay thế cho `ext2`/`ext3`. (NFS là hệ thống tập tin mạng).\n📌 **Kiến thức liên quan:** Lộ trình hệ thống tập tin Linux tiêu chuẩn: `ext` → `ext2` (không journaling) → `ext3` (thêm journaling) → `ext4` (thêm extents, hỗ trợ dung lượng lớn và hiệu năng cao).",
       "examSets": [
         "de_album"
       ],
@@ -8603,7 +8603,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Các sector dự phòng không được tính vào dung lượng được định dạng..",
+      "explanation": "Sau low-level format, một phần dung lượng đĩa được dùng cho Preamble, ECC, khoảng trống giữa các sector và **các sector dự phòng (spare sectors)** để thay thế bad sector. Các sector dự phòng này **không được tính vào dung lượng đã định dạng**, khiến dung lượng sau format thường giảm khoảng 20% (chọn D).\n📌 **Kiến thức liên quan:** Nhờ trừ sẵn spare sectors, mọi đĩa cứng cùng model đều có dung lượng định dạng đồng nhất bất kể số bad sector thực tế (miễn không vượt quá số spare sectors).",
       "examSets": [],
       "sources": [
         "HN14.docx"
@@ -8638,7 +8638,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Trang 1.",
+      "explanation": "Thuật toán **NRU** phân 4 lớp theo (R, M): Lớp 0 `(0,0)` gồm **Trang 1**; Lớp 1 `(0,1)` gồm Trang 2; Lớp 2 `(1,0)` gồm Trang 0; Lớp 3 `(1,1)` gồm Trang 3. NRU chọn trang thuộc lớp ưu tiên thấp nhất khác rỗng ⇒ thay thế **Trang 1**.\n📌 **Kiến thức liên quan:** NRU bỏ qua cột Loaded (dùng cho FIFO) và Last Ref (dùng cho LRU).",
       "examSets": [],
       "sources": [
         "HN14.docx"
@@ -8673,7 +8673,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Bit có mặt/vắng mặt (Present/Absent bit)..",
+      "explanation": "**Bit có mặt/vắng mặt (Present/Absent bit)** cho biết trang ảo có đang được ánh xạ trong RAM không. Khi CPU truy cập trang có bit này bằng 0, MMU kích hoạt ngắt **lỗi trang (Page fault)**.\n📌 **Kiến thức liên quan:** Sau khi HĐH nạp trang từ đĩa vào khung trống, HĐH cập nhật số hiệu khung trang và đặt bit Present/Absent = 1.",
       "examSets": [],
       "sources": [
         "HN14.docx"
@@ -8743,7 +8743,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "RX (read - execute): chỉ cho phép đọc và thực thi, không cho phép ghi.\nRW (read - write): cho phép đọc và ghi.\nModified: 0  chưa thay đổi, 1  đã thay đổi.",
+      "explanation": "Tại dòng `Virtual page = 25` trong TLB: `Valid = 1`, `Protection = RX` (Read & Execute — không có quyền Write). Do CPU thực hiện lệnh `write`, vi phạm quyền bảo vệ ⇒ **Lệnh bảo vệ trang sinh ra (Protection fault)**.\n📌 **Kiến thức liên quan:** Quyền `RW` cho phép đọc/ghi; quyền `RX` thường cấp cho đoạn mã lệnh (code segment) để chống ghi đè mã.",
       "examSets": [],
       "sources": [
         "HN14.docx"
@@ -8778,7 +8778,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Số bits page number: 2^16/16 = 2^4  4 bits page number: 1001 = 9  P/A = 0  lỗi",
+      "explanation": "Bảng trang có 16 trang ảo (0..15) = 2^4 trang ⇒ cần **4 bit** cao cho số hiệu trang ảo (VPN) và `16 − 4 = 12` bit thấp cho offset (kích thước trang = 2^12 = 4KB). Địa chỉ ảo `1001 0000 0000 0100` có VPN = `1001`₂ = **9**. Tra bảng trang: trang 9 có `P/A = 0` ⇒ phát sinh **Lỗi trang (Page fault)**.\n📌 **Kiến thức liên quan:** Không gian vật lý 15 bit tương ứng 2^(15−12) = 8 khung trang (3 bit frame number).",
       "examSets": [],
       "sources": [
         "HN14.docx"
@@ -8918,7 +8918,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Cấu trúc thư mục dạng cây..",
+      "explanation": "Hầu hết các hệ điều hành hiện đại (Windows, Linux, macOS, UNIX) triển khai thư mục theo **cấu trúc dạng cây (Tree-structured / Hierarchical directory)** (C), cho phép người dùng nhóm tập tin vào các thư mục con và đặt trùng tên tập tin ở các thư mục khác nhau.\n📌 **Kiến thức liên quan:** Tiến hóa cấu trúc thư mục: Một cấp (Single-level) → Hai cấp (Two-level, mỗi user một thư mục) → Dạng cây (Tree) → Đồ thị không chu trình (Acyclic-graph, hỗ trợ chia sẻ file qua link).",
       "examSets": [],
       "sources": [
         "HN14.docx"
@@ -9058,7 +9058,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Các thread cùng tiến trình chia sẻ không gian địa chỉ (code, data, file) nhưng bắt buộc có Stack và thanh ghi riêng để thực thi độc lập.\n→ Đáp án đúng: Ngăn xếp (Stack)..",
+      "explanation": "Các thread cùng một tiến trình chia sẻ **Code**, **Data** (biến toàn cục, heap) và **tệp đang mở (quản lý file)**, nhưng không chia sẻ **Ngăn xếp (Stack)** — mỗi thread có Stack riêng để lưu địa chỉ trả về và biến cục bộ của các lời gọi hàm.\n📌 **Kiến thức liên quan:** Ngoài Stack, mỗi thread còn có bộ đếm chương trình (PC), tập thanh ghi và trạng thái thực thi riêng.",
       "examSets": [],
       "sources": [
         "HN14.docx"
@@ -9093,7 +9093,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 55AA.",
+      "explanation": "Hai byte cuối cùng (byte 510–511) của Master Boot Record (MBR) và Boot Sector trên máy IBM PC/Windows phải mang chữ ký khởi động (boot signature) 0x55AA (lưu theo little-endian là 55 AA) để BIOS nhận diện đây là thiết bị có khả năng khởi động hợp lệ.\n📌 **Kiến thức liên quan:** Nếu BIOS không tìm thấy chữ ký 55AA ở cuối Sector 0, quá trình khởi động sẽ báo lỗi 'No bootable device'.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9120,7 +9120,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Đúng.",
+      "explanation": "**Đúng (B)** — Kích thước cluster (số sector trên mỗi cluster, luôn là lũy thừa của 2 như 1, 2, 4, 8, 16, 32, 64 sector) có thể thay đổi và được lựa chọn khi định dạng (high-level format) phân vùng, tùy thuộc vào dung lượng đĩa và mục đích sử dụng.\n📌 **Kiến thức liên quan:** Cluster nhỏ giảm lãng phí do phân mảnh trong nhưng làm bảng FAT lớn hơn; cluster lớn giúp bảng FAT gọn và đọc tuần tự nhanh hơn nhưng tăng phân mảnh trong.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9155,7 +9155,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: 32B.",
+      "explanation": "Trong hệ thống tập tin FAT (FAT12/FAT16/FAT32), mỗi phần tử thư mục (Directory Entry / phần tử Root) có kích thước cố định là **32 bytes (32B)** (A), lưu tên file 8.3 (11B), thuộc tính (1B), ngày giờ tạo/truy cập/sửa đổi, số hiệu cluster đầu tiên và kích thước file (4B).\n📌 **Kiến thức liên quan:** Với sector 512B, mỗi sector trong vùng Root chứa đúng `512 / 32 = 16` phần tử thư mục.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9190,7 +9190,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Kích thước của phần tử FAT.",
+      "explanation": "Sự khác nhau cơ bản định nghĩa nên tên gọi FAT12, FAT16 và FAT32 là **kích thước của mỗi phần tử (entry) trong bảng FAT** (A): lần lượt là **12 bit**, **16 bit** và **32 bit** (trong đó FAT32 dùng 28 bit đánh địa chỉ cluster và 4 bit dự trữ).\n📌 **Kiến thức liên quan:** Kích thước phần tử FAT lớn hơn kéo theo số cluster tối đa quản lý được lớn hơn (`~2^12`, `~2^16`, `~2^28`), từ đó cho phép quản lý phân vùng đĩa lớn hơn.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9225,7 +9225,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: 16B.",
+      "explanation": "Bảng phân vùng (Partition Table) trong MBR có tổng kích thước 64 byte, quản lý tối đa 4 phân vùng chính (primary partitions), do đó mỗi mục quản lý một phân vùng chính có kích thước cố định là 64 / 4 = 16 byte.\n📌 **Kiến thức liên quan:** Cấu trúc 512 byte của MBR gồm 446B mã bootstrap + 64B bảng phân vùng (4 × 16B) + 2B chữ ký 55AA.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9260,7 +9260,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 63.",
+      "explanation": "Theo chuẩn **IDE/ATA (CHS)** kết hợp BIOS INT 13h, trường số hiệu sector dùng 6 bit đánh số từ `1` đến `63` (sector 0 không tồn tại trong CHS), nên mỗi track có tối đa **63 sectors** (chọn B).\n📌 **Kiến thức liên quan:** Giới hạn địa chỉ CHS trong bảng phân vùng MBR: Cylinder = 10 bit (0–1023), Head = 8 bit (0–254/255), Sector = 6 bit (1–63).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9295,7 +9295,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: FAT.",
+      "explanation": "Bảng **FAT (File Allocation Table)** (D) lưu trữ danh sách liên kết các cluster tạo nên từng tập tin (mỗi ô `FAT[i]` chứa số hiệu cluster kế tiếp của cluster `i`, hoặc dấu hiệu kết thúc EOC). Root chỉ lưu số hiệu cluster đầu tiên, còn Data area lưu nội dung dữ liệu thực của tập tin.\n📌 **Kiến thức liên quan:** FAT thực chất là kỹ thuật cấp phát danh sách liên kết nhưng gom toàn bộ con trỏ vào một bảng tập trung để có thể nạp vào RAM và truy xuất ngẫu nhiên nhanh hơn.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9330,7 +9330,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: Master Boot.",
+      "explanation": "Master Boot (Master Boot Record - MBR) nằm ở Sector 0 của ổ đĩa cứng, chứa bảng phân vùng lưu trữ thông tin về các phân vùng chính (vị trí bắt đầu, kích thước, loại hệ thống file, cờ active). Boot Sector nằm ở đầu từng phân vùng riêng lẻ.\n📌 **Kiến thức liên quan:** Để mở rộng giới hạn 4 phân vùng của MBR, chuẩn đĩa hiện đại sử dụng GPT (GUID Partition Table).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9365,7 +9365,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Root-Fat-Data.",
+      "explanation": "Thứ tự truy nhập để đọc dữ liệu một tập tin trên hệ thống FAT là **Root → FAT → Data** (C): (1) Tra **Root** (hoặc thư mục chứa file) để tìm tên file và lấy **cluster đầu tiên**; (2) Tra bảng **FAT** từ cluster đầu để lần ra toàn bộ chuỗi cluster của file; (3) Đọc nội dung dữ liệu tại các cluster tương ứng trong vùng **Data**.\n📌 **Kiến thức liên quan:** Mỗi phần tử trong Root dài 32B (byte 26–27 lưu cluster đầu); mỗi phần tử trong FAT trỏ tới cluster tiếp theo cho đến giá trị EOC (`FFF`/`FFFF`/`0FFFFFFF`).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9400,7 +9400,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Boot Sector.",
+      "explanation": "Trong FAT12/FAT16, tổng số phần tử tối đa của thư mục gốc Root (`BPB_RootEntCnt`, 2 byte tại offset `0x11`) được lưu trong **Boot Sector** (D). Từ thông số này, HĐH tính được kích thước vùng Root = `(BPB_RootEntCnt × 32) / BytesPerSector`.\n📌 **Kiến thức liên quan:** Trên FAT32, trường `BPB_RootEntCnt` bằng 0 vì thư mục Root được lưu động như một chuỗi cluster trong vùng Data (bắt đầu từ `BPB_RootClus`).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9435,7 +9435,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: 32b.",
+      "explanation": "Kích thước một phần tử (entry) trong bảng **FAT32** là **32 bit (`32b`) = 4 bytes** (C) — chú ý phân biệt `b` (bit) và `B` (Byte), nên `32B` là sai.\n📌 **Kiến thức liên quan:** Tương tự, phần tử của FAT12 là `12b` (1,5 byte) và FAT16 là `16b` (2 byte).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9462,7 +9462,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "**Đúng (A)** — Trong kiến trúc hệ thống quản lý tập tin, hệ thống được chia thành 2 tầng chính: **hệ thống truy nhập mức logic** (làm việc với tên file, cấu trúc bản ghi logic, quyền truy cập) và **hệ thống truy nhập mức vật lý** (ánh xạ sang block/cluster, sector trên đĩa).\n📌 **Kiến thức liên quan:** Xem thêm `Q0305`: hệ thống điều khiển ổ đĩa (disk driver) thuộc tầng quản lý vào/ra (I/O), nằm bên dưới hệ thống quản lý tập tin.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9497,7 +9497,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Quản lí tài nguyên và giúp cho người sử dụng khai thác chức năng của phần cứng máy tính dễ dàng hơn, hiệu quả\nhơn..",
+      "explanation": "Hai chức năng cốt lõi của hệ điều hành là: (1) Quản lý tài nguyên hệ thống (CPU, bộ nhớ, thiết bị I/O, tập tin) và (2) Cung cấp môi trường/giao diện thuận tiện giúp người sử dụng khai thác phần cứng máy tính dễ dàng và hiệu quả hơn. Các phương án B, C, D chỉ nêu một phần hoặc chưa đầy đủ.\n📌 **Kiến thức liên quan:** Tương ứng với 2 góc nhìn chuẩn của Tanenbaum: Extended Machine và Resource Manager.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9532,7 +9532,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Chương trình đang thực hiện.",
+      "explanation": "**Tiến trình (Process)** là một **chương trình đang thực hiện** (một thực thể hoạt động có không gian địa chỉ, thanh ghi, PC, stack và PCB), khác với chương trình lưu tĩnh trên đĩa.\n📌 **Kiến thức liên quan:** Một chương trình (program) có thể sinh ra nhiều tiến trình độc lập chạy đồng thời.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9602,7 +9602,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Banker kiểm tra trạng thái an toàn trước khi cấp tài nguyên (Dự báo & Tránh - áp dụng khi xác suất nhỏ, tổn thất lớn). Phòng ngừa phá 1 điều kiện Coffman (khi bế tắc hay xảy ra).\n→ Đáp án đúng: Xác suất xảy ra tắc nghẽn nhỏ, tổn thất do tắc nghẽn gây nên lớn..",
+      "explanation": "Phương pháp dự báo và tránh bế tắc (Deadlock Avoidance, tiêu biểu là thuật toán Banker) đòi hỏi tính toán kiểm tra trạng thái an toàn trước mỗi lần cấp phát nên có chi phí vận hành nhất định; do đó phù hợp với hệ thống có xác suất xảy ra bế tắc nhỏ nhưng nếu xảy ra thì tổn thất rất lớn (không thể để deadlock xảy ra rồi mới khắc phục).\n📌 **Kiến thức liên quan:** So sánh 3 chiến lược: Phòng ngừa (xác suất cao), Dự báo & tránh (xác suất nhỏ, tổn thất lớn), Nhận biết & khắc phục (xác suất nhỏ, tổn thất chấp nhận được).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9637,7 +9637,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Cả 3 đáp án..",
+      "explanation": "Cả 3 phương án A, B, C đều mô tả đúng các khía cạnh khác nhau của hệ điều hành trong giáo trình Nguyên lý HĐH (BKHN): góc độ quản lý/phân chia tài nguyên (A), góc độ mô hình hóa tạo môi trường khai thác thuận lợi (B), và góc độ giao diện trung gian giữa người dùng với phần cứng (C).\n📌 **Kiến thức liên quan:** Tùy đối tượng (người dùng, lập trình viên, nhà kỹ thuật), HĐH được định nghĩa nhấn mạnh vào vai trò khác nhau.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9672,7 +9672,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "System call là cầu nối giữa tiến trình User mode và dịch vụ của HĐH. Lệnh trap chuyển CPU từ User mode sang Kernel mode để kernel thực thi dịch vụ an toàn.\n→ Đáp án đúng: Là môi trường giao tiếp giữa chương trình của người sử dụng và hệ điều hành..",
+      "explanation": "Lời gọi hệ thống (system call) là giao diện/môi trường giao tiếp cho phép chương trình của người dùng (ở user mode) yêu cầu các dịch vụ đặc quyền từ nhân hệ điều hành (như mở file, tạo tiến trình, cấp phát bộ nhớ).\n📌 **Kiến thức liên quan:** Phân biệt rõ: Shell là giao diện giữa người dùng với HĐH, còn System call là giao diện giữa chương trình với HĐH.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9742,7 +9742,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Nhà kĩ thuật.",
+      "explanation": "Trong giáo trình Nguyên lý HĐH (BKHN), góc nhìn của 'Nhà kỹ thuật' coi HĐH là lớp phần mềm bao trùm lên máy tính vật lý (phần cứng thô) để tạo ra máy logic (máy ảo/mở rộng) có các tài nguyên và khả năng mới dễ khai thác hơn.\n📌 **Kiến thức liên quan:** Ba góc nhìn kinh điển gồm: Nhà kỹ thuật (máy logic), Người lập trình hệ thống (môi trường đối thoại), và Người sử dụng (công cụ khai thác máy tính thuận tiện).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9777,7 +9777,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Tính ổn định.",
+      "explanation": "Theo giáo trình Nguyên lý HĐH (BKHN), 5 tính chất chung của hệ điều hành gồm: Tin cậy và chuẩn xác, Bảo vệ, Hiệu quả, Thuận tiện, và Kế thừa & thích nghi. 'Tính ổn định' không nằm trong danh sách 5 tính chất chuẩn này.\n📌 **Kiến thức liên quan:** Ghi nhớ đủ 5 tính chất chung giúp phân biệt nhanh các câu hỏi nhận diện định nghĩa từng tính chất trong chương 1.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9812,7 +9812,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Processor – Thiết bị điều khiển – Thiết bị ngoại vi..",
+      "explanation": "Từ máy tính thế hệ thứ ba trở đi, quản lý thiết bị ngoại vi tổ chức theo mô hình phân cấp 3 tầng: **Processor (CPU) – Thiết bị điều khiển (Controller/Channel) – Thiết bị ngoại vi (Peripheral Device)** (chọn B). Nhờ có bộ điều khiển trung gian, CPU không phải thao tác trực tiếp với cơ chế vật lý phức tạp của từng thiết bị.\n📌 **Kiến thức liên quan:** Tách biệt Device Controller khỏi thiết bị vật lý giúp chuẩn hóa giao tiếp bus, cho phép thực hiện song song giữa CPU và I/O (như Interrupt, DMA).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9847,7 +9847,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Nguyên lí module.",
+      "explanation": "Nguyên lí module (Modularity) chia hệ điều hành thành nhiều thành phần/module độc lập, có chức năng rõ ràng và ghép nối với nhau thông qua giao diện đầu vào và đầu ra chuẩn hóa.\n📌 **Kiến thức liên quan:** Thiết kế dạng module giúp dễ phát triển, bảo trì, thay thế từng phần mà không ảnh hưởng toàn hệ thống (áp dụng trong Layered OS, Microkernel, Loadable Kernel Modules).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9882,7 +9882,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Bảng tham số điều khiển.",
+      "explanation": "Nguyên lí Bảng tham số điều khiển quy định hệ thống không tham chiếu trực tiếp tới đối tượng vật lý mà quản lý gián tiếp thông qua các bảng cấu trúc dữ liệu (bảng mô tả/tham số điều khiển), giúp tách biệt phần mềm với chi tiết phần cứng.\n📌 **Kiến thức liên quan:** Ví dụ thực tế là PCB (quản lý tiến trình), bảng trang (Page Table), bảng tệp mở (Open File Table) hay tệp cấu hình config.sys/win.ini.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9917,7 +9917,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Nguyên lí phủ chức năng.",
+      "explanation": "Nguyên lí phủ chức năng (Functional redundancy/coverage) cho phép cùng một công việc trong hệ thống có thể được thực hiện bằng nhiều cách hoặc nhiều công cụ khác nhau (ví dụ: sao chép tệp qua dòng lệnh, kéo thả chuột hoặc phím tắt).\n📌 **Kiến thức liên quan:** Vai trò chính của nguyên lí phủ chức năng là tăng tính thuận tiện và linh hoạt cho nhiều nhóm người dùng khác nhau.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9952,7 +9952,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: 4GB.",
+      "explanation": "Trong FAT32, kích thước một tập tin tối đa là **4 GB** (chính xác là `2^32 - 1 = 4,294,967,295` bytes = 4 GB − 1 byte) (D), vì trường lưu kích thước file trong phần tử thư mục 32 byte chỉ có độ dài **4 bytes = 32 bits** không dấu.\n📌 **Kiến thức liên quan:** Để lưu tập tin lớn hơn 4 GB (như file ISO, video HD), cần dùng hệ thống tập tin hỗ trợ trường kích thước 64-bit như NTFS, exFAT hoặc ext4.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -9987,7 +9987,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Các thread cùng tiến trình chia sẻ không gian địa chỉ (code, data, file) nhưng bắt buộc có Stack và thanh ghi riêng để thực thi độc lập.\n→ Đáp án đúng: Không xác định..",
+      "explanation": "Một tiến trình phải có **tối thiểu 1 luồng** để thực thi, còn **số luồng tối đa** là **không xác định** cố định (không giới hạn ở 0, 1 hay 3 mà phụ thuộc vào giới hạn tài nguyên bộ nhớ/stack và cấu hình của HĐH).\n📌 **Kiến thức liên quan:** Tiến trình truyền thống có 1 luồng thực thi (single-threaded); tiến trình hiện đại có thể tạo nhiều luồng (multi-threaded) để tận dụng CPU đa nhân và che giấu độ trễ I/O.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10014,7 +10014,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "**Đúng.** Quản lý bộ nhớ logic tập trung vào cách tổ chức cấu trúc chương trình (tuyến tính, động, overlay, module/phân đoạn, phân trang) từ góc nhìn người lập trình và trình biên dịch, tách biệt với quản lý bộ nhớ vật lý (cấp phát khung/vùng nhớ RAM).\n📌 **Kiến thức liên quan:** MMU đóng vai trò ánh xạ giữa không gian địa chỉ logic và bộ nhớ vật lý.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10041,7 +10041,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Các thread cùng tiến trình chia sẻ không gian địa chỉ (code, data, file) nhưng bắt buộc có Stack và thanh ghi riêng để thực thi độc lập.\n→ Đáp án đúng: Đúng.",
+      "explanation": "**Đúng.** Trong **cấu trúc tuyến tính (linear structure)**, toàn bộ chương trình được biên tập thành một module duy nhất chứa đầy đủ mã lệnh và dữ liệu, được nạp liên tục toàn bộ vào RAM trước khi thực thi.\n📌 **Kiến thức liên quan:** Ưu điểm của cấu trúc tuyến tính là tốc độ chạy nhanh nhất, nhưng tốn RAM và không thể dùng chung module.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10076,7 +10076,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Các thread cùng tiến trình chia sẻ không gian địa chỉ (code, data, file) nhưng bắt buộc có Stack và thanh ghi riêng để thực thi độc lập.\n→ Đáp án đúng: Cấu trúc tuyến tính.",
+      "explanation": "**Cấu trúc tuyến tính** gộp toàn bộ chương trình thành một khối duy nhất nên **không thể tách riêng để chia sẻ dùng chung module** giữa các chương trình khác nhau. Các cấu trúc module (phân đoạn), phân trang hay overlay đều hỗ trợ chia nhỏ và tái sử dụng/chia sẻ mã.\n📌 **Kiến thức liên quan:** Chia sẻ thư viện/module giúp tiết kiệm RAM khi nhiều tiến trình cùng dùng chung một đoạn mã.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10111,7 +10111,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Chương trình dịch.",
+      "explanation": "Theo giáo trình Nguyên lý HĐH (BKHN), trong chương trình có cấu trúc module, việc phân chia chương trình thành các module độc lập (code, data, stack, hàm...) do **chương trình dịch (compiler)** thực hiện khi biên dịch mã nguồn.\n📌 **Kiến thức liên quan:** Sau khi chia module, hệ điều hành quản lý chúng thông qua bảng quản lý đoạn/module.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10146,7 +10146,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Hệ điều hành..",
+      "explanation": "Trong cơ chế phân trang, **Hệ điều hành** chịu trách nhiệm tạo và quản lý **bảng quản lý trang (Page Table)** cho từng tiến trình để ánh xạ trang logic sang khung trang vật lý; phần cứng MMU sử dụng bảng này khi dịch địa chỉ.\n📌 **Kiến thức liên quan:** Phân trang hoàn toàn trong suốt đối với người lập trình và trình biên dịch.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10216,7 +10216,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Không xác định.",
+      "explanation": "Trong quản lý bộ nhớ **phân vùng động (dynamic partitioning)**, kích thước và số lượng phân vùng thay đổi linh hoạt theo yêu cầu của các tiến trình nạp vào nên số chương trình tối đa nạp được vào bộ nhớ là **không xác định** (phụ thuộc kích thước từng tiến trình và mức độ phân mảnh).\n📌 **Kiến thức liên quan:** Ngược lại, ở phân vùng cố định, số chương trình tối đa cố định bằng số phân vùng (hệ số song song).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10286,7 +10286,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: Số lượng module..",
+      "explanation": "Trong kỹ thuật **phân đoạn (Segmentation)**, mỗi module (đoạn logic như code, data, stack, thư viện...) tương ứng với một mục nhập trong bảng quản lý đoạn (Segment Table), do đó số phần tử của bảng bằng **số lượng module** của chương trình.\n📌 **Kiến thức liên quan:** Mỗi phần tử bảng đoạn lưu địa chỉ cơ sở (base), độ dài (limit) và quyền bảo vệ của đoạn đó.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10321,7 +10321,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 4K.",
+      "explanation": "Trên kiến trúc Intel **80386 (x86 32-bit)**, kích thước tiêu chuẩn của một trang bộ nhớ là **4 KB** (4096 byte, tương ứng 12 bit offset, kết hợp bảng trang 2 mức 10-10-12).\n📌 **Kiến thức liên quan:** Kích thước trang 4 KB tiếp tục là chuẩn mặc định trên hầu hết các CPU x86-64 hiện đại.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10356,7 +10356,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: 1.",
+      "explanation": "Với kỹ thuật **bảng trang ngược (Inverted Page Table)**, toàn hệ thống chỉ cần duy nhất **1 bảng trang chung** (mỗi mục nhập ứng với một khung trang vật lý, lưu cặp `<PID, Virtual Page>`), thay vì mỗi tiến trình có một bảng trang riêng.\n📌 **Kiến thức liên quan:** Bảng trang ngược tiết kiệm đáng kể RAM cho không gian địa chỉ 64-bit, nhưng tăng thời gian tra cứu (cần kết hợp bảng băm và TLB).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10461,7 +10461,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Phần cứng, hệ điều hành, chương trình ứng dụng và người sử dụng..",
+      "explanation": "Theo mô hình 4 lớp kinh điển (Silberschatz Fig 1.1), một hệ thống tính toán hoàn chỉnh gồm 4 thành phần chính: Phần cứng (Hardware), Hệ điều hành (Operating System), Chương trình ứng dụng (Application Programs) và Người sử dụng (Users).\n📌 **Kiến thức liên quan:** HĐH nằm ở tầng trung gian để điều phối việc sử dụng phần cứng giữa các chương trình ứng dụng của nhiều người dùng.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10496,7 +10496,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Shell (như Bash, sh, zsh) là bộ thông dịch lệnh (command interpreter) nhận lệnh từ người dùng và gọi thực thi chương trình/system call tương ứng.\n→ Đáp án đúng: Là môi trường giao tiếp giữa người sử dụng và hệ điều hành..",
+      "explanation": "Shell là lớp phần mềm hệ thống (bộ thông dịch lệnh như Bash, PowerShell, cmd) đóng vai trò môi trường giao tiếp trực tiếp giữa người sử dụng và hệ điều hành. Lưu ý: giao tiếp giữa chương trình và HĐH là System call, còn giữa phần cứng và HĐH là Driver/Interrupt.\n📌 **Kiến thức liên quan:** Ngoài CLI (Shell dòng lệnh), HĐH hiện đại còn cung cấp giao diện đồ họa GUI cho người dùng.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10531,7 +10531,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: 3.",
+      "explanation": "Trong chế độ **phân đoạn kết hợp phân trang (Segmented Paging)** (khi không có TLB), để truy nhập 1 dữ liệu cần **3 lần truy nhập bộ nhớ**: (1) tra bảng đoạn để tìm bảng trang của đoạn, (2) tra bảng trang để tìm số hiệu khung trang vật lý, (3) truy nhập dữ liệu tại khung trang đó.\n📌 **Kiến thức liên quan:** Phân trang 1 mức hoặc phân đoạn thuần túy cần 2 lần truy nhập bộ nhớ; TLB giúp giảm số lần truy nhập thực tế xuống gần 1.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10636,7 +10636,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Với chuẩn IDE (`63 sector/track`): `4960 = 78 × 63 + 46` → `C = 0`, `H = 78`, `S = 46 + 1 = 47` → **0,78,47**.",
+      "explanation": "Theo chuẩn IDE/ECHS (BIOS INT 13h: `S = 63 sectors/track`, `H = 255 heads`), công thức đổi LBA (đánh số từ 0) sang CHS:\n- `s = (4960 mod 63) + 1 = 46 + 1 = 47`.\n- Tổng số track = `4960 div 63 = 78`.\n- Vì `78 < 255`: `C = 78 div 255 = 0`, `H = 78 mod 255 = 78`.\n⇒ Địa chỉ CHS là **0,78,47** (chọn D).\n📌 **Kiến thức liên quan:** Công thức chuyển đổi `LBA ↔ CHS`: `LBA = (C × H_max + h) × S_max + (s − 1)`.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10706,7 +10706,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Phân phối bộ nhớ liên tục khi chương trình hoạt động..",
+      "explanation": "Cấu trúc chương trình module cho phép nạp từng module vào các vùng nhớ rời rạc (tương ứng phân đoạn), nên **không cần phân phối bộ nhớ liên tục** cho toàn bộ chương trình. Các đặc điểm còn lại (biên tập riêng từng module, dùng chung module, có bảng quản lý module) đều đúng.\n📌 **Kiến thức liên quan:** Không cần bộ nhớ liên tục cho cả chương trình là ưu điểm lớn của cấu trúc module so với cấu trúc tuyến tính.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10776,7 +10776,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: MB, BS, FAT1, FAT2..",
+      "explanation": "Trong **FAT32**, vùng hệ thống (System Area) gồm **MB (Master Boot), BS (Boot Sector), FAT1, FAT2** (A) — **KHÔNG** có vùng ROOT cố định như FAT16, vì trong FAT32 thư mục gốc (Root Directory) là một chuỗi cluster linh hoạt nằm trong vùng **Data Area**.\n📌 **Kiến thức liên quan:** So sánh với FAT16 (`Q0323`): vùng hệ thống FAT16 gồm `MB, BS, FAT1, FAT2, ROOT` vì Root của FAT16 có kích thước cố định đặt ngay sau FAT2.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10811,7 +10811,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đoạn chương trình xử lí tài nguyên găng..",
+      "explanation": "Đoạn găng (Critical Section / Critical Region) là đoạn mã chương trình trong đó tiến trình thực hiện truy cập và xử lý tài nguyên găng (tài nguyên dùng chung có khả năng phục vụ đồng thời bị hạn chế).\n📌 **Kiến thức liên quan:** Để tránh tranh chấp dữ liệu (race condition), tại một thời điểm chỉ được phép có tối đa một tiến trình (hoặc đúng số lượng cho phép) thực thi trong đoạn găng tương ứng.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10846,7 +10846,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Là tài nguyên mà khả năng phục vụ đồng thời bị hạn chế..",
+      "explanation": "Tài nguyên găng (Critical Resource) là tài nguyên dùng chung nhưng khả năng phục vụ đồng thời bị hạn chế (ví dụ: máy in, biến dùng chung, tệp đang ghi), nên không thể để nhiều tiến trình truy xuất tự do cùng lúc mà phải có cơ chế đồng bộ hóa.\n📌 **Kiến thức liên quan:** Khái niệm tài nguyên găng là gốc rễ dẫn đến bài toán đoạn găng (Critical Section) và điều kiện Mutual Exclusion trong Deadlock.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10881,7 +10881,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 3.",
+      "explanation": "Theo mô hình cơ bản của Tanenbaum (MOS Ch.2), một tiến trình tồn tại ở **3 trạng thái chính**:\n1. **Running** (Đang thực hiện — đang chiếm CPU).\n2. **Ready** (Sẵn sàng — đủ điều kiện chạy, đang chờ CPU).\n3. **Blocked / Waiting** (Bị chặn/Chờ — đang đợi I/O hoặc sự kiện bên ngoài).\n📌 **Kiến thức liên quan:** Khi bổ sung thêm trạng thái khởi tạo (**New**) và kết thúc (**Terminated/Exit**), ta có mô hình 5 trạng thái.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10916,7 +10916,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Chương trình vi điều khiển.",
+      "explanation": "Chương trình hệ thống (System programs) gồm hệ điều hành, trình biên dịch (compiler), trình thông dịch/chương trình dịch (translator), trình liên kết (linker)... Còn chương trình vi điều khiển (chương trình nhúng/firmware chạy trên vi điều khiển chuyên dụng) không thuộc nhóm chương trình hệ thống của máy tính đa dụng.\n📌 **Kiến thức liên quan:** Phần mềm máy tính thường chia thành 2 nhóm lớn: Phần mềm hệ thống và Phần mềm ứng dụng.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10951,7 +10951,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Tiến trình chưa thực hiện..",
+      "explanation": "Không có chuyển đổi trực tiếp từ **Ready → Blocked** vì tiến trình ở trạng thái Ready **chưa được cấp CPU để thực hiện**, nên nó không thể tự phát sinh yêu cầu I/O hay yêu cầu tài nguyên khiến mình bị chặn. Chỉ tiến trình đang ở trạng thái **Running** mới có thể chuyển sang **Blocked**.\n📌 **Kiến thức liên quan:** 4 chuyển trạng thái hợp lệ trong mô hình 3 trạng thái là: `Running → Blocked`, `Running → Ready`, `Ready → Running`, và `Blocked → Ready`.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11021,7 +11021,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 2 loại: bộ nhớ chung và bộ nhớ riêng..",
+      "explanation": "Trong kiến trúc bảo vệ bộ nhớ của IBM PC (x86 Protected Mode), không gian địa chỉ cấp phát cho chương trình gồm **2 loại: bộ nhớ chung** (quản lý bởi GDT — Global Descriptor Table) và **bộ nhớ riêng** (quản lý bởi LDT — Local Descriptor Table).\n📌 **Kiến thức liên quan:** Bộ nhớ chung dùng cho nhân HĐH và các thư viện dùng chung; bộ nhớ riêng cô lập dữ liệu/mã của từng tiến trình.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11126,7 +11126,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Hệ số song song.",
+      "explanation": "Trong quản lý bộ nhớ **phân vùng cố định (fixed partitioning)**, mỗi phân vùng chứa tối đa một chương trình, do đó số lượng chương trình nạp đồng thời lớn nhất bằng số phân vùng — gọi là **hệ số song song (degree of multiprogramming)**.\n📌 **Kiến thức liên quan:** Nhược điểm của phân vùng cố định là bị phân mảnh nội và giới hạn cứng số tiến trình chạy đồng thời.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11235,7 +11235,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 3.",
+      "explanation": "Theo giáo trình Nguyên lý HĐH (BKHN), có **3 lớp giải thuật điều độ cấp thấp**:\n1. **Khóa trong** (các giải thuật phần mềm dùng biến cờ, luân phiên, Peterson).\n2. **Kiểm tra và xác lập** (lệnh phần cứng Test-and-Set / TSL).\n3. **Đèn báo (Semaphore)**.\n📌 **Kiến thức liên quan:** Cả 3 đều là công cụ cấp thấp được lập trình viên cài trực tiếp vào mã tiến trình; khác với công cụ cấp cao như Monitor.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11270,7 +11270,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Liên kết các module với nhau..",
+      "explanation": "Nhiệm vụ của **trình biên tập liên kết (Linker)** là **liên kết các module đối tượng (object modules)** đã biên dịch riêng lẻ lại với nhau, phân giải các tham chiếu địa chỉ giữa chúng để tạo thành chương trình thực thi.\n📌 **Kiến thức liên quan:** Quy trình tạo chương trình: Mã nguồn → Compiler (tạo `.obj`) → Linker (liên kết các module tạo `.exe`) → Loader (nạp vào RAM).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11309,7 +11309,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Các thread cùng tiến trình chia sẻ không gian địa chỉ (code, data, file) nhưng bắt buộc có Stack và thanh ghi riêng để thực thi độc lập.\n→ Đáp án đúng: Cấu trúc tuyến tính..",
+      "explanation": "**Cấu trúc tuyến tính** có tốc độ thực hiện nhanh nhất vì toàn bộ chương trình được nạp liên tục một lần duy nhất vào RAM; CPU thực thi trực tiếp mà không tốn chi phí nạp động (overlay/động) hay thời gian tra bảng ánh xạ (phân trang/phân đoạn).\n📌 **Kiến thức liên quan:** Tuy nhiên cấu trúc tuyến tính tốn nhiều RAM và không hỗ trợ dùng chung module.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11344,7 +11344,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Banker kiểm tra trạng thái an toàn trước khi cấp tài nguyên (Dự báo & Tránh - áp dụng khi xác suất nhỏ, tổn thất lớn). Phòng ngừa phá 1 điều kiện Coffman (khi bế tắc hay xảy ra).\n→ Đáp án đúng: Không đưa các tiến trình vào trạng thái bế tắc..",
+      "explanation": "Theo giáo trình Nguyên lý HĐH (BKHN), 3 yêu cầu cốt lõi của giải thuật điều độ tiến trình (giải quyết bài toán đoạn găng) là: đảm bảo tài nguyên găng không phục vụ quá khả năng (D), không để tiến trình nằm vô hạn trong đoạn găng (C), và phục vụ ngay tiến trình chờ khi tài nguyên được giải phóng (B). Yêu cầu 'không đưa vào bế tắc' (A) thuộc bài toán chống deadlock ở mức cấp phát nhiều tài nguyên tổng thể.\n📌 **Kiến thức liên quan:** Tương đương với 3 tiêu chuẩn Mutual Exclusion, Progress và Bounded Waiting trong Silberschatz/Tanenbaum.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11379,7 +11379,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: Semaphore.",
+      "explanation": "**Semaphore** cho phép tiến trình không vào được vùng găng chuyển sang trạng thái **Blocked (ngủ chờ)** trong hàng đợi của semaphore thay vì lặp liên tục chiếm CPU (không chờ đợi tích cực / no busy waiting). Ngược lại, **Khóa trong** và **Kiểm tra và xác lập (Test-and-Set)** đều dùng vòng lặp chờ tích cực (busy waiting).\n📌 **Kiến thức liên quan:** Loại bỏ busy waiting giúp tiết kiệm chu kỳ CPU và tránh bài toán đảo ngược ưu tiên (Priority Inversion).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11519,7 +11519,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Nguyên lí bảng tham số điều khiển..",
+      "explanation": "Các tệp cấu hình như win.ini, config.sys lưu giữ tập hợp các tham số điều khiển hệ thống để HĐH đọc và thiết lập môi trường khi khởi động mà không cần sửa mã nguồn — đây là minh họa điển hình cho Nguyên lí bảng tham số điều khiển.\n📌 **Kiến thức liên quan:** Trên hệ thống hiện đại, cơ chế này tương đương với Windows Registry hoặc thư mục cấu hình /etc trên Linux.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11554,7 +11554,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Banker kiểm tra trạng thái an toàn trước khi cấp tài nguyên (Dự báo & Tránh - áp dụng khi xác suất nhỏ, tổn thất lớn). Phòng ngừa phá 1 điều kiện Coffman (khi bế tắc hay xảy ra).\n→ Đáp án đúng: Xuất hiện nhiều bế tắc..",
+      "explanation": "Lớp giải thuật phòng ngừa bế tắc (Deadlock Prevention) áp đặt các quy tắc chặt chẽ ngay từ thiết kế để phá vỡ ít nhất 1 trong 4 điều kiện Coffman; vì làm giảm mức độ song song và hiệu suất sử dụng tài nguyên nên nó thường chỉ áp dụng cho hệ thống có nguy cơ xuất hiện nhiều bế tắc.\n📌 **Kiến thức liên quan:** Nếu hệ thống ít xảy ra bế tắc, người ta thường dùng Dự báo & tránh (Banker) hoặc Nhận biết & khắc phục.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11581,7 +11581,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "**Đúng.** Theo mô hình vòng bảo vệ (Protection Rings 0–3) trên kiến trúc IBM PC (x86), chương trình ở mức ưu tiên cao hơn (số ring nhỏ hơn, ví dụ Ring 0 của Kernel) có quyền truy nhập tới dữ liệu và mã của mức bằng hoặc kém ưu tiên hơn, nhưng chiều ngược lại bị cấm.\n📌 **Kiến thức liên quan:** Cơ chế này ngăn ứng dụng người dùng (Ring 3) can thiệp trái phép vào nhân hệ điều hành (Ring 0).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11616,7 +11616,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Tại một thời điểm có nhiều hơn n module trong bộ nhớ (n là số lượng lớp)..",
+      "explanation": "Trong **cấu trúc Overlay**, các module cùng một lớp sẽ dùng chung một vùng nhớ (ghi đè lên nhau khi cần), do đó tại một thời điểm mỗi lớp chỉ có **tối đa 1 module** trong bộ nhớ — tức tổng số module trong RAM **không vượt quá n** (với n là số lớp). Vì vậy phát biểu D là sai.\n📌 **Kiến thức liên quan:** Dung lượng RAM yêu cầu của chương trình Overlay = tổng kích thước của module lớn nhất ở mỗi lớp.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11651,7 +11651,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Các thread cùng tiến trình chia sẻ không gian địa chỉ (code, data, file) nhưng bắt buộc có Stack và thanh ghi riêng để thực thi độc lập.\n→ Đáp án đúng: Không tốn bộ nhớ khi thực hiện..",
+      "explanation": "**Cấu trúc tuyến tính** thực chất **rất tốn bộ nhớ** vì bắt buộc phải nạp toàn bộ chương trình vào một vùng RAM liên tục trước khi chạy. Các đặc điểm còn lại (thời gian thực hiện tối thiểu, lưu động cao, không dùng chung module) đều đúng với cấu trúc tuyến tính.\n📌 **Kiến thức liên quan:** Để tiết kiệm RAM hơn cấu trúc tuyến tính, người ta dùng cấu trúc động, overlay hoặc bộ nhớ ảo.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11678,7 +11678,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "**Đúng (A)** — Theo đặc tả FAT16 của Microsoft, trong phần tử dự trữ `FAT[1]`, bit 14 (`HrdErrBitMask`, còn gọi là `BitDiskError`) có giá trị **`1`** khi **không có lỗi đọc/ghi đĩa** ở lần truy cập/mount gần nhất, và bằng **`0`** nếu xảy ra lỗi I/O đĩa.\n📌 **Kiến thức liên quan:** Hai cờ trạng thái trong `FAT[1]` (FAT16): bit 15 = `BitShutdown` (`1` = tắt đúng cách), bit 14 = `BitDiskError` (`1` = không lỗi đĩa).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11713,7 +11713,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Quản lí truy cập file..",
+      "explanation": "Bảng FAT có 3 chức năng chính: quản lý các cluster đã cấp phát cho từng file (C), quản lý các cluster tự do = `0x0000` (B), và đánh dấu các cluster hỏng/kém chất lượng = `0xFFF7`/`0x0FFFFFF7` (D). FAT **KHÔNG** có chức năng **quản lý truy cập file** (phân quyền, mở/đóng file thuộc về thư mục/OS) → chọn **A**.\n📌 **Kiến thức liên quan:** Thông tin về quyền/thuộc tính cơ bản (Read-Only, Hidden, System, Archive) nằm ở byte thuộc tính (offset `0x0B`) trong phần tử thư mục Root 32B, không nằm trong FAT.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11748,7 +11748,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Cả a và c đều đúng.",
+      "explanation": "Trong phân loại giáo trình Nguyên lý HĐH, **cấu trúc thư mục cây (tree-structured directory)** chặt chẽ (mỗi file chỉ có đúng một đường dẫn từ gốc, không hỗ trợ liên kết chia sẻ) là đặc trưng của **MS-DOS** và **IBM OS** → chọn **D (`Cả a và c đều đúng`)**.\n📌 **Kiến thức liên quan:** So sánh với `Q0302`: UNIX sử dụng cấu trúc thư mục phân cấp mở rộng (đồ thị không chu trình — acyclic graph) cho phép chia sẻ file giữa nhiều thư mục thông qua hard link/symbolic link.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11783,7 +11783,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: UNIX.",
+      "explanation": "Trong phân loại giáo trình Nguyên lý HĐH, **UNIX** (A) là hệ thống tiêu biểu sử dụng **cấu trúc thư mục phân cấp** (hierarchical / đồ thị không chu trình có hỗ trợ liên kết chia sẻ file qua i-node), phân biệt với cấu trúc cây thuần túy của MS-DOS/IBM OS (`Q0301`).\n📌 **Kiến thức liên quan:** Trên UNIX/Linux, toàn bộ hệ thống tập tin gắn vào một gốc duy nhất `/` (single root) và hỗ trợ hard link (trỏ chung i-node) lẫn symbolic link.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11818,7 +11818,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: 16h.",
+      "explanation": "Trong bảng tham số BIOS (BPB) của Boot Sector **FAT16**, trường `BPB_FATSz16` (2 byte, lưu số sector của một bảng FAT) nằm tại offset **`16h`** (`0x16`) → chọn **D**.\n📌 **Kiến thức liên quan:** Các offset quan trọng của Boot Sector FAT16: `0Bh` (bytes/sector), `0Dh` (sectors/cluster), `0Eh` (reserved sectors), `10h` (số bảng FAT), `11h` (số phần tử Root), `16h` (kích thước FAT16). Với **FAT32** (`Q0356`), kích thước FAT nằm ở offset **`24h`** (`BPB_FATSz32`).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11853,7 +11853,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Cluster.",
+      "explanation": "Hệ điều hành (trên các hệ thống FAT/NTFS) phân phối bộ nhớ đĩa cho tập tin theo đơn vị logic là **Cluster** (D) — tập hợp gồm `2^k` sector vật lý liên tiếp. Sector là đơn vị đọc/ghi vật lý nhỏ nhất của ổ đĩa, không phải đơn vị cấp phát của hệ thống tập tin.\n📌 **Kiến thức liên quan:** Trên UNIX/Linux, đơn vị cấp phát tương đương cluster được gọi là **block** (thường 4 KB).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11884,7 +11884,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Hệ thống điều khiển ổ đĩa..",
+      "explanation": "Theo mô hình phân tầng (xem `Q0235`), hệ thống quản lý file gồm **hệ thống truy nhập logic** (C) và **hệ thống truy nhập vật lý** (B). **Hệ thống điều khiển ổ đĩa** (A — disk driver/controller) thuộc hệ thống quản lý vào/ra (I/O) ở tầng thấp hơn, không nằm trong hệ thống quản lý file.\n📌 **Kiến thức liên quan:** Tầng trên cùng giao tiếp với ứng dụng là Logical File System, tầng dưới chuyển đổi sang địa chỉ block/sector là Physical File System, và tầng thực thi lệnh phần cứng là Device Driver.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11919,7 +11919,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 3.",
+      "explanation": "**Phòng đệm vòng tròn (Circular Buffering)** sử dụng từ **3 phòng đệm trở lên** (tối thiểu **3** phòng đệm xếp thành vòng tròn khép kín để luân phiên nạp dữ liệu, xử lý và ghi/giải phóng) — mở rộng từ phòng đệm đơn (1) và phòng đệm kép (2) (chọn C).\n📌 **Kiến thức liên quan:** Các kỹ thuật buffering: Single buffer (1 phòng đệm), Double buffer (2 phòng đệm — luân phiên đọc/xử lý), Circular buffer (≥3 phòng đệm — xử lý tốt các đợt I/O dồn dập).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11946,7 +11946,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "**Đúng (chọn A).** Các hệ quản trị cơ sở dữ liệu (DBMS) thường xuyên thực hiện nhiều luồng đọc/ghi đĩa đồng thời và không đều (bursty I/O), nên sử dụng **phòng đệm vòng tròn (circular buffer / buffer pool)** để giảm số lần truy cập đĩa vật lý và tối đa hóa tính song song.\n📌 **Kiến thức liên quan:** Buffer pool trong DBMS quản lý nhiều khung đệm theo cơ chế vòng tròn kết hợp thuật toán thay thế trang (như LRU/Clock).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11981,7 +11981,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Tiết kiệm thời gian chuyển thông tin.",
+      "explanation": "Trong **phòng đệm truy nhập theo giá trị** (copy dữ liệu giữa buffer hệ thống và vùng nhớ của tiến trình):\n- Ưu điểm: **vạn năng** (A), **hệ số song song cao** (D) vì buffer hệ thống được giải phóng ngay sau khi copy.\n- Nhược điểm: **tốn bộ nhớ** (B) và **tốn thời gian sao chép/chuyển thông tin** trong RAM.\n⇒ Do đó **C (Tiết kiệm thời gian chuyển thông tin)** KHÔNG phải đặc điểm của phương pháp này.\n📌 **Kiến thức liên quan:** So sánh 2 phương pháp truy nhập phòng đệm: *Theo giá trị* (copy dữ liệu: vạn năng, song song cao, tốn RAM & thời gian copy) vs *Theo địa chỉ* (truyền con trỏ: tiết kiệm RAM & thời gian copy, kém vạn năng, song song thấp).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12016,7 +12016,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Cả 3 phương án đều đúng..",
+      "explanation": "**Phòng đệm truy nhập theo địa chỉ** cấp trực tiếp con trỏ trỏ tới buffer hệ thống cho tiến trình thay vì sao chép dữ liệu:\n- **C (Đúng):** Không tốn thêm bộ nhớ phụ và không tốn thời gian copy dữ liệu trong RAM.\n- **A & B (Đúng):** Kém vạn năng và hệ số song song thấp hơn vì tiến trình giữ khóa trực tiếp trên buffer hệ thống trong suốt quá trình xử lý.\n⇒ Chọn **D (Cả 3 phương án đều đúng)**.\n📌 **Kiến thức liên quan:** Kỹ thuật truy nhập theo địa chỉ (zero-copy / pointer passing) đánh đổi tính linh hoạt và song song để tối ưu bộ nhớ và chi phí sao chép.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12051,7 +12051,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Buffer.",
+      "explanation": "Trong kỹ thuật **phòng đệm (buffering)**, thay vì tiến trình đọc/ghi trực tiếp từng thao tác lên thiết bị ngoại vi chậm chạp, mọi dữ liệu đều được đọc và ghi thông qua vùng nhớ trung gian là **Buffer** (chọn D), giúp gom nhiều thao tác nhỏ và giảm số lần truy cập vật lý.\n📌 **Kiến thức liên quan:** Buffering thuộc lớp phần mềm I/O độc lập với thiết bị, giúp đồng bộ hóa sự chênh lệch tốc độ giữa CPU/RAM và thiết bị ngoại vi.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12086,7 +12086,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Bảo vệ..",
+      "explanation": "'Hạn chế truy nhập không hợp thức' (ngăn chặn người dùng hoặc tiến trình truy cập trái phép vào bộ nhớ, tệp tin hay thiết bị không được cấp quyền) thể hiện tính chất Bảo vệ (Protection) của hệ điều hành.\n📌 **Kiến thức liên quan:** Tính chất Bảo vệ được thực thi nhờ phần cứng hỗ trợ như Dual-Mode (User/Kernel), thanh ghi Base/Limit và cơ chế phân quyền tệp (ACL/rwx).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12121,7 +12121,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Tin cậy và chuẩn xác..",
+      "explanation": "'Mọi công việc trong hệ thống đều phải có kiểm tra' (kiểm tra lỗi, tính hợp lệ của dữ liệu và thao tác nhằm đảm bảo kết quả chính xác, không sai lệch) là nội dung của tính chất Tin cậy và chuẩn xác (Reliability).\n📌 **Kiến thức liên quan:** Tính tin cậy đi đôi với khả năng phát hiện sớm lỗi (checksum, kiểm tra tham số system call) và khôi phục hệ thống khi gặp sự cố.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12156,7 +12156,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Người lập trình hệ thống..",
+      "explanation": "Trong giáo trình Nguyên lý HĐH (BKHN), góc nhìn coi HĐH là 'môi trường đối thoại giữa Máy – Thao tác viên – Người sử dụng' là cách nhìn của Người lập trình hệ thống.\n📌 **Kiến thức liên quan:** Phân biệt với góc nhìn của Nhà kỹ thuật (HĐH bao trùm máy vật lý tạo ra máy logic mới) để tránh nhầm lẫn khi làm bài thi.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12191,7 +12191,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Giá trị chuẩn..",
+      "explanation": "Nguyên lí Giá trị chuẩn (Default value principle) cho phép hệ thống tự áp dụng các tham số mặc định hợp lý khi người dùng không chỉ định, giúp người dùng không phải nhắc lại các giá trị thường dùng nhiều lần.\n📌 **Kiến thức liên quan:** Nguyên lí này giúp giảm thao tác thừa và giúp người mới dễ sử dụng hệ thống mà không cần nắm sâu mọi tham số kỹ thuật.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12226,7 +12226,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Độc quyền..",
+      "explanation": "Nhân **Hệ điều hành** thực hiện ở chế độ **Độc quyền / Đặc quyền (Kernel mode / Privileged mode)** để có toàn quyền truy cập phần cứng, vùng nhớ hệ thống và thực thi các lệnh đặc quyền (như I/O, quản lý bảng trang, tắt ngắt).\n📌 **Kiến thức liên quan:** Kiến trúc CPU hỗ trợ tối thiểu 2 chế độ (Dual-mode operation: User mode và Kernel mode) nhằm bảo vệ HĐH khỏi lỗi của chương trình người dùng.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12259,9 +12259,9 @@ window.OS_QUIZ_DATA = {
         }
       ],
       "correct": [
-        "D"
+        "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Mở rộng của thành phần phần mềm..",
+      "explanation": "Theo Tanenbaum (Modern Operating Systems, mục 1.1.1 'The Operating System as an Extended Machine') và giáo trình Nguyên lý HĐH, hệ điều hành được coi là phần mở rộng của máy tính điện tử (Extended Machine / Virtual Machine): nó che giấu sự phức tạp của phần cứng thô để tạo ra một máy ảo thân thiện, dễ lập trình và dễ sử dụng hơn.\n📌 **Kiến thức liên quan:** Đây là góc nhìn 'từ trên xuống' (top-down), song song với góc nhìn 'từ dưới lên' coi HĐH là Bộ quản lý tài nguyên.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12288,7 +12288,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Đúng.",
+      "explanation": "**Đúng (A)** — Bảng FAT là một mảng tuyến tính gồm các phần tử (entries) có kích thước hoàn toàn bằng nhau: mọi phần tử đều rộng 12 bit (FAT12), 16 bit (FAT16) hoặc 32 bit (FAT32), giúp HĐH tính nhanh vị trí phần tử thứ `i` bằng phép nhân đơn giản.\n📌 **Kiến thức liên quan:** Nhờ kích thước cố định, bảng FAT cho phép truy cập trực tiếp phần tử `FAT[k]` trong thời gian `O(1)`.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12428,7 +12428,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Bảo vệ..",
+      "explanation": "'Hạn chế ảnh hưởng của các sai sót vô tình hay cố ý' (cô lập lỗi để một chương trình lỗi hoặc mã độc không làm hỏng dữ liệu của tiến trình khác hay làm sập HĐH) thuộc về tính chất Bảo vệ (Protection).\n📌 **Kiến thức liên quan:** Tính chất Bảo vệ vừa ngăn truy nhập trái phép, vừa cô lập phạm vi lan truyền lỗi nhờ không gian địa chỉ ảo tách biệt.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12463,7 +12463,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Giá trị chuẩn.",
+      "explanation": "Nhờ Nguyên lí Giá trị chuẩn (Default), hệ thống tự thiết lập sẵn các tham số ngầm định phù hợp, nên người dùng không cần biết đầy đủ hoặc sâu về cấu trúc bên trong hệ thống vẫn có thể thao tác và sử dụng hiệu quả.\n📌 **Kiến thức liên quan:** Ví dụ khi gọi lệnh biên dịch hoặc in ấn mà không truyền tùy chọn, HĐH/chương trình tự dùng cấu hình mặc định.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12498,7 +12498,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: MB, BS, FAT1, FAT2, ROOT.",
+      "explanation": "Trong **FAT16**, vùng hệ thống (System Area) bao gồm **MB (Master Boot), BS (Boot Sector), FAT1, FAT2, ROOT** (B). Khác với FAT32 (`Q0273`), thư mục gốc ROOT của FAT16 có kích thước cố định và nằm ngay sau bảng FAT2 trong vùng hệ thống.\n📌 **Kiến thức liên quan:** Bố cục đĩa FAT16: `[MBR] → [Boot Sector] → [FAT1] → [FAT2 (bản sao dự phòng)] → [ROOT] → [DATA Area]`.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12525,7 +12525,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "Phát biểu Đúng. Nguyên lí Giá trị chuẩn còn được gọi là Nguyên tắc ngầm định (Default principle), nghĩa là hệ thống cung cấp sẵn giá trị mặc định cho các tham số không được người dùng khai báo tường minh.\n📌 **Kiến thức liên quan:** Nguyên lí này góp phần nâng cao tính thuận tiện (Convenience) — một trong 5 tính chất chung của HĐH.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12560,7 +12560,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Cả 3 đều đúng..",
+      "explanation": "Vai trò **đảm bảo độc lập** của kỹ thuật phòng đệm (buffering) bao gồm cả 3 phương diện:\n- Độc lập giữa **thông tin và phương tiện mang** (A).\n- Độc lập giữa **lưu trữ và xử lý** (B).\n- Độc lập giữa **bản ghi logic** (chương trình xử lý) và **bản ghi vật lý** (khối trên đĩa/thiết bị) (C).\n⇒ Chọn **D (Cả 3 đều đúng)**.\n📌 **Kiến thức liên quan:** 3 vai trò kinh điển của phòng đệm trong giáo trình HĐH: (1) Giảm số lần truy cập vật lý, (2) Thực hiện song song trao đổi I/O và xử lý, (3) Đảm bảo độc lập giữa trao đổi và xử lý.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12626,7 +12626,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "**Đúng (A)** — Trong phần tử `FAT[1]` của FAT16, cờ `BitShutdown` (`ClnShutBitMask`, bit 15) được đặt bằng **`1`** nếu hệ thống đã tắt/ngắt kết nối ổ đĩa đúng cách (clean volume), và bằng **`0`** nếu tắt đột ngột (dirty volume — khi khởi động lại HĐH sẽ chạy `CHKDSK`/`ScanDisk`).\n📌 **Kiến thức liên quan:** Kết hợp với `BitDiskError` ở bit 14 (`Q0299`, `Q0354`, `Q0355`): cả hai bit đều mang logic \"1 = bình thường/không lỗi, 0 = có sự cố\".",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12661,7 +12661,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: 2.",
+      "explanation": "Bắt đầu từ phần tử thứ **2** (B), mỗi phần tử `FAT[i]` tương ứng 1-1 với cluster dữ liệu thứ `i` trong vùng Data Area. Hai phần tử đầu tiên `FAT[0]` và `FAT[1]` được dành riêng cho hệ thống (`FAT[0]` lưu Media Descriptor mô tả loại đĩa, `FAT[1]` lưu EOC và các bit trạng thái Shutdown/DiskError).\n📌 **Kiến thức liên quan:** Vì lý do này, số hiệu cluster dữ liệu đầu tiên trên mọi đĩa FAT luôn là **cluster 2**, không bao giờ có cluster 0 hoặc 1 trong vùng dữ liệu.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12696,7 +12696,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: 0FFFFFF7.",
+      "explanation": "Trong bảng **FAT32**, giá trị **`0x0FFFFFF7`** (D) đánh dấu một **bad cluster** (cluster bị hỏng, không được cấp phát). Các giá trị `0x0FFFFFF8` đến `0x0FFFFFFF` đánh dấu kết thúc chuỗi cluster (End-Of-Chain).\n📌 **Kiến thức liên quan:** Giá trị bad cluster qua các phiên bản FAT: FAT12 = `0xFF7`, FAT16 = `0xFFF7`, FAT32 = `0x0FFFFFF7` (4 bit cao nhất của FAT32 là bit dự trữ nên bỏ qua khi so sánh).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12731,7 +12731,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: 1BEh.",
+      "explanation": "Trong Master Boot Record (MBR — 512 byte tại sector đầu tiên của đĩa cứng), **bảng phân vùng (Partition Table)** dài 64 byte (4 phân vùng × 16 byte) luôn bắt đầu tại địa chỉ offset **`1BEh`** (`0x1BE = 446`) → chọn **C**.\n📌 **Kiến thức liên quan:** Cấu trúc chuẩn 512 byte của MBR: `0x000–0x1BD` (446B mã khởi động Bootstrap), `0x1BE–0x1FD` (64B bảng phân vùng), `0x1FE–0x1FF` (2B chữ ký `55 AA`).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12766,7 +12766,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 4 (0/3).",
+      "explanation": "Cơ chế bảo vệ bộ nhớ của IBM PC (kiến trúc Intel x86) chia thành **4 mức ưu tiên (Ring 0 đến Ring 3)**, trong đó **0** là mức ưu tiên cao nhất (Kernel) và **3** là mức ưu tiên thấp nhất (ứng dụng người dùng).\n📌 **Kiến thức liên quan:** Các HĐH hiện đại như Linux và Windows chủ yếu dùng 2 mức: Ring 0 (Kernel mode) và Ring 3 (User mode).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12801,7 +12801,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Các thread cùng tiến trình chia sẻ không gian địa chỉ (code, data, file) nhưng bắt buộc có Stack và thanh ghi riêng để thực thi độc lập.\n→ Đáp án đúng: Cấu trúc động.",
+      "explanation": "Đây là đặc trưng của **cấu trúc động (dynamic loading)**: các module được biên tập riêng biệt trên đĩa, khi chạy chỉ nạp module chính đầu tiên vào RAM; các module khác chỉ được nạp khi có lời gọi tới chúng.\n📌 **Kiến thức liên quan:** Cấu trúc động giúp tiết kiệm RAM (những hàm ít dùng như xử lý lỗi có thể không bao giờ cần nạp), nhưng làm tăng thời gian thực thi do phải nạp khi chạy.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12836,7 +12836,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Tốn bộ nhớ.",
+      "explanation": "Ưu điểm chính của **cấu trúc động** là **tiết kiệm bộ nhớ** (chỉ nạp module khi cần gọi), nên \"Tốn bộ nhớ\" **không phải** là nhược điểm của nó. Các nhược điểm thực sự gồm: thời gian thực hiện lớn (do nạp động lúc chạy), kém linh động và đòi hỏi người lập trình phải tổ chức gọi/nạp rõ ràng.\n📌 **Kiến thức liên quan:** So sánh với cấu trúc tuyến tính: tuyến tính chạy nhanh nhưng tốn bộ nhớ; cấu trúc động tiết kiệm bộ nhớ nhưng chạy chậm hơn.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12871,7 +12871,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 6bit/10bit.",
+      "explanation": "Trong mỗi phần tử 16 byte của **bảng phân vùng MBR**, địa chỉ CHS đầu (3 byte: byte 1–3) được bố trí như sau:\n- Byte 1: **Head** (8 bit).\n- Byte 2: 6 bit thấp là **Sector** (`6 bit`, giá trị 1–63); 2 bit cao ghép với Byte 3 tạo thành **Cylinder** (`2 + 8 = 10 bit`, giá trị 0–1023).\n⇒ Số bit cho sector/cylinder là **6bit/10bit** (chọn A).\n📌 **Kiến thức liên quan:** Cấu trúc 1 entry bảng phân vùng MBR (16B): `Boot flag (1B) | Start CHS (3B) | Type (1B) | End CHS (3B) | Start LBA (4B) | Total Sectors (4B)`.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12941,7 +12941,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 512B.",
+      "explanation": "Kích thước truyền thống và phổ biến nhất của một **sector** trên đĩa cứng/đĩa mềm là **512 bytes** (chọn C). (Các ổ đĩa hiện đại chuẩn Advanced Format dùng 4KB nhưng trong kiến trúc chuẩn x86/MBR và giáo trình HĐH chuẩn là 512B).\n📌 **Kiến thức liên quan:** Sector là đơn vị đọc/ghi vật lý nhỏ nhất trên đĩa; hệ thống file gom nhiều sector thành 1 **cluster/block** (ví dụ 4KB = 8 sectors × 512B).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12976,7 +12976,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: Dấu hiệu nạp PCB, địa chỉ nạp PCB, độ dài PCB..",
+      "explanation": "Theo giáo trình BKHN, trong chế độ phân đoạn kết hợp phân trang, mỗi mục nhập của bảng đoạn (**SCB** — Segment Control Block) quản lý một bảng trang (**PCB** — Page Control Block của đoạn đó) với 3 trường theo thứ tự: **Dấu hiệu nạp PCB, địa chỉ nạp PCB, độ dài PCB**.\n📌 **Kiến thức liên quan:** Lưu ý ký hiệu \"PCB\" trong chương quản lý bộ nhớ BKHN là Page Control Block (bảng quản lý trang), khác với Process Control Block ở chương tiến trình.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13015,7 +13015,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "PCB (Process Control Block) nằm trong Process Table của HĐH, lưu trạng thái, bộ đếm chương trình PC, thanh ghi CPU, thông tin lập lịch và tài nguyên của tiến trình.\n→ Đáp án đúng: Bị phân đoạn ngoài..",
+      "explanation": "Chế độ **phân trang (Paging)** sử dụng các khung trang kích thước cố định nên **không bị phân mảnh ngoài (phân đoạn ngoài)** — chỉ bị phân mảnh trong ở trang cuối. Do đó B là phát biểu không đúng.\n📌 **Kiến thức liên quan:** Trong ký hiệu giáo trình BKHN, \"bảng PCB\" ở đây là bảng quản lý trang (Page Control Block), có thể rất lớn nếu không gian địa chỉ lớn.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13050,7 +13050,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 2.",
+      "explanation": "Trong quản lý bộ nhớ theo **module (phân đoạn)** (không có cache phần cứng), mỗi thao tác đọc/ghi dữ liệu cần **2 lần truy nhập bộ nhớ**: lần 1 tra bảng đoạn (Segment Table) để lấy địa chỉ cơ sở và kiểm tra giới hạn; lần 2 truy nhập dữ liệu tại địa chỉ vật lý.\n📌 **Kiến thức liên quan:** Phân trang 1 mức cũng cần 2 lần truy nhập; phân đoạn kết hợp phân trang cần 3 lần.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13085,7 +13085,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 2.",
+      "explanation": "Trong chế độ **phân trang 1 mức** (khi không có TLB), để đọc/ghi dữ liệu cần **2 lần truy nhập bộ nhớ**: lần 1 truy cập bảng trang trong RAM để tìm số hiệu khung trang; lần 2 truy cập dữ liệu tại khung trang vật lý tương ứng.\n📌 **Kiến thức liên quan:** Khi có TLB hit, số lần truy nhập RAM giảm xuống chỉ còn 1 lần.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13124,7 +13124,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "E"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: Tất cả các ý trên..",
+      "explanation": "Quản lý bộ nhớ theo **module (phân đoạn)** có đầy đủ cả 4 đặc điểm: không cần cấp phát liên tục cả chương trình (chỉ liên tục trong từng module), bị phân mảnh ngoài do kích thước module khác nhau, hiệu quả phụ thuộc cách chia module từ chương trình nguồn, và dễ dàng chia sẻ dùng chung module.\n📌 **Kiến thức liên quan:** Khắc phục phân mảnh ngoài của phân đoạn bằng cách kết hợp phân đoạn với phân trang (Segmented Paging).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13439,7 +13439,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: 29h.",
+      "explanation": "Trong cấu trúc Boot Sector (BPB mở rộng) của hệ thống file **FAT** (offset `0x26` ở FAT12/16, `0x42` ở FAT32), trường **Extended Boot Signature (dấu hiệu Bootsector mở rộng)** luôn có giá trị **`29h` (`0x29`)** để báo hiệu rằng 3 trường phía sau (Volume Serial Number, Volume Label, File System Type) là hợp lệ (chọn B).\n📌 **Kiến thức liên quan:** Phân biệt **MBR Signature** cuối sector 0 (`55AAh`) với **FAT Extended Boot Signature** (`29h`) trong Boot Sector của phân vùng FAT.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13544,7 +13544,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Không độc quyền.",
+      "explanation": "**Chương trình dịch (Compiler)** là một chương trình hệ thống chạy ở không gian người dùng (user space), không phải một phần của nhân HĐH, nên nó thực hiện ở chế độ **Không độc quyền / Không đặc quyền (User mode)**.\n📌 **Kiến thức liên quan:** Khi compiler cần đọc/ghi tệp mã nguồn hoặc tệp thực thi, nó phải gọi system call để chuyển sang Kernel mode nhờ HĐH thực hiện.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13579,7 +13579,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: y.",
+      "explanation": "Trong `FAT[1]` của FAT16 (16 bit có dạng `xyzt 1111 1111 1000₂` hay `xyztFF8` với `x,y,z,t` là 4 bit cao nhất từ bit 15 xuống bit 12): bit 15 (`x`) là `BitShutdown`, còn bit 14 (**`y`**) là **`BitDiskError`** (`HrdErrBitMask`, mặt nạ `0x4000`) → chọn **B**.\n📌 **Kiến thức liên quan:** `BitDiskError = 1` nghĩa là không có lỗi truy cập đĩa ở lần dùng trước; `= 0` nghĩa là đã gặp lỗi I/O đĩa.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13614,7 +13614,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: x.",
+      "explanation": "Trong `FAT[1]` của FAT16 (`xyztFF8` với `x,y,z,t` là bit 15, 14, 13, 12): bit cao nhất — bit 15 (**`x`**) — là **`BitShutdown`** (`ClnShutBitMask`, mặt nạ `0x8000`) → chọn **A**.\n📌 **Kiến thức liên quan:** `BitShutdown = 1` biểu thị hệ thống đã ngắt ổ đĩa/tắt máy đúng cách; `= 0` biểu thị volume ở trạng thái \"dirty\" cần kiểm tra lỗi đĩa.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13649,7 +13649,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: 24h.",
+      "explanation": "Trong Boot Sector (BPB) của **FAT32**, trường `BPB_FATSz16` tại offset `16h` được đặt bằng `0`, còn trường kích thước thực của một bảng FAT là `BPB_FATSz32` (4 byte, tính theo sector) nằm tại offset **`24h`** (`0x24`) → chọn **B**.\n📌 **Kiến thức liên quan:** Phân biệt offset kích thước FAT: FAT12/FAT16 dùng `16h` (`Q0303`), còn FAT32 dùng `24h` (`Q0356`).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13676,7 +13676,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "**Đúng (chọn A).** Trong nguyên tắc tổ chức kỹ thuật **SPOOL** (Simultaneous Peripheral Operation On-Line), thành phần/tiến trình nào khởi tạo yêu cầu SPOOL thì chính nó chịu trách nhiệm xử lý giai đoạn kết thúc (giải phóng file đệm, hoàn tất trạng thái I/O).\n📌 **Kiến thức liên quan:** SPOOL tách quá trình trao đổi với thiết bị chậm (như máy in) qua đĩa trung gian, gồm 2 giai đoạn chính: thực hiện và xử lý kết thúc.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13711,7 +13711,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: 2.",
+      "explanation": "Trong tổ chức **SPOOL**, mỗi phép trao đổi vào/ra được tách thành **2 chương trình kênh (channel programs)** độc lập (chọn D): (1) một chương trình kênh trao đổi dữ liệu giữa thiết bị ngoại vi và đĩa trung gian (spooling disk), và (2) một chương trình kênh trao đổi giữa đĩa trung gian với bộ nhớ chính.\n📌 **Kiến thức liên quan:** Nhờ tách thành 2 chương trình kênh qua đĩa tốc độ cao, tiến trình người dùng không phải chờ thiết bị ngoại vi tốc độ chậm (như máy in).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13738,7 +13738,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Không.",
+      "explanation": "**Không (chọn B).** Kỹ thuật **SPOOL** hoạt động hoàn toàn **trong suốt (transparent)** ở mức hệ điều hành: chương trình người dùng chỉ thực hiện các lệnh đọc/ghi thiết bị bình thường mà không cần biết hay chỉnh sửa mã nguồn để làm việc với SPOOL.\n📌 **Kiến thức liên quan:** SPOOL tạo ra các thiết bị ảo (virtual devices), cho phép nhiều tiến trình chia sẻ thiết bị độc quyền (như máy in) mà không xung đột.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13773,7 +13773,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 2 giai đoạn: thực hiện, xử lí kết thúc..",
+      "explanation": "Trong giáo trình Nguyên lý HĐH (BKHN), hoạt động của **SPOOL** gồm **2 giai đoạn: thực hiện và xử lý kết thúc** (chọn C). Giai đoạn thực hiện tiến hành trao đổi dữ liệu qua đĩa trung gian; giai đoạn xử lý kết thúc hoàn tất trạng thái và giải phóng tài nguyên sau khi trao đổi xong.\n📌 **Kiến thức liên quan:** Kỹ thuật SPOOL (Simultaneous Peripheral Operation On-Line) thường được áp dụng cho máy in (print spooler) và các thiết bị tuần tự tốc độ chậm.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13808,7 +13808,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Macroprocessor.",
+      "explanation": "Phép trao đổi vào/ra của các thiết bị ngoại vi được thực hiện theo nguyên lý **Macroprocessor** (chọn D) — sử dụng các lệnh macro I/O chuẩn hóa để dịch yêu cầu vào/ra mức cao thành chuỗi thao tác điều khiển thiết bị tương ứng.\n📌 **Kiến thức liên quan:** Các nguyên lý quản lý thiết bị ngoại vi trong giáo trình HĐH: Bảng tham số điều khiển (lưu cấu hình hệ thống), Phủ chức năng, Hai loại tham số và Macroprocessor.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13843,7 +13843,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Cả 3 đều đúng..",
+      "explanation": "Ở các máy tính thế hệ I và II, thiết bị ngoại vi bị hạn chế ở cả 3 yếu tố: **tốc độ** rất chậm, **chủng loại** ít ỏi và **số lượng** giới hạn (chọn D — Cả 3 đều đúng). CPU thường phải trực tiếp điều khiển ngoại vi và chờ đợi lâu.\n📌 **Kiến thức liên quan:** Từ thế hệ III trở đi, sự ra đời của bộ điều khiển thiết bị (device controller), kênh I/O, ngắt (interrupt) và DMA giúp giải phóng CPU và mở rộng đa dạng thiết bị ngoại vi.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13878,7 +13878,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Tham số vị trí và tham số khoá..",
+      "explanation": "Nguyên lí hai loại tham số trong thiết kế giao diện lệnh/lời gọi hệ thống gồm: Tham số vị trí (positional parameters — xác định ý nghĩa dựa vào thứ tự xuất hiện) và Tham số khóa (keyword parameters — xác định bằng tên khóa/cờ như `-o`, `--help`).\n📌 **Kiến thức liên quan:** Sự kết hợp hai loại tham số giúp câu lệnh vừa ngắn gọn cho các đối số bắt buộc, vừa linh hoạt cho các tùy chọn mở rộng.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13913,7 +13913,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: CMOS.",
+      "explanation": "Theo nguyên lý **bảng tham số điều khiển**, bảng tham số cấu hình phần cứng của hệ thống (loại ổ đĩa, thứ tự boot, ngày giờ, thiết lập ngoại vi...) được lưu trữ trong bộ nhớ **CMOS** (chọn C) để không bị mất khi tắt máy và vẫn có thể chỉnh sửa được.\n📌 **Kiến thức liên quan:** CMOS là bộ nhớ RAM tiêu thụ điện cực thấp được nuôi bằng pin trên bo mạch chủ; khi khởi động, BIOS đọc bảng tham số từ CMOS để thiết lập phần cứng.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13948,7 +13948,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Macroprocessor.",
+      "explanation": "Nguyên lí Macroprocessor cho phép hệ thống nhận đầu vào dạng mô tả/lệnh tổng quát rồi tự động sinh ra đoạn chương trình hoàn chỉnh (mã đích/tập lệnh) và tiến hành thực hiện chương trình vừa tạo ra đó.\n📌 **Kiến thức liên quan:** Kỹ thuật này giúp tự động hóa các tác vụ lặp lại, giảm công sức lập trình thủ công (tương tự cơ chế macro trong Assembly/C hoặc script sinh mã).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -13983,7 +13983,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Nguyên lí phủ chức năng..",
+      "explanation": "Vai trò chính của Nguyên lí phủ chức năng là đảm bảo sự thuận tiện cho người dùng, bằng cách cung cấp nhiều phương thức và công cụ khác nhau để thực hiện cùng một công việc tùy theo thói quen và trình độ của từng người.\n📌 **Kiến thức liên quan:** Phân biệt: Nguyên lí Giá trị chuẩn giúp người dùng không cần biết sâu về hệ thống, còn Nguyên lí Phủ chức năng tạo sự thuận tiện qua nhiều cách thao tác.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14018,7 +14018,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: System area.",
+      "explanation": "Bảng tham số đĩa (như BIOS Parameter Block — BPB chứa số byte/sector, số sector/cluster, kích thước FAT...) được lưu trong Boot Sector nằm ở **vùng hệ thống (System area)** (B), tách biệt với vùng dữ liệu (Data area) của người dùng.\n📌 **Kiến thức liên quan:** Mọi phân vùng đĩa đều chia làm 2 phần lớn: **System area** (chứa thông tin quản lý/cấu trúc hệ thống file) và **Data area** (chứa dữ liệu tập tin người dùng).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14080,7 +14080,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 8B.",
+      "explanation": "Trong chế độ bảo vệ (Protected Mode) của kiến trúc x86 (IBM PC), mỗi phần tử mô tả đoạn nhớ (Segment Descriptor trong GDT/LDT, được giáo trình BKHN gọi là phần tử MCB trong Protected Mode) có kích thước cố định là 8 byte (64 bit), lưu địa chỉ cơ sở (base), giới hạn (limit) và cờ quyền truy cập.\n📌 **Kiến thức liên quan:** Khác với Real Mode (MCB của MS-DOS là 16 byte), Protected Mode dùng descriptor 8 byte để hỗ trợ bảo vệ bộ nhớ và không gian địa chỉ 32-bit.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14115,7 +14115,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Banker kiểm tra trạng thái an toàn trước khi cấp tài nguyên (Dự báo & Tránh - áp dụng khi xác suất nhỏ, tổn thất lớn). Phòng ngừa phá 1 điều kiện Coffman (khi bế tắc hay xảy ra).\n→ Đáp án đúng: 3 (phòng ngừa, dự báo và tránh, nhận biết và khắc phục).",
+      "explanation": "Có 3 lớp giải thuật chống bế tắc chính: (1) Phòng ngừa (Prevention — phá vỡ 1 trong 4 điều kiện cần), (2) Dự báo và tránh (Avoidance — kiểm tra trạng thái an toàn như Banker), và (3) Nhận biết và khắc phục (Detection & Recovery — cho phép xảy ra rồi phát hiện và gỡ bỏ).\n📌 **Kiến thức liên quan:** Ngoài 3 lớp này, nhiều HĐH phổ thông (Linux, Windows) còn dùng chiến lược thứ 4 là 'Thuật toán Đà điểu' (Ostrich algorithm — bỏ qua deadlock nếu quá hiếm).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14150,7 +14150,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Cả 3 đều đúng..",
+      "explanation": "Trong thiết kế và xây dựng hệ điều hành (giáo trình BKHN), nguyên lí Tập trung (thiết kế quy chuẩn từ trên xuống bởi một tổ chức/nhóm chủ đạo) được áp dụng trong cả 3 hệ thống thương mại/chuẩn hóa lớn là Windows, UNIX và IBM OS.\n📌 **Kiến thức liên quan:** Nguyên lí Tập trung đối lập với nguyên lí Thử và sai (phát triển mở, cải tiến liên tục từ cộng đồng như Linux).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14185,7 +14185,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Linux.",
+      "explanation": "Linux là đại diện tiêu biểu cho nguyên lí Thử và sai (Trial and Error / mô hình Bazaar) trong thiết kế và xây dựng hệ thống: mã nguồn mở được phát triển theo hướng tiến hóa liên tục, cộng đồng cùng thử nghiệm, phát hiện lỗi và đóng góp bản vá nhanh chóng.\n📌 **Kiến thức liên quan:** Các hệ thống đóng/tổ chức chặt như Windows, IBM OS, UNIX truyền thống thiên về nguyên lí Tập trung.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14220,7 +14220,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 256 loại.",
+      "explanation": "Kiến trúc IBM PC (họ x86) định nghĩa tổng cộng 256 loại sự kiện/ngắt (đánh số từ INT 00h đến INT FFh), bao gồm ngắt phần cứng (IRQ), ngoại lệ CPU (exception) và ngắt phần mềm (software interrupt như BIOS INT 10h, DOS INT 21h).\n📌 **Kiến thức liên quan:** 256 loại ngắt này tương ứng với 256 con trỏ (mỗi con trỏ 4 byte) trong bảng vector ngắt (IVT) kích thước 1KB.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14255,7 +14255,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Thế hệ III.",
+      "explanation": "Cơ chế 'sự kiện và ngắt' (Interrupt) được áp dụng rộng rãi từ máy tính thế hệ III (gắn liền với mạch tích hợp IC, dòng IBM System/360 và HĐH đa chương/chia sẻ thời gian), cho phép CPU không phải chờ đợi thụ động khi thiết bị I/O hoạt động.\n📌 **Kiến thức liên quan:** Nhờ cơ chế ngắt kết hợp với DMA và Spooling ở thế hệ III, hiệu suất sử dụng CPU tăng vượt bậc trong hệ thống đa chương (Multiprogramming).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14282,7 +14282,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "Phát biểu Đúng. Trong cách tiếp cận của giáo trình Nguyên lý HĐH (BKHN), với người lập trình, một chương trình là tập các tên gọi (biến, hàm, tệp) và quá trình thực hiện chương trình chính là ánh xạ từ không gian tên (name space) sang giá trị cụ thể tại thời điểm chạy.\n📌 **Kiến thức liên quan:** Quá trình ánh xạ địa chỉ (tên biến → địa chỉ logic → địa chỉ vật lý) do trình biên dịch, trình liên kết và MMU phối hợp thực hiện.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14379,7 +14379,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: Thời gian chờ trung bình nhỏ.",
+      "explanation": "**FCFS (First-Come, First-Served)** có ưu điểm là đơn giản (C), không cần tham số đầu vào bổ sung (B) và không gây starvation nên mọi tiến trình đều kết thúc được (D). Tuy nhiên, FCFS **không có thời gian chờ trung bình nhỏ** (**A**) vì dễ gặp **hiệu ứng đoàn tàu (convoy effect)** khi tiến trình dài chạy trước làm nhiều tiến trình ngắn phải chờ lâu.\n📌 **Kiến thức liên quan:** Để tối ưu thời gian chờ trung bình, cần dùng SJF hoặc SRTF thay cho FCFS.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14414,7 +14414,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: Dễ dàng dự báo thời điểm phục vụ tiến trình.",
+      "explanation": "**SJF (Shortest Job First)** bản chuẩn là thuật toán non-preemptive (A), cho thời gian chờ trung bình nhỏ nhất (D), nhưng tiến trình dài có nguy cơ bị đói CPU / starvation (C). Điểm **không phải** đặc điểm của SJF là **dễ dàng dự báo thời điểm phục vụ** (**B**), bởi trên thực tế rất khó biết trước chính xác độ dài CPU burst tiếp theo của tiến trình.\n📌 **Kiến thức liên quan:** Trong thực tế, HĐH thường ước lượng CPU burst tiếp theo bằng trung bình hàm mũ (exponential averaging) dựa trên các burst trước đó.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14449,7 +14449,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: Mọi tiến trình đều kết thúc được..",
+      "explanation": "Đặc điểm đúng của **Round Robin (RR)** là **mọi tiến trình đều kết thúc được** (**A** — công bằng, không bị starvation vì mỗi tiến trình đều luân phiên nhận CPU theo lượng tử thời gian `q`). Các ý còn lại sai vì RR bắt buộc cần tham số lượng tử thời gian `q` (B sai), thuộc loại preemptive/không độc quyền (C sai), và không mặc nhiên có thời gian chờ lớn (D sai).\n📌 **Kiến thức liên quan:** RR đặc biệt phù hợp cho hệ thống chia sẻ thời gian (time-sharing) cần thời gian phản hồi nhanh.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14484,7 +14484,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: Dự báo và phòng ngừa..",
+      "explanation": "Ba giải thuật điều độ cấp thấp gồm: **Khóa trong** (A), **Kiểm tra và xác lập / Test-and-Set** (B) và **Semaphore** (C). Còn **Dự báo và phòng ngừa** (**D**) thuộc nhóm chiến lược xử lý **bế tắc (Deadlock)** (như phòng ngừa deadlock và tránh deadlock bằng thuật toán Banker), không phải giải thuật điều độ cấp thấp.\n📌 **Kiến thức liên quan:** Phân biệt 2 mảng kiến thức: Đồng bộ tiến trình (Synchronization: Locks, TSL, Semaphore, Monitor) và Xử lý bế tắc (Deadlock: Prevention, Avoidance, Detection & Recovery).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14511,7 +14511,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "**Đúng**. Các công cụ điều độ cấp cao (như **Monitor** trong ngôn ngữ lập trình/trình biên dịch hoặc cơ chế đồng bộ do hệ thống quản lý) nằm ngoài mã xử lý khóa thủ công của tiến trình và được hệ thống/trình biên dịch đảm nhiệm tự động tính loại trừ tương hỗ.\n📌 **Kiến thức liên quan:** Điều này giúp giảm thiểu lỗi lập trình thường gặp ở công cụ cấp thấp (như quên gọi `signal()` hoặc gọi sai thứ tự `wait()` dẫn đến deadlock).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14538,7 +14538,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "**Đúng**. Các công cụ điều độ cấp thấp (khóa trong, Test-and-Set, Semaphore) được lập trình viên cài đặt trực tiếp vào mã nguồn của các tiến trình cần đồng bộ (trước và sau vùng găng).\n📌 **Kiến thức liên quan:** Do cài trực tiếp trong từng tiến trình, nếu chỉ một tiến trình quên thực hiện giao thức khóa/mở khóa đúng quy định thì toàn bộ cơ chế đồng bộ sẽ bị phá vỡ.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14573,7 +14573,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Banker kiểm tra trạng thái an toàn trước khi cấp tài nguyên (Dự báo & Tránh - áp dụng khi xác suất nhỏ, tổn thất lớn). Phòng ngừa phá 1 điều kiện Coffman (khi bế tắc hay xảy ra).\n→ Đáp án đúng: Cả 3 đều đúng..",
+      "explanation": "Trong lớp giải thuật phòng ngừa, để chống điều kiện có tài nguyên găng (Mutual Exclusion), HĐH có thể áp dụng cả 3 kỹ thuật: tổ chức hệ thống tài nguyên logic (ảo hóa), tổ chức 2 mức truy nhập (phân tách đọc/ghi), và tổ chức SPOOL (dùng bộ đệm đĩa trung gian như cho máy in để nhiều tiến trình cùng ghi đồng thời).\n📌 **Kiến thức liên quan:** Dù có các kỹ thuật này, trên thực tế Mutual Exclusion vẫn là điều kiện khó loại bỏ hoàn toàn nhất đối với nhiều tài nguyên đặc thù.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14608,7 +14608,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: Semaphore.",
+      "explanation": "Semaphore (do Dijkstra đề xuất) là giải thuật điều độ gắn mỗi tài nguyên găng với một biến nguyên đặc biệt (giá trị biểu thị số đơn vị tài nguyên còn rảnh) và chỉ cho phép thao tác qua hai phép toán nguyên tử P (down/wait) và V (up/signal).\n📌 **Kiến thức liên quan:** Semaphore nhị phân (0/1) tương đương Mutex lock dùng cho loại trừ tương hỗ; Semaphore đếm (counting semaphore) quản lý nhiều bản sao tài nguyên.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14643,7 +14643,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Banker kiểm tra trạng thái an toàn trước khi cấp tài nguyên (Dự báo & Tránh - áp dụng khi xác suất nhỏ, tổn thất lớn). Phòng ngừa phá 1 điều kiện Coffman (khi bế tắc hay xảy ra).\n→ Đáp án đúng: Dự báo và tránh.",
+      "explanation": "Giải thuật 'Người chủ ngân hàng' (Banker's Algorithm do Dijkstra đề xuất) thuộc lớp Dự báo và tránh bế tắc (Deadlock Avoidance): trước khi cấp phát tài nguyên, hệ thống mô phỏng kiểm tra xem trạng thái mới có còn an toàn (safe state — tồn tại chuỗi thực thi hoàn tất mọi tiến trình) hay không.\n📌 **Kiến thức liên quan:** Nhược điểm của Banker là đòi hỏi tiến trình phải khai báo trước nhu cầu tài nguyên tối đa (Max), điều khó biết trước trong thực tế.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14678,7 +14678,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 7.",
+      "explanation": "Theo giáo trình Nguyên lý HĐH (BKHN), dòng máy tính lớn IBM 360/370 phân chia và hỗ trợ 7 loại sự kiện/ngắt (như ngắt giám sát SVC, ngắt chương trình, ngắt vào/ra, ngắt ngoài, ngắt kiểm tra máy, ngắt khởi động lại...).\n📌 **Kiến thức liên quan:** So sánh dễ nhớ: IBM 360/370 có 7 loại sự kiện, còn IBM PC (x86) mở rộng thành bảng 256 vector ngắt.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14713,7 +14713,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Cả 3 đều đúng..",
+      "explanation": "Cả 3 đều là các mô hình cấu hình trong hệ thống đa bộ xử lý (Multiprocessor): **Cấu hình phân cấp** (Master–Slave / Asymmetric), **Liên kết linh hoạt** (Loosely coupled), và **Đẳng cấu** (Symmetric Multiprocessing — SMP).\n📌 **Kiến thức liên quan:** Hệ thống đa nhân hiện đại phổ biến nhất là cấu hình **SMP (Đẳng cấu)**, trong đó mọi CPU đều bình đẳng, chia sẻ chung bộ nhớ chính và cùng chạy một bản sao HĐH.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14748,7 +14748,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: INT 27.",
+      "explanation": "Trong hệ thống ngắt MS-DOS trên IBM PC, INT 27h là ngắt dùng để kết thúc chương trình nhưng vẫn giữ mã chương trình thường trú trong bộ nhớ (TSR — Terminate and Stay Resident). Còn INT 20h là kết thúc chương trình thông thường, INT 13h là dịch vụ đĩa của BIOS, INT 11h kiểm tra danh sách thiết bị.\n📌 **Kiến thức liên quan:** Các chương trình thường trú (TSR) như bộ gõ tiếng Việt đời cũ hoặc driver DOS dùng INT 27h để luôn sẵn sàng xử lý ngắt bàn phím.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14783,7 +14783,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: INT 20.",
+      "explanation": "Trong bảng ngắt MS-DOS trên IBM PC, INT 20h là ngắt kết thúc chương trình (Terminate Program — một số bản đề gốc BKHN ghi nhầm chữ 'kết thúc' thành 'kiểm tra') nhằm giải phóng bộ nhớ và trả quyền điều khiển về cho HĐH. Còn INT 13h quản lý đĩa, INT 26h ghi trực tiếp sector đĩa, INT 11h kiểm tra thiết bị.\n📌 **Kiến thức liên quan:** Ghi nhớ cặp ngắt DOS hay thi: INT 20h (kết thúc chương trình) và INT 27h (thường trú chương trình).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14818,7 +14818,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 4B.",
+      "explanation": "Trong chế độ thực (Real Mode) của IBM PC (x86 16-bit), mỗi con trỏ ngắt trong bảng vector ngắt (IVT) lưu địa chỉ dạng Segment:Offset gồm 2 byte đoạn (CS) và 2 byte độ lệch (IP), nên kích thước một con trỏ ngắt là 4 byte (4B).\n📌 **Kiến thức liên quan:** Với 256 ngắt và mỗi con trỏ 4 byte, tổng kích thước bảng vector ngắt là 256 × 4B = 1024B = 1KB (từ địa chỉ 00000h đến 003FFh).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14853,7 +14853,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 1KB.",
+      "explanation": "Bảng vector ngắt (Interrupt Vector Table - IVT, thường được đề BKHN gọi tắt là 'vector ngắt') của IBM PC gồm 256 mục cho 256 loại ngắt, mỗi mục là một con trỏ địa chỉ 4 byte (Segment:Offset), nên tổng kích thước là 256 × 4B = 1024B = 1KB.\n📌 **Kiến thức liên quan:** Bảng này luôn nằm cố định tại 1KB đầu tiên của bộ nhớ RAM (địa chỉ vật lý 0x00000–0x003FF).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14888,7 +14888,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Banker kiểm tra trạng thái an toàn trước khi cấp tài nguyên (Dự báo & Tránh - áp dụng khi xác suất nhỏ, tổn thất lớn). Phòng ngừa phá 1 điều kiện Coffman (khi bế tắc hay xảy ra).\n→ Đáp án đúng: Nguyên tắc phân phối.",
+      "explanation": "Trong lớp giải thuật phòng ngừa (phá vỡ điều kiện chờ đợi vòng tròn bằng cách phân lớp/đánh số thứ tự tài nguyên theo phương pháp Havender), quy tắc 'khi chuyển sang xin tài nguyên ở lớp khác thì cần giải phóng tài nguyên lớp cũ' được gọi là Nguyên tắc phân phối.\n📌 **Kiến thức liên quan:** Việc áp đặt thứ tự cấp phát tài nguyên toàn cục đảm bảo đồ thị cấp phát không thể hình thành chu trình khép kín.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14923,7 +14923,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Banker kiểm tra trạng thái an toàn trước khi cấp tài nguyên (Dự báo & Tránh - áp dụng khi xác suất nhỏ, tổn thất lớn). Phòng ngừa phá 1 điều kiện Coffman (khi bế tắc hay xảy ra).\n→ Đáp án đúng: Cả a và c đều đúng..",
+      "explanation": "Theo giáo trình Nguyên lý HĐH (BKHN), để chống xếp hàng chờ đợi trong lớp giải thuật phòng ngừa bế tắc, hệ thống sử dụng cả hai công cụ là Điểm gác (control points — kiểm soát luồng yêu cầu tài nguyên) và Điểm ngắt (break points — cho phép tạm dừng/giải phóng tài nguyên khi có nguy cơ tắc nghẽn).\n📌 **Kiến thức liên quan:** Kết hợp kiểm soát phân phối và cơ chế điểm gác/điểm ngắt giúp phá vỡ điều kiện Hold-and-Wait và Circular Wait.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14950,7 +14950,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "Phát biểu Đúng. Trong phương pháp kiểm tra và xác lập (Test-and-Set) để đồng bộ hóa tiến trình ở mức phần cứng, kiến trúc x86/IBM PC cung cấp lệnh nguyên tử BTS (Bit Test and Set — giáo trình BKHN gọi là Binary Test and Set) để vừa kiểm tra vừa đặt bit khóa trong một thao tác không thể bị ngắt.\n📌 **Kiến thức liên quan:** Các lệnh phần cứng nguyên tử như TSL, XCHG, BTS là nền tảng để xây dựng khóa xoay (spinlock) và mutex.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -14977,7 +14977,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đúng.",
+      "explanation": "**Đúng**. Việc quản lý và phân bổ tài nguyên cho các tiến trình con có thể được tổ chức theo hai mô hình chính: **Hệ thống quản lý tài nguyên tập trung** (HĐH quản lý toàn bộ tài nguyên chung) và **Hệ thống quản lý tài nguyên phân tán** (tiến trình cha chia sẻ/cấp phát lại một phần tài nguyên của mình cho tiến trình con).\n📌 **Kiến thức liên quan:** Trong thực tế, tiến trình con có thể chia sẻ toàn bộ, chia sẻ một phần, hoặc không chia sẻ tài nguyên với tiến trình cha tùy theo thiết kế HĐH.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -15012,7 +15012,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Phần cứng của máy tính.",
+      "explanation": "Hệ điều hành đóng vai trò là lớp phần mềm trung gian nằm giữa người sử dụng (cùng các chương trình ứng dụng) và phần cứng của máy tính, giúp quản lý tài nguyên phần cứng và cung cấp giao diện thuận tiện cho người dùng.\n📌 **Kiến thức liên quan:** Trong mô hình phân tầng máy tính: Phần cứng → Hệ điều hành → Chương trình ứng dụng → Người sử dụng.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15086,7 +15086,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Tập tin.",
+      "explanation": "Để che giấu sự khác biệt vật lý giữa các thiết bị lưu trữ (đĩa từ, SSD, băng từ, CD...) và cung cấp một giao diện truy xuất đồng nhất, hệ điều hành định nghĩa đơn vị lưu trữ logic gọi là **Tập tin (File)** (D).\n📌 **Kiến thức liên quan:** Tập tin là một tập hợp thông tin có liên quan được đặt tên và lưu trữ bền vững trên bộ nhớ ngoài; hệ điều hành ánh xạ tập tin logic xuống các khối vật lý của từng loại thiết bị.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15121,7 +15121,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "System call là cầu nối giữa tiến trình User mode và dịch vụ của HĐH. Lệnh trap chuyển CPU từ User mode sang Kernel mode để kernel thực thi dịch vụ an toàn.\n→ Đáp án đúng: Lớp kế lớp phần cứng - hạt nhân.",
+      "explanation": "Trong hệ điều hành có cấu trúc phân lớp (Layered Architecture), lớp hạt nhân (kernel) nằm ngay sát trên lớp phần cứng đảm nhiệm tương tác trực tiếp với thiết bị và cung cấp tập hợp các lời gọi hệ thống (system calls) cho các lớp phía trên sử dụng.\n📌 **Kiến thức liên quan:** Ưu điểm của cấu trúc phân lớp (như hệ thống THE của Dijkstra) là dễ kiểm chứng và gỡ lỗi, nhưng nhược điểm là hiệu năng giảm khi yêu cầu phải đi qua nhiều lớp.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15156,7 +15156,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "System call là cầu nối giữa tiến trình User mode và dịch vụ của HĐH. Lệnh trap chuyển CPU từ User mode sang Kernel mode để kernel thực thi dịch vụ an toàn.\n→ Đáp án đúng: Tiến trình.",
+      "explanation": "**Lời gọi hệ thống (System call)** là giao diện do HĐH cung cấp để một **tiến trình** (đang chạy ở User mode) giao tiếp và yêu cầu dịch vụ từ nhân HĐH (ở Kernel mode) như đọc/ghi file, tạo tiến trình, cấp phát bộ nhớ.\n📌 **Kiến thức liên quan:** Khi tiến trình gọi system call, CPU thực thi lệnh `trap` (software interrupt) để chuyển sang chế độ đặc quyền một cách an toàn.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15191,7 +15191,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Trong mô hình Client-Server, các server chạy ở chế độ user và giao tiếp với client bằng truyền thông điệp (message passing) qua kernel, phù hợp cho hệ phân tán.\n→ Đáp án đúng: Cấu trúc Client-Server.",
+      "explanation": "Cấu trúc Client-Server (gắn với vi nhân Microkernel) tương thích dễ dàng nhất với hệ thống phân tán vì client và server giao tiếp bằng truyền thông điệp (message passing) độc lập với vị trí vật lý — có thể chạy trên cùng một máy hoặc trên các máy khác nhau qua mạng.\n📌 **Kiến thức liên quan:** So với kiến trúc nguyên khối (Monolithic) hay phân lớp (Layered), Client-Server tăng độ tin cậy và khả năng mở rộng mạng nhưng có chi phí truyền thông điệp cao hơn.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15234,7 +15234,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "E"
       ],
-      "explanation": "Text segment do compiler/assembler tạo ra chứa mã thực thi nên thường chỉ đọc (read-only) và không tăng kích thước; Data segment lưu dữ liệu biến/mảng/chuỗi.\n→ Đáp án đúng: Câu c,d là đúng.",
+      "explanation": "Đề hỏi câu **không chính xác**:\n- **A và B đúng**: Tiến trình là chương trình đang nạp trong bộ nhớ và đang xử lý, sở hữu không gian địa chỉ, PC, tập thanh ghi và stack.\n- **C sai**: Tiến trình không tự quyết định thời điểm dừng để nhường CPU trong hệ điều hành đa nhiệm preemptive — việc đó do **bộ lập lịch (Scheduler)** của HĐH quyết định.\n- **D sai**: Các tiến trình có không gian địa chỉ cô lập nên việc liên lạc (IPC: pipe, message passing, shared memory, socket) đều phải thiết lập **thông qua HĐH**.\n→ Vì cả C và D đều không chính xác nên chọn **E (Câu c, d là đúng)**.\n📌 **Kiến thức liên quan:** Cô lập không gian địa chỉ là nguyên tắc bảo vệ cốt lõi giữa các tiến trình; mọi cơ chế IPC đều cần nhân HĐH hỗ trợ khởi tạo.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15273,7 +15273,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Running -> Blocked.",
+      "explanation": "Khi tiến trình đang thực thi (**Running**) yêu cầu tài nguyên chưa sẵn sàng hoặc chờ thao tác I/O / sự kiện hoàn tất, nó không thể tiếp tục dùng CPU nên chuyển sang trạng thái bị chặn (**Blocked**) → chuyển trạng thái **`Running -> Blocked`**.\n📌 **Kiến thức liên quan:** Khi thao tác I/O hoặc sự kiện hoàn tất, HĐH chuyển tiến trình theo hướng `Blocked -> Ready` (không chuyển thẳng sang `Running`).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15304,7 +15304,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "System call là cầu nối giữa tiến trình User mode và dịch vụ của HĐH. Lệnh trap chuyển CPU từ User mode sang Kernel mode để kernel thực thi dịch vụ an toàn.\n→ Đáp án đúng: Đặc quyền.",
+      "explanation": "Khi tiến trình người dùng (chạy ở chế độ không đặc quyền / User mode) gọi một lời gọi hệ thống (system call), CPU thực hiện lệnh `trap` để chuyển sang **chế độ Đặc quyền (Kernel mode)** cho nhân HĐH xử lý yêu cầu một cách an toàn, rồi trả về User mode khi xong.\n📌 **Kiến thức liên quan:** Nhờ cơ chế chuyển đổi chế độ này, chương trình người dùng có thể dùng dịch vụ phần cứng gián tiếp mà không được phép tự truy cập trực tiếp phần cứng.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15339,7 +15339,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Các thread cùng tiến trình chia sẻ không gian địa chỉ (code, data, file) nhưng bắt buộc có Stack và thanh ghi riêng để thực thi độc lập.\n→ Đáp án đúng: Tiểu trình B và C không sử dụng chung không gian địa chỉ..",
+      "explanation": "Đề hỏi phát biểu **không chính xác**: Hai tiểu trình (thread) B và C cùng thuộc tiến trình A có **con trỏ lệnh riêng** (A đúng), **tập thanh ghi riêng** (B đúng), **stack riêng** (C đúng), nhưng chúng **dùng chung không gian địa chỉ** của tiến trình A. Do đó **D** (\"không sử dụng chung không gian địa chỉ\") là **sai**.\n📌 **Kiến thức liên quan:** Đây là điểm khác biệt căn bản giữa tạo luồng (thread) và tạo tiến trình mới (process).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15378,7 +15378,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "PCB (Process Control Block) nằm trong Process Table của HĐH, lưu trạng thái, bộ đếm chương trình PC, thanh ghi CPU, thông tin lập lịch và tài nguyên của tiến trình.\n→ Đáp án đúng: Ngữ cảnh của tiến trình.",
+      "explanation": "Trong cấu trúc PCB, danh sách các tài nguyên hệ thống mà tiến trình đang nắm giữ (bộ nhớ, tệp đang mở, thiết bị I/O...) thuộc thành phần **Ngữ cảnh của tiến trình (Process Context)** (cùng với trạng thái thanh ghi, thông tin quản lý bộ nhớ).\n📌 **Kiến thức liên quan:** Các nhóm thông tin chính trong PCB gồm: Định danh (PID), Trạng thái tiến trình, Ngữ cảnh thực thi & tài nguyên, Thông tin lập lịch, Thông tin giao tiếp và Thống kê.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15452,7 +15452,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: Bộ phân phối.",
+      "explanation": "**Bộ phân phối (Dispatcher)** là thành phần trực tiếp thực hiện **chuyển đổi ngữ cảnh (context switch)**, chuyển từ Kernel mode sang User mode và nhảy tới đúng địa chỉ lệnh để trao CPU cho tiến trình mới. (Phân biệt với **Bộ điều phối / Scheduler**, vốn chỉ làm nhiệm vụ *chọn* tiến trình tiếp theo từ hàng đợi Ready).\n📌 **Kiến thức liên quan:** Thời gian để Dispatcher dừng một tiến trình và khởi chạy tiến trình khác gọi là **Dispatch latency**.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15487,7 +15487,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: Bộ điều phối.",
+      "explanation": "**Bộ điều phối (Scheduler)** là thành phần quyết định tiến trình nào trong hàng đợi Ready sẽ được cấp CPU tiếp theo theo chính sách lập lịch nhằm đảm bảo tính công bằng, tránh để tiến trình chờ đợi vô hạn (starvation) và tối ưu hiệu suất hệ thống.\n📌 **Kiến thức liên quan:** Trong HĐH có 3 cấp điều phối: Long-term (Job scheduler), Medium-term (Swapper) và Short-term (CPU scheduler).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15522,7 +15522,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: Điều phối độc quyền.",
+      "explanation": "**Điều phối độc quyền (Non-preemptive scheduling)** (như FCFS, SJF) đơn giản, ít chi phí chuyển ngữ cảnh và dễ cài đặt, nhưng **không thích hợp với hệ thống nhiều người dùng / tương tác** vì một tiến trình chạy lâu có thể chiếm giữ CPU liên tục làm các người dùng khác phải chờ quá lâu.\n📌 **Kiến thức liên quan:** Hệ thống nhiều người dùng / chia sẻ thời gian bắt buộc phải dùng **điều phối không độc quyền (Preemptive)** như Round Robin hoặc Multilevel Feedback Queue.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15561,7 +15561,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Hệ thống xử lí theo lô.",
+      "explanation": "Nguyên lý phân phối **độc quyền (Non-preemptive)** cho phép tiến trình giữ CPU đến khi xong hoặc tự nhường (chờ I/O), giảm tối đa chi phí context switch nên phù hợp nhất với **hệ thống xử lý theo lô (Batch systems)** — nơi ưu tiên thông lượng (throughput) hơn thời gian phản hồi tức thời.\n📌 **Kiến thức liên quan:** Ngược lại, hệ thống tương tác (Interactive) và thời gian thực (Real-time) yêu cầu lập lịch không độc quyền (Preemptive).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15596,7 +15596,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Danh sách chờ đợi (Waiting list).",
+      "explanation": "Khi tiến trình đang chạy (Running) phải đợi thao tác I/O hoàn tất, chờ tài nguyên chưa sẵn sàng hoặc tạm dừng chờ sự kiện, nó chuyển sang trạng thái **Waiting/Blocked** và được đưa vào **Danh sách chờ đợi (Waiting list)** (chọn C). Khi sự kiện/I/O hoàn tất, HĐH mới chuyển nó về Ready list.\n📌 **Kiến thức liên quan:** Vòng đời tiến trình 3 trạng thái chính: `Running → Blocked/Waiting` (khi chờ I/O), `Blocked/Waiting → Ready` (khi nhận ngắt hoàn tất I/O), `Ready → Running` (khi bộ lập lịch chọn).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15635,7 +15635,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: 1 danh sách.",
+      "explanation": "Trong mô hình HĐH chuẩn (đơn CPU), toàn hệ thống chỉ duy trì **1 danh sách sẵn sàng (Ready queue)** chứa các tiến trình đã đủ tài nguyên và chỉ còn chờ CPU; trong khi đó mỗi thiết bị ngoại vi/tài nguyên sẽ có một hàng đợi chờ (device/waiting queue) riêng.\n📌 **Kiến thức liên quan:** Trên hệ thống có lập lịch đa mức ưu tiên (Multilevel Queue), Ready queue có thể được tổ chức logic thành nhiều hàng đợi con theo mức ưu tiên nhưng vẫn thuộc chung hệ thống hàng đợi Ready của CPU.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15705,7 +15705,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Danh sách tác vụ(Job list).",
+      "explanation": "Khi tiến trình mới được tạo nhưng bộ nhớ chính chưa đủ chỗ để nạp, nó sẽ được đặt vào **Danh sách tác vụ (Job list / Job queue)** nằm trên bộ nhớ phụ (đĩa) chờ bộ điều phối dài hạn (Long-term scheduler) nạp vào RAM rồi mới đưa sang Ready list.\n📌 **Kiến thức liên quan:** Ba hàng đợi chính trong quản lý tiến trình gồm: Job queue (mọi tiến trình trong hệ thống), Ready queue (tiến trình trong RAM chờ CPU) và Device/Waiting queue (tiến trình chờ I/O).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15740,7 +15740,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Vùng nhớ chia sẻ.",
+      "explanation": "**Vùng nhớ chia sẻ (Shared Memory)** là phương pháp IPC **nhanh nhất** vì sau khi HĐH ánh xạ cùng một vùng RAM vật lý vào không gian địa chỉ của các tiến trình, việc đọc/ghi dữ liệu diễn ra trực tiếp với tốc độ bộ nhớ mà không cần sao chép dữ liệu qua nhân HĐH ở mỗi lần trao đổi.\n📌 **Kiến thức liên quan:** Tuy nhanh nhất nhưng Shared Memory đòi hỏi lập trình viên phải tự đồng bộ truy cập (bằng Semaphore/Mutex), khác với Pipe hay Message Passing vốn được nhân HĐH đồng bộ sẵn.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15849,7 +15849,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: Phải giả thiết tốc độ các tiến trình, cũng như về số lượng bộ xử lí.",
+      "explanation": "Theo Tanenbaum (MOS Ch.2), một giải pháp tốt cho bài toán miền găng phải thỏa mãn 4 điều kiện:\n1. Không có hai tiến trình cùng ở trong miền găng cùng lúc (A).\n2. **Không được đặt giả thiết nào về tốc độ hay số lượng CPU** (nên **B** nói ngược lại \"Phải giả thiết...\" là **sai / không cần thiết**).\n3. Tiến trình bên ngoài miền găng không được ngăn cản tiến trình khác vào miền găng (C).\n4. Không có tiến trình nào phải chờ vô hạn để vào miền găng (D).\n📌 **Kiến thức liên quan:** Bất kỳ giải pháp nào phụ thuộc vào tốc độ CPU sẽ thất bại khi chạy trên phần cứng nhanh hơn hoặc hệ đa nhân.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15884,7 +15884,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: Sử dụng biến cờ hiệu.",
+      "explanation": "Giải pháp **sử dụng biến cờ hiệu (Lock variable)** đơn giản (`while (lock != 0); lock = 1;`) **vi phạm điều kiện loại trừ tương hỗ**: tiến trình P0 có thể kiểm tra thấy `lock == 0`, nhưng trước khi kịp gán `lock = 1` thì bị chuyển ngữ cảnh sang P1; P1 cũng thấy `lock == 0`, gán `lock = 1` và vào CS, sau đó P0 chạy lại cũng gán `lock = 1` và cùng vào CS. Ngược lại, **luân phiên** (strict alternation) và **Peterson** đều đảm bảo loại trừ tương hỗ.\n📌 **Kiến thức liên quan:** Luân phiên đảm bảo Mutual Exclusion nhưng vi phạm điều kiện 3 (tiến trình ngoài CS chặn tiến trình kia); Peterson thỏa mãn đầy đủ cả 4 điều kiện cho 2 tiến trình.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15927,7 +15927,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "F"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: Câu b,c là đúng.",
+      "explanation": "Trên các máy tính đơn hoặc đa bộ xử lý chia sẻ vùng nhớ chung, **Monitor (B)** và **Semaphore (C)** đều giải quyết trọn vẹn bài toán truy xuất độc quyền (mutual exclusion) mà không bị busy waiting hay lost wakeup → chọn **F (Câu b, c là đúng)**. (Sleep và Wakeup đơn thuần gặp lỗi Lost Wakeup; Trao đổi thông điệp hướng tới hệ không dùng chung bộ nhớ / phân tán).\n📌 **Kiến thức liên quan:** Semaphore là công cụ cấp thấp dễ gây lỗi nếu lập trình sai thứ tự `wait`/`signal`; Monitor là cấu trúc cấp cao đóng gói dữ liệu dùng chung cùng các thủ tục đồng bộ an toàn hơn.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -15966,7 +15966,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Giải pháp đồng bộ phải đảm bảo loại trừ tương hỗ trong vùng găng (Critical Section). Sleep/Wakeup giúp không lãng phí CPU; Semaphore là biến nguyên dùng P/V để đồng bộ.\n→ Đáp án đúng: Busy waiting.",
+      "explanation": "**Busy waiting (chờ tích cực / spinlock)** là kỹ thuật trong đó tiến trình liên tục kiểm tra điều kiện trong một vòng lặp (ví dụ `while (turn != 0);` hay vòng lặp TSL) nên vẫn **chiếm dụng CPU** dù đang chờ. Ngược lại, Sleep & Wakeup, Semaphore, Monitor và Trao đổi thông điệp đều đưa tiến trình vào trạng thái Blocked (ngủ) để nhường CPU cho tiến trình khác.\n📌 **Kiến thức liên quan:** Busy waiting chỉ hợp lý trên hệ đa nhân khi thời gian chờ cực ngắn (ngắn hơn chi phí context switch).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16005,7 +16005,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "E"
       ],
-      "explanation": "Banker kiểm tra trạng thái an toàn trước khi cấp tài nguyên (Dự báo & Tránh - áp dụng khi xác suất nhỏ, tổn thất lớn). Phòng ngừa phá 1 điều kiện Coffman (khi bế tắc hay xảy ra).\n→ Đáp án đúng: Câu b và c đúng.",
+      "explanation": "Các biện pháp (B) buộc tiến trình giải phóng tài nguyên đang giữ khi yêu cầu mới bị từ chối và (C) cho phép hệ thống cưỡng bức thu hồi tài nguyên từ tiến trình đang bị khóa đều phá vỡ điều kiện No Preemption; việc thu hồi giữa chừng khi dữ liệu đang được cập nhật dở dang (như ghi tệp, in ấn, cập nhật cơ sở dữ liệu) rất dễ làm mất tính toàn vẹn dữ liệu.\n📌 **Kiến thức liên quan:** Do đó thu hồi tài nguyên chỉ khả thi với tài nguyên dễ lưu/khôi phục trạng thái như thanh ghi CPU hoặc khung trang RAM.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16040,7 +16040,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Banker kiểm tra trạng thái an toàn trước khi cấp tài nguyên (Dự báo & Tránh - áp dụng khi xác suất nhỏ, tổn thất lớn). Phòng ngừa phá 1 điều kiện Coffman (khi bế tắc hay xảy ra).\n→ Đáp án đúng: Có sử dụng tài nguyên không thể chia sẻ.",
+      "explanation": "Điều kiện A ('Có sử dụng tài nguyên không thể chia sẻ' — Mutual Exclusion) là khó loại bỏ nhất trên thực tế, vì nhiều tài nguyên vật lý và logic (như máy in, ổ ghi, biến mutex) về bản chất không thể cho phép nhiều tiến trình sử dụng đồng thời mà không gây hỏng dữ liệu.\n📌 **Kiến thức liên quan:** Vì vậy các thuật toán phòng ngừa bế tắc thực tế thường tập trung phá vỡ 3 điều kiện còn lại (Hold-and-Wait, No Preemption, hoặc Circular Wait).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16075,7 +16075,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Hình vuông.",
+      "explanation": "Trong đồ thị cấp phát tài nguyên (Resource Allocation Graph - RAG), mỗi loại tài nguyên được biểu diễn bằng hình vuông (hoặc hình chữ nhật, bên trong có các chấm biểu thị số thể hiện/instance của tài nguyên đó).\n📌 **Kiến thức liên quan:** Trong RAG, cạnh hướng từ Tiến trình → Tài nguyên là cạnh yêu cầu (request edge), còn cạnh từ Tài nguyên → Tiến trình là cạnh đã cấp phát (assignment edge).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16110,7 +16110,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Hình tròn.",
+      "explanation": "Trong đồ thị cấp phát tài nguyên (Resource Allocation Graph - RAG), mỗi tiến trình được biểu diễn bằng một hình tròn (còn tài nguyên là hình vuông).\n📌 **Kiến thức liên quan:** Nếu mỗi loại tài nguyên chỉ có 1 thể hiện (single instance), sự tồn tại của một chu trình trong RAG là điều kiện cần và đủ để kết luận hệ thống đang bị bế tắc (deadlock).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16149,7 +16149,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "E"
       ],
-      "explanation": "Banker kiểm tra trạng thái an toàn trước khi cấp tài nguyên (Dự báo & Tránh - áp dụng khi xác suất nhỏ, tổn thất lớn). Phòng ngừa phá 1 điều kiện Coffman (khi bế tắc hay xảy ra).\n→ Đáp án đúng: Một trong các điều kiện trên không xảy ra.",
+      "explanation": "Bế tắc (Deadlock) chỉ có thể xảy ra khi ĐỒNG THỜI thỏa mãn cả 4 điều kiện cần (Coffman): Mutual Exclusion (A), Hold-and-Wait (B), No Preemption (C) và Circular Wait (D). Do đó, để ngăn chặn bế tắc, hệ điều hành chỉ cần đảm bảo ít nhất MỘT trong 4 điều kiện trên không thể xảy ra (E).\n📌 **Kiến thức liên quan:** Đây là nguyên lý nền tảng của toàn bộ lớp giải thuật Phòng ngừa bế tắc (Deadlock Prevention).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16184,7 +16184,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Địa chỉ vật lí.",
+      "explanation": "**Địa chỉ vật lý (Physical address)** là địa chỉ thực tế trên thanh RAM mà bộ quản lý bộ nhớ (trình quản lý bộ nhớ / bộ điều khiển RAM) nhìn thấy và thao tác trực tiếp, còn CPU phát sinh địa chỉ logic (ảo).\n📌 **Kiến thức liên quan:** MMU (Memory Management Unit) chuyển đổi địa chỉ logic thành địa chỉ vật lý tại thời điểm thực thi.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16219,7 +16219,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Không gian địa chỉ.",
+      "explanation": "Tập hợp tất cả các địa chỉ logic (ảo) phát sinh bởi một chương trình được gọi là **không gian địa chỉ (Address space / Logical address space)**.\n📌 **Kiến thức liên quan:** Tập hợp các địa chỉ vật lý tương ứng với không gian địa chỉ logic gọi là không gian địa chỉ vật lý (Physical address space).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16254,7 +16254,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Thời điểm xử lí.",
+      "explanation": "Khi ánh xạ địa chỉ (address binding) được thực hiện tại **thời điểm xử lý (execution time)** nhờ phần cứng MMU, tiến trình chỉ luôn thao tác trên địa chỉ logic (ảo) và không bao giờ nhìn thấy địa chỉ vật lý thật.\n📌 **Kiến thức liên quan:** Nếu binding tại thời điểm biên dịch (compile time) hoặc nạp (load time), địa chỉ logic và địa chỉ vật lý trùng nhau.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16324,7 +16324,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: Tổng vùng nhớ trống đủ để thỏa mãn nhu cầu nhưng các vùng nhớ này lại không\nliên tục\nnên không đủ để cấp cho tiến trình khác.",
+      "explanation": "**Phân mảnh ngoài (External fragmentation)** xảy ra khi tổng dung lượng các vùng nhớ trống đủ lớn để đáp ứng yêu cầu cấp phát, nhưng chúng bị chia cắt rời rạc không liên tục nên không thể cấp cho tiến trình mới.\n📌 **Kiến thức liên quan:** Khắc phục phân mảnh ngoài bằng nén bộ nhớ (Compaction) hoặc sử dụng cơ chế phân trang (Paging).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16359,7 +16359,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: Bộ <s,d> trong đó s là số hiệu phân đoạn, d là địa chỉ tương đối trong s.",
+      "explanation": "Trong kỹ thuật **phân đoạn (Segmentation)**, địa chỉ logic có cấu trúc 2 chiều `<s, d>`, trong đó `s` là số hiệu phân đoạn (segment number) và `d` là độ dịch chuyển (offset) bên trong phân đoạn đó (phải thỏa `d < limit[s]`).\n📌 **Kiến thức liên quan:** Bộ `<base, limit>` là nội dung lưu trong mỗi dòng của bảng phân đoạn để tính địa chỉ vật lý = `base[s] + d`.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16394,7 +16394,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: First-fit.",
+      "explanation": "**First-fit** duyệt danh sách các vùng trống từ đầu và chọn ngay **vùng trống đầu tiên đủ lớn** để chứa tiến trình. Thuật toán này nhanh nhưng dễ dồn nhiều mảnh trống nhỏ ở đầu bộ nhớ.\n📌 **Kiến thức liên quan:** So sánh: First-fit (đầu tiên đủ lớn), Next-fit (từ vị trí cấp phát trước), Best-fit (nhỏ nhất đủ lớn), Worst-fit (lớn nhất).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16429,7 +16429,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: Best-fit.",
+      "explanation": "**Best-fit** duyệt toàn bộ danh sách vùng trống (nếu chưa sắp xếp) để chọn **vùng trống nhỏ nhất nhưng vẫn đủ lớn** cho tiến trình, nhằm giữ lại các vùng lớn, nhưng thường để lại nhiều mảnh thừa quá nhỏ không dùng được.\n📌 **Kiến thức liên quan:** First-fit thường nhanh hơn Best-fit và trong nhiều mô phỏng thực tế cho hiệu quả tương đương hoặc tốt hơn.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16464,7 +16464,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: Worst-fit.",
+      "explanation": "**Worst-fit** luôn chọn **vùng trống lớn nhất** hiện có để nạp tiến trình, với kỳ vọng phần bộ nhớ thừa ra sau khi cắt vẫn đủ lớn để cấp phát cho tiến trình khác.\n📌 **Kiến thức liên quan:** Trên thực tế, mô phỏng cho thấy Worst-fit thường kém hiệu quả hơn cả First-fit và Best-fit về tỷ lệ tận dụng bộ nhớ.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16534,7 +16534,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Phần tử thứ p trong bảng trang lưu số hiệu khung trang trong bộ nhớ vật lí đang\nchứa\ntrang p.",
+      "explanation": "Với địa chỉ ảo `<p, d>` (p là số hiệu trang, d là offset), MMU dùng `p` làm chỉ số tra vào bảng trang: **phần tử thứ `p` lưu số hiệu khung trang `f`** đang chứa trang `p` trong RAM, sau đó ghép `<f, d>` tạo địa chỉ vật lý.\n📌 **Kiến thức liên quan:** Độ dịch chuyển `d` (offset) không hề thay đổi trong quá trình dịch địa chỉ.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16705,7 +16705,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: Các phần tử trong bảng phân đoạn của hai tiến trình này cùng chỉ đến một vị trí\nvật lí\nnhất.",
+      "explanation": "Để hai tiến trình dùng chung một phân đoạn (ví dụ đoạn mã thư viện), chỉ cần **các mục nhập tương ứng trong bảng phân đoạn của hai tiến trình cùng trỏ tới một vùng địa chỉ vật lý** (cùng giá trị `base` và `limit`).\n📌 **Kiến thức liên quan:** Phân đoạn giúp chia sẻ mã/dữ liệu tự nhiên hơn phân trang vì mỗi đoạn tương ứng trực tiếp với một đơn vị logic (hàm, mảng, thư viện).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16740,7 +16740,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Tối ưu.",
+      "explanation": "**Thuật toán Tối ưu (Optimal / Belady's algorithm)** chọn thay thế trang sẽ có thời gian lâu nhất mới được sử dụng lại trong tương lai, cho số lỗi trang ít nhất có thể.\n📌 **Kiến thức liên quan:** Optimal không thể cài đặt trong thực tế (vì HĐH không biết trước tương lai) nhưng được dùng làm chuẩn mực để đánh giá các thuật toán khác.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16775,7 +16775,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Trang đầu tiên được tìm thấy trong lớp có độ ưu tiên thấp nhất và khác rỗng..",
+      "explanation": "Thuật toán **Cơ hội thứ hai nâng cao (Enhanced Second-Chance)** xét cặp bit `(R, M)` để chia trang thành 4 lớp ưu tiên từ thấp đến cao: `(0,0) < (0,1) < (1,0) < (1,1)`. Khi cần thay trang, thuật toán chọn **trang đầu tiên gặp được trong lớp có độ ưu tiên thấp nhất khác rỗng**.\n📌 **Kiến thức liên quan:** Việc ưu tiên đuổi trang có `M = 0` trước `M = 1` giúp giảm số lần phải ghi trang bẩn ra đĩa.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16810,7 +16810,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: LRU.",
+      "explanation": "**LRU (Least Recently Used)** dựa trên thời điểm truy xuất cuối cùng của mỗi trang và thay thế trang có lần truy cập gần nhất nằm xa nhất trong quá khứ.\n📌 **Kiến thức liên quan:** LRU thỏa mãn tính chất ngăn xếp (stack algorithm) nên không gặp nghịch lý Belady như FIFO.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16845,7 +16845,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Tối ưu.",
+      "explanation": "**Thuật toán Tối ưu (Optimal)** sử dụng thông tin về thời điểm trang **sẽ được sử dụng trong tương lai**, chọn đuổi trang lâu được dùng lại nhất.\n📌 **Kiến thức liên quan:** So sánh: FIFO dùng thời điểm nạp; LRU dùng thời điểm truy cập gần nhất trong quá khứ; Optimal dùng thời điểm truy cập trong tương lai.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16876,7 +16876,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Cho biết trang đó đã bị thay đổi hay chưa để cập nhật trang trên đĩa..",
+      "explanation": "**Bit Dirty (Modified bit — M)** cho biết trang trong RAM đã bị ghi sửa nội dung kể từ khi nạp vào hay chưa. Nếu `M = 1`, HĐH bắt buộc phải ghi cập nhật trang ra đĩa trước khi thay thế; nếu `M = 0`, có thể bỏ qua bước ghi đĩa.\n📌 **Kiến thức liên quan:** Bit Reference (R) cho biết trang có được truy xuất không; bit Valid/Present cho biết trang có mặt trong RAM không.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17024,7 +17024,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "E"
       ],
-      "explanation": "Bit Present/Absent xác định lỗi trang (Page Fault). Bit M giảm thời gian thay trang vì trang chưa sửa không cần ghi lại ra đĩa. Bit R được dùng trong NRU, Second Chance và Aging.\n→ Đáp án đúng: Câu a và d đúng.",
+      "explanation": "**LFU (Least Frequently Used)** và **NFU (Not Frequently Used)** đều thuộc nhóm **thuật toán thống kê (counting-based)** vì chúng duy trì bộ đếm số lần tham chiếu của từng trang để quyết định thay thế trang ít được dùng nhất.\n📌 **Kiến thức liên quan:** Để khắc phục nhược điểm bộ đếm NFU không bao giờ quên quá khứ, người ta cải tiến thành thuật toán **Aging** (dịch phải bộ đếm định kỳ).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17059,7 +17059,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Trong mô hình Client-Server, các server chạy ở chế độ user và giao tiếp với client bằng truyền thông điệp (message passing) qua kernel, phù hợp cho hệ phân tán.\n→ Đáp án đúng: Kiến trúc máy tính.",
+      "explanation": "Số khung trang tối thiểu cần cấp phát cho một tiến trình được quyết định bởi **kiến trúc máy tính (tập lệnh CPU)** — cụ thể là số trang tối đa mà một lệnh máy đơn lẻ có thể tham chiếu đồng thời (bao gồm trang chứa lệnh, các toán hạng nguồn/đích và địa chỉ gián tiếp). Nếu cấp ít hơn mức này, lệnh không thể hoàn thành và gây lặp vô hạn lỗi trang.\n📌 **Kiến thức liên quan:** Số khung trang tối đa phụ thuộc dung lượng RAM vật lý; còn số khung tối thiểu phụ thuộc kiến trúc tập lệnh.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17094,7 +17094,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Tạm dừng tiến trình nào đó giải phóng khung trang cho tiến trình khác hoàn tất.",
+      "explanation": "Khi tổng nhu cầu khung trang vượt quá RAM vật lý (nguy cơ xảy ra **thrashing**), HĐH sẽ **tạm dừng (suspend / swap out) một hoặc một số tiến trình** để thu hồi khung trang cấp cho các tiến trình còn lại hoàn tất, sau đó mới nạp lại tiến trình bị tạm dừng.\n📌 **Kiến thức liên quan:** Trong mô hình Working Set, HĐH kiểm soát mức độ đa chương để tổng kích thước tập làm việc của các tiến trình đang chạy không vượt quá số khung trang vật lý.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17129,7 +17129,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Cấp phát theo thứ tự trước sau..",
+      "explanation": "Các thuật toán cấp phát khung trang (frame allocation) chuẩn gồm: **cấp phát công bằng** (equal allocation — chia đều khung cho các tiến trình), **cấp phát theo tỷ lệ kích thước** (proportional allocation), và **cấp phát theo độ ưu tiên** (priority allocation). **Cấp phát theo thứ tự trước sau** không phải là thuật toán cấp phát khung trang.\n📌 **Kiến thức liên quan:** Ngoài cách chia số khung ban đầu, chính sách thay thế trang còn phân loại theo phạm vi Cục bộ (Local) và Toàn cục (Global).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17164,7 +17164,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Tập tin có kí tự đặc biệt.",
+      "explanation": "Theo Tanenbaum (MOS Ch. 4.1.2), **tập tin ký tự đặc biệt (character special file)** (C) dùng để mô hình hóa các thiết bị vào/ra tuần tự theo dòng ký tự như màn hình/terminal, máy in, card mạng. (Tập tin khối — block special file — dùng cho thiết bị truy cập theo khối như ổ đĩa).\n📌 **Kiến thức liên quan:** Trong UNIX/Linux, các tập tin đặc biệt này nằm trong thư mục `/dev` (dùng `ls -l /dev` thấy ký tự đầu `c` cho character device và `b` cho block device).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17234,7 +17234,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Thư mục một cấp.",
+      "explanation": "**Thư mục một cấp (Single-level directory)** (A) chỉ có duy nhất một thư mục gốc chứa toàn bộ tập tin của hệ thống nên rất đơn giản, nhưng gặp các nhược điểm lớn: mọi tập tin phải đặt tên khác nhau (dễ trùng tên khi nhiều người dùng), không thể phân nhóm tập tin theo chủ đề và tìm kiếm tuyến tính chậm.\n📌 **Kiến thức liên quan:** Để khắc phục, các HĐH phát triển lên thư mục hai cấp (mỗi user một thư mục) và thư mục đa cấp dạng cây (tree-structured).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17304,7 +17304,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Cả 3 kỹ thuật: **Cấp phát liên tục (A)**, **Danh sách liên kết trực tiếp trên các khối (B)** và **Bảng chỉ mục / I-node (C)** đều **KHÔNG** sử dụng bảng FAT. (Lưu ý: tài liệu gốc ngân hàng 414 câu in sót ý `c` ở phương án D 'Câu a,b là đúng').",
+      "explanation": "**Cấp phát không liên tục dùng danh sách liên kết (Linked list allocation)** (B) lưu con trỏ tới block kế tiếp ngay trong mỗi block dữ liệu, nên không bị phân mảnh ngoài và không cần bảng FAT; tuy nhiên **truy xuất ngẫu nhiên rất chậm** (phải đọc tuần tự từng block trên đĩa) và **kém tin cậy** (chỉ cần hỏng 1 con trỏ là mất cả phần sau của file).\n📌 **Kiến thức liên quan:** Để khắc phục nhược điểm truy xuất ngẫu nhiên chậm của danh sách liên kết trên đĩa, MS-DOS đưa toàn bộ con trỏ vào bảng **FAT** nạp trên RAM; còn UNIX dùng cấu trúc **I-node**.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17339,7 +17339,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Trong quản lý không gian tập tin trên đĩa: phương pháp phù hợp với mô tả của đề là **Dùng cấu trúc I-node**.",
+      "explanation": "**Cấu trúc I-node** (C) hiệu quả nhất cho hệ thống tập tin dung lượng lớn vì tại mỗi thời điểm, HĐH chỉ cần nạp i-node của **các tập tin đang mở** vào bộ nhớ RAM (thay vì phải nạp toàn bộ bảng FAT có kích thước tỉ lệ thuận với dung lượng đĩa), đồng thời hỗ trợ truy xuất ngẫu nhiên nhanh qua các con trỏ trực tiếp và gián tiếp.\n📌 **Kiến thức liên quan:** So sánh kích thước bộ nhớ RAM: với FAT, đĩa càng lớn bảng FAT càng phình to; với I-node, lượng RAM cần dùng chỉ phụ thuộc số file đang mở đồng thời.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17444,7 +17444,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: Bảng partition (MBR).",
+      "explanation": "Trên **đĩa cứng**, sector đầu tiên của đĩa (Track 0, Side/Head 0, Sector 1 — tức LBA 0) là **Master Boot Record (MBR)** chứa mã mồi khởi động và **bảng phân vùng (Partition Table)** (B). *(Phân biệt: trên đĩa mềm không chia phân vùng, vị trí này là Boot Sector).*\n📌 **Kiến thức liên quan:** Khi khởi động, BIOS đọc MBR (512B), tìm phân vùng Active trong bảng phân vùng (offset `1BEh`), rồi mới nạp Boot Sector của phân vùng đó.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17479,7 +17479,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Dùng 2 entry đầu tiên của bảng FAT.",
+      "explanation": "Trong hệ thống tập tin FAT của MS-DOS, **2 phần tử (entry) đầu tiên của bảng FAT** (`FAT[0]` và `FAT[1]`) không cấp phát cho dữ liệu mà được dùng để mô tả loại đĩa/phương tiện lưu trữ (byte đầu của `FAT[0]` là **Media Descriptor**, ví dụ `0xF8` cho đĩa cứng, `0xF0` cho đĩa mềm) và các cờ trạng thái hệ thống → chọn **A**.\n📌 **Kiến thức liên quan:** Do `FAT[0]` và `FAT[1]` đã được dành riêng, vùng dữ liệu của đĩa luôn đánh số bắt đầu từ cluster 2 (`Q0328`).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17514,7 +17514,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Khi bật máy, BIOS đọc danh sách thiết bị boot trong CMOS, nạp Sector 0 (MBR - 512B, chữ ký 55AA), kiểm tra cờ Active trong bảng phân vùng (4×16B) để nạp Boot Sector của HĐH.\n→ Đáp án đúng: Bảng thư mục.",
+      "explanation": "Khi mở một tập tin, MS-DOS trước tiên tra cứu tên tập tin trong **bảng thư mục (Directory Table / RDET)** (B) để lấy các thông tin quản lý của tập tin như thuộc tính, kích thước và số hiệu cluster bắt đầu (rồi mới tra bảng FAT nếu cần đọc dữ liệu).\n📌 **Kiến thức liên quan:** Chu trình đọc file trên FAT: Bảng thư mục (tìm metadata & cluster đầu) → Bảng FAT (lần chuỗi cluster) → Data area (đọc dữ liệu).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17549,7 +17549,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: 32 Sector.",
+      "explanation": "Theo bảng kích thước cluster mặc định của **Windows NT 3.51** (được trích dẫn trong giáo trình Nguyên lý HĐH kinh điển): phân vùng NTFS từ **8 GB → 16 GB** có kích thước cluster là `16 KB`, tương ứng `16 KB / 512 B =` **32 Sector** (C). *(Bảng tham khảo NT 3.51: 2–4 GB = 8 sector/4 KB; 4–8 GB = 16 sector/8 KB; 8–16 GB = 32 sector/16 KB; 16–32 GB = 64 sector/32 KB. Lưu ý thực tế: từ Windows NT 4.0/2000/10/11 trở đi, NTFS giới hạn mặc định ở **4 KB = 8 sector** cho phân vùng đến 16 TB để hỗ trợ nén NTFS).*\n📌 **Kiến thức liên quan:** 1 sector tiêu chuẩn = 512 bytes, nên số sector/cluster = (Kích thước cluster tính bằng byte) / 512.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17584,7 +17584,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Hầu hết HĐH dùng cây thư mục (Tree). Trên FAT thứ tự truy cập là Root → FAT → Data. UNIX/Linux phân biệt chữ hoa và chữ thường trong tên file.\n→ Đáp án đúng: Master File Table (MFT).",
+      "explanation": "Trong cấu trúc phân vùng **Windows NTFS**, toàn bộ thông tin về tập tin và thư mục (tên, thuộc tính, quyền bảo mật, danh sách vị trí dữ liệu — thậm chí cả dữ liệu của file rất nhỏ) đều được lưu dưới dạng các bản ghi trong **Master File Table (MFT)** (B).\n📌 **Kiến thức liên quan:** MFT đóng vai trò tương tự kết hợp cả bảng thư mục (Root) lẫn bảng I-node/FAT; mỗi bản ghi MFT thường có kích thước cố định 1 KB.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17623,7 +17623,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Quản lí tập tin.",
+      "explanation": "Các tác vụ tạo (`create`), hủy (`delete`), mở (`open`), đóng (`close`), đọc (`read`), ghi (`write`)... là các lời gọi hệ thống cơ bản thuộc chức năng **Quản lý tập tin (File Management)** (A) của hệ điều hành.\n📌 **Kiến thức liên quan:** Quản lý tập tin cung cấp các phép toán chuẩn trên file (create, delete, open, close, read, write, seek, get/set attributes) và trên thư mục (mkdir, rmdir, readdir, rename, link, unlink).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17662,7 +17662,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "E"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Đĩa.",
+      "explanation": "**Đĩa (E)** là thiết bị **khối (block device)** hỗ trợ **truy cập ngẫu nhiên (random access)** theo từng địa chỉ sector/block độc lập, KHÔNG phải thiết bị nhập/xuất tuần tự. Màn hình, bàn phím, chuột và card mạng đều là các thiết bị **character** hoạt động theo dòng ký tự tuần tự.\n📌 **Kiến thức liên quan:** Block device (truy cập ngẫu nhiên, có `seek`) vs Character device (truy cập tuần tự, không `seek`).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17697,7 +17697,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Bộ điều khiển thiết bị.",
+      "explanation": "Quá trình vận chuyển dữ liệu **DMA** (Direct Memory Access) được thực hiện trực tiếp bởi **Bộ điều khiển thiết bị / Bộ điều khiển DMA** (chọn A). CPU chỉ cần khởi tạo địa chỉ bộ nhớ, số byte và hướng truyền cho bộ điều khiển DMA, sau đó DMA tự trao đổi với RAM và chỉ báo ngắt CPU khi hoàn tất.\n📌 **Kiến thức liên quan:** DMA giúp loại bỏ việc CPU phải sao chép từng byte giữa thanh ghi thiết bị và RAM, giảm tải mạnh cho CPU trong các tác vụ I/O đĩa tốc độ cao.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17732,7 +17732,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "DMA truyền khối dữ liệu trực tiếp giữa thiết bị và RAM giúp giảm tải CPU. Thiết bị Character truyền dãy ký tự liên tiếp (put/get, không seek); thiết bị Block đọc/ghi theo khối độc lập.\n→ Đáp án đúng: Phần mềm nhập xuất phạm vi người sử dụng.",
+      "explanation": "Câu lệnh C `count = write(fd, buffer, nbytes);` gọi hàm bao (wrapper) trong thư viện chuẩn C liên kết trực tiếp vào chương trình người dùng, nên thuộc lớp **Phần mềm nhập xuất phạm vi người sử dụng (User-space I/O software)** (chọn B). Hàm thư viện này sẽ đưa tham số vào thanh ghi và phát lời gọi hệ thống (trap) xuống kernel.\n📌 **Kiến thức liên quan:** Đây là ví dụ kinh điển trong Tanenbaum (MOS Ch.5.3.5) minh họa lớp cao nhất trong 4 lớp phần mềm I/O: User-space I/O software (thư viện I/O & spooling).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17767,7 +17767,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Latency time.",
+      "explanation": "Thời gian để đĩa quay đưa đúng khối/sector cần đọc (trên track đã chọn) đến ngay dưới đầu từ gọi là **Latency time** (Rotational latency — thời gian trễ quay) (chọn C). Trung bình `Rotational latency = 1/2 vòng quay đĩa`.\n📌 **Kiến thức liên quan:** 3 thành phần thời gian truy xuất đĩa: (1) **Seek time** (di chuyển đầu từ đến đúng track/cylinder), (2) **Latency time** (chờ đĩa quay đến đúng sector), (3) **Transfer time** (đọc/ghi dữ liệu).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17802,7 +17802,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo kiến thức Nguyên lý Hệ điều hành, phương án chính xác là: Seek time.",
+      "explanation": "Thời gian để cánh tay đọc/ghi di chuyển đầu từ đến đúng **track (cylinder)** cần thiết trên đĩa gọi là **Seek time** (thời gian tìm kiếm) (chọn A). Đây là thành phần tốn thời gian nhất trong tổng thời gian truy xuất đĩa HDD.\n📌 **Kiến thức liên quan:** Phân biệt: `Seek time` (đến đúng track/cylinder) vs `Latency time` (đĩa quay đến đúng sector trên track) vs `Transfer time` (truyền dữ liệu).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17845,7 +17845,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "F"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: Câu c,d là đúng.",
+      "explanation": "Khi hệ thống có **khối lượng truy xuất đĩa lớn (heavy load)**, các thuật toán **SCAN** và **C-SCAN** (chọn **F — Câu c, d là đúng**) hiệu quả nhất vì chúng quét đầu từ có trật tự qua các cylinder, giảm thiểu quãng đường di chuyển lớn mà **không gây bỏ đói (starvation)** như SSTF hay di chuyển hỗn loạn như FCFS.\n📌 **Kiến thức liên quan:** So sánh lập lịch đĩa: FCFS (tốt khi tải nhẹ/liên tục), SSTF (seek ngắn nhưng dễ starvation), SCAN/C-SCAN (tối ưu cho hệ thống tải nặng, trong đó C-SCAN cho thời gian chờ đồng đều hơn).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17888,7 +17888,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "SJF/SRTF ưu tiên công việc ngắn nhất nên giảm thời gian chờ trung bình nhưng tiến trình dài có thể bị đói (starvation). Round Robin chia đều CPU theo lượng tử thời gian.\n→ Đáp án đúng: FCFS.",
+      "explanation": "Khi hệ thống truy xuất các **khối dữ liệu nằm liên tục nhau** (sequential access), thứ tự đến trong hàng đợi đã thẳng hàng theo vị trí vật lý trên đĩa, nên **FCFS** (chọn A) phục vụ trực tiếp với tổng quãng đường seek tối ưu và chi phí tính toán lập lịch bằng 0.\n📌 **Kiến thức liên quan:** FCFS có độ phức tạp O(1), không gây starvation; chỉ kém hiệu quả khi các yêu cầu nằm rải rác ngẫu nhiên khắp mặt đĩa.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17931,7 +17931,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "E"
       ],
-      "explanation": "Theo quy tắc lập lịch đầu đọc đĩa tương ứng, trình tự/kết quả đúng là: **Câu a,b là đúng**.",
+      "explanation": "Sắp xếp các khối: `14, 37, [53], 65, 67, 98, 122, 124, 183`. Vì đề bài **không chỉ định hướng di chuyển ban đầu** của đầu từ ở vị trí `53`, thuật toán **SCAN** có 2 trường hợp hợp lệ:\n- Nếu đi **giảm dần (DOWN)** trước: `53 → 37 → 14 → 65 → 67 → 98 → 122 → 124 → 183` (**A đúng**).\n- Nếu đi **tăng dần (UP)** trước: `53 → 65 → 67 → 98 → 122 → 124 → 183 → 37 → 14` (**B đúng**).\n⇒ Chọn **E (Câu a, b là đúng)**.\n📌 **Kiến thức liên quan:** Thuật toán SCAN (Elevator) luôn cần biết hướng di chuyển ban đầu; nếu đề bỏ ngỏ hướng thì cả hai chiều UP và DOWN đều hợp lệ.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17974,7 +17974,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo quy tắc lập lịch đầu đọc đĩa tương ứng, trình tự/kết quả đúng là: **53, 65, 67, 98, 122, 124, 183,14,37**.",
+      "explanation": "Sắp xếp các khối: `14, 37, [53], 65, 67, 98, 122, 124, 183`. Với thuật toán **C-SCAN (Circular SCAN)** xuất phát từ `53` theo chiều tăng dần (UP):\n- Phục vụ chiều UP: `53 → 65 → 67 → 98 → 122 → 124 → 183`.\n- Quay thẳng về đầu kia (biên 0) **không phục vụ** trên đường về, rồi tiếp tục quét chiều UP: `14 → 37`.\n⇒ Thứ tự phục vụ: **53, 65, 67, 98, 122, 124, 183, 14, 37** (chọn B).\n📌 **Kiến thức liên quan:** Khác với SCAN (phục vụ cả hai chiều đi và về), C-SCAN chỉ phục vụ theo một chiều duy nhất giúp thời gian chờ đồng đều hơn giữa các cylinder ở giữa và ở hai biên.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -18017,7 +18017,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Theo quy tắc lập lịch đầu đọc đĩa tương ứng, trình tự/kết quả đúng là: **53, 98, 183, 37, 122, 14, 124, 65, 67**.",
+      "explanation": "Thuật toán **FCFS (First-Come, First-Served)** phục vụ các yêu cầu theo **đúng thứ tự xuất hiện trong hàng đợi** mà không sắp xếp lại:\n- Bắt đầu từ `53`, lần lượt đi qua: `98 → 183 → 37 → 122 → 14 → 124 → 65 → 67`.\n⇒ Thứ tự: **53, 98, 183, 37, 122, 14, 124, 65, 67** (chọn D).\n📌 **Kiến thức liên quan:** FCFS công bằng tuyệt đối (không bỏ đói) nhưng thường cho tổng quãng đường di chuyển đầu từ lớn nhất khi các yêu cầu nằm rải rác ngẫu nhiên.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
