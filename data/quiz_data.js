@@ -72,7 +72,44 @@ window.OS_QUIZ_DATA = {
           "**Thế hệ III (1965–1980) — Vi mạch IC & Đa chương (Multiprogramming)**: Dòng **IBM System/360** chạy chung một HĐH **OS/360**. Ra đời **Đa chương** (nạp nhiều job vào RAM để khi job này chờ I/O thì CPU chạy job khác), **SPOOLing** (đọc thẻ vào đĩa trước), và **Chia sẻ thời gian (Time-sharing)** với **CTSS**, **MULTICS**, **UNIX**.",
           "**Thế hệ IV (1980–nay) — Máy tính cá nhân (PC)**: CPU Intel 80x86, IBM PC, Apple Macintosh. Các HĐH tiêu biểu: **CP/M** (1977), **MS-DOS** (1980), **Macintosh GUI**, **Windows 3.x / 95 / NT 4.0 / 2000 / 2003**, và **UNIX / Linux**."
         ],
-        "tip": "Nhớ mốc: Thế hệ I = chưa có HĐH; Thế hệ II = Batch (FMS/IBSYS); Thế hệ III = IC + Multiprogramming + Time-sharing (OS/360, MULTICS, UNIX); Thế hệ IV = PC + GUI."
+        "tip": "Nhớ mốc: Thế hệ I = chưa có HĐH; Thế hệ II = Batch (FMS/IBSYS); Thế hệ III = IC + Multiprogramming + Time-sharing (OS/360, MULTICS, UNIX); Thế hệ IV = PC + GUI.",
+        "tables": [
+          {
+            "caption": "Bảng tóm tắt 4 thế hệ Hệ điều hành",
+            "headers": [
+              "Thế hệ",
+              "Giai đoạn",
+              "Phần cứng chính",
+              "Đặc trưng & HĐH tiêu biểu"
+            ],
+            "rows": [
+              [
+                "**Thế hệ I**",
+                "1945–1955",
+                "Đèn điện tử, bảng cắm",
+                "Chưa có HĐH, lập trình ngôn ngữ máy (ENIAC, UNIVAC)"
+              ],
+              [
+                "**Thế hệ II**",
+                "1955–1965",
+                "Transistor",
+                "Xử lý lô (Batch), IBM 1401/7094, HĐH **FMS, IBSYS**"
+              ],
+              [
+                "**Thế hệ III**",
+                "1965–1980",
+                "Vi mạch tích hợp (IC)",
+                "Đa chương, SPOOLing, Time-sharing (**OS/360, CTSS, MULTICS, UNIX**)"
+              ],
+              [
+                "**Thế hệ IV**",
+                "1980–nay",
+                "Vi xử lý LSI/VLSI (PC)",
+                "Máy tính cá nhân, GUI (**CP/M, MS-DOS, Windows, macOS, Linux**)"
+              ]
+            ]
+          }
+        ]
       },
       {
         "section": "1.1 Giới thiệu",
@@ -99,7 +136,34 @@ window.OS_QUIZ_DATA = {
           "**Chế độ kép (Dual-Mode)**: Phần cứng cung cấp **Mode bit** trong PSW để tách biệt **Kernel/Supervisor mode** (được chạy mọi lệnh, kể cả lệnh đặc quyền I/O, tắt ngắt, đổi bảng trang) và **User mode** (chỉ chạy tập lệnh con, cấm truy cập phần cứng trực tiếp).",
           "**Chuyển từ User sang Kernel**: Chương trình người dùng không thể tự đổi Mode bit mà phải gọi **System Call** → thực thi lệnh **`TRAP`** (ngắt mềm) để chuyển điều khiển an toàn vào Kernel; khi xong, Kernel trả về User mode ngay sau lệnh gọi."
         ],
-        "tip": "Điểm hay nhầm: Pipeline chỉ có 1 đường ống thực hiện nối tiếp các pha; **Superscalar** có nhiều đơn vị thực thi chạy song song nhiều lệnh trong cùng 1 chu kỳ xung nhịp."
+        "tip": "Điểm hay nhầm: Pipeline chỉ có 1 đường ống thực hiện nối tiếp các pha; **Superscalar** có nhiều đơn vị thực thi chạy song song nhiều lệnh trong cùng 1 chu kỳ xung nhịp.",
+        "tables": [
+          {
+            "caption": "So sánh Chế độ User vs Kernel & Ngắt cứng (Interrupt) vs Ngắt mềm (Trap)",
+            "headers": [
+              "Tiêu chí",
+              "User Mode (Mode bit = 1)",
+              "Kernel Mode (Mode bit = 0)"
+            ],
+            "rows": [
+              [
+                "**Quyền thực thi lệnh**",
+                "Chỉ tập lệnh con (cấm lệnh đặc quyền)",
+                "Toàn bộ tập lệnh CPU (I/O, tắt ngắt, đổi bảng trang)"
+              ],
+              [
+                "**Đối tượng chạy**",
+                "Ứng dụng người dùng, Shell, Compiler",
+                "Nhân HĐH (Kernel), Device Driver, ISR"
+              ],
+              [
+                "**Chuyển đổi chế độ**",
+                "Phải gọi System Call (phát lệnh `TRAP`)",
+                "Trả về User mode khi hoàn tất dịch vụ"
+              ]
+            ]
+          }
+        ]
       },
       {
         "section": "1.2 Phần cứng máy tính",
@@ -111,6 +175,55 @@ window.OS_QUIZ_DATA = {
           "**Bảo vệ & Tái cấp phát (Relocation) trong RAM**: Phần cứng **MMU (Memory Management Unit)** dùng 2 thanh ghi **Base** (địa chỉ vật lý đầu vùng nhớ tiến trình) và **Limit** (độ dài vùng nhớ hợp lệ) để ánh xạ địa chỉ ảo → vật lý (`Physical = Base + Virtual`) và chặn truy cập vượt quá `Limit`. Khi đổi tiến trình (**Context Switch**), HĐH phải nạp lại Base/Limit mới.",
           "**Các bộ nhớ đặc biệt khác**: **ROM** (chỉ đọc, không mất khi tắt nguồn), **EEPROM / Flash** (xóa ghi bằng điện — lưu **BIOS**), **CMOS** (dùng pin nuôi — lưu **đồng hồ thời gian thực RTC** và thông tin cấu hình phần cứng như ổ đĩa khởi động).",
           "**Cấu trúc Đĩa từ (Hard Disk)**: Gồm nhiều đĩa quay (**Platter**), mỗi mặt có các vòng đồng tâm (**Track**), mỗi track chia thành cung nhỏ (**Sector**, chuẩn 512 byte), tập hợp các track cùng bán kính trên mọi mặt đĩa tạo thành một hình trụ (**Cylinder**)."
+        ],
+        "tables": [
+          {
+            "caption": "Tháp phân cấp bộ nhớ máy tính",
+            "headers": [
+              "Tầng lưu trữ",
+              "Tốc độ",
+              "Dung lượng",
+              "Giá / byte",
+              "Tính ổn định"
+            ],
+            "rows": [
+              [
+                "**Thanh ghi CPU**",
+                "Nhanh nhất (< 1 ns)",
+                "Rất nhỏ (< 1 KB)",
+                "Đắt nhất",
+                "Mất khi tắt nguồn"
+              ],
+              [
+                "**Cache (L1/L2/L3)**",
+                "Rất nhanh (~1–10 ns)",
+                "KB – vài chục MB",
+                "Rất đắt",
+                "Mất khi tắt nguồn"
+              ],
+              [
+                "**RAM (Main Memory)**",
+                "Trung bình (~50–100 ns)",
+                "Vài GB – hàng trăm GB",
+                "Trung bình",
+                "Mất khi tắt nguồn"
+              ],
+              [
+                "**Đĩa từ / SSD**",
+                "Chậm (ms với HDD)",
+                "Hàng trăm GB – TB",
+                "Rẻ",
+                "Bền vững (Non-volatile)"
+              ],
+              [
+                "**Đĩa quang / Băng từ**",
+                "Rất chậm (giây)",
+                "TB – PB (lưu trữ sao lưu)",
+                "Rẻ nhất",
+                "Bền vững (Non-volatile)"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -159,6 +272,48 @@ window.OS_QUIZ_DATA = {
           "**2. Hệ thống phân lớp (Layered)**: Chia HĐH thành các lớp xếp chồng lên nhau; mỗi lớp chỉ gọi dịch vụ của lớp ngay dưới nó. VD kinh điển: hệ thống **THE** của Dijkstra (6 lớp từ 0: phân bổ CPU → 1: quản lý bộ nhớ → 2: giao tiếp operator-process → 3: quản lý I/O → 4: chương trình user → 5: operator). *Ưu*: dễ thiết kế, dễ gỡ lỗi từ dưới lên, dễ mở rộng.",
           "**3. Máy ảo (Virtual Machine — VM/370)**: Lớp **Virtual Machine Monitor (Hypervisor)** chạy trực tiếp trên phần cứng và tạo ra nhiều **bản sao y hệt phần cứng trần**; mỗi máy ảo chạy một HĐH độc lập riêng biệt (cách ly hoàn toàn). Dùng lập lịch CPU để tạo CPU ảo, dùng spooling tạo thiết bị I/O ảo.",
           "**4. Mô hình Client–Server & 5. Microkernel**: Đẩy tối đa dịch vụ HĐH (hệ thống file, quản lý bộ nhớ, driver...) ra chạy như các **tiến trình Server ở User mode**; giữ lại phần nhân siêu nhỏ (**Microkernel** — VD: **CMU Mach**, **MINIX 3**) chỉ làm truyền thông điệp (**Message Passing**), ngắt cơ bản và lập lịch. *Ưu*: cực kỳ tin cậy (crash 1 server không sập kernel) và dễ mở rộng sang **hệ phân tán**; *Nhược*: tốn chi phí chuyển ngữ cảnh & truyền thông điệp nên chậm hơn Monolithic."
+        ],
+        "tables": [
+          {
+            "caption": "So sánh 5 kiến trúc Hệ điều hành",
+            "headers": [
+              "Kiến trúc",
+              "Đặc điểm chính",
+              "Ưu điểm",
+              "Nhược điểm",
+              "Ví dụ"
+            ],
+            "rows": [
+              [
+                "**Monolithic**",
+                "Toàn bộ HĐH chạy chung trong Kernel mode",
+                "Tốc độ rất cao (gọi hàm trực tiếp)",
+                "Khó bảo trì, 1 lỗi driver làm sập toàn HĐH",
+                "MS-DOS, UNIX cổ, Linux"
+              ],
+              [
+                "**Layered**",
+                "Chia nhiều lớp, lớp trên chỉ gọi lớp ngay dưới",
+                "Dễ thiết kế, dễ gỡ lỗi từ dưới lên",
+                "Khó phân lớp hợp lý, tốn chi phí gọi qua nhiều lớp",
+                "THE (Dijkstra, 6 lớp)"
+              ],
+              [
+                "**Virtual Machine**",
+                "Hypervisor tạo nhiều bản sao phần cứng trần",
+                "Cách ly tuyệt đối, chạy nhiều HĐH cùng lúc",
+                "Tốn tài nguyên mô phỏng phần cứng",
+                "IBM VM/370, VMware"
+              ],
+              [
+                "**Client–Server / Microkernel**",
+                "Đẩy dịch vụ ra User space, nhân siêu nhỏ truyền thông điệp",
+                "Cực kỳ tin cậy, dễ mở rộng sang hệ phân tán",
+                "Chậm hơn Monolithic do chi phí truyền thông điệp",
+                "CMU Mach, MINIX 3"
+              ]
+            ]
+          }
         ]
       }
     ],
@@ -184,6 +339,38 @@ window.OS_QUIZ_DATA = {
           "**4 chuyển đổi trạng thái hợp lệ**: (1) `Running → Blocked` (tiến trình tự gọi I/O hoặc chờ sự kiện); (2) `Running → Ready` (hết quantum thời gian hoặc bị tiến trình ưu tiên cao hơn chiếm quyền); (3) `Ready → Running` (bộ lập lịch chọn chạy); (4) `Blocked → Ready` (sự kiện/I/O hoàn tất). **Lưu ý**: KHÔNG có chuyển đổi trực tiếp `Blocked → Running` hay `Ready → Blocked`!",
           "**Khối điều khiển tiến trình (PCB — Process Control Block / Process Table Entry)**: Mảng cấu trúc trong kernel lưu 3 nhóm thông tin: **(a) Quản lý tiến trình** (Thanh ghi, PC, PSW, SP, trạng thái, độ ưu tiên, PID, PPID); **(b) Quản lý bộ nhớ** (con trỏ tới đoạn Text/Data/Stack hoặc bảng trang); **(c) Quản lý File** (thư mục gốc, thư mục hiện hành, bảng mô tả file đang mở, UID/GID).",
           "**Chuyển đổi ngữ cảnh (Context Switch)**: Khi chuyển CPU từ tiến trình P0 sang P1, kernel phải lưu toàn bộ trạng thái P0 vào `PCB0` và nạp lại trạng thái từ `PCB1`. Context Switch là **chi phí thuần túy (pure overhead)** — CPU không làm việc hữu ích nào trong lúc chuyển."
+        ],
+        "tables": [
+          {
+            "caption": "4 chuyển đổi trạng thái hợp lệ của Tiến trình",
+            "headers": [
+              "Chuyển đổi",
+              "Nguyên nhân",
+              "Ghi chú quan trọng"
+            ],
+            "rows": [
+              [
+                "`Running → Blocked`",
+                "Tiến trình tự gọi I/O hoặc chờ sự kiện/tài nguyên",
+                "Tiến trình tự nhả CPU vì không thể chạy tiếp"
+              ],
+              [
+                "`Running → Ready`",
+                "Hết quantum thời gian hoặc bị tiến trình ưu tiên cao hơn chiếm CPU",
+                "Do bộ lập lịch (Preemptive) thu hồi CPU"
+              ],
+              [
+                "`Ready → Running`",
+                "Bộ lập lịch chọn tiến trình cấp CPU",
+                "Do Dispatcher nạp ngữ cảnh từ PCB"
+              ],
+              [
+                "`Blocked → Ready`",
+                "Thao tác I/O hoặc sự kiện đang chờ đã hoàn tất",
+                "**Không** nhảy thẳng từ `Blocked → Running`"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -195,7 +382,34 @@ window.OS_QUIZ_DATA = {
           "**Thành phần RIÊNG của từng luồng**: **Program Counter (PC)** (biết đang chạy lệnh nào), **Tập thanh ghi (Registers)**, **Ngăn xếp (Stack)** (chứa biến cục bộ và lịch sử gọi hàm riêng của luồng), **Trạng thái (State)**.",
           "**4 ích lợi của đa luồng**: (1) **Khả năng hồi đáp** (VD Word Processor 3 luồng: 1 luồng nhận phím, 1 luồng định dạng lại trang, 1 luồng tự động lưu đĩa → gõ không bị đơ); (2) **Chia sẻ tài nguyên** dễ dàng vì dùng chung không gian địa chỉ; (3) **Kinh tế** (tạo luồng nhanh hơn tạo tiến trình 10–100 lần, chuyển luồng nhẹ hơn nhiều); (4) **Tận dụng kiến trúc đa bộ xử lý (Multiprocessor)** (VD Web Server có **Dispatcher thread** nhận request và giao cho các **Worker thread** xử lý song song)."
         ],
-        "tip": "Câu hỏi kinh điển: Luồng chia sẻ **Heap & biến toàn cục & file mở**, nhưng luôn có **PC, thanh ghi và Stack RIÊNG**!"
+        "tip": "Câu hỏi kinh điển: Luồng chia sẻ **Heap & biến toàn cục & file mở**, nhưng luôn có **PC, thanh ghi và Stack RIÊNG**!",
+        "tables": [
+          {
+            "caption": "Tài nguyên DÙNG CHUNG vs RIÊNG của các Luồng (Threads) trong cùng 1 tiến trình",
+            "headers": [
+              "Dùng chung giữa các luồng (Per-process)",
+              "Riêng của từng luồng (Per-thread)"
+            ],
+            "rows": [
+              [
+                "Không gian địa chỉ (Text/Code, Data, Heap)",
+                "**Program Counter (PC)**"
+              ],
+              [
+                "Biến toàn cục (Global variables)",
+                "**Tập thanh ghi CPU (Registers)**"
+              ],
+              [
+                "Các file đang mở (Open files)",
+                "**Ngăn xếp (Stack)** — biến cục bộ & lời gọi hàm"
+              ],
+              [
+                "Tiến trình con, Báo thức, Tín hiệu, Hạch toán",
+                "**Trạng thái luồng (State)**"
+              ]
+            ]
+          }
+        ]
       },
       {
         "section": "2.2 Luồng (Threads)",
@@ -205,6 +419,43 @@ window.OS_QUIZ_DATA = {
           "**1. Luồng mức User (User-level Threads)**: Toàn bộ thư viện luồng (run-time system: `thread_create`, `thread_exit`, `thread_wait`, `thread_yield`) và bảng luồng (**TCB**) nằm trong **user space** — **Kernel hoàn toàn không biết** về sự tồn tại của chúng (chỉ thấy 1 tiến trình/PCB). *Ưu*: Chuyển luồng cực nhanh (không cần trap vào kernel), chạy được trên mọi HĐH, ứng dụng tự chọn thuật toán lập lịch. *Nhược*: **Vấn đề Blocking** — nếu 1 luồng gọi blocking system call thì kernel chặn **cả tiến trình** (mọi luồng khác bị đứng theo); không tận dụng được nhiều CPU thực sự.",
           "**2. Luồng mức Kernel (Kernel-level Threads)**: Kernel quản lý trực tiếp bảng luồng và tự lập lịch từng luồng lên các CPU. *Ưu*: 1 luồng bị chặn không làm ảnh hưởng các luồng khác cùng tiến trình; chạy song song thật sự trên đa CPU. *Nhược*: Chi phí tạo, hủy và chuyển đổi luồng chậm hơn (phải gọi system call vào kernel).",
           "**3. Mô hình Lai (Hybrid — M:N)**: Ghép nhiều luồng mức user vào một số lượng luồng mức kernel để dung hòa tốc độ của user-level và khả năng không chặn/đa nhân của kernel-level."
+        ],
+        "tables": [
+          {
+            "caption": "So sánh 3 mô hình cài đặt Luồng",
+            "headers": [
+              "Tiêu chí",
+              "User-level Threads",
+              "Kernel-level Threads",
+              "Hybrid (M:N)"
+            ],
+            "rows": [
+              [
+                "**Nơi quản lý TCB**",
+                "Không gian User (thư viện run-time)",
+                "Nhân Kernel",
+                "Cả User & Kernel"
+              ],
+              [
+                "**Tốc độ chuyển luồng**",
+                "Rất nhanh (không cần trap vào kernel)",
+                "Chậm hơn (phải qua system call)",
+                "Nhanh (cân bằng)"
+              ],
+              [
+                "**1 luồng bị block I/O**",
+                "**Chặn toàn bộ tiến trình**",
+                "Các luồng khác vẫn chạy bình thường",
+                "Không chặn toàn bộ tiến trình"
+              ],
+              [
+                "**Tận dụng đa CPU**",
+                "Không (kernel chỉ thấy 1 tiến trình)",
+                "Có — chạy song song thật sự",
+                "Có"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -230,7 +481,56 @@ window.OS_QUIZ_DATA = {
           "**Hệ thống Thời gian thực (Real-Time)**: Với *m* sự kiện định kỳ, mỗi sự kiện *i* có chu kỳ `Pᵢ` và thời gian xử lý CPU `Cᵢ`, hệ thống chỉ lập lịch được (schedulable) nếu thỏa điều kiện: `∑ (Cᵢ / Pᵢ) ≤ 1`.",
           "**Chính sách vs Cơ chế & Lập lịch Luồng**: **Cơ chế (Mechanism)** nằm trong kernel (thuật toán có tham số), **Chính sách (Policy)** do tiến trình user thiết lập (gán tham số ưu tiên). Với luồng: **Local Scheduling** (User-level — thư viện chọn luồng trong quantum của tiến trình, VD A1→A2→A3 rồi mới sang B) vs **Global Scheduling** (Kernel-level — kernel tự do xen kẽ mọi luồng của mọi tiến trình, VD A1→B1→A2→B2)."
         ],
-        "tip": "Công thức tính nhanh: `Turnaround Time = Thời điểm hoàn thành − Thời điểm đến`; `Waiting Time = Turnaround Time − Burst Time`."
+        "tip": "Công thức tính nhanh: `Turnaround Time = Thời điểm hoàn thành − Thời điểm đến`; `Waiting Time = Turnaround Time − Burst Time`.",
+        "tables": [
+          {
+            "caption": "Bảng tổng hợp các thuật toán Lập lịch CPU",
+            "headers": [
+              "Thuật toán",
+              "Hệ thống",
+              "Độc quyền?",
+              "Ưu điểm",
+              "Nhược điểm / Lưu ý"
+            ],
+            "rows": [
+              [
+                "**FCFS**",
+                "Batch",
+                "Độc quyền (Non-preemptive)",
+                "Đơn giản, không bị đói CPU",
+                "Hiệu ứng đoàn xe (Convoy effect), chờ TB lớn"
+              ],
+              [
+                "**SJF**",
+                "Batch",
+                "Độc quyền (Non-preemptive)",
+                "**Tối ưu** thời gian chờ & xoay vòng TB",
+                "Khó biết trước CPU burst, có thể gây Starvation"
+              ],
+              [
+                "**SRTF**",
+                "Batch",
+                "Không độc quyền (Preemptive)",
+                "Tối ưu nhất khi tiến trình đến lệch thời điểm",
+                "Tốn context switch, gây Starvation cho job dài"
+              ],
+              [
+                "**Round Robin (RR)**",
+                "Interactive",
+                "Không độc quyền (Preemptive)",
+                "Công bằng, **thời gian hồi đáp tốt**, không đói CPU",
+                "Chọn `q` khó (`q` lớn → FIFO; `q` nhỏ → nhiều overhead)"
+              ],
+              [
+                "**Priority**",
+                "Interactive",
+                "Cả hai loại",
+                "Phục vụ ngay tác vụ quan trọng",
+                "Gây **Starvation** → khắc phục bằng **Aging**"
+              ]
+            ]
+          }
+        ]
       },
       {
         "section": "2.4 Giao tiếp & Đồng bộ IPC",
@@ -255,7 +555,68 @@ window.OS_QUIZ_DATA = {
           "**Message Passing (Truyền thông điệp)**: Dùng 2 lời gọi `send(P, message)` và `receive(Q, message)` mà không cần bộ nhớ chia sẻ → hoạt động tốt cả trên **hệ thống phân tán (nhiều máy qua mạng)**. Liên kết trực tiếp giữa mỗi cặp tiến trình thường là hai hướng.",
           "**3 bài toán đồng bộ kinh điển**: (1) **Bounded-Buffer (Producer–Consumer)** — đồng bộ kho đệm hữu hạn bằng 3 semaphore `mutex=1, empty=N, full=0`; (2) **Readers and Writers** — nhiều người đọc cùng lúc được, nhưng người ghi phải độc quyền; (3) **Dining Philosophers (5 triết gia ăn tối)** — minh họa tranh chấp nhiều tài nguyên và nguy cơ deadlock/starvation."
         ],
-        "tip": "Phân biệt nhanh: **Semaphore** do HĐH cung cấp, lập trình viên tự đặt `down/up` (sai thứ tự là deadlock); **Monitor** do ngôn ngữ lập trình cung cấp, tự động loại trừ lẫn nhau."
+        "tip": "Phân biệt nhanh: **Semaphore** do HĐH cung cấp, lập trình viên tự đặt `down/up` (sai thứ tự là deadlock); **Monitor** do ngôn ngữ lập trình cung cấp, tự động loại trừ lẫn nhau.",
+        "tables": [
+          {
+            "caption": "So sánh các giải pháp đồng bộ hóa tiến trình (IPC)",
+            "headers": [
+              "Giải pháp",
+              "Chờ bận?",
+              "Loại trừ lẫn nhau?",
+              "Nhược điểm / Đặc điểm nổi bật"
+            ],
+            "rows": [
+              [
+                "**Lock Variable**",
+                "Có",
+                "**Không** (vẫn race condition)",
+                "Kiểm tra & đặt khóa không nguyên tử"
+              ],
+              [
+                "**Strict Alternation**",
+                "Có",
+                "Có (2 tiến trình)",
+                "Vi phạm điều kiện 3 (tiến trình ngoài CS chặn tiến trình kia)"
+              ],
+              [
+                "**Peterson**",
+                "Có",
+                "Có (2 tiến trình)",
+                "Thỏa 4 điều kiện cho 2 tiến trình, khó mở rộng N tiến trình"
+              ],
+              [
+                "**Disable Interrupts**",
+                "Không",
+                "Chỉ trên **1 CPU**",
+                "Nguy hiểm nếu giao cho user; **thất bại trên đa CPU**"
+              ],
+              [
+                "**Lệnh `TSL`**",
+                "Có",
+                "Có (N tiến trình, đa CPU)",
+                "Lãng phí CPU, dễ gặp bài toán đảo ngược ưu tiên"
+              ],
+              [
+                "**Sleep & Wakeup thô**",
+                "Không",
+                "Không an toàn",
+                "Mắc lỗi **Lost Wakeup** (mất tín hiệu đánh thức)"
+              ],
+              [
+                "**Semaphore**",
+                "Không",
+                "Có (N tiến trình)",
+                "Dùng `down()`/`up()` nguyên tử; lập trình sai thứ tự dễ Deadlock"
+              ],
+              [
+                "**Monitor**",
+                "Không",
+                "Có (tự động)",
+                "Hỗ trợ ở mức ngôn ngữ lập trình, an toàn hơn Semaphore"
+              ]
+            ]
+          }
+        ]
       }
     ],
     "3": [
@@ -302,7 +663,44 @@ window.OS_QUIZ_DATA = {
           "**Quản lý vùng nhớ trống**: **(1) Bitmaps**: chia RAM thành các đơn vị cấp phát nhỏ, mỗi đơn vị ứng với 1 bit (`0` = trống, `1` = đã cấp). Kích thước bitmap cố định, nhưng tìm chuỗi k bit `0` liên tiếp khá chậm. **(2) Linked Lists**: danh sách liên kết các nút `(P/H, địa chỉ bắt đầu, độ dài)`. Khi 1 tiến trình kết thúc có 4 trường hợp hợp nhất lỗ trống (trước/sau là P hay H).",
           "**4 thuật toán cấp phát động (chọn hole cho tiến trình kích thước n)**: **First Fit** (chọn hole **đầu tiên** đủ lớn — nhanh và hiệu quả nhất); **Next Fit** (tìm từ **vị trí dừng lần trước** — hiệu quả hơi kém First Fit); **Best Fit** (duyệt hết, chọn hole **nhỏ nhất** đủ lớn — chậm và tạo nhiều lỗ vụn siêu nhỏ vô dụng); **Worst Fit** (duyệt hết, chọn hole **lớn nhất** — ít hiệu quả thực tế)."
         ],
-        "tip": "Mẹo thi trắc nghiệm: **Best Fit** nghe có vẻ tốt nhưng thực tế lại sinh nhiều mảnh vụn siêu nhỏ (phân mảnh ngoại nặng) và chậm hơn **First Fit**!"
+        "tip": "Mẹo thi trắc nghiệm: **Best Fit** nghe có vẻ tốt nhưng thực tế lại sinh nhiều mảnh vụn siêu nhỏ (phân mảnh ngoại nặng) và chậm hơn **First Fit**!",
+        "tables": [
+          {
+            "caption": "So sánh 4 thuật toán cấp phát bộ nhớ động (chọn Hole kích thước n)",
+            "headers": [
+              "Thuật toán",
+              "Cách chọn vùng trống (Hole)",
+              "Tốc độ",
+              "Đặc điểm thực tế"
+            ],
+            "rows": [
+              [
+                "**First Fit**",
+                "Chọn hole **đầu tiên** đủ lớn từ đầu danh sách",
+                "Nhanh",
+                "Hiệu quả cao, cân bằng tốt nhất thực tế"
+              ],
+              [
+                "**Next Fit**",
+                "Chọn hole đầu tiên đủ lớn **từ vị trí dừng trước**",
+                "Nhanh",
+                "Hiệu quả hơi kém First Fit (hay cắt nhỏ vùng lớn cuối RAM)"
+              ],
+              [
+                "**Best Fit**",
+                "Duyệt hết, chọn hole **nhỏ nhất** nhưng đủ lớn",
+                "Chậm",
+                "Sinh nhiều mảnh vụn siêu nhỏ vô dụng (phân mảnh ngoại nặng)"
+              ],
+              [
+                "**Worst Fit**",
+                "Duyệt hết, chọn hole **lớn nhất** hiện có",
+                "Chậm",
+                "Kỳ vọng phần thừa còn dùng được, nhưng thực tế kém hiệu quả"
+              ]
+            ]
+          }
+        ]
       },
       {
         "section": "4.3 Bộ nhớ ảo & Phân trang",
@@ -328,7 +726,56 @@ window.OS_QUIZ_DATA = {
           "**Second Chance & Clock**: Cải tiến FIFO bằng bit **R**: kiểm tra trang cũ nhất, nếu `R = 0` thì thay ngay; nếu `R = 1` thì đặt lại `R = 0`, đẩy xuống cuối hàng đợi (cho cơ hội thứ 2) và xét trang kế. **Clock** cài đặt Second Chance bằng danh sách vòng và 1 kim đồng hồ (tránh thao tác di chuyển nút).",
           "**LRU (Least Recently Used) & Aging**: **LRU** thay trang **lâu nhất chưa được sử dụng** (hiệu quả gần Optimal nhưng tốn phần cứng theo dõi mỗi lần truy cập). **Aging** xấp xỉ LRU bằng phần mềm: mỗi trang có bộ đếm dịch phải 1 bit sau mỗi nhịp đồng hồ rồi chèn bit `R` vào bit cao nhất (MSB) → chọn trang có giá trị bộ đếm nhỏ nhất để thay."
         ],
-        "tip": "Nhớ nhanh: Chỉ **Optimal** và **LRU** (các thuật toán ngăn xếp) mới **không bao giờ** bị Bất thường Bélády; **FIFO** thì có thể bị!"
+        "tip": "Nhớ nhanh: Chỉ **Optimal** và **LRU** (các thuật toán ngăn xếp) mới **không bao giờ** bị Bất thường Bélády; **FIFO** thì có thể bị!",
+        "tables": [
+          {
+            "caption": "Bảng so sánh các thuật toán Thay thế trang (Page Replacement)",
+            "headers": [
+              "Thuật toán",
+              "Thông tin sử dụng",
+              "Bất thường Bélády?",
+              "Đặc điểm cốt lõi"
+            ],
+            "rows": [
+              [
+                "**Optimal**",
+                "Chuỗi tham chiếu tương lai",
+                "Không",
+                "Ít lỗi trang nhất, không cài được thực tế (dùng làm chuẩn)"
+              ],
+              [
+                "**NRU**",
+                "Bit `R` và bit `M`",
+                "Có thể",
+                "4 lớp ưu tiên thay thế: `(0,0) → (0,1) → (1,0) → (1,1)`"
+              ],
+              [
+                "**FIFO**",
+                "Thứ tự thời điểm nạp",
+                "**Có**",
+                "Đơn giản nhưng có thể đuổi nhầm trang đang dùng nhiều"
+              ],
+              [
+                "**Second Chance / Clock**",
+                "Thứ tự FIFO + bit `R`",
+                "Có thể",
+                "Nếu `R=1` thì xóa `R=0` cho cơ hội 2; Clock dùng danh sách vòng"
+              ],
+              [
+                "**LRU**",
+                "Thời điểm truy cập gần nhất",
+                "Không",
+                "Hiệu quả gần Optimal nhưng tốn phần cứng theo dõi"
+              ],
+              [
+                "**Aging**",
+                "Bộ đếm dịch phải + bit `R`",
+                "Không đáng kể",
+                "Xấp xỉ LRU hiệu quả bằng phần mềm sau mỗi nhịp đồng hồ"
+              ]
+            ]
+          }
+        ]
       },
       {
         "section": "4.4 Cách thực hiện",
@@ -350,6 +797,43 @@ window.OS_QUIZ_DATA = {
           "**So sánh Phân trang vs Phân đoạn**: Phân trang là **1 chiều**, kích thước **cố định** (do phần cứng quyết định), **vô hình** với lập trình viên, bị **phân mảnh nội**; Phân đoạn là **2 chiều**, kích thước **thay đổi** theo logic chương trình, **hữu hình** với lập trình viên, bị **phân mảnh ngoại (checkerboarding)** → phải nén (compaction).",
           "**Kết hợp Phân đoạn + Phân trang trên Intel Pentium**: Quá trình dịch địa chỉ qua 2 bước: **(Bước 1 — Phân đoạn)** Dùng **Selector 16-bit** (13 bit Index + 1 bit **TI** chọn bảng **GDT** toàn cục hay **LDT** cục bộ + 2 bit **RPL** mức ưu tiên) để tra **Segment Descriptor** lấy địa chỉ cơ sở đoạn, cộng với Offset (sau khi kiểm tra Limit) → tạo ra **Địa chỉ tuyến tính (Linear Address) 32-bit**. **(Bước 2 — Phân trang 2 mức)** Tách Linear Address thành `Dir (10 bit) | Page (10 bit) | Offset (12 bit)` qua Page Directory và Page Table → **Địa chỉ vật lý**.",
           "**4 mức bảo vệ đồng tâm (Rings) trên Pentium**: Từ **Ring 0** (Kernel — quyền cao nhất) → Ring 1 (System calls) → Ring 2 (Shared libraries) → **Ring 3** (User programs — quyền thấp nhất). Chương trình ở vòng ngoài không thể truy cập trực tiếp dữ liệu vòng trong."
+        ],
+        "tables": [
+          {
+            "caption": "So sánh Phân trang (Paging) vs Phân đoạn (Segmentation)",
+            "headers": [
+              "Tiêu chí",
+              "Phân trang (Paging)",
+              "Phân đoạn (Segmentation)"
+            ],
+            "rows": [
+              [
+                "**Không gian địa chỉ**",
+                "1 chiều (tuyến tính)",
+                "**Nhiều không gian 2 chiều** `(segment, offset)`"
+              ],
+              [
+                "**Kích thước khối**",
+                "Cố định (do phần cứng quy định, VD 4KB)",
+                "Thay đổi linh hoạt theo logic chương trình"
+              ],
+              [
+                "**Lập trình viên có biết?**",
+                "Không (hoàn toàn trong suốt)",
+                "Có (nhìn thấy các đoạn Code, Data, Stack...)"
+              ],
+              [
+                "**Loại phân mảnh**",
+                "**Phân mảnh nội** (ở trang cuối)",
+                "**Phân mảnh ngoại** (checkerboarding → cần nén)"
+              ],
+              [
+                "**Chia sẻ & Bảo vệ**",
+                "Khó (1 trang có thể lẫn cả code & data)",
+                "Rất dễ (gán quyền R/W/X theo từng đoạn logic)"
+              ]
+            ]
+          }
         ]
       }
     ],
@@ -362,6 +846,38 @@ window.OS_QUIZ_DATA = {
           "**2 nhóm thiết bị I/O chính**: **(1) Thiết bị khối (Block devices)** — lưu dữ liệu theo khối kích thước cố định (512B – 32KB), mỗi khối có địa chỉ riêng để đọc/ghi độc lập (ổ cứng, SSD, CD-ROM, USB); lệnh đặc trưng: `read`, `write`, `seek`; hỗ trợ **memory-mapped**. **(2) Thiết bị ký tự (Character devices)** — truyền/nhận dòng ký tự nối tiếp, không có cấu trúc khối, **không đánh địa chỉ và không thể `seek`** (bàn phím, chuột, máy in, cổng nối tiếp, card mạng); lệnh: `get`, `put`.",
           "**Cấu tạo thiết bị I/O**: Gồm phần **cơ điện tử** (bản thân thiết bị) và phần **điện tử** (**Device Controller / Adapter** — 1 controller có thể điều khiển nhiều thiết bị). Nhiệm vụ của Disk Controller: chuyển luồng bit nối tiếp từ đĩa thành khối byte, kiểm tra & sửa lỗi (ECC), rồi chuyển vào RAM.",
           "**Cổng Vào/Ra (I/O Port) & 3 cách đánh địa chỉ I/O**: Cổng I/O là các thanh ghi điều khiển/trạng thái/dữ liệu trên controller. **(a) Không gian I/O tách biệt**: dùng lệnh CPU đặc biệt (`IN`/`OUT`); **(b) Memory-Mapped I/O**: cổng I/O dùng chung không gian địa chỉ với RAM → truy cập bằng lệnh đọc/ghi bộ nhớ thường (viết driver bằng C thuần, không cần Assembly), nhưng phải **tắt caching** cho vùng địa chỉ I/O và giải mã địa chỉ bus; **(c) Hybrid** (kết hợp cả hai, VD Intel Pentium dùng I/O port cho thanh ghi điều khiển và memory-mapped cho bộ đệm màn hình)."
+        ],
+        "tables": [
+          {
+            "caption": "So sánh Thiết bị Khối (Block) vs Thiết bị Ký tự (Character)",
+            "headers": [
+              "Tiêu chí",
+              "Thiết bị Khối (Block Device)",
+              "Thiết bị Ký tự (Character Device)"
+            ],
+            "rows": [
+              [
+                "**Đơn vị dữ liệu**",
+                "Khối kích thước cố định (512B – 32KB/64KB)",
+                "Dòng ký tự nối tiếp (không có cấu trúc khối)"
+              ],
+              [
+                "**Đánh địa chỉ & `seek`**",
+                "Có địa chỉ từng khối, **hỗ trợ `seek` ngẫu nhiên**",
+                "Không đánh địa chỉ, **không thể `seek`**"
+              ],
+              [
+                "**Lệnh đặc trưng**",
+                "`read`, `write`, `seek`",
+                "`get`, `put`"
+              ],
+              [
+                "**Ví dụ tiêu biểu**",
+                "Đĩa cứng (HDD), SSD, CD-ROM, USB",
+                "Bàn phím, chuột, máy in, cổng nối tiếp RS-232, card mạng"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -373,7 +889,44 @@ window.OS_QUIZ_DATA = {
           "**2. Interrupt-Driven I/O (Vào/Ra điều khiển bằng Ngắt)**: CPU gửi 1 byte đầu tiên rồi chuyển sang chạy tiến trình khác. Khi thiết bị xử lý xong byte đó, controller gửi tín hiệu **Ngắt (Interrupt)** tới **Interrupt Controller** → CPU tạm dừng, chạy trình phục vụ ngắt (ISR) để gửi byte kế tiếp. *Ưu*: tránh chờ bận; *Nhược*: vẫn phát sinh **1 ngắt cho mỗi byte/ký tự** (quá nặng với thiết bị tốc độ cao như đĩa cứng).",
           "**3. DMA (Direct Memory Access — Truy cập bộ nhớ trực tiếp)**: CPU chỉ cấu hình cho **DMA Controller** (địa chỉ RAM, số byte cần truyền, chiều đọc/ghi) rồi làm việc khác. DMA Controller trực tiếp điều khiển bus truyền **cả khối dữ liệu** giữa local buffer của thiết bị và RAM (chế độ *cycle stealing* từng từ hoặc *burst mode* cả khối). Chỉ khi xong **toàn bộ khối**, DMA mới phát **1 ngắt duy nhất** báo CPU."
         ],
-        "tip": "So sánh in 1 chuỗi 1.000 ký tự: Programmed I/O = 0 ngắt nhưng CPU chờ bận suốt; Interrupt-Driven I/O = **1.000 ngắt**; DMA = **chỉ 1 ngắt duy nhất**!"
+        "tip": "So sánh in 1 chuỗi 1.000 ký tự: Programmed I/O = 0 ngắt nhưng CPU chờ bận suốt; Interrupt-Driven I/O = **1.000 ngắt**; DMA = **chỉ 1 ngắt duy nhất**!",
+        "tables": [
+          {
+            "caption": "So sánh 3 phương pháp truyền dữ liệu Vào/Ra (truyền 1 khối N byte)",
+            "headers": [
+              "Tiêu chí",
+              "Programmed I/O (Polling)",
+              "Interrupt-Driven I/O",
+              "DMA"
+            ],
+            "rows": [
+              [
+                "**Ai truyền dữ liệu vào RAM?**",
+                "CPU chép từng byte",
+                "CPU chép từng byte",
+                "**Bộ điều khiển DMA** tự truyền cả khối"
+              ],
+              [
+                "**CPU có chờ bận?**",
+                "**Có (chiếm 100% CPU)**",
+                "Không",
+                "Không"
+              ],
+              [
+                "**Số lần ngắt cho N byte**",
+                "0 ngắt",
+                "**N ngắt** (1 ngắt / byte)",
+                "**1 ngắt duy nhất** (khi xong cả khối)"
+              ],
+              [
+                "**Phù hợp với**",
+                "Hệ nhúng đơn giản, tốc độ thấp",
+                "Thiết bị tốc độ trung bình/thấp",
+                "Thiết bị tốc độ cao (đĩa cứng, card mạng)"
+              ]
+            ]
+          }
+        ]
       },
       {
         "section": "5.2 Nguyên lý phần mềm Vào/Ra",
@@ -397,6 +950,38 @@ window.OS_QUIZ_DATA = {
           "**Lớp 2 — Device Drivers (Trình điều khiển thiết bị)**: Mã nguồn đặc thù cho từng loại thiết bị (thường do hãng phần cứng viết, chạy trong kernel). Nhận yêu cầu chuẩn từ lớp trên, kiểm tra tham số, dịch thành lệnh ghi vào thanh ghi thiết bị qua bus, chờ ngắt và trả kết quả.",
           "**Lớp 3 — Device-Independent I/O Software (Phần mềm I/O độc lập thiết bị)**: Thực hiện 5 chức năng chung cho mọi thiết bị: **(a)** Cung cấp giao diện chuẩn thống nhất với các driver; **(b)** **Định bộ đệm (Buffering)** — tiến hóa từ *Unbuffered* (mất dữ liệu, ngắt liên tục) → *User-space buffer* (nguy hiểm nếu trang bị swap ra đĩa) → *Kernel buffer + copy* → **Double buffering trong kernel** (2 bộ đệm luân phiên: 1 cái nhận dữ liệu mới trong khi cái kia đang copy lên user space); **(c)** Báo lỗi; **(d)** Cấp phát/giải phóng thiết bị dùng riêng; **(e)** Cung cấp kích thước khối chuẩn.",
           "**Lớp 4 (cao nhất) — User-Space I/O Software**: Gồm các thư viện chuẩn (VD `printf`, `scanf` định dạng chuỗi rồi gọi system call `write`/`read`) và hệ thống **Spooling** (dùng tiến trình nền *daemon* + thư mục *spool* để xếp hàng in ấn trên máy in dùng riêng mà không gây deadlock hay kẹt tiến trình)."
+        ],
+        "tables": [
+          {
+            "caption": "Kiến trúc 4 lớp phần mềm Vào/Ra (từ trên xuống dưới)",
+            "headers": [
+              "Tầng",
+              "Tên lớp",
+              "Chức năng cốt lõi"
+            ],
+            "rows": [
+              [
+                "**Lớp 4 (Trên cùng)**",
+                "User-Space I/O Software",
+                "Thư viện I/O (`printf`, `read`, `write`) và hệ thống **Spooling** (daemon + thư mục spool)"
+              ],
+              [
+                "**Lớp 3**",
+                "Device-Independent I/O Software",
+                "Giao diện chuẩn, đặt tên thống nhất, bảo vệ, **Buffering (Double buffering)**, báo lỗi, kích thước khối chuẩn"
+              ],
+              [
+                "**Lớp 2**",
+                "Device Drivers",
+                "Dịch yêu cầu chuẩn thành lệnh ghi thanh ghi phần cứng đặc thù của từng controller"
+              ],
+              [
+                "**Lớp 1 (Dưới cùng)**",
+                "Interrupt Handlers",
+                "Xử lý ngắt phần cứng (9 bước), lưu/phục hồi thanh ghi và đánh thức driver đang chờ"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -410,7 +995,91 @@ window.OS_QUIZ_DATA = {
           "**Thiết bị hiển thị & Terminal RS-232**: **Memory-mapped display** — driver ghi trực tiếp ký tự/pixel vào **Video RAM**; **RS-232** truyền nối tiếp từng bit một (*serial line*) qua cổng `COM1`, `COM2` (máy tính và terminal hoàn toàn độc lập).",
           "**Đồng hồ (Clocks)**: Phần cứng **đồng hồ khả trình** gồm tinh thể thạch anh, bộ đếm (counter) và thanh ghi giữ (holding register), hoạt động ở 2 chế độ **One-shot** và **Square-wave** (phát ngắt định kỳ — *clock tick*). Phần mềm đồng hồ chịu trách nhiệm: duy trì giờ hệ thống, đo quantum ngăn tiến trình chiếm CPU quá lâu, hạch toán CPU, xử lý lời gọi `alarm()`, và đồng hồ watchdog."
         ],
-        "tip": "Điểm rất hay ra thi: Công thức **`LBA = (c × H + h) × S + (s − 1)`** (nhớ Sector `s` đánh số từ **1**, còn Cylinder `c` và Head `h` đánh số từ **0**!) và bài tập tính tổng bước dịch chuyển đầu từ của **FCFS, SSTF, SCAN, C-SCAN, LOOK**."
+        "tip": "Điểm rất hay ra thi: Công thức **`LBA = (c × H + h) × S + (s − 1)`** (nhớ Sector `s` đánh số từ **1**, còn Cylinder `c` và Head `h` đánh số từ **0**!) và bài tập tính tổng bước dịch chuyển đầu từ của **FCFS, SSTF, SCAN, C-SCAN, LOOK**.",
+        "tables": [
+          {
+            "caption": "Tổng hợp các mức RAID (Levels 0–5)",
+            "headers": [
+              "Mức RAID",
+              "Kỹ thuật chính",
+              "Dự phòng / Chịu lỗi",
+              "Điểm nổi bật"
+            ],
+            "rows": [
+              [
+                "**RAID 0**",
+                "Striping (chia dải khối)",
+                "**Không** (hỏng 1 đĩa mất hết)",
+                "Tốc độ đọc/ghi cao nhất, dùng 100% dung lượng"
+              ],
+              [
+                "**RAID 1**",
+                "Mirroring (sao gương)",
+                "Chịu hỏng 1 đĩa trong cặp",
+                "An toàn cao, tốn 50% dung lượng lưu trữ"
+              ],
+              [
+                "**RAID 2**",
+                "Striping mức bit + mã **Hamming**",
+                "Sửa lỗi 1 bit",
+                "Ít dùng thực tế (đòi hỏi đồng bộ trục quay)"
+              ],
+              [
+                "**RAID 3**",
+                "Striping mức byte + 1 đĩa Parity riêng",
+                "Chịu hỏng 1 đĩa",
+                "Tốt cho đọc/ghi tuần tự dung lượng lớn"
+              ],
+              [
+                "**RAID 4**",
+                "Striping mức block + 1 đĩa Parity riêng",
+                "Chịu hỏng 1 đĩa",
+                "Dễ nghẽn cổ chai khi ghi vào đĩa Parity duy nhất"
+              ],
+              [
+                "**RAID 5**",
+                "Striping mức block + **Parity phân tán**",
+                "Chịu hỏng 1 đĩa",
+                "Cân bằng nhất, loại bỏ nút cổ chai đĩa Parity"
+              ]
+            ]
+          },
+          {
+            "caption": "So sánh nhanh các thuật toán Lập lịch đầu từ (Disk Scheduling)",
+            "headers": [
+              "Thuật toán",
+              "Cách chọn yêu cầu tiếp theo",
+              "Ưu điểm / Nhược điểm"
+            ],
+            "rows": [
+              [
+                "**FCFS**",
+                "Đúng thứ tự đến trong hàng đợi",
+                "Công bằng, không đói; quãng đường di chuyển lớn nếu truy cập ngẫu nhiên"
+              ],
+              [
+                "**SSTF / SSF**",
+                "Cylinder gần vị trí đầu từ hiện tại nhất",
+                "Quãng đường ngắn hơn FCFS; có thể gây **bỏ đói (starvation)**"
+              ],
+              [
+                "**SCAN (Elevator)**",
+                "Quét 1 chiều tới cuối đĩa rồi đảo chiều",
+                "Hiệu quả khi tải nặng, không bỏ đói"
+              ],
+              [
+                "**C-SCAN**",
+                "Quét 1 chiều tới cuối, quay thẳng về đầu không phục vụ",
+                "Thời gian chờ đồng đều hơn giữa mép và giữa đĩa"
+              ],
+              [
+                "**LOOK / C-LOOK**",
+                "Như SCAN/C-SCAN nhưng chỉ đi tới yêu cầu xa nhất rồi quay đầu",
+                "Tiết kiệm quãng đường thừa ra mép đĩa trống"
+              ]
+            ]
+          }
+        ]
       }
     ],
     "6": [
@@ -446,7 +1115,49 @@ window.OS_QUIZ_DATA = {
           "**Biến thể — Bảng FAT (File Allocation Table) trong RAM**: Rút toàn bộ con trỏ của mọi block đưa vào **bảng FAT giữ trong RAM**. *Ưu*: toàn bộ block chứa dữ liệu (đúng lũy thừa 2), truy cập ngẫu nhiên nhanh hơn nhiều (duyệt chuỗi trên RAM không cần đọc đĩa). *Nhược*: **toàn bộ bảng FAT phải nằm trong RAM** → với đĩa lớn (VD 200GB, block 1KB) bảng FAT tốn hàng trăm MB RAM!",
           "**3. Cấp phát chỉ mục (Indexed Allocation / I-node)**: Mỗi file có một cấu trúc **I-node** lưu thuộc tính và mảng địa chỉ block (gồm các **con trỏ trực tiếp** + **con trỏ gián tiếp cấp 1, 2, 3** cho file lớn). *Ưu*: hỗ trợ truy cập ngẫu nhiên nhanh, không phân mảnh ngoại, **chỉ cần nạp i-node của các file đang mở vào RAM** (tốn RAM tỉ lệ với số file đang mở, không phụ thuộc kích thước đĩa!)."
         ],
-        "tip": "So sánh cốt lõi hay ra thi: **FAT** tốn RAM tỉ lệ với **tổng dung lượng ổ đĩa**; **I-node** chỉ tốn RAM tỉ lệ với **số file tối đa mở đồng thời**!"
+        "tip": "So sánh cốt lõi hay ra thi: **FAT** tốn RAM tỉ lệ với **tổng dung lượng ổ đĩa**; **I-node** chỉ tốn RAM tỉ lệ với **số file tối đa mở đồng thời**!",
+        "tables": [
+          {
+            "caption": "So sánh các phương pháp cấp phát không gian đĩa cho File",
+            "headers": [
+              "Phương pháp",
+              "Truy cập ngẫu nhiên",
+              "Phân mảnh ngoại",
+              "Tốn RAM quản lý",
+              "Ứng dụng tiêu biểu"
+            ],
+            "rows": [
+              [
+                "**Liên tục (Contiguous)**",
+                "Rất nhanh (1 lần seek)",
+                "**Có (nặng)**",
+                "Rất ít (block đầu + độ dài)",
+                "CD-ROM, DVD (ghi 1 lần)"
+              ],
+              [
+                "**Liên kết (Linked list)**",
+                "**Rất chậm** (duyệt đĩa)",
+                "Không",
+                "Rất ít (chỉ block đầu)",
+                "Hệ thống đơn giản, đọc tuần tự"
+              ],
+              [
+                "**Bảng FAT trong RAM**",
+                "Nhanh (duyệt chuỗi trên RAM)",
+                "Không",
+                "**Tỉ lệ theo dung lượng đĩa**",
+                "MS-DOS, USB (FAT12/16/32)"
+              ],
+              [
+                "**Chỉ mục (I-node)**",
+                "Rất nhanh (trỏ trực tiếp/gián tiếp)",
+                "Không",
+                "**Chỉ tỉ lệ theo số file đang mở**",
+                "UNIX, Linux (ext2/3/4)"
+              ]
+            ]
+          }
+        ]
       },
       {
         "section": "6.3 Thực hiện Hệ thống File",
@@ -458,6 +1169,38 @@ window.OS_QUIZ_DATA = {
           "**File chia sẻ (Shared Files)**: **(1) Hard Link** — 2 entry thư mục cùng trỏ tới **1 i-node duy nhất**, dùng **bộ đếm liên kết (`link count`)** trong i-node. Khi chủ sở hữu xóa file, chỉ giảm `link count` đi 1 (không xóa dữ liệu cho đến khi `link count == 0`). *Nhược*: không thể tạo hard link xuyên phân vùng/ổ đĩa. **(2) Symbolic Link (Soft Link)** — tạo 1 file đặc biệt chỉ chứa **đường dẫn** tới file gốc; có thể liên kết xuyên ổ đĩa/mạng, nhưng tốn thêm lần tra cứu và sẽ thành **liên kết gãy (dangling link)** nếu file gốc bị xóa.",
           "**Lựa chọn Kích thước Block (Block Size)**: **Block lớn** → tốc độ truyền đĩa cao hơn (ít lần seek) nhưng **lãng phí không gian đĩa** (phân mảnh nội lớn, VD file 2KB chiếm block 4KB lãng phí 50%); **Block nhỏ** → tiết kiệm đĩa nhưng tốc độ chậm và tốn nhiều con trỏ metadata.",
           "**Theo dõi Block trống**: **(a) Danh sách liên kết các block trống** (mỗi block trống lưu địa chỉ của hàng trăm block trống khác); **(b) Bản đồ bit (Bitmap)** — dùng 1 bit cho mỗi block trên đĩa (nhỏ gọn, chỉ chiếm vài MB cho đĩa hàng chục GB, dễ tìm nhiều block trống liên tiếp). *(Công thức kích thước Bitmap = Tổng số block / 8 byte)*."
+        ],
+        "tables": [
+          {
+            "caption": "So sánh Hard Link vs Symbolic (Soft) Link",
+            "headers": [
+              "Tiêu chí",
+              "Hard Link",
+              "Symbolic Link (Soft Link)"
+            ],
+            "rows": [
+              [
+                "**Bản chất**",
+                "Nhiều entry thư mục cùng trỏ **1 i-node chung**",
+                "File đặc biệt chứa **đường dẫn** tới file gốc"
+              ],
+              [
+                "**Khi xóa file gốc**",
+                "File vẫn tồn tại chừng nào `link count > 0`",
+                "Trở thành **liên kết gãy (dangling link)**"
+              ],
+              [
+                "**Liên kết xuyên phân vùng / ổ đĩa**",
+                "**Không** (i-node chỉ có nghĩa trong 1 phân vùng)",
+                "**Có** (trỏ tới bất kỳ đường dẫn/mạng nào)"
+              ],
+              [
+                "**Tốc độ tra cứu**",
+                "Nhanh (1 bước tới i-node)",
+                "Chậm hơn (phải phân giải thêm đường dẫn)"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -470,7 +1213,103 @@ window.OS_QUIZ_DATA = {
           "**3. Windows 98 (VFAT — Tên file dài LFN)**: Tương thích ngược với MS-DOS bằng cách lưu thêm các **entry phụ 32B** ngay trước entry tên ngắn `8.3`. Mỗi entry LFN đánh dấu thuộc tính **`0x0F`** (để MS-DOS cũ bỏ qua), chứa tối đa **13 ký tự Unicode UTF-16**, và có trường **Checksum** đối chiếu với tên ngắn 8.3.",
           "**4. UNIX V7**: Entry thư mục siêu gọn **16 byte** (`2 byte số i-node + 14 byte tên file`). I-node chứa thuộc tính + **10 con trỏ trực tiếp** + **1 gián tiếp đơn** + **1 gián tiếp kép** + **1 gián tiếp bậc 3**. **Quy trình tra cứu `/usr/ast/mbox`**: (1) Đọc Root i-node (i-node #2) → tìm block thư mục `/` → thấy `usr` có i-node #6 → (2) Đọc i-node #6 → tìm block thư mục `/usr` → thấy `ast` có i-node #26 → (3) Đọc i-node #26 → tìm block thư mục `/usr/ast` → thấy `mbox` có i-node #60 → (4) Đọc i-node #60 lấy dữ liệu file `mbox`."
         ],
-        "tip": "Mẹo giải mã entry Root 32B của FAT trong đề thi: Nhớ thứ tự **Little-Endian** (byte thấp đứng trước, byte cao đứng sau) khi đọc `First Cluster (offset 26–27)` và `File Size (offset 28–31)`!"
+        "tip": "Mẹo giải mã entry Root 32B của FAT trong đề thi: Nhớ thứ tự **Little-Endian** (byte thấp đứng trước, byte cao đứng sau) khi đọc `First Cluster (offset 26–27)` và `File Size (offset 28–31)`!",
+        "tables": [
+          {
+            "caption": "Cấu trúc một Entry Thư mục gốc MS-DOS (32 byte — lưu Little-Endian)",
+            "headers": [
+              "Offset (Hex)",
+              "Kích thước",
+              "Trường thông tin",
+              "Ý nghĩa & Cách đọc nhanh"
+            ],
+            "rows": [
+              [
+                "`0x00–0x07`",
+                "8 byte",
+                "Filename",
+                "Tên file 8 ký tự ASCII (đệm khoảng trắng `0x20`)"
+              ],
+              [
+                "`0x08–0x0A`",
+                "3 byte",
+                "Extension",
+                "Phần mở rộng 3 ký tự (chuẩn `8.3`)"
+              ],
+              [
+                "`0x0B`",
+                "1 byte",
+                "Attributes",
+                "Bit cờ: Read-only, Hidden, System, Volume, Dir, Archive (`0x0F` = LFN)"
+              ],
+              [
+                "`0x0C–0x15`",
+                "10 byte",
+                "Reserved",
+                "Dự trữ (FAT32 dùng `0x14–0x15` lưu 2 byte cao của First Cluster)"
+              ],
+              [
+                "`0x16–0x17`",
+                "2 byte",
+                "Time",
+                "Giờ sửa đổi: `5 bit Giờ | 6 bit Phút | 5 bit Giây/2`"
+              ],
+              [
+                "`0x18–0x19`",
+                "2 byte",
+                "Date",
+                "Ngày sửa đổi: `7 bit (Năm−1980) | 4 bit Tháng | 5 bit Ngày`"
+              ],
+              [
+                "`0x1A–0x1B`",
+                "2 byte",
+                "First Cluster",
+                "Số hiệu cluster đầu tiên của file (Little-Endian)"
+              ],
+              [
+                "`0x1C–0x1F`",
+                "4 byte",
+                "File Size",
+                "Kích thước file theo byte (32-bit không dấu → tối đa 4 GB − 1B)"
+              ]
+            ]
+          },
+          {
+            "caption": "So sánh 4 Hệ thống File kinh điển",
+            "headers": [
+              "Hệ thống File",
+              "Cấp phát",
+              "Entry thư mục",
+              "Điểm nổi bật"
+            ],
+            "rows": [
+              [
+                "**CD-ROM (ISO 9660)**",
+                "Liên tục (rãnh xoắn ốc)",
+                "Độ dài biến đổi",
+                "Chỉ đọc, mở rộng **Rock Ridge** (UNIX) & **Joliet** (Unicode)"
+              ],
+              [
+                "**MS-DOS (FAT12/16/32)**",
+                "Liên kết qua bảng FAT",
+                "Cố định **32 byte**",
+                "Tên `8.3`, cluster đầu tiên là cluster 2, bảng FAT trong RAM"
+              ],
+              [
+                "**Windows 98 (VFAT)**",
+                "FAT16 / FAT32",
+                "32B + các entry phụ LFN",
+                "Tên dài Unicode UTF-16 (13 ký tự/entry, thuộc tính `0x0F`, Checksum)"
+              ],
+              [
+                "**UNIX V7**",
+                "Chỉ mục (**I-node**)",
+                "Cố định **16 byte** (2B i-node + 14B tên)",
+                "10 trực tiếp + 1 gián tiếp đơn/kép/bậc 3; Root là i-node #2"
+              ]
+            ]
+          }
+        ]
       }
     ]
   },

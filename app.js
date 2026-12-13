@@ -587,6 +587,25 @@
               <ul class="knowledge-list">
                 ${card.points.map((pt) => `<li>${formatInlineMd(pt)}</li>`).join("")}
               </ul>
+              ${(card.tables || [])
+                .map(
+                  (tb) => `
+                <div class="knowledge-table-wrap">
+                  ${tb.caption ? `<div class="knowledge-table-caption">📊 ${esc(tb.caption)}</div>` : ""}
+                  <table class="knowledge-table">
+                    <thead>
+                      <tr>${tb.headers.map((h) => `<th>${formatInlineMd(h)}</th>`).join("")}</tr>
+                    </thead>
+                    <tbody>
+                      ${tb.rows
+                        .map((row) => `<tr>${row.map((cell) => `<td>${formatInlineMd(cell)}</td>`).join("")}</tr>`)
+                        .join("")}
+                    </tbody>
+                  </table>
+                </div>
+              `
+                )
+                .join("")}
               ${card.tip ? `<div class="knowledge-tip"><strong>💡 Ghi nhớ nhanh:</strong> ${formatInlineMd(card.tip)}</div>` : ""}
             </div>
           `
