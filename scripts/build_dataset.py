@@ -682,7 +682,9 @@ def parse_anhtoan_text(text, src_name, exam_id):
         for line in lines:
             if re.match(r"^\s*=>\s*Bạn\s+(?:chưa\s+)?chọn", line, re.I):
                 continue
-            if re.match(r"^\s*\(Ảnh bạn tick", line, re.I):
+            if re.match(r"^\s*\((?:Ảnh bạn tick|Bạn\s+(?:khoanh|chọn))", line, re.I):
+                continue
+            if re.match(r"^\s*ĐỀ\s+THI\b", line, re.I):
                 continue
             if re.match(r"^\s*(?:Giải thích|Lưu ý)\s*:", line, re.I):
                 in_exp = True
@@ -1170,7 +1172,7 @@ def sanitize_and_fix_question(q):
             "(phân biệt với `ExitProcess` là Win32 API trên Windows, còn `kill` dùng để gửi tín hiệu tới tiến trình)."
         )
 
-    if qt_low.startswith("shell là"):
+    if qt_low.startswith("shell là") and "shell là gì" not in qt_low:
         sw_opt = next((o for o in q["options"] if "software" in o["text"].lower() or "phần mềm" in o["text"].lower()), None)
         if sw_opt:
             q["correct"] = [sw_opt["key"]]
@@ -1179,6 +1181,17 @@ def sanitize_and_fix_question(q):
             "HĐH là phần chạy ở kernel mode, còn **Shell (hay GUI) là phần mềm hệ thống ở user mode cung cấp giao diện cho người dùng** chứ không nằm trong nhân HĐH "
             "(*'a piece of software that essentially provides an interface for users'* → chọn đáp án có `software`). "
             "(Lưu ý: một số bản chép đề giữa kỳ từng khoanh nhầm 'một phần của HĐH' do Slide tổng hợp liệt kê Hệ vỏ vào các thành phần đi kèm HĐH)."
+        )
+
+    if "lỗi trang (page fault) xảy ra khi con trỏ tham chiếu" in qt_low:
+        q["explanation"] = (
+            "**Lỗi trang (Page Fault)** xảy ra khi CPU tham chiếu tới một trang ảo hợp lệ nhưng trang đó **hiện chưa được nạp vào bộ nhớ chính (RAM)** (`bit Present/Absent = 0`, dữ liệu đang nằm trên đĩa cứng/swap). "
+            "Cần phân biệt rõ: *'Không nằm trên thiết bị lưu trữ'* là bẫy đánh tráo giữa ổ đĩa với RAM; còn *'Vượt quá phạm vi bộ nhớ cấp phát'* gây lỗi bảo vệ bộ nhớ (**Segmentation Fault / Protection Fault**), không phải Page Fault thông thường."
+        )
+
+    if "quản lý sự giao tiếp của thiết bị i/o và cpu" in qt_low:
+        q["explanation"] = (
+            "**Trình điều khiển thiết bị (Device Driver)** là thành phần trung gian trực tiếp phiên dịch và điều phối giao tiếp giữa phần cứng thiết bị I/O cụ thể với CPU / nhân hệ điều hành."
         )
 
     if "phát biểu nào sau đây về bios là đúng? (chọn đáp án đúng nhất)" in qt_low and len(q["correct"]) > 1:
