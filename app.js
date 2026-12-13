@@ -603,6 +603,19 @@
               `
                 )
                 .join("")}
+              ${
+                (card.images || []).length
+                  ? `<div class="knowledge-figures">${card.images
+                      .map(
+                        (im) => `
+                <figure class="knowledge-figure">
+                  <a href="${esc(im.src)}" target="_blank" rel="noopener"><img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy" /></a>
+                  <figcaption>🖼️ ${esc(im.caption)}</figcaption>
+                </figure>`
+                      )
+                      .join("")}</div>`
+                  : ""
+              }
               ${card.tip ? `<div class="knowledge-tip"><strong>💡 Ghi nhớ nhanh:</strong> ${formatInlineMd(card.tip)}</div>` : ""}
             </div>
           `

@@ -60,7 +60,13 @@ window.OS_QUIZ_DATA = {
           "**1. Máy mở rộng (Extended / Virtual Machine — góc nhìn từ trên xuống)**: Phần cứng trần rất phức tạp (thanh ghi, lệnh điều khiển đĩa, ngắt, DMA...). HĐH che giấu toàn bộ sự phức tạp đó và cung cấp một **máy ảo / giao diện trừu tượng** sạch sẽ, dễ lập trình hơn (ví dụ: thay vì tự quay đầu từ đọc sector, lập trình viên chỉ gọi `read(fd, buf, n)`).",
           "**2. Trình quản lý tài nguyên (Resource Manager — góc nhìn từ dưới lên)**: Điều phối, phân bổ và bảo vệ tài nguyên (CPU, RAM, đĩa, máy in, mạng) công bằng và hiệu quả giữa nhiều chương trình/người dùng cạnh tranh nhau. Thực hiện **ghép kênh (multiplexing)** theo 2 chiều: **theo thời gian** (chia lượt dùng CPU, máy in) và **theo không gian** (chia vùng RAM, dung lượng đĩa)."
         ],
-        "tip": "Phân biệt: **Nhân (Kernel)** chạy ở chế độ đặc quyền (Kernel mode), còn **Shell, trình biên dịch, trình soạn thảo** là chương trình hệ thống nhưng chạy ở **User mode** (không phải nhân HĐH)."
+        "tip": "Phân biệt: **Nhân (Kernel)** chạy ở chế độ đặc quyền (Kernel mode), còn **Shell, trình biên dịch, trình soạn thảo** là chương trình hệ thống nhưng chạy ở **User mode** (không phải nhân HĐH).",
+        "images": [
+          {
+            "src": "images/c1_s05.jpg",
+            "caption": "HĐH nằm giữa chương trình người dùng và phần cứng (Slide 5)"
+          }
+        ]
       },
       {
         "section": "1.1 Giới thiệu",
@@ -101,6 +107,16 @@ window.OS_QUIZ_DATA = {
                 "Đa chương, SPOOLing, Time-sharing (**OS/360, CTSS, MULTICS, UNIX**)"
               ]
             ]
+          }
+        ],
+        "images": [
+          {
+            "src": "images/c1_s11.jpg",
+            "caption": "Thế hệ II: xử lý lô (Batch) với băng từ (Slide 11)"
+          },
+          {
+            "src": "images/c1_s15.jpg",
+            "caption": "Đa chương trình: CPU chuyển sang job khác khi một job chờ I/O (Slide 15)"
           }
         ]
       },
@@ -150,6 +166,12 @@ window.OS_QUIZ_DATA = {
                 "Trả về User mode khi hoàn tất dịch vụ"
               ]
             ]
+          }
+        ],
+        "images": [
+          {
+            "src": "images/c1_s30.jpg",
+            "caption": "(a) Pipeline 3 giai đoạn  (b) CPU Superscalar (Slide 30)"
           }
         ]
       },
@@ -210,6 +232,20 @@ window.OS_QUIZ_DATA = {
               ]
             ]
           }
+        ],
+        "images": [
+          {
+            "src": "images/c1_s33.jpg",
+            "caption": "Phân cấp bộ nhớ: nhanh – nhỏ – đắt ở trên, chậm – lớn – rẻ ở dưới (Slide 33)"
+          },
+          {
+            "src": "images/c1_s40.jpg",
+            "caption": "Một cặp và hai cặp thanh ghi Base–Limit (Slide 40)"
+          },
+          {
+            "src": "images/c1_s43.jpg",
+            "caption": "Cấu trúc ổ đĩa: mặt, track, cylinder (Slide 43)"
+          }
         ]
       },
       {
@@ -220,6 +256,16 @@ window.OS_QUIZ_DATA = {
           "**Cơ chế xử lý Ngắt (Interrupt)**: (1) Thiết bị gửi tín hiệu ngắt qua đường ngắt trên bus tới **Interrupt Controller**; (2) CPU lưu địa chỉ lệnh hiện tại (PC, PSW) vào stack và vô hiệu hóa ngắt mới để tránh mất ngắt; (3) Tra **Bảng vector ngắt (Interrupt Vector Table)** lấy địa chỉ **Trình phục vụ ngắt (ISR)** và thực thi; (4) Xong việc thì khôi phục trạng thái cũ.",
           "**Phân biệt Interrupt vs Trap**: **Interrupt** là ngắt cứng bất đồng bộ do thiết bị phần cứng bên ngoài gây ra (bàn phím, đĩa, đồng hồ); **Trap** là ngắt mềm đồng bộ sinh ra từ chính chương trình đang chạy (do lệnh `TRAP` gọi System Call hoặc lỗi chia cho 0, lỗi trang).",
           "**Các loại Bus trên PC (kiến trúc Pentium)**: **Cache bus**, **Local bus**, **System/Memory bus** (tốc độ cao) nối qua cầu với các bus ngoại vi: **PCI** (tốc độ cao cho card đồ họa, mạng), **ISA** (chuẩn cũ chậm hơn), **IDE / SCSI** (ổ đĩa), **USB** (ngoại vi cắm nóng)."
+        ],
+        "images": [
+          {
+            "src": "images/c1_s46.jpg",
+            "caption": "Ngắt: thiết bị → bộ điều khiển ngắt → CPU (Slide 46)"
+          },
+          {
+            "src": "images/c1_s50.jpg",
+            "caption": "DMA truyền dữ liệu không qua CPU (Slide 50)"
+          }
         ]
       },
       {
@@ -239,7 +285,17 @@ window.OS_QUIZ_DATA = {
         "points": [
           "**11 bước thực hiện `read(fd, buffer, nbytes)` (MOS Fig 1-17)**: **(1–3)** Chương trình đẩy 3 tham số (`nbytes`, `&buffer`, `fd`) vào stack theo thứ tự ngược → **(4)** Gọi thủ tục thư viện `read` → **(5)** Thủ tục thư viện đặt **mã số system call** vào thanh ghi → **(6)** Thực thi lệnh **`TRAP`** chuyển sang Kernel mode → **(7)** Kernel tra **bảng điều phối (dispatch table)** theo mã số → **(8)** Chạy **System Call Handler** tương ứng → **(9)** Trả điều khiển về thủ tục thư viện (quay lại User mode) → **(10)** Trả kết quả về chương trình gọi → **(11)** Tăng `SP` để dọn dẹp tham số khỏi stack."
         ],
-        "tip": "Điểm cực hay ra thi: **Hàm thư viện** (như `printf`, `malloc`) chạy ở User mode và có thể gọi hoặc không gọi Kernel; còn **System Call** (`read`, `write`, `fork`) bắt buộc dùng lệnh `TRAP` để vào Kernel mode."
+        "tip": "Điểm cực hay ra thi: **Hàm thư viện** (như `printf`, `malloc`) chạy ở User mode và có thể gọi hoặc không gọi Kernel; còn **System Call** (`read`, `write`, `fork`) bắt buộc dùng lệnh `TRAP` để vào Kernel mode.",
+        "images": [
+          {
+            "src": "images/c1_s72.jpg",
+            "caption": "11 bước thực hiện lời gọi hệ thống read(fd, buffer, nbytes) (Slide 72)"
+          },
+          {
+            "src": "images/c1_s73.jpg",
+            "caption": "printf() → thư viện C → write() → system call (Slide 73)"
+          }
+        ]
       },
       {
         "section": "1.3 Các khái niệm về HĐH",
@@ -284,6 +340,20 @@ window.OS_QUIZ_DATA = {
               ]
             ]
           }
+        ],
+        "images": [
+          {
+            "src": "images/c1_s84.jpg",
+            "caption": "Hệ thống nguyên khối (Monolithic) (Slide 84)"
+          },
+          {
+            "src": "images/c1_s89.jpg",
+            "caption": "Hệ thống phân lớp (THE) (Slide 89)"
+          },
+          {
+            "src": "images/c1_s93.jpg",
+            "caption": "Mô hình Client–Server trên Microkernel (Slide 93)"
+          }
         ]
       }
     ],
@@ -297,6 +367,16 @@ window.OS_QUIZ_DATA = {
           "**Cơ chế UNIX `fork()` & `exec()`**: `fork()` tạo tiến trình con là **bản sao giống hệt không gian địa chỉ của cha** (trả về `0` ở con, trả về `PID của con` ở cha). Sau đó con thường gọi `exec()` để **thay thế toàn bộ không gian bộ nhớ** bằng chương trình mới.",
           "**4 điều kiện kết thúc tiến trình**: (1) Kết thúc bình thường (*Normal exit* — **tự nguyện**, gọi `exit()`); (2) Kết thúc do lỗi phát hiện được (*Error exit* — **tự nguyện**, VD không mở được file); (3) Lỗi nghiêm trọng (*Fatal error* — **không tự nguyện**, VD chia cho 0, truy cập bộ nhớ trái phép); (4) Bị tiến trình khác hủy (*Killed* — **không tự nguyện**, gọi `kill()`).",
           "**Phân cấp tiến trình**: **UNIX** quản lý theo **cây tiến trình** (gốc là `init`) và nhóm tiến trình (**process group** — 1 tín hiệu có thể gửi tới cả nhóm). **Windows** **không có khái niệm phân cấp tiến trình** — mọi tiến trình đều ngang hàng (cha chỉ nhận được một *handle* điều khiển con và có thể truyền handle này đi)."
+        ],
+        "images": [
+          {
+            "src": "images/c2_s03.jpg",
+            "caption": "(a) 4 chương trình đa nhiệm  (b) 4 tiến trình độc lập  (c) mỗi thời điểm chỉ 1 tiến trình chạy (Slide 3)"
+          },
+          {
+            "src": "images/c2_s08.jpg",
+            "caption": "fork() → exec() → exit()/wait() (Slide 8)"
+          }
         ]
       },
       {
@@ -340,6 +420,20 @@ window.OS_QUIZ_DATA = {
               ]
             ]
           }
+        ],
+        "images": [
+          {
+            "src": "images/c2_s11.jpg",
+            "caption": "3 trạng thái và 4 chuyển đổi (Slide 11)"
+          },
+          {
+            "src": "images/c2_s13.jpg",
+            "caption": "Các trường của PCB (Slide 13)"
+          },
+          {
+            "src": "images/c2_s14.jpg",
+            "caption": "Chuyển ngữ cảnh (Context Switch) giữa hai tiến trình (Slide 14)"
+          }
         ]
       },
       {
@@ -377,6 +471,12 @@ window.OS_QUIZ_DATA = {
               ]
             ]
           }
+        ],
+        "images": [
+          {
+            "src": "images/c2_s20.jpg",
+            "caption": "Tiến trình đơn luồng và đa luồng (Slide 20)"
+          }
         ]
       },
       {
@@ -410,6 +510,20 @@ window.OS_QUIZ_DATA = {
               ]
             ]
           }
+        ],
+        "images": [
+          {
+            "src": "images/c2_s26.jpg",
+            "caption": "Luồng mức User (kernel không biết) (Slide 26)"
+          },
+          {
+            "src": "images/c2_s29.jpg",
+            "caption": "Luồng mức Kernel (có bảng luồng trong kernel) (Slide 29)"
+          },
+          {
+            "src": "images/c2_s31.jpg",
+            "caption": "Mô hình lai: nhiều luồng user trên một luồng kernel (Slide 31)"
+          }
         ]
       },
       {
@@ -420,6 +534,12 @@ window.OS_QUIZ_DATA = {
           "**Chu kỳ CPU–I/O Burst**: Tiến trình luân phiên giữa pha tính toán CPU (CPU burst) và pha chờ I/O (I/O burst). **CPU-bound (Compute-bound)** có CPU burst dài, ít I/O; **I/O-bound** có CPU burst rất ngắn, chờ I/O liên tục (nên ưu tiên chạy nhanh để giữ thiết bị I/O luôn bận).",
           "**Độc quyền (Nonpreemptive)** vs **Không độc quyền (Preemptive)**: **Nonpreemptive** chỉ chuyển CPU ở thời điểm (1) và (4) — tiến trình chạy đến khi tự nhả hoặc bị chặn; **Preemptive** có thể thu hồi CPU cưỡng bức ở (2) và (3) nhờ ngắt đồng hồ.",
           "**5 tiêu chí tối ưu**: **CPU Utilization** (Max — CPU luôn bận), **Throughput** (Max — số tiến trình xong/đơn vị thời gian), **Turnaround Time** (Min — tổng thời gian từ lúc đến đến lúc xong = Chờ + Chạy), **Waiting Time** (Min — tổng thời gian ngồi chờ trong Ready queue), **Response Time** (Min — từ lúc gửi yêu cầu đến khi có phản hồi đầu tiên, cực quan trọng với hệ tương tác)."
+        ],
+        "images": [
+          {
+            "src": "images/c2_s35.jpg",
+            "caption": "Ba mức lập lịch (Slide 35)"
+          }
         ]
       },
       {
@@ -482,6 +602,16 @@ window.OS_QUIZ_DATA = {
               ]
             ]
           }
+        ],
+        "images": [
+          {
+            "src": "images/c2_s45.jpg",
+            "caption": "Round Robin: danh sách tiến trình sẵn sàng (Slide 45)"
+          },
+          {
+            "src": "images/c2_s49.jpg",
+            "caption": "Lập lịch 4 lớp ưu tiên (Slide 49)"
+          }
         ]
       },
       {
@@ -494,6 +624,12 @@ window.OS_QUIZ_DATA = {
           "**Giải pháp phần mềm (Busy Waiting)**: (a) **Lock Variables** — kiểm tra `lock == 0` rồi đặt `lock = 1` → **SAI**, vẫn bị race condition giữa lúc kiểm tra và lúc đặt khóa; (b) **Strict Alternation (Luân phiên)** — dùng biến `turn` → **vi phạm điều kiện 3** (tiến trình chậm ở ngoài CS chặn tiến trình nhanh vào lại CS); (c) **Giải pháp Peterson** — kết hợp `turn` và mảng `interested[2]`, thỏa cả 4 điều kiện cho 2 tiến trình nhưng vẫn **chờ bận** và khó mở rộng cho N tiến trình.",
           "**Giải pháp phần cứng (Busy Waiting)**: (a) **Vô hiệu hóa ngắt (Disabling Interrupts)** — nguy hiểm nếu giao cho user (quên bật lại sẽ treo toàn hệ thống) và **không bảo đảm loại trừ lẫn nhau trên hệ đa CPU**; (b) **Lệnh nguyên tử `TSL` (Test and Set Lock)** — CPU khóa bus bộ nhớ để đọc giá trị cũ của `lock` vào thanh ghi và ghi `1` vào `lock` trong **1 thao tác không thể bị ngắt**, dễ mở rộng cho N tiến trình.",
           "**Nhược điểm chung của Busy Waiting**: Lãng phí thời gian CPU vào vòng lặp kiểm tra liên tục và dễ gây **Bài toán đảo ngược ưu tiên (Priority Inversion Problem)** (tiến trình ưu tiên thấp giữ khóa, tiến trình ưu tiên cao cứ chiếm CPU chờ bận mãi → deadlock!)."
+        ],
+        "images": [
+          {
+            "src": "images/c2_s61.jpg",
+            "caption": "Loại trừ tương hỗ bằng đoạn găng: B bị chặn cho tới khi A rời CS (Slide 61)"
+          }
         ]
       },
       {
@@ -562,6 +698,12 @@ window.OS_QUIZ_DATA = {
               ]
             ]
           }
+        ],
+        "images": [
+          {
+            "src": "images/c2_s88.jpg",
+            "caption": "Cấu trúc của Monitor (Slide 88)"
+          }
         ]
       }
     ],
@@ -596,6 +738,20 @@ window.OS_QUIZ_DATA = {
           "**Địa chỉ Logic (Logical / Virtual Address)** vs **Địa chỉ Vật lý (Physical Address)**: Địa chỉ logic do **CPU** sinh ra trong không gian riêng của tiến trình; Địa chỉ vật lý là địa chỉ thật được đưa lên bus bộ nhớ RAM. Nhiệm vụ cốt lõi là ánh xạ (binding) địa chỉ logic sang địa chỉ vật lý.",
           "**Đa nhiệm với phân vùng cố định (Fixed Partitions)**: Chia sẵn RAM thành nhiều phân vùng kích thước cố định. Dùng **nhiều hàng đợi vào** (mỗi phân vùng 1 hàng đợi → dễ lãng phí khi phân vùng lớn bỏ trống mà hàng đợi nhỏ xếp dài) hoặc **đơn hàng đợi vào** (hiệu quả hơn nhưng tiến trình nhỏ có thể chiếm mất phân vùng lớn).",
           "**Tái cấp phát (Relocation) & Bảo vệ (Protection) bằng Base/Limit**: Phần cứng **MMU** dùng 2 thanh ghi đặc biệt: **Base** (địa chỉ vật lý nhỏ nhất của tiến trình) và **Limit** (phạm vi độ dài địa chỉ logic hợp lệ). Với mọi địa chỉ logic `A`: kiểm tra `0 ≤ A < Limit` (nếu sai → báo lỗi/trap bảo vệ!), sau đó tính **`Địa chỉ vật lý = Base + A`**."
+        ],
+        "images": [
+          {
+            "src": "images/c4_s06.jpg",
+            "caption": "Phân vùng cố định: nhiều hàng đợi vs một hàng đợi (Slide 6)"
+          },
+          {
+            "src": "images/c4_s07.jpg",
+            "caption": "Tái định vị động bằng thanh ghi Relocation (logical 346 → physical 14346) (Slide 7)"
+          },
+          {
+            "src": "images/c4_s10.jpg",
+            "caption": "Bảo vệ bằng Base và Limit (Slide 10)"
+          }
         ]
       },
       {
@@ -639,6 +795,20 @@ window.OS_QUIZ_DATA = {
               ]
             ]
           }
+        ],
+        "images": [
+          {
+            "src": "images/c4_s12.jpg",
+            "caption": "Swapping: bộ nhớ thay đổi khi tiến trình vào/ra (Slide 12)"
+          },
+          {
+            "src": "images/c4_s15.jpg",
+            "caption": "Quản lý bộ nhớ bằng Bit Map và Danh sách liên kết (Slide 15)"
+          },
+          {
+            "src": "images/c4_s47.jpg",
+            "caption": "Hiện tượng phân mảnh (checkerboarding) và nén bộ nhớ (Slide 47)"
+          }
         ]
       },
       {
@@ -652,7 +822,25 @@ window.OS_QUIZ_DATA = {
           "**Bảng trang đa cấp (2 mức)**: Với địa chỉ 32-bit và trang 4KB, bảng trang 1 mức cần `2²⁰ ≈ 1 triệu` entry (4MB/tiến trình). Tách thành 2 mức: **`PT1 (10 bit) | PT2 (10 bit) | Offset (12 bit)`** → chỉ giữ bảng trang cấp 1 (Top-level) và các bảng cấp 2 thực sự dùng trong RAM.",
           "**TLB (Translation Lookaside Buffer)**: Nếu bảng trang nằm trong RAM (trỏ bởi thanh ghi **PTBR**, độ dài **PTLR**), mỗi lệnh cần **2 lần truy cập RAM** (1 lần tra bảng trang + 1 lần đọc dữ liệu). **TLB** là bộ nhớ cache kết hợp tốc độ cao ngay trong MMU lưu các ánh xạ `(p → f)` hay dùng gần nhất để rút xuống 1 lần truy cập RAM."
         ],
-        "tip": "Công thức nhanh: Kích thước trang `= 2ⁿ` ⇒ Offset có `n` bit; Không gian ảo `2ᵐ` byte ⇒ Số trang `= 2^(m−n)`. Khi đổi ngữ cảnh giữa 2 tiến trình, phải **xóa (flush) TLB**."
+        "tip": "Công thức nhanh: Kích thước trang `= 2ⁿ` ⇒ Offset có `n` bit; Không gian ảo `2ᵐ` byte ⇒ Số trang `= 2^(m−n)`. Khi đổi ngữ cảnh giữa 2 tiến trình, phải **xóa (flush) TLB**.",
+        "images": [
+          {
+            "src": "images/c4_s20.jpg",
+            "caption": "Ánh xạ bộ nhớ ảo → bộ nhớ vật lý (Slide 20)"
+          },
+          {
+            "src": "images/c4_s25.jpg",
+            "caption": "Phần cứng phân trang: địa chỉ logic (p, d) → vật lý (f, d) (Slide 25)"
+          },
+          {
+            "src": "images/c4_s27.jpg",
+            "caption": "Bảng trang 2 mức (Slide 27)"
+          },
+          {
+            "src": "images/c4_s29.jpg",
+            "caption": "Phân trang có TLB (Slide 29)"
+          }
+        ]
       },
       {
         "section": "4.3 Bộ nhớ ảo & Phân trang",
@@ -723,6 +911,12 @@ window.OS_QUIZ_DATA = {
         "points": [
           "**10 bước xử lý Lỗi trang (Page Fault Handling)**: (1) Phần cứng trap vào kernel → (2) Lưu thanh ghi đa năng & PC → (3) HĐH xác định trang ảo gây lỗi → (4) Kiểm tra địa chỉ hợp lệ & tìm khung trang trống (hoặc chọn trang nạn nhân) → (5) Nếu trang nạn nhân có **Dirty bit = 1**, ghi nó ra đĩa trước → (6) Nạp trang mới từ đĩa vào khung trang (tiến trình bị block trong lúc chờ đĩa) → (7) Cập nhật bảng trang (đặt `Present = 1`) → (8) Lùi PC để **khởi động lại lệnh gây lỗi** → (9) Đưa tiến trình lỗi vào Ready queue → (10) Khôi phục thanh ghi và tiếp tục chạy.",
           "**Kho sao lưu (Backing Store) & Tách Chính sách–Cơ chế**: Vùng swap trên đĩa có thể cấp phát **tĩnh** (cấp sẵn trọn vẹn kích thước tiến trình) hoặc **động** (chỉ cấp khối đĩa khi đẩy trang ra). Kiến trúc microkernel tách cơ chế xử lý lỗi trang (trong kernel) khỏi chính sách chọn trang thay thế (ở **External Pager** ngoài user space)."
+        ],
+        "images": [
+          {
+            "src": "images/c4_s32.jpg",
+            "caption": "Các bước xử lý lỗi trang (Slide 32)"
+          }
         ]
       },
       {
@@ -760,6 +954,16 @@ window.OS_QUIZ_DATA = {
                 "Rất dễ (gán quyền R/W/X theo từng đoạn logic)"
               ]
             ]
+          }
+        ],
+        "images": [
+          {
+            "src": "images/c4_s45.jpg",
+            "caption": "Phân đoạn: mỗi đoạn có kích thước riêng và tăng giảm độc lập (Slide 45)"
+          },
+          {
+            "src": "images/c4_s52.jpg",
+            "caption": "Pentium: (selector, offset) → địa chỉ tuyến tính (Slide 52)"
           }
         ]
       }
@@ -804,6 +1008,20 @@ window.OS_QUIZ_DATA = {
               ]
             ]
           }
+        ],
+        "images": [
+          {
+            "src": "images/c5_s06.jpg",
+            "caption": "Thiết bị – Bộ điều khiển – Bus (Slide 6)"
+          },
+          {
+            "src": "images/c5_s08.jpg",
+            "caption": "Dải địa chỉ cổng I/O trên PC (Slide 8)"
+          },
+          {
+            "src": "images/c5_s11.jpg",
+            "caption": "3 cách đánh địa chỉ I/O (Slide 11)"
+          }
         ]
       },
       {
@@ -845,6 +1063,16 @@ window.OS_QUIZ_DATA = {
                 "Thiết bị tốc độ cao (đĩa cứng, card mạng)"
               ]
             ]
+          }
+        ],
+        "images": [
+          {
+            "src": "images/c5_s15.jpg",
+            "caption": "Vào/Ra điều khiển bằng ngắt (Slide 15)"
+          },
+          {
+            "src": "images/c5_s17.jpg",
+            "caption": "Vào/Ra dùng DMA (Slide 17)"
           }
         ]
       },
@@ -900,11 +1128,21 @@ window.OS_QUIZ_DATA = {
               ]
             ]
           }
+        ],
+        "images": [
+          {
+            "src": "images/c5_s28.jpg",
+            "caption": "Các lớp phần mềm Vào/Ra (Slide 28)"
+          },
+          {
+            "src": "images/c5_s34.jpg",
+            "caption": "Đệm (Buffering): không đệm → đệm user → đệm kernel → đệm kép (Slide 34)"
+          }
         ]
       },
       {
         "section": "5.4 Các thiết bị Vào/Ra",
-        "title": "Đĩa cứng: Hình học CHS/LBA, Lập lịch đầu từ, RAID 0–5, Màn hình & Đồng hồ",
+        "title": "Đĩa cứng: Hình học CHS/LBA & Lập lịch đầu từ",
         "summary": "Kiến thức trọng tâm về các thiết bị I/O thực tế trong slide và bài tập thi cuối kỳ:",
         "points": [
           "**Hình học đĩa cứng & Công thức đổi CHS ↔ LBA**: Dung lượng đĩa `= C × H × S × 512 byte` (C: số Cylinder, H: số Head/mặt đĩa, S: số Sector/track). Đổi địa chỉ vật lý `(c, h, s)` (với c, h tính từ 0; s tính từ 1) sang địa chỉ tuyến tính LBA: **`LBA = (c × H + h) × S + (s − 1)`**. Thời gian truy cập đĩa = **Seek time** (di chuyển đầu từ — lớn nhất) + **Rotational latency** (trung bình ½ vòng quay) + **Transfer time**. Kỹ thuật **Cylinder Skew** và **Interleaving** giúp giảm thời gian chờ quay đĩa khi đọc liên tiếp.",
@@ -948,6 +1186,12 @@ window.OS_QUIZ_DATA = {
               ]
             ]
           }
+        ],
+        "images": [
+          {
+            "src": "images/c5_s39.jpg",
+            "caption": "Cấu trúc đĩa: track, sector, cylinder (Slide 39)"
+          }
         ]
       }
     ],
@@ -959,6 +1203,12 @@ window.OS_QUIZ_DATA = {
         "points": [
           "**Kiểu File**: **Regular files** gồm file ASCII (văn bản đọc được) và file Binary (như **Executable file** có cấu trúc: *Header chứa **Magic number** nhận dạng loại file*, Text, Data, Relocation bits, Symbol table; và **Archive file** chứa các module thư viện đã biên dịch); **Directories**; **Character special files** (I/O ký tự); **Block special files** (đĩa).",
           "**Thuộc tính & 11 thao tác File**: Thuộc tính (Protection, Owner, Creator, Flags, Time stamps, Current/Max size...). 11 thao tác: `Create`, `Delete`, `Open`, `Close`, `Read`, `Write`, `Append`, `Seek`, `Get attributes`, `Set attributes`, `Rename`."
+        ],
+        "images": [
+          {
+            "src": "images/c6_s07.jpg",
+            "caption": "3 cấu trúc file: dãy byte, dãy bản ghi, cây (Slide 7)"
+          }
         ]
       },
       {
@@ -969,6 +1219,16 @@ window.OS_QUIZ_DATA = {
           "**3 mô hình tổ chức thư mục**: **(1) Một mức (Single-level)** — tất cả file nằm chung 1 thư mục gốc, đơn giản nhưng nhiều người dùng sẽ bị **trùng tên file**; **(2) Hai mức (Two-level)** — mỗi user có 1 thư mục riêng, hết trùng tên giữa các user nhưng 1 user vẫn khó phân nhóm nhiều file; **(3) Phân cấp dạng cây (Hierarchical)** — thư mục lồng thư mục tùy ý (chuẩn trên UNIX, Windows, macOS).",
           "**Đường dẫn (Path Names)**: **Đường dẫn tuyệt đối (Absolute path)** đi từ thư mục gốc (bắt đầu bằng `/` trên UNIX hoặc `C:\\` trên Windows, VD `/usr/ast/mbox`); **Đường dẫn tương đối (Relative path)** tính từ **thư mục làm việc hiện hành (working directory)**. Hai ký hiệu đặc biệt trong mọi thư mục UNIX: **`.`** (chính thư mục hiện tại) và **`..`** (thư mục cha).",
           "**8 thao tác thư mục**: `Create`, `Delete` (thường yêu cầu thư mục rỗng), `Opendir`, `Closedir`, `Readdir`, `Rename`, `Link` (tạo liên kết cho phép 1 file xuất hiện ở nhiều thư mục), `Unlink` (xóa entry thư mục — chỉ thực sự xóa file khi liên kết cuối cùng bị gỡ)."
+        ],
+        "images": [
+          {
+            "src": "images/c6_s14.jpg",
+            "caption": "Thư mục một mức (Slide 14)"
+          },
+          {
+            "src": "images/c6_s16.jpg",
+            "caption": "Hệ thống thư mục phân cấp (Slide 16)"
+          }
         ]
       },
       {
@@ -1022,6 +1282,28 @@ window.OS_QUIZ_DATA = {
                 "UNIX, Linux (ext2/3/4)"
               ]
             ]
+          }
+        ],
+        "images": [
+          {
+            "src": "images/c6_s20.jpg",
+            "caption": "Bố cục đĩa: MBR, bảng phân vùng, boot block, super block… (Slide 20)"
+          },
+          {
+            "src": "images/c6_s22.jpg",
+            "caption": "Cấp phát liên tục (Slide 22)"
+          },
+          {
+            "src": "images/c6_s28.jpg",
+            "caption": "Cấp phát liên kết (Slide 28)"
+          },
+          {
+            "src": "images/c6_s29.jpg",
+            "caption": "Cấp phát liên kết dùng bảng FAT (Slide 29)"
+          },
+          {
+            "src": "images/c6_s33.jpg",
+            "caption": "Cấp phát chỉ mục: i-node UNIX (Slide 33)"
           }
         ]
       },
@@ -1126,6 +1408,16 @@ window.OS_QUIZ_DATA = {
                 "10 trực tiếp + 1 gián tiếp đơn/kép/bậc 3; Root là i-node #2"
               ]
             ]
+          }
+        ],
+        "images": [
+          {
+            "src": "images/c6_s43.jpg",
+            "caption": "Một entry thư mục MS-DOS (32 byte) (Slide 43)"
+          },
+          {
+            "src": "images/c6_s49.jpg",
+            "caption": "I-node của UNIX V7 (Slide 49)"
           }
         ]
       }
