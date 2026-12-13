@@ -555,20 +555,38 @@
     let mainHtml = "";
     if (state.studyTab === "notes") {
       const cards = DATA.knowledgeCards[state.studyChapter] || [];
+      const hasSections = cards.some((c) => c.section);
+      const tocHtml = hasSections
+        ? `
+          <div class="knowledge-toc">
+            <span class="knowledge-toc-label">Mục lục nhanh:</span>
+            ${cards
+              .map(
+                (card, idx) =>
+                  `<a class="knowledge-toc-chip" href="#kcard-${state.studyChapter}-${idx}">${esc(card.section ? card.section + " · " : "")}${esc(card.title.split("—")[0].split(":")[0].trim())}</a>`
+              )
+              .join("")}
+          </div>
+        `
+        : "";
       mainHtml = `
         <div class="knowledge-grid">
           <div class="card" style="border-left:4px solid ${chap.color}">
             <h2 style="margin:0 0 0.35rem;font-size:1.2rem">${esc(chap.code)}: ${esc(chap.title)}</h2>
-            <p style="margin:0;color:var(--text-muted);font-size:0.92rem">${esc(chap.description)}</p>
+            <p style="margin:0;color:var(--text-muted);font-size:0.92rem;line-height:1.55">${esc(chap.description)}</p>
+            ${tocHtml}
           </div>
           ${cards
             .map(
-              (card) => `
-            <div class="card knowledge-card">
+              (card, idx) => `
+            <div class="card knowledge-card" id="kcard-${state.studyChapter}-${idx}">
+              ${card.section ? `<div class="knowledge-section-badge" style="color:${chap.color};border-color:${chap.color}33;background:${chap.color}12">${esc(card.section)}</div>` : ""}
               <h3>📌 ${esc(card.title)}</h3>
+              ${card.summary ? `<p class="knowledge-summary">${formatInlineMd(card.summary)}</p>` : ""}
               <ul class="knowledge-list">
                 ${card.points.map((pt) => `<li>${formatInlineMd(pt)}</li>`).join("")}
               </ul>
+              ${card.tip ? `<div class="knowledge-tip"><strong>💡 Ghi nhớ nhanh:</strong> ${formatInlineMd(card.tip)}</div>` : ""}
             </div>
           `
             )
