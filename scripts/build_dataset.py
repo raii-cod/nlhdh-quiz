@@ -796,7 +796,7 @@ def parse_hn14_docx(path):
         else:
             if not cur["opts"]:
                 cur["q_lines"].append(txt)
-            else:
+            elif not re.match(r"^ĐỀ\s+THI\b", txt, re.I):
                 cur["exp"].append(txt)
     if cur:
         results.append(cur)
