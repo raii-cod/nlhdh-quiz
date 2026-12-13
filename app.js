@@ -136,14 +136,11 @@
       : "";
 
     return `
-      <div class="extended-box">
-        <div class="extended-header">
-          <div class="extended-title">🧭 Mở rộng kiến thức &amp; Liên hệ thực tế: <span>${esc(ext.title)}</span></div>
-          <button type="button" class="btn btn-secondary btn-sm" data-ext-open-notes="${q.chapter}">📘 Tóm tắt Chương ${q.chapter}</button>
-        </div>
+      <details class="extended-details">
+        <summary>🧭 Mở rộng: <strong>${esc(ext.title)}</strong></summary>
         <ul class="extended-list">${bulletsHtml}</ul>
         ${relatedHtml}
-      </div>
+      </details>
     `;
   }
 
