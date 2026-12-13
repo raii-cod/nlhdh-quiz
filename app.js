@@ -83,6 +83,69 @@
       .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
   }
 
+  function renderExtendedKnowledge(q, mode = "study", autoOpen = true) {
+    const ext = DATA.extendedTopics && q.extId ? DATA.extendedTopics[q.extId] : null;
+    if (!ext) return "";
+
+    const bulletsHtml = (ext.points || [])
+      .map((pt) => `<li>${formatInlineMd(pt)}</li>`)
+      .join("");
+
+    if (mode === "review") {
+      return `
+        <details class="extended-details" ${autoOpen ? "open" : ""}>
+          <summary>🧭 Mở rộng kiến thức &amp; phần liên quan: <strong>${esc(ext.title)}</strong></summary>
+          <ul class="extended-list">${bulletsHtml}</ul>
+        </details>
+      `;
+    }
+
+    // Pick up to 3 related questions from the same conceptual group (prioritize wrong/unseen)
+    const siblings = DATA.questions
+      .filter((x) => x.id !== q.id && x.extId === q.extId)
+      .sort((a, b) => {
+        const pa = state.progress[a.id];
+        const pb = state.progress[b.id];
+        const rank = (p) => (!p ? 1 : p.status === "wrong" ? 0 : 2);
+        return rank(pa) - rank(pb);
+      })
+      .slice(0, 3);
+
+    const relatedHtml = siblings.length
+      ? `
+        <div class="related-qs">
+          <div class="related-qs-label">🔗 Luyện nhanh câu hỏi cùng chủ đề liên quan:</div>
+          <div class="related-qs-list">
+            ${siblings
+              .map((sq) => {
+                const sp = state.progress[sq.id];
+                const icon = sp?.status === "correct" ? "✓" : sp?.status === "wrong" ? "✕" : "○";
+                const shortStem = sq.question.split("\n")[0].slice(0, 68) + (sq.question.split("\n")[0].length > 68 ? "…" : "");
+                return `
+                  <button type="button" class="related-chip" data-jump-qid="${esc(sq.id)}" title="${esc(sq.question.split("\n")[0])}">
+                    <span class="related-chip-id">${icon} #${esc(sq.id)}</span>
+                    <span class="related-chip-text">${esc(shortStem)}</span>
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `
+      : "";
+
+    return `
+      <div class="extended-box">
+        <div class="extended-header">
+          <div class="extended-title">🧭 Mở rộng kiến thức &amp; Liên hệ thực tế: <span>${esc(ext.title)}</span></div>
+          <button type="button" class="btn btn-secondary btn-sm" data-ext-open-notes="${q.chapter}">📘 Tóm tắt Chương ${q.chapter}</button>
+        </div>
+        <ul class="extended-list">${bulletsHtml}</ul>
+        ${relatedHtml}
+      </div>
+    `;
+  }
+
   function formatQuestionStem(raw) {
     const lines = String(raw || "").split("\n");
     const isCodeLine = (l) =>
@@ -626,10 +689,11 @@
                 ? `
               <div class="explanation-box ${checked.isCorrect ? "is-correct" : "is-wrong"}">
                 <div class="explanation-title">
-                  ${checked.isCorrect ? "✅ Chính xác! Hiểu rõ bản chất:" : "❌ Chưa chính xác — Đáp án đúng & Giải thích:"}
+                  ${checked.isCorrect ? "✅ Chính xác! Giải thích câu hỏi này:" : "❌ Chưa chính xác — Đáp án đúng & Giải thích:"}
                 </div>
                 <div>${formatInlineMd(q.explanation)}</div>
               </div>
+              ${renderExtendedKnowledge(q, "study", true)}
             `
                 : ""
             }
@@ -865,6 +929,36 @@
         render();
       });
     }
+
+    document.querySelectorAll("[data-ext-open-notes]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.studyChapter = Number(btn.dataset.extOpenNotes);
+        state.studyTab = "notes";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll("[data-jump-qid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.jumpQid;
+        const targetQ = QUESTIONS_BY_ID[targetId];
+        if (!targetQ) return;
+        if (state.studyChapter !== 0 && state.studyChapter !== targetQ.chapter) {
+          state.studyChapter = targetQ.chapter;
+        }
+        state.studyTopic = "all";
+        state.studyStatus = "all";
+        state.studySearch = "";
+        computeStudyFilteredIds();
+        const idx = state.studyFilteredIds.indexOf(targetId);
+        if (idx >= 0) {
+          state.studyIndex = idx;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    });
 
     const prevBtn = document.getElementById("studyPrevBtn");
     if (prevBtn) {
@@ -1390,9 +1484,10 @@
                       </div>
 
                       <div class="explanation-box ${item.isCorrect ? "is-correct" : "is-wrong"}">
-                        <div class="explanation-title">💡 Giải thích bản chất:</div>
+                        <div class="explanation-title">💡 Giải thích câu hỏi này:</div>
                         <div>${formatInlineMd(q.explanation)}</div>
                       </div>
+                      ${renderExtendedKnowledge(q, "review", !item.isCorrect)}
                     </div>
                   `;
                   })

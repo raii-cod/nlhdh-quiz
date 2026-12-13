@@ -775,13 +775,127 @@ button {
 }
 
 .hint-box code,
-.explanation-box code {
+.explanation-box code,
+.extended-box code,
+.extended-details code {
   font-family: var(--font-mono);
   background: var(--surface);
   border: 1px solid var(--border);
   padding: 0.08rem 0.36rem;
   border-radius: 5px;
   font-size: 0.86em;
+}
+
+/* Extended Related Knowledge Box */
+.extended-box,
+.extended-details {
+  margin-top: 0.9rem;
+  padding: 1.05rem 1.2rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary-soft), var(--info-soft));
+  border: 1px solid rgba(79, 70, 229, 0.28);
+  font-size: 0.91rem;
+}
+
+.extended-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.extended-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--primary);
+}
+
+.extended-title span {
+  color: var(--text);
+}
+
+.extended-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+  user-select: none;
+}
+
+.extended-details summary strong {
+  color: var(--text);
+}
+
+.extended-details[open] summary {
+  margin-bottom: 0.65rem;
+}
+
+.extended-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  color: var(--text-muted);
+  line-height: 1.58;
+}
+
+.extended-list strong {
+  color: var(--text);
+}
+
+.related-qs {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(79, 70, 229, 0.28);
+}
+
+.related-qs-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.related-qs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.related-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.8rem;
+  text-align: left;
+  transition: all 0.14s ease;
+}
+
+.related-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.related-chip-id {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.related-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 280px;
 }
 
 .kbd-hint {

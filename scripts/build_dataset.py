@@ -247,6 +247,276 @@ KNOWLEDGE_CARDS = {
     ],
 }
 
+EXTENDED_TOPICS = {
+    "os_intro_arch": {
+        "title": "Kiến trúc, Phân loại & Nguyên lý Thiết kế Hệ điều hành",
+        "points": [
+            "**So sánh kiến trúc nhân thực tế**: **Monolithic** (Linux, UNIX cổ điển — chạy toàn bộ trong kernel space, tốc độ cực nhanh, hiện đại hóa nhờ nạp/gỡ *Loadable Kernel Modules `.ko`* lúc đang chạy); **Microkernel** (MINIX 3, QNX trên ô tô — chỉ giữ IPC, bộ nhớ cơ bản và lập lịch trong kernel, driver chạy ở user mode nên 1 driver sập không làm treo máy nhưng tốn chi phí truyền thông điệp); **Hybrid** (Windows NT, macOS XNU).",
+            "**Hệ xử lý Song song vs Phân tán vs Thời gian thực**: **Song song (Multiprocessor / SMP)** chia sẻ chung RAM, bus và đồng hồ vật lý; **Phân tán (Distributed)** gồm nhiều máy độc lập nối mạng không chung RAM (phù hợp mô hình Client-Server / Message Passing); **Thời gian thực (RTOS)** ràng buộc *deadline* nghiêm ngặt (*Hard real-time* trong điều khiển công nghiệp/hàng không vs *Soft real-time* đa phương tiện).",
+            "**5 Nguyên lý thiết kế HĐH kinh điển (giáo trình BKHN)**: *Nguyên lý Module* (ghép nối qua giao diện vào/ra chuẩn), *Phủ chức năng* (cùng 1 việc có nhiều công cụ thực hiện ở mức khác nhau), *Giá trị chuẩn / Default* (ẩn tham số phức tạp cho người dùng phổ thông), *Bảng tham số điều khiển* (không gắn cứng địa chỉ vật lý, dùng bảng cấu hình như CMOS / `config.sys`), và *Macroprocessor* (hệ thống tự sinh chương trình kênh/kịch bản rồi thực thi).",
+        ],
+    },
+    "syscall_trap_shell": {
+        "title": "Chế độ Kép (Dual-Mode), System Call, Lệnh Trap & Hệ vỏ Shell",
+        "points": [
+            "**Phân biệt rạch ròi 3 khái niệm hay bẫy**: **Interrupt (Ngắt cứng)** phát sinh *bất đồng bộ* từ thiết bị ngoài (timer, bàn phím, ổ đĩa); **Trap / Exception (Ngắt mềm / Ngoại lệ)** phát sinh *đồng bộ* ngay từ lệnh CPU đang chạy — gồm *System Call* (chủ động gọi HĐH), *Fault* (lỗi có thể khôi phục như Page Fault), và *Abort* (lỗi nghiêm trọng).",
+            "**Hiệu năng System Call trên x86-64 hiện đại**: Thay vì ngắt mềm `INT 0x80` chậm chạp thời 32-bit, CPU hiện đại có cặp lệnh chuyên dụng `SYSCALL` / `SYSRET` nhảy thẳng vào kernel qua thanh ghi MSR. Đặc biệt, Linux còn ánh xạ vùng nhớ **`vDSO`** để các hàm đọc đồng hồ như `gettimeofday()` chạy hoàn toàn ở User mode mà không tốn chi phí trap!",
+            "**Vị trí của Shell & Thư viện chuẩn (libc)**: Lập trình viên C thường gọi hàm bọc trong `glibc` (như `printf()`, `write()`) ở User mode; chính `glibc` mới nạp mã số syscall vào thanh ghi và phát lệnh `trap`. Bản thân **Shell** (`bash`, `zsh`, `PowerShell`) là chương trình hệ thống ở User mode (có thể thay thế tự do), không phải là nhân (kernel) của HĐH.",
+        ],
+    },
+    "cpu_hw_interrupts": {
+        "title": "Chu kỳ CPU, Thanh ghi, Ngắt Phần cứng & Bố cục Bộ nhớ Tiến trình",
+        "points": [
+            "**Pipelining vs Superscalar vs Multicore**: **Pipelining** gối đầu các công đoạn *Fetch → Decode → Execute* của các lệnh kế tiếp nhau; **Superscalar** trang bị nhiều khối thực thi (ALU/FPU) song song trong 1 nhân để hoàn tất **nhiều hơn 1 chỉ lệnh trong mỗi chu kỳ xung nhịp**; còn **Multicore** đặt nhiều nhân độc lập trên cùng một đế chip.",
+            "**Cơ chế xử lý Ngắt ở mức phần cứng**: CPU chỉ kiểm tra đường tín hiệu ngắt ở **cuối mỗi chu kỳ lệnh** (đảm bảo tính nguyên tử của từng lệnh máy). Khi nhận ngắt, phần cứng tự động cất `PC` và `PSW` (trạng thái cờ + mode bit), chuyển sang Kernel mode, tra **Bảng vector ngắt** (ở IBM PC Real Mode là IVT kích thước `256 × 4B = 1KB` tại đầu RAM; ở Protected/Long Mode là `IDT`) để nhảy tới trình phục vụ ngắt **ISR**.",
+            "**5 vùng nhớ chuẩn trong không gian địa chỉ tiến trình (từ thấp lên cao)**: `Text` (mã máy thực thi, chỉ đọc *read-only*, cố định, chia sẻ được) → `Initialized Data` (biến toàn cục/tĩnh có giá trị khởi tạo) → `BSS` (biến toàn cục/tĩnh chưa khởi tạo, tự điền 0) → `Heap` (cấp phát động `malloc`/`new`, nở lên trên) ↔ `Stack` (biến cục bộ, tham số hàm, địa chỉ trả về, nở xuống dưới theo thanh ghi `SP`).",
+        ],
+    },
+    "bios_mbr_boot": {
+        "title": "Quy trình Khởi động Máy tính: Từ BIOS/CMOS/MBR đến UEFI/GPT",
+        "points": [
+            "**Chuỗi khởi động Legacy BIOS → MBR → OS**: Bật nguồn → CPU thực thi mã **POST** của BIOS trong Flash ROM → đọc cấu hình thứ tự thiết bị khởi động từ **CMOS** (nuôi bằng pin CMOS) → nạp **Sector 0 (MBR, 512 bytes)** vào RAM (địa chỉ `0x7C00`), kiểm tra chữ ký kết thúc `0x55AA` → quét **Partition Table** (`4 phần tử × 16B = 64B` bắt đầu tại offset `1BEh`) tìm phân vùng có cờ Active (`0x80`) → nạp **Boot Sector (VBR)** của phân vùng đó để gọi OS Bootloader (`GRUB`, `Windows Boot Manager`).",
+            "**Giới hạn 2TB của MBR & Sự ra đời của UEFI + GPT**: Mỗi phần tử phân vùng MBR chỉ dùng **4 byte (32-bit)** lưu tổng số sector → với sector 512B chỉ quản lý tối đa `2^32 × 512B = 2 TB` và tối đa 4 phân vùng chính. Chuẩn **UEFI + GPT** ngày nay dùng LBA 64-bit (vượt xa hàng tỷ TB), hỗ trợ 128 phân vùng chính, lưu bản sao bảng phân vùng dự phòng ở cuối đĩa và có **Secure Boot** chống bootkit.",
+        ],
+    },
+    "process_pcb_state": {
+        "title": "Tiến trình, PCB, Mô hình 5–7 Trạng thái & Chi phí Context Switch",
+        "points": [
+            "**Mở rộng mô hình 3 trạng thái lên 5 & 7 trạng thái**: Ngoài 3 trạng thái cốt lõi (`Running`, `Ready`, `Blocked/Waiting`), HĐH thực tế có thêm `New` (vừa tạo, chờ Long-term scheduler nạp vào RAM) và `Terminated` (đã chạy xong, chờ thu hồi PCB). Khi RAM cạn, Medium-term scheduler swap bớt tiến trình đang `Blocked` ra đĩa tạo thành trạng thái **`Blocked/Ready Suspended`**.",
+            "**3 bộ lập lịch phối hợp**: **Long-term (Điều phối tác vụ / Job scheduler)** kiểm soát *bậc đa chương* (nạp từ Job pool vào Ready queue); **Medium-term** thực hiện *Swapping* ra/vào đĩa để giải phóng RAM; **Short-term (CPU scheduler)** chạy mỗi vài mili-giây chọn tiến trình `Ready` tiếp theo, còn **Dispatcher (Bộ phân phối)** thực hiện chuyển ngữ cảnh và trao quyền CPU.",
+            "**Chi phí ẩn của Context Switch**: Ngoài thời gian lưu/nạp thanh ghi CPU và `PC`/`SP` vào **PCB** (trong Linux là `struct task_struct`), chi phí đắt đỏ nhất là **ô nhiễm bộ nhớ đệm** (lạnh cache L1/L2, phải flush **TLB** trừ khi CPU hỗ trợ gắn thẻ định danh không gian địa chỉ **ASID / PCID**).",
+        ],
+    },
+    "fork_exit_zombie": {
+        "title": "Vòng đời Tiến trình UNIX/Linux: fork(), Copy-on-Write, Zombie & Orphan",
+        "points": [
+            "**Tối ưu Copy-on-Write (CoW) khi gọi `fork()`**: Trên Linux hiện đại, `fork()` **không** chép toàn bộ RAM của cha sang con ngay lập tức! Cha và con dùng chung các khung trang vật lý nhưng được MMU đánh dấu tạm là *Read-Only*; chỉ khi một bên thực hiện lệnh `write`, lỗi bảo vệ trang mới kích hoạt kernel nhân bản riêng trang đó (nhờ vậy cặp `fork() + exec()` chạy gần như tức thì).",
+            "**Giá trị trả về của `fork()` & Công thức đếm**: `fork()` trả về `0` ở tiến trình con, trả về `PID của con (> 0)` ở tiến trình cha (và `-1` nếu lỗi). Gọi `n` lệnh `fork()` nối tiếp không điều kiện tạo tổng cộng **`2^n` tiến trình** (tức sinh thêm **`2^n - 1` tiến trình con mới**).",
+            "**Phân biệt Tiến trình Zombie vs Orphan**: **Zombie (ác ma)** là tiến trình con đã gọi `exit()` (đã trả hết RAM/file) nhưng tiến trình cha **chưa gọi `wait()`** để đọc mã thoát, nên mục PCB & PID vẫn nằm lại bảng tiến trình (`<defunct>`). Ngược lại, **Orphan (mồ côi)** là cha kết thúc trước khi con xong — tiến trình số 1 (`init` / `systemd`) sẽ tự động nhận nuôi và gọi `wait()` thu dọn.",
+        ],
+    },
+    "threads_models": {
+        "title": "Kiến trúc Đa luồng: User-level vs Kernel-level & Mô hình Ánh xạ",
+        "points": [
+            "** ranh giới Chia sẻ vs Riêng tư trong Đa luồng**: Các luồng cùng tiến trình **dùng chung** `Code (Text)`, `Data/BSS`, `Heap`, bảng `File đang mở` và tín hiệu chung; nhưng mỗi luồng **bắt buộc có riêng** `Stack` (chứa biến cục bộ của hàm luồng đó), `Program Counter (PC)`, `tập thanh ghi` và khối quản lý luồng `TCB`. Vì dùng chung không gian địa chỉ, chuyển ngữ cảnh giữa 2 luồng cùng tiến trình **không cần đổi bảng trang / flush TLB** nên nhanh hơn nhiều so với giữa 2 tiến trình.",
+            "**3 mô hình ánh xạ Luồng**: **Many-to-One** (nhiều User threads ánh xạ vào 1 Kernel thread — tạo/chuyển cực nhanh ở user space nhưng 1 luồng gọi blocking I/O làm treo cả tiến trình, không chạy song song đa nhân); **One-to-One** (mỗi User thread ứng với 1 Kernel thread — Linux `pthread` dùng `clone()`, Windows — tận dụng tối đa đa nhân); **Many-to-Many (M:N)** (như *Goroutines* của ngôn ngữ Go hay Erlang: hàng trăm nghìn luồng nhẹ user-space chạy linh hoạt trên `N` luồng hệ điều hành!).",
+        ],
+    },
+    "cpu_scheduling": {
+        "title": "Chuyên sâu Lập lịch CPU: Ước lượng Burst, Quantum & Bộ lập lịch Hiện đại",
+        "points": [
+            "**Hiệu ứng đoàn tàu (Convoy Effect) & Đói CPU (Starvation)**: Ở **FCFS**, một tiến trình nặng tính toán (CPU-bound) đứng đầu hàng làm hàng loạt tiến trình tương tác ngắn (I/O-bound) kẹt phía sau, kéo tụt hiệu suất thiết bị. Ngược lại, **SJF / SRTF / Priority** tối ưu thời gian chờ nhưng dễ bỏ đói tiến trình dài/ưu tiên thấp — khắc phục bằng kỹ thuật **Aging (Hóa già: tăng dần độ ưu tiên theo thời gian chờ)**.",
+            "**Làm sao HĐH biết trước CPU Burst cho SJF & Chọn Quantum `q` cho RR?**: HĐH không biết trước tương lai mà dự đoán CPU burst kế tiếp bằng **trung bình mũ** từ lịch sử: `τ_(n+1) = α·t_n + (1 − α)·τ_n`. Với **Round Robin**, quy tắc thực nghiệm là chọn `q` (thường `10–100ms`) sao cho **~80% các đợt CPU burst ngắn hơn `q`** để vừa phản hồi nhanh vừa giữ chi phí context switch dưới 1%.",
+            "**Thực tế trên Linux & Windows**: HĐH thực tế dùng **MLFQ (Multilevel Feedback Queue)** tự động hạ mức ưu tiên tiến trình ngốn CPU và ưu tiên tiến trình I/O tương tác; trên Linux hiện đại là **CFS (Completely Fair Scheduler)** / **EEVDF** dùng cây Đỏ-Đen theo dõi thời gian chạy ảo `vruntime` để chia CPU công bằng tới từng micro-giây.",
+        ],
+    },
+    "sync_busy_waiting": {
+        "title": "Đồng bộ Tiến trình: Vùng găng, Lệnh Nguyên tử Phần cứng & Đảo ngược Ưu tiên",
+        "points": [
+            "**4 tiêu chuẩn bắt buộc của lời giải Miền găng (Critical Section)**: (1) *Loại trừ tương hỗ* (không quá 1 tiến trình ở trong CS); (2) *Tiến triển / Progress* (tiến trình ngoài vùng găng không được cản trở tiến trình khác vào CS — giải pháp *Luân phiên cứng dùng biến `turn`* vi phạm điều kiện này!); (3) *Chờ đợi hữu hạn / Bounded waiting* (chống đói); (4) *Không giả thiết tốc độ CPU*.",
+            "**Tại sao cần lệnh nguyên tử phần cứng (`TSL`, `XCHG`, `CMPXCHG`)?**: Giải pháp phần mềm thuần túy (như Peterson) có thể chạy sai trên CPU hiện đại do *Out-of-order execution* và bộ đệm ghi (*Store buffer*) nếu thiếu *Memory Barrier*. Các lệnh phần cứng như `TSL` / `LOCK CMPXCHG` khóa dòng cache/bus để đọc-sửa-ghi trong **1 thao tác nguyên tử không thể bị xen giữa**.",
+            "**Bẫy kinh điển của Busy Waiting — Priority Inversion (Đảo ngược ưu tiên)**: Khi tiến trình ưu tiên thấp `L` đang giữ khóa spinlock mà bị tiến trình ưu tiên cao `H` chiếm CPU và quay vòng chờ tích cực (`while(lock)`), `L` không bao giờ có CPU để nhả khóa → cả `H` và `L` treo cứng! (Sự cố nổi tiếng của tàu *Mars Pathfinder* năm 1997, được khắc phục bằng giao thức **Kế thừa độ ưu tiên — Priority Inheritance**).",
+        ],
+    },
+    "semaphore_ipc": {
+        "title": "Semaphore, Mutex, Monitor & Các cơ chế Giao tiếp Liên tiến trình (IPC)",
+        "points": [
+            "**Phân biệt Mutex vs Binary Semaphore**: **Mutex** có khái niệm *chủ sở hữu (ownership)* — chỉ đúng tiến trình/luồng đã `lock` mới có quyền `unlock` (chuyên dùng bảo vệ vùng găng). Còn **Semaphore** dùng cặp thao tác nguyên tử `P()/down()/wait()` và `V()/up()/signal()` không gắn chủ sở hữu — luồng A có thể `wait()` và luồng B gọi `signal()` để **đồng bộ thứ tự sự kiện** (VD: Producer-Consumer).",
+            "**Thực tế Linux Futex (Fast Userspace Mutex)**: Thay vì lần nào khóa cũng gọi system call tốn kém, `futex` kiểm tra biến nguyên tử ngay ở User space (chỉ mất vài nano-giây nếu không có tranh chấp); chỉ khi xảy ra đụng độ thực sự mới gọi xuống kernel để `sleep` / `wakeup`!",
+            "**So sánh tốc độ & Phạm vi các cơ chế IPC**: **Shared Memory (Vùng nhớ chia sẻ)** là **nhanh nhất** vì sau khi ánh xạ vào không gian địa chỉ, các tiến trình đọc/ghi thẳng tốc độ RAM mà không cần chép dữ liệu qua nhân (nhưng tự phải đồng bộ bằng Semaphore/Mutex); **Pipe** truyền dòng byte một chiều trên cùng máy; **Message Passing / Socket / RPC** chậm hơn do đóng gói và copy qua kernel/mạng nhưng hoạt động tốt trên **hệ thống phân tán**.",
+        ],
+    },
+    "deadlock_core": {
+        "title": "Bản chất Bế tắc (Deadlock), Đồ thị Cấp phát RAG & Phân biệt Livelock / Starvation",
+        "points": [
+            "**Quy tắc chu trình trên Đồ thị Cấp phát Tài nguyên (RAG)**: Tiến trình vẽ bằng **hình tròn**, loại tài nguyên vẽ bằng **hình vuông** (các chấm bên trong là số thực thể). Mũi tên `P → R` là *đang yêu cầu*, `R → P` là *đã cấp phát*. Lưu ý bẫy đề thi: Nếu mỗi tài nguyên chỉ có **1 thực thể**, *có chu trình ⇔ chắc chắn Deadlock*; nếu tài nguyên có **nhiều thực thể**, *có chu trình chỉ là điều kiện cần* (chưa chắc đã Deadlock!).",
+            "**Phân biệt Deadlock vs Livelock vs Starvation**: **Deadlock** là tất cả tiến trình trong chu trình đều bị chặn (`Blocked`) chờ nhau vĩnh viễn; **Livelock** là các tiến trình vẫn chạy (`Running`), liên tục thay đổi trạng thái để \"nhường\" nhau nhưng không ai đi tiếp được; **Starvation (Đói)** là tiến trình ở trạng thái sẵn sàng/chờ nhưng liên tục bị các tiến trình độ ưu tiên cao hơn qua mặt.",
+            "**Công thức tính nhanh số tài nguyên an toàn tuyệt đối**: Nếu có `N` tiến trình cùng dùng một loại tài nguyên mà mỗi tiến trình cần tối đa `K` đơn vị, thì chỉ cần tổng số đơn vị tài nguyên đạt **`R ≥ N × (K − 1) + 1`** (theo nguyên lý Dirichlet) thì hệ thống **chắc chắn không bao giờ xảy ra Deadlock**!",
+        ],
+    },
+    "deadlock_handling": {
+        "title": "4 Chiến lược Chống Bế tắc & Cách Linux / Windows Xử lý Thực tế",
+        "points": [
+            "**So sánh ngữ cảnh áp dụng 4 chiến lược**: (1) **Ostrich (Đà điểu — Bỏ qua)** khi xác suất cực hiếm và chi phí phòng tránh quá đắt; (2) **Phòng ngừa (Prevention)** phá cứng ít nhất 1 trong 4 điều kiện Coffman (áp dụng khi hệ thống dễ bế tắc); (3) **Dự báo & Tránh (Avoidance — Thuật toán Banker)** kiểm tra *Safe State* trước mỗi lần cấp (dùng khi xác suất nhỏ nhưng hậu quả/tổn thất lớn, phải biết trước nhu cầu tối đa `Max`); (4) **Phát hiện & Khắc phục** (cho phép xảy ra rồi quét đồ thị tìm chu trình để thu hồi/kill tiến trình).",
+            "**4 cách phá điều kiện Coffman trong Phòng ngừa**: Phá *Mutual Exclusion* bằng **SPOOLing** (ảo hóa máy in thành hàng đợi file); phá *Hold & Wait* bằng cách bắt xin **toàn bộ tài nguyên một lần** hoặc trả hết lớp cũ trước khi xin lớp mới; phá *No Preemption* (áp dụng được cho CPU/RAM có thể lưu trạng thái, khó áp dụng cho máy in/ổ ghi); phá *Circular Wait* bằng **đánh số thứ tự toàn cục cho mọi tài nguyên** và bắt buộc mọi tiến trình xin theo chiều tăng dần!",
+            "**Thực tế trong nhân Linux / Windows**: Không HĐH đa năng nào chạy Banker cho mọi tài nguyên vì không thể biết trước `Max` của ứng dụng. Thay vào đó, nhân dùng **Lock Ordering** nghiêm ngặt (Linux có công cụ `lockdep` tự động phát hiện vi phạm thứ tự khóa ngay lúc chạy) còn ứng dụng user-space áp dụng chiến lược Đà điểu.",
+        ],
+    },
+    "memory_allocation_fit": {
+        "title": "Quản lý Bộ nhớ Liên tục, Phân mảnh & Cấp phát Thực tế (Buddy / Slab)",
+        "points": [
+            "**Thời điểm gắn địa chỉ (Address Binding) & Tái định vị động**: Nếu gắn địa chỉ lúc *biên dịch (compile time)* hoặc *nạp (load time)*, tiến trình không thể di chuyển trong RAM. Phải nhờ phần cứng **cặp thanh ghi `Base` (tái định vị) và `Limit` (giới hạn bảo vệ)** gắn địa chỉ lúc *thực thi (execution time)*: mọi địa chỉ logic đều được cộng `Base` và kiểm tra `< Limit`, cho phép HĐH **nén bộ nhớ (Compaction)** dồn các mảnh trống rời rạc thành vùng lớn.",
+            "**So sánh sâu First / Best / Worst Fit**: **First Fit** thực tế thường **nhanh nhất và hiệu quả hàng đầu**; **Best Fit** tưởng tiết kiệm nhất nhưng lại quét chậm và đẻ ra vô số *mảnh vụn cực nhỏ không ai dùng được*; **Worst Fit** cắt vào vùng lớn nhất nhưng làm mất nhanh các vùng nhớ lớn. Theo *Quy tắc 50% của Knuth*, với First Fit cứ có `N` khối đã cấp thì trung bình mất thêm `0.5 N` khối cho phân mảnh ngoài (tức lãng phí ~1/3 RAM!).",
+            "**Thực tế nhân Linux dùng gì?**: Nhân Linux kết hợp **Buddy System** (chia bộ nhớ theo lũy thừa `2^k` khung trang để chống phân mảnh ngoài và gộp khối trống siêu tốc bằng phép `XOR` địa chỉ) với **SLUB/Slab Allocator** (chia sẵn từng trang thành các ô cố định cho `task_struct`, `inode`... để triệt tiêu phân mảnh nội!).",
+        ],
+    },
+    "paging_multilevel_tlb": {
+        "title": "Phân trang Đa cấp, Bảng trang Ngược & Tăng tốc Ánh xạ bằng TLB",
+        "points": [
+            "**Tại sao bắt buộc phải dùng Bảng trang Đa cấp hoặc Bảng trang Ngược?**: Với địa chỉ ảo 32-bit (trang 4KB → `2^20` trang), bảng trang 1 cấp tốn `4MB` *cho mỗi tiến trình*; còn ở 64-bit (48-bit ảo → `2^36` trang), bảng trang 1 cấp sẽ ngốn **hàng trăm GB RAM**! **Phân trang nhiều cấp** (x86-64 dùng 4 cấp `PML4 → PDPT → PD → PT`, hoặc 5 cấp) giúp không cần cấp phát bảng trang cho những vùng địa chỉ trống; còn **Bảng trang ngược (Inverted Page Table)** chỉ dùng đúng **1 bảng duy nhất cho toàn máy** có số dòng bằng số khung RAM vật lý (tra bằng bảng băm).",
+            "**Tác động sống còn của TLB đến số lần truy cập RAM**: Với bảng trang `k` cấp, nếu **không trúng TLB (TLB miss)** CPU phải đọc RAM `k` lần để duyệt bảng trang cộng `1` lần đọc dữ liệu = **`k + 1` lần truy cập bộ nhớ** (ví dụ phân trang 1 cấp là 2 lần; phân đoạn kết hợp phân trang 1 cấp là 3 lần). Khi **TLB hit** (tỷ lệ `α` thường đạt > 98%), địa chỉ khung trang có ngay lập tức nên chỉ mất **1 lần đọc RAM**! Công thức: `EAT = α·(ε + ma) + (1 − α)·(ε + (k + 1)·ma)`.",
+        ],
+    },
+    "page_fault_thrashing": {
+        "title": "Các Bit Bảng trang (P/A, R, M, Prot), Quy trình Page Fault & Thrashing",
+        "points": [
+            "**Phân biệt Page Fault vs Protection Fault (Segmentation Fault)**: Khi bit **`Present/Absent = 0`**, trang hợp lệ đang nằm trên đĩa (hoặc chưa cấp khung) → MMU phát trap **Page Fault** để HĐH nạp trang vào RAM rồi chạy lại lệnh vừa lỗi. Nhưng khi `Present = 1` mà CPU cố `write` vào trang có quyền **`R-X` (Read/Execute, như Text segment)** → MMU phát **Protection Fault** (Linux gửi tín hiệu `SIGSEGV` dừng chương trình nếu vi phạm quyền!).",
+            "**Major vs Minor Page Fault**: **Minor (Soft) fault** xảy ra khi trang thực chất đã nằm sẵn trong RAM (như trang chia sẻ thư viện `.so`, Page Cache hoặc Copy-on-Write) — chỉ cần nối lại PTE, không đụng tới ổ đĩa. **Major (Hard) fault** phải đọc từ ổ đĩa/swap mất hàng mili-giây (chậm gấp hàng chục nghìn lần RAM, nên trong công thức `EAT = (1 − p)·ma + p·T_fault`, xác suất lỗi trang `p` phải cực nhỏ `< 10^-6` mới không làm chậm máy).",
+            "**Hiện tượng Thrashing (Trì trệ toàn cục) & Mô hình Working Set**: Khi tổng số trang đang hoạt động tích cực (**Working Set**) của các tiến trình vượt quá số khung RAM vật lý, các tiến trình liên tục cướp khung trang của nhau gây bão lỗi trang, sử dụng CPU lao dốc về 0%. Cách giải quyết chuẩn là **tạm dừng / swap hẳn một số tiến trình ra đĩa** (giảm bậc đa chương) và đảm bảo mỗi tiến trình còn lại đủ khung trang cho Working Set của nó.",
+        ],
+    },
+    "page_replacement": {
+        "title": "So sánh Chuyên sâu các Thuật toán Thay thế Trang & Nghịch lý Belady",
+        "points": [
+            "**Nghịch lý Belady & Thuật toán Ngăn xếp (Stack Algorithms)**: Với **FIFO**, cấp *nhiều khung trang RAM hơn* đôi khi lại gây *nhiều lỗi trang hơn* (ví dụ kinh điển chuỗi `1,2,3,4,1,2,5,1,2,3,4,5` chạy 3 khung bị 9 lỗi nhưng 4 khung bị **10 lỗi**!). Ngược lại, **LRU** và **Optimal** thuộc lớp *Stack Algorithms* (tập trang trong `k` khung luôn là tập con của `k+1` khung tại cùng thời điểm) nên **không bao giờ mắc nghịch lý Belady**.",
+            "**Tại sao phần cứng không cài đặt LRU thuần túy mà dùng Clock / Aging?**: LRU chuẩn đòi hỏi cập nhật dấu thời gian hoặc đảo danh sách liên kết ở *mọi lệnh đọc/ghi bộ nhớ* — quá đắt cho phần cứng! Do đó phần cứng chỉ cung cấp 2 bit `R` (Referenced) và `M` (Modified), còn HĐH xấp xỉ LRU bằng **Second Chance / Clock** (kim đồng hồ quét vòng hạ `R: 1 → 0`), **Enhanced Second Chance / NRU** (xét cặp `(R, M)` ưu tiên đuổi `(0,0)` sạch trước `(0,1)` bẩn để khỏi tốn I/O ghi đĩa!), hoặc **Aging** (dịch phải thanh ghi tuổi cộng bit `R` ở đầu).",
+            "**Thực tế nhân Linux**: Linux không dùng FIFO hay Clock đơn lẻ mà duy trì **2 danh sách LRU xấp xỉ (`Active List` và `Inactive List`)** để vừa giữ lại các trang nóng vừa chống hiện tượng quét file tuần tự một lần (*scan resistance*) đẩy mất các trang quan trọng khỏi RAM.",
+        ],
+    },
+    "segmentation_program_struct": {
+        "title": "Cấu trúc Chương trình (Tuyến tính / Overlay / Động / Module) & Phân đoạn x86",
+        "points": [
+            "**Tiến hóa tổ chức chương trình**: **Tuyến tính** (nạp nguyên khối liên tục → chạy nhanh nhất nhưng tốn RAM, không chia sẻ được module) → **Overlay** (lập trình viên tự chia lớp phủ tĩnh cho máy ít RAM; bộ nhớ cần = tổng module lớn nhất mỗi lớp) → **Cấu trúc động** (chỉ nạp module gốc trước, gọi tới đâu nạp tới đó) → **Phân đoạn (Segmentation)** (ánh xạ theo từng module logic `Code, Data, Stack...` bằng cặp `<s, d>`).",
+            "**So sánh trực diện Phân trang (Paging) vs Phân đoạn (Segmentation)**: **Paging** chia khối kích thước bằng nhau hoàn toàn trong suốt với người lập trình, *triệt tiêu phân mảnh ngoài nhưng bị phân mảnh nội*, khó bảo vệ/chia sẻ rạch ròi từng hàm/module; **Segmentation** chia theo cấu trúc logic của chương trình với độ dài biến thiên, *rất dễ chia sẻ & phân quyền `R/W/X` theo module, không phân mảnh nội nhưng bị phân mảnh ngoài*.",
+            "**Phân đoạn kết hợp Phân trang & 4 vòng bảo vệ IBM PC / x86**: Kiến trúc Intel x86 Protected Mode có **4 mức đặc quyền Ring 0 (cao nhất — Kernel) → Ring 1, 2 → Ring 3 (thấp nhất — User)**, dùng bảng mô tả đoạn (`GDT/LDT`, mỗi descriptor dài **8 bytes**) đổi địa chỉ logic sang địa chỉ tuyến tính, rồi mới đi qua **Bảng trang** ra địa chỉ vật lý (kết hợp ưu điểm bảo vệ/chia sẻ của phân đoạn với chống phân mảnh ngoài của phân trang!).",
+        ],
+    },
+    "io_software_spool_buffer": {
+        "title": "Kiến trúc 4 Lớp Phần mềm Vào/Ra, Phòng đệm (Buffering) & SPOOLing",
+        "points": [
+            "**Mẹo nhớ ranh giới 4 lớp phần mềm I/O (từ phần cứng lên người dùng)**: (1) **Interrupt Handlers** (đánh thức driver khi I/O xong) → (2) **Device Drivers** (lớp *duy nhất* biết chi tiết thanh ghi điều khiển của từng hãng phần cứng cụ thể) → (3) **Device-Independent I/O Software** (đặt tên thiết bị `/dev/sda`, **kiểm tra quyền truy cập của user**, cấp đệm buffering, định kích thước khối chung, báo lỗi chuẩn) → (4) **User-Space I/O Software** (thư viện `stdio` như `printf`, và daemon **SPOOLing**).",
+            "**Phân biệt Buffering vs Caching vs SPOOLing**: **Buffering (Phòng đệm)** là vùng nhớ trung gian điều hòa chênh lệch tốc độ và kích thước gói dữ liệu giữa bên gửi và bên nhận (dùng *Double/Circular Buffer* để CPU tính toán song song với truyền I/O); **Caching** giữ bản sao dữ liệu trên bộ nhớ nhanh hơn để lần đọc sau không phải xuống đĩa; **SPOOLing** (*Simultaneous Peripheral Operations On-Line*) xếp các tác vụ vào hàng đợi file trên đĩa để biến thiết bị độc quyền (như máy in) thành thiết bị chia sẻ ảo cho nhiều tiến trình.",
+        ],
+    },
+    "dma_interrupt_polling": {
+        "title": "Ba Cơ chế Điều khiển Vào/Ra: Programmed I/O (Polling), Ngắt & DMA",
+        "points": [
+            "**So sánh sự can thiệp của CPU**: (1) **Programmed I/O (Polling / Quét dò)**: CPU tự hỏi trạng thái thiết bị liên tục và tự chép từng từ dữ liệu → khóa chặt 100% CPU; (2) **Interrupt-driven I/O**: CPU phát lệnh rồi làm việc khác, nhưng mỗi byte/word truyền xong thiết bị lại ngắt CPU để chép vào RAM → vẫn tốn hàng nghìn ngắt cho 1 khối đĩa; (3) **DMA (Direct Memory Access)**: CPU chỉ lập trình địa chỉ RAM, số byte và lệnh đọc/ghi cho chip DMA rồi rảnh tay hoàn toàn — chip DMA tự truyền cả khối lớn thẳng với RAM và **chỉ phát đúng 1 ngắt duy nhất** khi hoàn tất!",
+            "**Cycle Stealing & Khi nào Polling lại thắng Interrupt?**: Khi chip DMA và CPU cùng cần bus bộ nhớ, DMA dùng cơ chế **Cycle Stealing (ăn cắp chu kỳ bus)** nhường ưu tiên truyền I/O mà chỉ làm CPU trễ nhẹ vài chu kỳ. Ngược lại, trên phần cứng siêu tốc ngày nay (card mạng `100Gbps`, ổ cứng `NVMe` hàng triệu IOPS), nếu dùng ngắt sẽ bị *bão ngắt (interrupt livelock)* nên Linux dùng chế độ lai **NAPI / io_uring polling**: có gói đầu tiên thì ngắt, sau đó chuyển sang quét dò hàng loạt!",
+        ],
+    },
+    "disk_geometry_ssd": {
+        "title": "Hình học Đĩa từ HDD (CHS/LBA, Skew, Format) & Đối chiếu với SSD Hiện đại",
+        "points": [
+            "**3 thành phần thời gian đọc/ghi 1 khối HDD**: `T_access = T_seek + T_rotational_latency + T_transfer`. Trong đó **Seek time** (di chuyển cần đầu từ tới đúng track/cylinder, ~3–10ms) là **lớn nhất và quyết định các thuật toán lập lịch đĩa**; tiếp đến là **Rotational latency** (độ trễ chờ đĩa quay đúng sector tới dưới đầu đọc, trung bình bằng *nửa vòng quay* `= 0.5 × 60 / RPM`); nhỏ nhất là **Transfer time**. Khi chuyển giữa 2 track kế tiếp cần đặt độ lệch **Cylinder/Track Skew** để đĩa không quay lố qua sector 0 trong lúc đầu từ đang dịch chuyển.",
+            "**Format mức thấp vs Phân vùng vs Format mức cao**: **Low-level format** (tại nhà máy) kẻ khung vật lý các sector trên mặt từ, mã ECC và chừa ~20% vùng sector dự phòng (*spare sectors*) thay thế bad sector; **Partitioning** chia đĩa thành các phân vùng logic trong MBR/GPT; **High-level format** (`mkfs`, `format C:`) tạo cấu trúc hệ thống file (Boot block, bảng FAT/Inode, Bitmap, thư mục gốc) lên từng phân vùng.",
+            "**Tại sao SSD (NAND Flash) thay đổi hoàn toàn cuộc chơi?**: SSD không có bộ phận cơ học nên **Seek time & Độ trễ quay = 0** (truy cập ngẫu nhiên nhanh gần bằng tuần tự, **không nên chạy chống phân mảnh Defragmentation** vì làm mòn ô nhớ vô ích!). Đổi lại, Flash không cho ghi đè trực tiếp mà phải xóa theo khối lớn (*Erase Block*), cần tầng **FTL (Flash Translation Layer)**, dàn đều độ mòn **Wear Leveling** và lệnh **TRIM**.",
+        ],
+    },
+    "disk_scheduling": {
+        "title": "So sánh các Thuật toán Lập lịch Đĩa: FCFS, SSTF, SCAN/Elevator, C-SCAN & LOOK",
+        "points": [
+            "**Phân biệt chính xác SCAN vs LOOK và C-SCAN vs C-LOOK**: **SCAN (Thang máy chuẩn)** cho đầu từ chạy tới tận **cylinder biên vật lý của đĩa** (`0` hoặc `Max − 1`, ví dụ `199`) rồi mới quay đầu; còn **LOOK** thông minh hơn — chỉ đi tới **yêu cầu xa nhất hiện có ở chiều đó** rồi đảo chiều ngay! Tương tự, **C-SCAN** quét một chiều tới biên `Max − 1`, nhảy thẳng về `0` (không phục vụ lúc nhảy về) rồi quét tiếp; còn **C-LOOK** nhảy từ yêu cầu lớn nhất về thẳng yêu cầu nhỏ nhất. *(Mẹo thi: một số đề tiếng Việt gọi chung biến thể dừng ở yêu cầu biên là SCAN/Elevator — hãy nhìn các đáp án xem có đi qua `0`/`199` không để chọn khớp đề!).*",
+            "**Khi nào chọn thuật toán nào?**: **FCFS** công bằng nhưng quãng đường zích-zắc rất dài (chỉ tối ưu khi truy cập các khối liên tục hoặc hàng đợi rất thưa); **SSTF** tổng quãng đường ngắn nhưng dễ **bỏ đói (starvation)** các yêu cầu ở rìa xa; **SCAN / C-SCAN** loại bỏ nạn đói và rất hiệu quả khi **tải truy xuất lớn** (trong đó **C-SCAN** cho phương sai thời gian chờ đồng đều hơn SCAN).",
+        ],
+    },
+    "fs_concepts_open": {
+        "title": "Tổ chức Hệ thống Tập tin, Magic Number & Cơ chế Mở File (VFS Open-File Table)",
+        "points": [
+            "**Hai tầng bảng quản lý khi gọi `OPEN` trong HĐH**: Để không phải đọc lại đĩa tìm đường dẫn mỗi lần `read()`/`write()`, lời gọi `open()` duyệt thư mục một lần rồi nạp thuộc tính + vị trí khối đĩa vào RAM qua 2 bảng: (1) **Bảng File mở cục bộ của từng tiến trình** (chứa chỉ số *File Descriptor `fd`* `0, 1, 2...` và quyền mở) trỏ sang → (2) **Bảng File mở toàn hệ thống (System-wide Open-File Table)** lưu con trỏ vị trí đọc/ghi hiện hành (`file offset`) và số tiến trình đang cùng mở file đó.",
+            "**Nhận diện kiểu File — Phần mở rộng vs Magic Number**: Windows dựa nhiều vào phần mở rộng (`.exe`, `.bat`), trong khi UNIX/Linux coi phần mở rộng chỉ là tên gợi nhớ và kiểm tra **Magic Number** ở những byte đầu tiên của header file (ví dụ `0x7F 'E' 'L' 'F'` cho file thực thi nhị phân ELF, `#!` `0x23 0x21` *shebang* cho script) để ngăn thực thi nhầm dữ liệu không hợp lệ và chọn đúng trình nạp (loader).",
+        ],
+    },
+    "fs_allocation_methods": {
+        "title": "Đối chiếu 4 Kỹ thuật Cấp phát File: Liên tục, Danh sách Liên kết, FAT & I-node / NTFS",
+        "points": [
+            "**Bảng cân đối Ưu & Nhược điểm cốt lõi**: **Cấp phát liên tục** đọc tuần tự lẫn ngẫu nhiên nhanh số 1 (rất hợp cho CD-ROM/DVD ghi 1 lần) nhưng khó mở rộng kích thước file và bị **phân mảnh ngoài**; **Danh sách liên kết (trên từng block)** xóa sạch phân mảnh ngoài nhưng đọc ngẫu nhiên khối thứ `k` phải duyệt tuần tự từ đầu, tốn vài byte mỗi block làm con trỏ và dễ đứt chuỗi nếu hỏng 1 sector.",
+            "**Tại sao I-node (UNIX/ext4) và MFT (NTFS) vượt trội hơn FAT trên ổ đĩa lớn?**: **FAT** gom toàn bộ con trỏ liên kết vào 1 bảng đặt trong RAM nên truy cập ngẫu nhiên nhanh hơn DSLK thường, nhưng kích thước bảng FAT phình to tỷ lệ thuận với **dung lượng toàn ổ đĩa**! Ngược lại, **I-node (Bảng chỉ mục phân cấp)** chỉ cần nạp vào RAM i-node của *những file đang thực sự mở* (gồm 12 con trỏ trực tiếp + con trỏ gián tiếp đơn, kép, ba — hoặc cây **Extents** trên `ext4`).",
+            "**Đặc sản của Windows NTFS**: Mọi thứ trên phân vùng NTFS (kể cả chính bảng quản trị và bitmap) đều được lưu như tập tin trong **MFT (Master File Table)** kèm nhật ký giao dịch (**Journaling**) chống hỏng file khi mất điện; với file rất nhỏ, toàn bộ nội dung file nằm gọn ngay trong bản ghi MFT 1KB!",
+        ],
+    },
+    "fat_system_details": {
+        "title": "Kiến trúc Sâu Hệ thống FAT12 / FAT16 / FAT32: Vùng Hệ thống, Cờ Trạng thái & Giới hạn",
+        "points": [
+            "**Sự thay đổi cấu trúc Vùng Hệ Thống từ FAT16 lên FAT32**: Trên đĩa cứng, sau **Master Boot (MBR)** ở đầu đĩa, mỗi phân vùng FAT bắt đầu bằng **Boot Sector (BS)** → **FAT1** → **FAT2** (bản sao dự phòng). Ở **FAT12/FAT16**, ngay sau `FAT2` là vùng thư mục gốc **`ROOT` có kích thước cố định** (nên lưu được giới hạn số file ở thư mục gốc, thông số lưu tại BS; offset kích thước FAT16 là `16h`). Lên **FAT32**, `ROOT` không còn cố định nữa mà được cấp phát động như một chuỗi cluster trong vùng Data (offset kích thước FAT32 ở BS chuyển sang `24h`), nên vùng hệ thống FAT32 chỉ gồm **`MB, BS, FAT1, FAT2`**!",
+            "**Ý nghĩa các giá trị đặc biệt trong bảng FAT**: Phần tử `FAT[0]` lưu mã nhận diện loại đĩa (*Media Descriptor*, VD `F8h` cho đĩa cứng), `FAT[1]` lưu cờ trạng thái (ở FAT16 `xyztFF8`: bit cao nhất `x = BitShutdown = 1` nếu tắt máy sạch, bit kế `y = BitDiskError = 1` nếu lần chạy trước không lỗi đọc/ghi đĩa). Từ **`FAT[2]` trở đi** mới ánh xạ 1–1 với các cluster vùng Data! Giá trị `0` = cluster trống; `FF7h / FFF7h / 0FFFFFF7h` = **Bad cluster**; `FF8..FFFh / FFF8..FFFFh / 0FFFFFF8..0FFFFFFFh` = **Kết thúc file (EOC)**.",
+            "**Hai giới hạn hay hỏi thi của FAT32**: Trường kích thước file trong phần tử thư mục dài đúng **32-bit (4 byte)** nên **1 file đơn lẻ trên FAT32 không thể vượt quá `4 GB − 1 byte`** (dù ổ đĩa còn trống hàng TB — muốn chép file `.iso` > 4GB phải dùng `exFAT`, `NTFS` hoặc `ext4`!).",
+        ],
+    },
+    "root_hex_decode": {
+        "title": "Cẩm nang Giải mã Hex Phần tử Root (32B), Bảng Phân vùng (16B) & Chuỗi FAT12",
+        "points": [
+            "**Quy tắc sống còn số 1 — Little-Endian trên x86/FAT**: Mọi trường số nhiều byte trong Root entry và Partition Table đều lưu **byte thấp đứng trước, byte cao đứng sau**! Ví dụ thấy 4 byte kích thước cuối dòng là `BD 0A 00 00` thì **phải viết ngược từng cặp byte** thành `0x00000ABD` rồi mới đổi sang thập phân (`2749B`); chỉ riêng **chuỗi ký tự ASCII tên file** (`11 byte đầu`: 8 tên + 3 đuôi) là đọc xuôi bình thường từ trái sang phải (`0x20` là dấu cách, `0xE5` ở byte đầu nghĩa là file đã bị xóa).",
+            "**Sơ đồ offset nhanh 32 byte của Phần tử Root**: `[0..7]` Tên chính • `[8..10]` Phần mở rộng • `[11]` Thuộc tính (`01h` Read-only, `02h` Hidden, `04h` System, `08h` Volume label, `10h` Subdirectory, `20h` Archive, `0Fh` tên file dài LFN) • `[14..15]` Giờ tạo • `[16..17]` Ngày tạo • `[18..19]` Ngày truy cập cuối • `[20..21]` 2 byte cao cluster đầu (FAT32) • `[22..23]` Giờ sửa cuối • `[24..25]` Ngày sửa cuối • `[26..27]` 2 byte thấp cluster đầu • `[28..31]` Kích thước file (bytes).",
+            "**Mẹo tách bit Giờ/Ngày & Đọc FAT12**: Sau khi đảo Little-Endian 2 byte thành số 16-bit nhị phân: **Giờ = `5-6-5`** (`Giờ [0..23] | Phút [0..59] | Giây/2 [0..29]` → **luôn nhớ nhân 2 số giây**!); **Ngày = `7-4-5`** (`Năm − 1980 | Tháng [1..12] | Ngày [1..31]`). Khi lần bảng **FAT12**, nếu đề đã tách sẵn thành từng cụm 3 chữ số hex (`FF0 FFF 006...`), chỉ việc đánh chỉ số `0, 1, 2...` từ trái qua phải rồi nhảy `i → FAT[i]` cho tới khi gặp `FF8..FFF`.",
+        ],
+    },
+    "freespace_bitmap_linux": {
+        "title": "Quản lý Khối Trống (Bitmap / DSLK), Đường dẫn Linux, Hard/Soft Link & Phân quyền",
+        "points": [
+            "**So sánh Bitmap (Vector bit) vs Danh sách Liên kết Quản lý Khối trống**: **Bitmap** dùng đúng `1 bit/khối` nên cực gọn, dễ tìm **cụm `k` khối trống liên tiếp** (chỉ cần tìm chuỗi từ `0` trên thanh ghi CPU), nhược điểm là phải giữ bitmap trong RAM (đĩa `D` bytes, khối `B` bytes → bitmap chiếm `D / (8 × B)` bytes). **Danh sách liên kết khối trống (Grouping)** tận dụng ngay các khối đang trống trên đĩa để chứa danh sách số hiệu khối trống khác nên gần như không tốn RAM, nhưng khó tìm vùng trống liền kề và khi đĩa gần đầy hay trống đều phải đọc/ghi khối chỉ mục.",
+            "**Mở rộng Cây Thư mục UNIX/Linux — Hard Link vs Symbolic Link**: Tên file trong UNIX không nằm trong `inode` mà nằm ở **mục thư mục (` tên_file → số_inode `)**! Nhờ đó một `inode` có thể có nhiều tên gọi (**Hard Link** — xóa 1 tên thì dữ liệu vẫn còn nguyên tới khi `link_count = 0`, tạo đồ thị thư mục phi chu trình *DAG*). Còn **Symbolic/Soft Link (`ln -s`)** là một file đặc biệt chỉ lưu chuỗi đường dẫn trỏ sang tên file đích (xuyên qua được ổ đĩa/phân vùng khác, nhưng nếu xóa file gốc thì link bị gãy).",
+            "**Bảng mã nhanh Quyền UNIX & Tín hiệu Tiến trình Linux**: Quyền `r=4, w=2, x=1` ghép cho 3 nhóm `User - Group - Others` (VD: `rwxr-xr--` = `754`). Với thư mục, quyền **`x` (execute)** có nghĩa là *được phép `cd` đi xuyên qua thư mục đó*! Với lệnh `kill`, nhớ các tín hiệu chuẩn: `kill -KILL` (`-9`: buộc dừng tức khắc), `kill` mặc định gửi `-TERM` (`-15`: yêu cầu đóng sạch), `kill -TSTP` / `-STOP` (tạm ngưng tiến trình), và `kill -CONT` (cho chạy tiếp).",
+        ],
+    },
+}
+
+
+def assign_extended_topic(q) -> str:
+    qt = q["question"].lower()
+    t = (qt + " " + " ".join(o["text"] for o in q["options"])).lower()
+    ch = q["chapter"]
+
+    if ch == 3:
+        if any(k in qt for k in ["phòng ngừa", "ngân hàng", "banker", "dự báo", "tránh", "lớp giải thuật", "ngăn chặn", "chuyển lớp", "chống xếp hàng"]):
+            return "deadlock_handling"
+        return "deadlock_core"
+
+    if ch == 1:
+        if any(k in qt for k in ["bios", "cmos", "master boot", "mbr", "sector 0", "55aa", "partition", "chương trình mồi", "phân vùng chính"]):
+            return "bios_mbr_boot"
+        if any(k in qt for k in ["system call", "lời gọi hệ thống", "trap", "shell", "thông dịch"]):
+            return "syscall_trap_shell"
+        if any(k in qt for k in ["superscalar", "fetch", "von neumann", "thanh ghi", "ram", "text segment", "data segment", "ngắt", "isr", "sự kiện", "int 2", "bts", "seek time"]):
+            return "cpu_hw_interrupts"
+        return "os_intro_arch"
+
+    if ch == 2:
+        if any(k in qt for k in ["thread", "tuyến", "luồng", "tiểu trình", "multithread", "local scheduling"]):
+            return "threads_models"
+        if any(k in qt for k in ["fcfs", "sjf", "srtf", "round robin", "lượng tử", "quantum", "priority", "lottery", "thời gian chờ", "lập lịch", "điều phối độc quyền", "phân phối độc quyền", "chia sẻ cpu"]):
+            return "cpu_scheduling"
+        if any(k in qt for k in ["semaphore", "monitor", "sleep", "wakeup", "triết gia", "đường ống", "pipe", "vùng nhớ chia sẻ", "trao đổi thông tin", "hệ thống phân tán", "liên lạc trực tiếp"]):
+            return "semaphore_ipc"
+        if any(k in qt for k in ["test-and-set", "tsl", "turn", "cờ hiệu", "peterson", "vùng găng", "miền găng", "critical", "busy waiting", "chờ đợi tích cực", "điều độ", "đồng bộ"]):
+            return "sync_busy_waiting"
+        if any(k in qt for k in ["fork", "exit", "kill", "daemon", "ps", "get-process", "task manager", "kết thúc xử lí", "tiến trình con"]):
+            return "fork_exit_zombie"
+        return "process_pcb_state"
+
+    if ch == 4:
+        if any(k in qt for k in ["second chance", "second-chance", "cơ hội thứ hai", "nru", "lru", "fifo", "tối ưu", "optimal", "aging", "thống kê", "lfu", "nfu", "thay thế trang"]):
+            return "page_replacement"
+        if any(k in qt for k in ["modified", "dirty", "present", "lỗi trang", "page fault", "eat", "tăng dung lượng ram", "khung trang tối thiểu", "vượt quá số khung trang", "cấp phát khung trang", "trang ảo thứ 25"]):
+            return "page_fault_thrashing"
+        if any(k in qt for k in ["pt1", "pt2", "nhiều cấp", "bảng trang ngược", "48 bits", "4096 pages", "65536 khung trang", "32 khung trang", "8 trang", "2^m", "mmu", "5457", "6456", "kích thước một trang", "kích thước trang", "khối dữ liệu có kích thước cố định", "bảng quản lí trang", "chế độ phân trang"]):
+            return "paging_multilevel_tlb"
+        if any(k in qt for k in ["phân đoạn", "overlay", "module", "tuyến tính", "cấu trúc động", "biên tập", "privilege", "ibm pc"]):
+            return "segmentation_program_struct"
+        return "memory_allocation_fit"
+
+    if ch == 5:
+        if any(k in qt for k in ["sstf", "ssf", "elevator", "scan", "c-scan", "look", "fcfs", "hàng đợi", "truy xuất dữ liệu"]):
+            return "disk_scheduling"
+        if any(k in qt for k in ["dma", "tín hiệu từ i/o", "isr", "dịch vụ ngắt"]):
+            return "dma_interrupt_polling"
+        if any(k in qt for k in ["spool", "phòng đệm", "4 lớp", "lớp driver", "lớp nào", "device driver", "thiết bị character", "thiết bị block", "nhập/xuất tuần tự", "write(fd", "giao tiếp của thiết bị i/o", "nối cột a"]):
+            return "io_software_spool_buffer"
+        if any(k in qt for k in ["bios", "cmos"]):
+            return "bios_mbr_boot"
+        return "disk_geometry_ssd"
+
+    # Chapter 6
+    if any(k in qt for k in ["424f4f54", "52454144", "phần tử root", "18 bytes đầu tiên", "1beh", "bootsector", "24h", "16h"]):
+        return "root_hex_decode"
+    if any(k in qt for k in ["fat12", "fat16", "fat32", "phần tử fat", "bảng fat", "bitshutdown", "bitdiskerror", "vùng hệ thống", "root-fat-data", "thứ tự truy nhập", "cluster kết thúc", "bad cluster", "phần tử thứ mấy", "tập hợp các phần tử", "sector đầu tiên, track 0"]):
+        return "fat_system_details"
+    if any(k in qt for k in ["bitmap", "vector bit", "block free", "khối trống", "allocation unit", "cd ", "ls ", "rm ", "bash", "thư mục", "directory", "hoa, thường", "thường, hoa"]):
+        return "freespace_bitmap_linux"
+    if any(k in qt for k in ["cấp phát liên tục", "cách cài đặt hệ thống tập tin", "i-node", "ntfs", "mft", "defragmentation", "chống phân mảnh", "cluster"]):
+        return "fs_allocation_methods"
+    return "fs_concepts_open"
+
 EMBEDDED_PAGE_TABLE = """
 Bảng trang một mức (16 bit địa chỉ ảo → 15 bit địa chỉ vật lý):
 Virtual page | Page frame number | P/A
@@ -1723,6 +1993,7 @@ def main():
         hint, exp = generate_hint_and_explanation(q)
         q["hint"] = hint
         q["explanation"] = exp
+        q["extId"] = assign_extended_topic(q)
         q.pop("examSet", None)
         q.pop("source", None)
         chap_counts[chap] += 1
@@ -1749,6 +2020,7 @@ def main():
     payload = {
         "chapters": CHAPTER_META,
         "knowledgeCards": KNOWLEDGE_CARDS,
+        "extendedTopics": EXTENDED_TOPICS,
         "examSets": exam_sets,
         "questions": questions,
     }
