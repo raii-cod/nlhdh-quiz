@@ -84,6 +84,26 @@
       .replace(/\n/g, "<br>");
   }
 
+  function renderRefTable(q) {
+    const tb = DATA.refTables && q.refTable ? DATA.refTables[q.refTable] : null;
+    if (!tb) return "";
+    return `
+      <div class="knowledge-table-wrap exp-table-wrap">
+        ${tb.caption ? `<div class="knowledge-table-caption">📊 ${esc(tb.caption)}</div>` : ""}
+        <table class="knowledge-table">
+          <thead>
+            <tr>${tb.headers.map((h) => `<th>${formatInlineMd(h)}</th>`).join("")}</tr>
+          </thead>
+          <tbody>
+            ${tb.rows
+              .map((row) => `<tr>${row.map((cell) => `<td>${formatInlineMd(cell)}</td>`).join("")}</tr>`)
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
   function renderExtendedKnowledge(q, mode = "study", autoOpen = true) {
     const ext = DATA.extendedTopics && q.extId ? DATA.extendedTopics[q.extId] : null;
     if (!ext) return "";
@@ -740,6 +760,7 @@
                   ${checked.isCorrect ? "✅ Chính xác! Giải thích câu hỏi này:" : "❌ Chưa chính xác — Đáp án đúng & Giải thích:"}
                 </div>
                 <div>${formatInlineMd(q.explanation)}</div>
+                ${renderRefTable(q)}
               </div>
               ${renderExtendedKnowledge(q, "study", true)}
             `
@@ -1534,6 +1555,7 @@
                       <div class="explanation-box ${item.isCorrect ? "is-correct" : "is-wrong"}">
                         <div class="explanation-title">💡 Giải thích câu hỏi này:</div>
                         <div>${formatInlineMd(q.explanation)}</div>
+                        ${renderRefTable(q)}
                       </div>
                       ${renderExtendedKnowledge(q, "review", !item.isCorrect)}
                     </div>

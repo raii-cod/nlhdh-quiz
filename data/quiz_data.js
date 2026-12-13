@@ -1660,7 +1660,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Driver làm việc sát phần cứng: nạp/thiết lập thanh ghi điều khiển, kiểm tra trạng thái, xử lý kết quả. “Định khối/đệm/đặt tên/bảo vệ” thuộc lớp độc lập thiết bị; “thực hiện lời gọi I/O” thường là mức user (API/thư viện) hoặc lớp trên gọi xuống driver.",
+      "explanation": "**Device Driver** làm việc sát phần cứng: thiết lập thanh ghi điều khiển, kiểm tra trạng thái và kiểm tra kết quả (chọn A). Định khối/đệm/đặt tên/bảo vệ thuộc lớp độc lập thiết bị; lời gọi I/O thuộc lớp user.",
       "examSets": [
         "thick",
         "gg_form"
@@ -1673,8 +1673,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "io_software_spool_buffer"
+      "hint": "Nhớ ranh giới 4 lớp phần mềm I/O: lớp nào trực tiếp làm việc với bộ điều khiển phần cứng, lớp nào xử lý chung (đặt tên, bảo vệ, đệm), và lớp nào cung cấp lời gọi mức người dùng.",
+      "extId": "io_software_spool_buffer",
+      "refTable": "io_4layers"
     },
     {
       "question": "Lớp nào trong 4 lớp của phần mềm Vào/Ra thực hiện “Kiểm tra user có được phép sử dụng thiết bị”?",
@@ -1699,7 +1700,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Kiểm tra quyền/ bảo vệ, đặt tên, buffering… thường do lớp “device-independent I/O software” xử lý (độc lập thiết bị). User-level chủ yếu gọi API; driver lo phần cứng; interrupt handler xử lý ngắt.",
+      "explanation": "Kiểm tra quyền truy cập (bảo vệ), đặt tên thống nhất và quản lý bộ đệm là các tác vụ chung cho mọi thiết bị, thuộc lớp **Phần mềm độc lập với thiết bị** (chọn C).",
       "examSets": [
         "thick",
         "gg_form"
@@ -1712,8 +1713,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "io_software_spool_buffer"
+      "hint": "Hãy xem chức năng kiểm tra quyền truy cập (bảo vệ) là logic chung áp dụng cho mọi loại thiết bị hay đặc thù cho từng phần cứng cụ thể để chọn đúng lớp I/O.",
+      "extId": "io_software_spool_buffer",
+      "refTable": "io_4layers"
     },
     {
       "question": "Giả sử cây thư mục:\n/\n|-- home\n|   |-- userx\n|       |-- Pictures\n|           |-- Dog\n|           |-- Cat\n|       |-- Documents\n|-- var\nNếu hiện tại thư mục là /home/userx/Pictures/Cat, muốn sang Dog thì câu lệnh nào sau đây là SAI?",
@@ -1749,7 +1751,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Phân biệt đường dẫn tuyệt đối (bắt đầu bằng `/` từ gốc), tương đối (`..` lùi về thư mục cha) và `~` (thư mục home của user hiện tại).",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -1868,7 +1870,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "PCB là cấu trúc dữ liệu quản lý tiến trình (PID, trạng thái, thanh ghi, con trỏ file, lập lịch...), không chứa mã khởi động (Bootstrap) hay dữ liệu bên ngoài tiến trình.",
+      "hint": "PCB lưu thông tin quản lý vòng đời và ngữ cảnh bộ nhớ của từng tiến trình; hãy tìm thành phần thuộc về quá trình khởi động hệ thống ban đầu (ROM/BIOS).",
       "extId": "process_pcb_state"
     },
     {
@@ -1944,8 +1946,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_fault_thrashing"
+      "hint": "Bit Modified (Dirty) ghi nhận trang trong RAM đã bị sửa đổi so với bản trên đĩa hay chưa — hãy nghĩ lợi ích của thông tin này khi HĐH cần chọn trang thay thế.",
+      "extId": "page_fault_thrashing",
+      "refTable": "pte_bits"
     },
     {
       "question": "Để thực thi một system call ở chế độ user, thứ tự đúng là:\n(1) System call được xác định và thực hiện\n(2) Ngắt/trap xảy ra để chuyển từ user mode sang kernel mode\n(3) Đưa tham số của system call vào stack (hoặc thanh ghi theo quy ước)\n(4) Sau khi hoàn tất, quay về user mode\n(5) Điều khiển quay lại chương trình sau lời gọi system call",
@@ -1982,7 +1985,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
-      "extId": "syscall_trap_shell"
+      "extId": "syscall_trap_shell",
+      "refTable": "cpu_modes"
     },
     {
       "question": "Phát biểu nào sau đây về BIOS là đúng? (chọn nhiều đáp án)",
@@ -2058,7 +2062,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Khi chuyển ngữ cảnh (Context Switch) giữa hai tiến trình, HĐH phải lưu trạng thái thanh ghi CPU (PC, SP, PSW...), còn TLB/bộ đệm hay dữ liệu không cần lưu vào PCB.",
+      "hint": "Khi chuyển ngữ cảnh (Context Switch), CPU phải lưu các thanh ghi trạng thái thực thi vào PCB; còn bộ đệm dịch địa chỉ phần cứng có thể bị xóa (flush) khi đổi tiến trình.",
       "extId": "process_pcb_state"
     },
     {
@@ -2097,7 +2101,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
+      "hint": "Trong bộ nhớ ảo, RAM chứa các khung trang vật lý đang hoạt động; tăng RAM giúp giữ được nhiều trang hơn và giảm nhu cầu truy cập đĩa chậm.",
       "extId": "page_fault_thrashing"
     },
     {
@@ -2135,7 +2139,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": true,
-      "hint": "Trong Bash: xóa thư mục cần cờ đệ quy `-r` và phải bọc ngoặc kép hoặc escape `\\ ` nếu tên có dấu cách; xem cả file ẩn (`.`) dùng `ls -a` kết hợp `-l`.",
+      "hint": "Trong Bash, muốn xóa thư mục cần cờ đệ quy (`-r`), đồng thời phải xử lý khoảng trắng trong tên bằng ngoặc kép hoặc ký tự escape `\\ `.",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -2162,7 +2166,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "C"
       ],
-      "explanation": "Character device truyền dữ liệu tuần tự theo dòng ký tự/byte, thường không seek như block device (đĩa). Read/write là chính; “seek” thường gắn với block device.",
+      "explanation": "Thiết bị **character** lưu/truyền dữ liệu theo dãy ký tự liên tiếp (C đúng) và **không có thao tác tìm kiếm (seek)** ngẫu nhiên như thiết bị block (A đúng; B, D sai).",
       "examSets": [
         "thick",
         "de_lh_cki1"
@@ -2175,8 +2179,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": true,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "io_software_spool_buffer"
+      "hint": "Nhớ cơ chế của thiết bị ký tự (bàn phím, máy in): dữ liệu truyền theo dòng tuần tự hay khối có địa chỉ, và có hỗ trợ thao tác định vị ngẫu nhiên (seek) không?",
+      "extId": "io_software_spool_buffer",
+      "refTable": "block_vs_char"
     },
     {
       "question": "Sector 0 của đĩa cứng được gọi là _____. Nó dùng để boot máy tính.",
@@ -2216,8 +2221,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
-      "extId": "bios_mbr_boot"
+      "hint": "Nhớ cấu trúc khởi động đĩa cứng: sector đầu tiên của toàn bộ ổ đĩa chứa mã bootstrap và bảng phân vùng, khác với khối khởi động của riêng từng phân vùng.",
+      "extId": "bios_mbr_boot",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "(Mutual exclusion – biến turn) Với int turn = 1. P0 chờ: while(turn != 0); P1 chờ: while(turn != 1);\nTiến trình nào sẽ vào CS trước?",
@@ -2253,8 +2259,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "sync_busy_waiting"
+      "hint": "Thay giá trị khởi tạo `turn = 1` vào điều kiện vòng lặp `while` của từng tiến trình: tiến trình nào có điều kiện lặp sai ngay lập tức sẽ thoát vòng chờ để vào CS.",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "ISR (Interrupt Service Routine)… CPU thường thực thi tiến trình dịch vụ ngắt _________.",
@@ -2290,7 +2297,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Xét 4 bước chu kỳ lệnh (Fetch → Decode → Execute → Check Interrupt): CPU cần đảm bảo lệnh hiện tại chạy trọn vẹn trước khi chuyển ngữ cảnh sang ISR.",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -2329,7 +2336,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "fork() nhân bản tiến trình cha (tạo tổng 2^n tiến trình, tức thêm 2^n − 1 con mới). Kết thúc bình thường trong Linux dùng exit(). Tiến trình chạy nền là daemon.",
+      "hint": "Mỗi lệnh `fork()` nhân đôi số tiến trình hiện đang chạy (cả cha lẫn con đều tiếp tục thực thi các lệnh `fork()` phía sau).",
       "extId": "sync_busy_waiting"
     },
     {
@@ -2404,7 +2411,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Kiểm tra gốc của từng đường dẫn: `/` bắt đầu từ thư mục gốc (root), `~` đại diện cho `/home/userx`, còn `..` lùi lên thư mục cha.",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -2444,7 +2451,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
-      "extId": "syscall_trap_shell"
+      "extId": "syscall_trap_shell",
+      "refTable": "cpu_modes"
     },
     {
       "question": "Trong Bash, sử dụng câu lệnh nào sau đây để xoá thư mục tên \"Operating System\"?",
@@ -2482,7 +2490,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Trong Bash: xóa thư mục cần cờ đệ quy `-r` và phải bọc ngoặc kép hoặc escape `\\ ` nếu tên có dấu cách; xem cả file ẩn (`.`) dùng `ls -a` kết hợp `-l`.",
+      "hint": "Khi xóa thư mục có khoảng trắng trong tên bằng `rm`, cần đủ hai yếu tố: cờ đệ quy để xóa thư mục và cách xử lý dấu cách để Bash không tách thành 2 tên.",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -2545,7 +2553,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Kỹ thuật DMA (Direct Memory Access) cho phép bộ điều khiển DMA truyền trực tiếp cả khối dữ liệu giữa thiết bị I/O và RAM mà không cần CPU sao chép từng byte, chỉ gửi 1 ngắt khi truyền xong → giúp **giảm tải cho CPU** để CPU làm việc khác. DMA không làm tăng tốc độ tính toán của CPU hay tốc độ truy cập RAM (thậm chí cơ chế cycle stealing còn chiếm chu kỳ bus bộ nhớ của CPU).",
+      "explanation": "**DMA** cho phép bộ điều khiển DMA truyền trực tiếp cả khối dữ liệu giữa đĩa và RAM, chỉ ngắt CPU khi hoàn tất → mục đích chính là **giảm tải cho CPU** (chọn A), không tăng tốc độ tính toán CPU hay tốc độ RAM.",
       "examSets": [
         "de_q",
         "de_lh_cki1",
@@ -2561,8 +2569,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "dma_interrupt_polling"
+      "hint": "So sánh 3 phương pháp truyền I/O (Polling, Interrupt, DMA): khi dùng DMA, ai trực tiếp chuyển cả khối dữ liệu giữa thiết bị và RAM để giải phóng CPU?",
+      "extId": "dma_interrupt_polling",
+      "refTable": "io_methods"
     },
     {
       "question": "Giả sử không gian địa chỉ ảo 2^32 bytes, kích thước trang là 2^12 bytes và sử dụng bảng trang 2 mức theo cấu trúc 10 bits cho PT1, 10 bits cho PT2. Nếu địa chỉ ảo là 0x00C01005, thì giá trị của PT1, PT2, offset là bao nhiêu trong hệ 10?",
@@ -2681,7 +2690,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
       "hint": "SCAN / Elevator / LOOK: Phục vụ hết các yêu cầu theo hướng đang đi trước (SCAN đi tới biên, LOOK dừng ở yêu cầu xa nhất), sau đó mới đảo chiều.",
-      "extId": "disk_scheduling"
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     },
     {
       "question": "Bit thông tin nào sau đây trong entry của Bảng Trang được sử dụng để xác định lỗi trang?",
@@ -2706,7 +2716,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Bit **Present/Absent** (hay Valid/Invalid) trong Page Table Entry cho biết trang ảo đó hiện có đang nằm trong RAM hay không. Nếu bit này bằng 0 khi CPU truy cập, MMU sẽ phát sinh ngắt **lỗi trang (Page Fault)** để HĐH nạp trang từ đĩa vào RAM.",
+      "explanation": "Bit **Present/Absent** (Valid/Invalid) đánh dấu trang có đang nằm trong RAM hay không; khi bit = 0, MMU phát sinh ngắt **lỗi trang (Page Fault)**.",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -2719,8 +2729,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_fault_thrashing"
+      "hint": "Lỗi trang xảy ra khi CPU truy cập một trang ảo hiện chưa nằm trong RAM; hãy tìm bit trong PTE dùng để đánh dấu trạng thái hiện diện của trang.",
+      "extId": "page_fault_thrashing",
+      "refTable": "pte_bits"
     },
     {
       "question": "________ là thời gian cần thiết để di chuyển cánh tay đĩa (disk arm) đến rãnh yêu cầu.",
@@ -2759,7 +2770,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt 3 thành phần thời gian truy cập đĩa: di chuyển đầu đọc tới đúng rãnh (track), chờ đĩa quay tới đúng sector, và đọc/truyền dữ liệu.",
       "extId": "os_intro_arch"
     },
     {
@@ -2801,7 +2812,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
+      "hint": "Tổng số bit địa chỉ ảo = bit mức 1 + bit mức 2 + bit offset; kích thước 1 trang = 2^(số bit offset) byte.",
       "extId": "memory_allocation_fit"
     },
     {
@@ -2838,8 +2849,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_replacement"
+      "hint": "Thuật toán NRU chia các trang thành 4 lớp ưu tiên dựa trên cặp bit (R, M) từ (0,0) đến (1,1) và chọn thay thế trang thuộc lớp thấp nhất khác rỗng.",
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Sử dụng giải pháp sleep và wakeup trong giao tiếp liên tiến trình sẽ ______ và ______.",
@@ -2865,7 +2877,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "Cơ chế **Sleep và Wakeup** giải quyết nhược điểm chờ tích cực (busy waiting): khi tiến trình không thể vào vùng găng (CS), nó gọi `sleep()` để chuyển sang trạng thái Blocked và nhường CPU (không lãng phí CPU — **B**), rồi chờ đến khi tiến trình khác gọi `wakeup()` để đánh thức (**C**). Phương án A là nhược điểm của busy waiting (Priority Inversion Problem), không phải của sleep/wakeup.",
+      "explanation": "Sleep & Wakeup khắc phục chờ tích cực bằng cách đưa tiến trình sang trạng thái Blocked khi chưa vào được CS (**C**), nhờ đó không lãng phí CPU (**B**). Phương án A là nhược điểm của busy waiting.",
       "examSets": [
         "de_q"
       ],
@@ -2876,8 +2888,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": true,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "semaphore_ipc"
+      "hint": "So sánh cơ chế chờ thụ động (đưa tiến trình vào trạng thái Blocked) với chờ tích cực (busy waiting) về mức độ tiêu tốn CPU và cách tiến trình chờ vào vùng găng.",
+      "extId": "semaphore_ipc",
+      "refTable": "sync_methods"
     },
     {
       "question": "Thông thường dung lượng của đĩa sau khi format ở mức thấp sẽ thấp hơn 20% dung lượng đĩa so với chưa format. Lý do là gì?",
@@ -2915,7 +2928,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
+      "hint": "Khi low-level format, ngoài Preamble/ECC/gap, nhà sản xuất còn bố trí các sector dự phòng (spare sectors) để thay thế bad sector — chúng có được tính vào dung lượng sử dụng không?",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -2957,7 +2970,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": true,
-      "hint": "Phân biệt vùng nhớ tiến trình: Text segment chứa mã lệnh thực thi (read-only, kích thước cố định); Data segment chứa biến toàn cục/tĩnh/chuỗi/mảng (có thể tăng/swap).",
+      "hint": "Nghĩ xem phân đoạn lưu mã máy thực thi của chương trình có cần được bảo vệ chống ghi đè hay thay đổi kích thước khi chương trình đang chạy không.",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -2984,7 +2997,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "D"
       ],
-      "explanation": "Thuật toán **Second-Chance** (Tanenbaum Ch. 3.4.4) là cải tiến của FIFO: dùng hàng đợi FIFO và kiểm tra **bit Reference (R)** của trang đầu hàng đợi. Nếu R = 0 thì thay thế ngay; nếu R = 1 thì đặt lại R = 0 và **di chuyển trang đó xuống cuối hàng đợi FIFO** để cho cơ hội thứ hai.",
+      "explanation": "**Second-Chance** dùng hàng đợi FIFO kết hợp **bit Reference (R)**: nếu `R = 0` thì thay ngay, nếu `R = 1` thì đặt lại `R = 0` và chuyển trang xuống cuối hàng đợi (chọn **A** và **D**; **B** là Clock, **C** sai bit).",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -2998,8 +3011,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": true,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_replacement"
+      "hint": "Second-Chance là bản cải tiến của FIFO: dùng hàng đợi FIFO kết hợp kiểm tra bit tham chiếu để quyết định thay thế hay cho trang thêm một cơ hội.",
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Một đĩa cứng HDD vật lý của máy IBM PC có 65536 cylinders, 16 heads, 128 sectors/1track, và 512 bytes/1sector. Kích thước của đĩa là bao nhiêu?",
@@ -3061,7 +3075,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Phân trang (Paging) chia bộ nhớ thành các khung kích thước cố định nên loại bỏ hoàn toàn phân mảnh ngoài (external fragmentation), nhưng gây ra **phân mảnh nội (internal fragmentation)** do trang cuối cùng của tiến trình thường không được dùng hết (lãng phí trung bình 1/2 kích thước trang cho mỗi tiến trình).",
+      "explanation": "Phân trang dùng khung kích thước cố định nên loại bỏ phân mảnh ngoài nhưng gây **phân mảnh nội (internal fragmentation)** ở trang cuối cùng của mỗi tiến trình.",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -3075,8 +3089,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "memory_allocation_fit"
+      "hint": "Hãy xét đặc điểm kích thước cố định của trang/khung trong Paging: phần thừa nằm ở trang cuối cùng của tiến trình thuộc loại phân mảnh nào?",
+      "extId": "memory_allocation_fit",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Bit Modified (M) được sử dụng nhằm mục đích:",
@@ -3101,7 +3116,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Bit **Modified (M / Dirty bit)** đánh dấu trang đã bị ghi sửa kể từ khi nạp vào RAM. Khi cần thay thế trang: nếu M = 0 thì có thể ghi đè trực tiếp mà không cần ghi ngược ra đĩa; nếu M = 1 mới phải ghi ra đĩa — giúp **giảm thời gian xử lý lỗi trang**.",
+      "explanation": "Bit **Modified (M)** đánh dấu trang đã bị ghi sửa; nếu `M = 0` thì không cần ghi ngược ra đĩa khi thay thế, giúp **giảm thời gian xử lý lỗi trang**.",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -3115,8 +3130,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_fault_thrashing"
+      "hint": "Bit Modified (Dirty) cho biết trang có bị ghi thay đổi kể từ lúc nạp vào RAM hay chưa — hãy suy nghĩ ảnh hưởng của nó tới thao tác ghi đĩa khi thay trang.",
+      "extId": "page_fault_thrashing",
+      "refTable": "pte_bits"
     },
     {
       "question": "Với kích thước 1 trang là 8KB và không gian địa chỉ ảo 48 bits. Vậy số trang ảo sẽ là:",
@@ -3196,7 +3212,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
       "hint": "Duyệt lần lượt từ trang đầu hàng đợi FIFO: nếu `R = 1` thì đặt lại `R = 0` và chuyển xuống cuối hàng đợi (tha mạng); trang **đầu tiên** gặp có `R = 0` sẽ bị thay thế.",
-      "extId": "page_replacement"
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Cho các vùng nhớ trống (free memory) lần lượt là 100KB, 500KB, 200KB, 300KB và 600KB nằm theo thứ tự trên bộ nhớ. Các tiến trình có kích thước theo lần lượt là 212KB, 417KB, 112KB và 426KB nạp vào bộ nhớ thì thuật toán nào sau đây cho hiệu quả tốt nhất?",
@@ -3235,8 +3252,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "memory_allocation_fit"
+      "hint": "Thử mô phỏng lần lượt cấp phát 4 tiến trình theo First Fit (ô đầu tiên đủ lớn), Best Fit (ô nhỏ nhất đủ lớn) và Worst Fit (ô lớn nhất) để xem thuật toán nào nạp được cả 4 tiến trình.",
+      "extId": "memory_allocation_fit",
+      "refTable": "mem_fit"
     },
     {
       "question": "Trong kỹ thuật bộ nhớ ảo, để thay thế trang, bit Reference (R) được sử dụng trong thuật toán:",
@@ -3276,8 +3294,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": true,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_replacement"
+      "hint": "Xem xét thuật toán thay thế trang nào cần biết trang có vừa được truy cập gần đây hay không (thông qua bit R), và loại trừ các thuật toán chỉ dùng thứ tự nạp hoặc tương lai.",
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Phát biểu nào sau đây về thiết bị character là đúng?",
@@ -3303,7 +3322,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "Thiết bị **character** (bàn phím, chuột, máy in, card mạng) truyền/nhận dữ liệu tuần tự theo dòng các ký tự liên tiếp (C đúng) với các thao tác cơ bản là `get`/`put` (hoặc `read`/`write`) (B đúng). Thiết bị character không đánh địa chỉ từng khối và **không có thao tác tìm kiếm (seek)** ngẫu nhiên → A, D sai.",
+      "explanation": "Thiết bị **character** lưu/truyền dữ liệu theo dãy ký tự liên tiếp (C đúng) với thao tác cơ bản `put`/`get` (B đúng), và **không hỗ trợ tìm kiếm (seek)** đến ký tự bất kỳ (A, D sai).",
       "examSets": [
         "de_q",
         "chi_thao"
@@ -3317,8 +3336,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": true,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "io_software_spool_buffer"
+      "hint": "Phân biệt thiết bị ký tự (character) với thiết bị khối (block): đơn vị truyền dữ liệu, các lệnh thao tác cơ bản và khả năng truy cập ngẫu nhiên (seek).",
+      "extId": "io_software_spool_buffer",
+      "refTable": "block_vs_char"
     },
     {
       "question": "Trong kỹ thuật phân trang, khối dữ liệu có kích thước cố định của bộ nhớ vật lý được gọi là:",
@@ -3355,7 +3375,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Phân biệt trong Paging: không gian địa chỉ ảo chia thành **Page (trang)**, còn bộ nhớ vật lý (RAM) chia thành các khung kích thước tương ứng.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Xác định số lần xảy ra lỗi trang (page fault) biết thuật toán thay thế trang được sử dụng là LRU và các page tham chiếu theo thứ tự 1, 2, 4, 5, 2, 1, 2, 4. Giả sử rằng bộ nhớ vật lý chỉ có 3 frame và page 1, 2 theo thứ tự đã được nạp vào bộ nhớ vật lý.",
@@ -3392,7 +3413,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
       "hint": "Theo dõi 3 frame ban đầu đã có `[1, 2, _]`: mỗi lần trang chưa có trong RAM gây 1 page fault; khi đầy thì đuổi trang lâu chưa dùng nhất.",
-      "extId": "page_replacement"
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Sự nén dữ liệu (compaction/defrag) đề cập đến:",
@@ -3429,8 +3451,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "memory_allocation_fit"
+      "hint": "Nén bộ nhớ (compaction) dồn các tiến trình đang nằm rải rác về một phía để gom các vùng trống nhỏ thành một vùng lớn liên tục — thao tác này xử lý loại phân mảnh nào?",
+      "extId": "memory_allocation_fit",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Vấn đề với Test-and-Set khi nhiều tiến trình đang chờ để vào Critical Section. ______ có thể xảy ra vì các tiến trình chờ đợi việc truy cập vào tập tài nguyên.",
@@ -3455,7 +3478,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Lệnh phần cứng **Test-and-Set (TSL)** là thao tác nguyên tử giúp đảm bảo Mutual Exclusion và Progress, nhưng bản thân nó không có hàng đợi công bằng (không đảm bảo Bounded Waiting). Khi nhiều tiến trình cùng tranh chấp vào Critical Section, một tiến trình kém may mắn có thể bị trì hoãn vô hạn — gọi là **starvation** (đói tài nguyên).",
+      "explanation": "Lệnh **Test-and-Set (TSL)** không có hàng đợi công bằng (không đảm bảo Bounded Waiting), nên khi nhiều tiến trình tranh chấp, một tiến trình có thể bị trì hoãn vô hạn — gọi là **starvation** (**B**).",
       "examSets": [
         "de_q"
       ],
@@ -3466,8 +3489,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "sync_busy_waiting"
+      "hint": "Lệnh phần cứng Test-and-Set đảm bảo loại trừ tương hỗ nhưng không có hàng đợi công bằng (vi phạm Bounded Waiting) — điều gì xảy ra nếu một tiến trình kém may mắn phải chờ mãi?",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Phát biểu nào sau đây không đúng về cấp phát liên tục (contiguous allocation) của file?",
@@ -3503,8 +3527,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "fs_allocation_methods"
+      "hint": "Xét đặc điểm cốt lõi của cấp phát liên tục (như trên CD-ROM): dễ cài đặt, đọc tuần tự/ngẫu nhiên rất nhanh, nhưng hãy chú ý cách đề thi nhìn nhận về phân mảnh đĩa.",
+      "extId": "fs_allocation_methods",
+      "refTable": "fs_alloc"
     },
     {
       "question": "Lời gọi hệ thống nào sau cho phép hệ điều hành nhận biết file đang đến và thiết lập thuộc tính cho file?",
@@ -3540,7 +3565,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
-      "hint": "Phân biệt: `CREATE` báo hệ thống tạo file mới & thiết lập thuộc tính ban đầu; `OPEN` nạp thuộc tính và danh sách địa chỉ đĩa của file vào RAM để truy cập nhanh.",
+      "hint": "Phân biệt hai thao tác đầu vòng đời file: một lệnh khai báo tạo tập tin mới kèm thuộc tính ban đầu, còn lệnh kia nạp siêu dữ liệu của file đã có vào RAM.",
       "extId": "fs_concepts_open"
     },
     {
@@ -3577,8 +3602,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "paging_multilevel_tlb"
+      "hint": "Tách 4 bit đầu của địa chỉ ảo làm số hiệu trang ảo (VPN), tra dòng tương ứng trong bảng trang và kiểm tra bit hiện diện P/A trước khi ghép khung trang.",
+      "extId": "paging_multilevel_tlb",
+      "refTable": "pte_bits"
     },
     {
       "question": "Giả sử TLB (Translation Lookaside Buffer) được cho như hình. CPU cố gắng thực hiện lệnh write lên trang ảo thứ 25? (hình QN31)\n\nTLB (Translation Lookaside Buffer):\nValid | Virtual page | Modified | Protection | Page frame number\n1     | 144          | 1        | RW         | 35\n1     | 25           | 0        | R X        | 45\n1     | 130          | 1        | RW         | 52\n1     | 129          | 1        | RW         | 55",
@@ -3614,8 +3640,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_fault_thrashing"
+      "hint": "Tra dòng Virtual page = 25 trong bảng TLB, kiểm tra bit Valid và cột quyền truy cập (Protection) so với thao tác write của CPU.",
+      "extId": "page_fault_thrashing",
+      "refTable": "pte_bits"
     },
     {
       "question": "Trong quản lý tiến trình, vai trò của semaphore là gì?",
@@ -3640,7 +3667,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "**Semaphore** là cơ chế đồng bộ do Dijkstra đề xuất (gồm một biến số nguyên và hai phép toán nguyên tử `down`/`wait`/`P` và `up`/`signal`/`V`), dùng để điều phối và đồng bộ quyền truy cập của nhiều tiến trình/luồng tới tài nguyên dùng chung hoặc vùng găng.",
+      "explanation": "**Semaphore** là cơ chế đồng bộ dùng hai phép toán nguyên tử `wait`/`signal` để điều phối quyền truy cập của nhiều tiến trình tới tài nguyên dùng chung (**A**).",
       "examSets": [
         "de_q"
       ],
@@ -3652,8 +3679,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "semaphore_ipc"
+      "hint": "Semaphore là công cụ cấp thấp gồm biến đếm và 2 thao tác nguyên tử `wait`/`signal` do Dijkstra đề xuất; hãy nhớ mục đích cốt lõi của nó khi nhiều tiến trình dùng chung tài nguyên.",
+      "extId": "semaphore_ipc",
+      "refTable": "sync_methods"
     },
     {
       "question": "Sau khi phân vùng đĩa được định dạng lần đầu tiên, bitmap số như sau: 1000 0000 0000 0000 0000 (block đầu tiên được dùng cho root directory). Hệ thống file sử dụng kỹ thuật cấp phát liên tục và luôn luôn tìm block xuất phát free có số nhỏ nhất, sau đó lần lượt: Ghi file A (6 block); ghi file B (5 block); xóa file A; ghi file C (8 block); xóa file B. Hỏi bitmap bây giờ có nội dung?",
@@ -3763,7 +3791,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
-      "hint": "Phân biệt: `CREATE` báo hệ thống tạo file mới & thiết lập thuộc tính ban đầu; `OPEN` nạp thuộc tính và danh sách địa chỉ đĩa của file vào RAM để truy cập nhanh.",
+      "hint": "Mục đích của `OPEN` là chuẩn bị để các lệnh đọc/ghi sau diễn ra nhanh hơn bằng cách đưa thông tin quản lý của file từ đĩa vào bộ nhớ chính.",
       "extId": "fs_concepts_open"
     },
     {
@@ -3789,7 +3817,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Các thread trong cùng một tiến trình chia sẻ chung không gian địa chỉ (vùng **Code/Text**, vùng **Data/Heap**, và bảng **tệp đang mở**), nhưng mỗi thread bắt buộc phải có **Ngăn xếp (Stack)**, con trỏ lệnh (PC) và tập thanh ghi riêng để theo dõi lời gọi hàm và biến cục bộ độc lập.",
+      "explanation": "Các thread cùng tiến trình chia sẻ Code, Data và bảng file, nhưng mỗi thread phải có **Stack** (và thanh ghi/PC) riêng để thực thi lời gọi hàm độc lập (**A**).",
       "examSets": [
         "de_q"
       ],
@@ -3800,8 +3828,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Luồng (Threads) & Đa luồng",
       "multi": false,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
-      "extId": "threads_models"
+      "hint": "Các luồng trong cùng tiến trình dùng chung không gian địa chỉ (mã lệnh, dữ liệu toàn cục, tệp mở), nhưng cần vùng nhớ riêng để lưu biến cục bộ và địa chỉ trả về khi gọi hàm.",
+      "extId": "threads_models",
+      "refTable": "thread_share"
     },
     {
       "question": "Giả sử rằng một đĩa cứng với 32 head, 65536 sector/side. Hỏi đĩa này có dung lượng bao nhiêu? (Mỗi sector = 512 byte)",
@@ -3874,7 +3903,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "So sánh đường dẫn tuyệt đối (bắt đầu từ root `/`) với đường dẫn tương đối (`..`, `~`) trên cây thư mục: `Pictures` có nằm trực tiếp dưới `/` không?",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -3911,8 +3940,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "sync_busy_waiting"
+      "hint": "Thay `turn = 1` vào điều kiện vòng lặp chờ `while (turn != ...)` của P0 và P1: tiến trình nào không thỏa điều kiện lặp sẽ lập tức bước vào CS.",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Nhận xét nào sau đây là đúng?\nI. SRTF có thể dẫn tới starvation CPU\nII. Lập lịch preemptive có thể dẫn tới starvation CPU\nIII. RR cho thời gian phản hồi tốt hơn FCFS",
@@ -3937,7 +3967,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Cả 3 nhận xét đều đúng:\n- **I đúng**: SRTF luôn ưu tiên tiến trình có thời gian còn lại ngắn nhất nên tiến trình dài có thể bị đói CPU (starvation) nếu các tiến trình ngắn liên tục đến.\n- **II đúng**: Các thuật toán lập lịch preemptive (như SRTF, Preemptive Priority) có thể gây starvation cho tiến trình ưu tiên thấp hoặc dài.\n- **III đúng**: Round Robin chia sẻ CPU theo lượng tử thời gian nên mọi tiến trình đều sớm được phục vụ, cho thời gian phản hồi (response time) tốt hơn FCFS (vốn dễ bị hiệu ứng đoàn tàu — convoy effect).",
+      "explanation": "Cả 3 nhận xét đều đúng (**A**): **SRTF** và các thuật toán **preemptive** theo độ ưu tiên có thể gây starvation cho tiến trình dài/ưu tiên thấp (**I, II**); **RR** chia lát cắt thời gian nên phản hồi nhanh hơn **FCFS** vốn dễ bị hiệu ứng đoàn tàu (**III**).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -3948,8 +3978,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "cpu_scheduling"
+      "hint": "Xét từng nhận xét: thuật toán ưu tiên tiến trình ngắn/ưu tiên cao có thể bỏ đói tiến trình dài hay không, và chia lát cắt thời gian (quantum) ảnh hưởng thế nào đến response time so với xếp hàng tuần tự?",
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Khi kích thước trang (page) tăng thì vấn đề phân mảnh nội (internal fragmentation) sẽ:",
@@ -3987,8 +4018,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "paging_multilevel_tlb"
+      "hint": "Mức lãng phí phân mảnh nội trung bình của mỗi tiến trình tỷ lệ thuận với kích thước một trang (trung bình bằng một nửa trang cuối cùng).",
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Một máy tính cung cấp 4 khung trang cho một chương trình. Chuỗi tham chiếu trang:\n0 2 1 3 2 0 1 3 4\nKhi tham chiếu trang 4 gây lỗi trang, trang nào sẽ bị thay thế nếu dùng LRU?",
@@ -4025,7 +4057,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
       "hint": "LRU (Least Recently Used) thay thế trang có lần tham chiếu gần nhất nằm xa hiện tại nhất (lâu chưa được dùng nhất).",
-      "extId": "page_replacement"
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Một máy tính có 65536 khung trang, kích thước mỗi khung là 4096 byte. Nếu đánh địa chỉ theo từ nhớ (1 từ = 8 byte) thì địa chỉ vật lý có bao nhiêu bit?",
@@ -4098,8 +4131,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
-      "extId": "bios_mbr_boot"
+      "hint": "Phân biệt bản ghi khởi động nằm ở sector đầu tiên của toàn bộ ổ đĩa cứng với boot block (đầu mỗi phân vùng) và super block (siêu dữ liệu hệ thống file).",
+      "extId": "bios_mbr_boot",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Khi chuyển đổi giữa các tiến trình, phần nào sau đây KHÔNG cần lưu lại?",
@@ -4135,7 +4169,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Khi chuyển ngữ cảnh (Context Switch) giữa hai tiến trình, HĐH phải lưu trạng thái thanh ghi CPU (PC, SP, PSW...), còn TLB/bộ đệm hay dữ liệu không cần lưu vào PCB.",
+      "hint": "Phân biệt trạng thái thực thi của CPU bắt buộc lưu vào PCB khi context switch với bộ đệm dịch địa chỉ phần cứng vốn sẽ bị vô hiệu hóa (flush) khi đổi không gian địa chỉ.",
       "extId": "process_pcb_state"
     },
     {
@@ -4172,7 +4206,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
+      "hint": "RAM lớn hơn cung cấp nhiều khung trang vật lý hơn cho bộ nhớ ảo, từ đó giảm tần suất phải đọc/ghi trang từ ổ đĩa.",
       "extId": "page_fault_thrashing"
     },
     {
@@ -4210,7 +4244,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
-      "extId": "syscall_trap_shell"
+      "extId": "syscall_trap_shell",
+      "refTable": "cpu_modes"
     },
     {
       "question": "Các yêu cầu truy xuất đĩa theo thứ tự 71, 147, 30, 4, 124, 23, 200, 76. Ban đầu ở cylinder 60. Theo SSTF (SSF), thứ tự phục vụ là:",
@@ -4247,7 +4282,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
       "hint": "SSTF: Ở mỗi bước, tính khoảng cách `|vị trí hiện tại − ứng viên|` và luôn chọn yêu cầu gần đầu từ nhất.",
-      "extId": "disk_scheduling"
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     },
     {
       "question": "Phát biểu nào sau đây về thiết bị block là SAI? (chọn nhiều đáp án)",
@@ -4273,7 +4309,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "C"
       ],
-      "explanation": "Đề hỏi phát biểu **SAI** về thiết bị **block**:\n- **A (Sai → Chọn)** & **C (Sai → Chọn):** Lưu trữ theo dãy ký tự liên tiếp và lệnh mức thấp `get`, `put` là đặc trưng của thiết bị **character**.\n- **B (Đúng)** & **D (Đúng):** Thiết bị block lưu thông tin theo khối kích thước cố định (512B – 64KB) và cho phép đọc/ghi độc lập từng block.\n📌 **So sánh:** Phân biệt Block device (đĩa cứng, USB: fixed-size block 512B–64KB, địa chỉ hóa, có `seek`) vs Character device (bàn phím, máy in: stream ký tự, `get`/`put`, không `seek`).",
+      "explanation": "Đề hỏi phát biểu **SAI** về thiết bị **block**: lưu theo dãy ký tự (A) và lệnh `get`/`put` (C) là đặc trưng của thiết bị **character** → chọn **A, C** (B và D đều đúng với block device).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4284,8 +4320,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": true,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "io_software_spool_buffer"
+      "hint": "Chú ý câu hỏi tìm phát biểu SAI về thiết bị khối (block): hãy lọc ra những đặc điểm thực chất thuộc về thiết bị ký tự (character).",
+      "extId": "io_software_spool_buffer",
+      "refTable": "block_vs_char"
     },
     {
       "question": "CPU thường kiểm tra và phục vụ ngắt bằng cách:",
@@ -4321,7 +4358,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Để giữ tính nguyên tử của từng lệnh máy và lưu trạng thái (PC, PSW) sạch sẽ, CPU chỉ kiểm tra cờ ngắt ở thời điểm nào trong chu kỳ lệnh?",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -4358,7 +4395,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Để xóa thư mục có dấu cách trong Bash, cần cờ đệ quy (`-r`) và giữ nguyên dấu cách bằng ngoặc kép hoặc `\\ ` (chú ý thiếu dấu cách sau `\\` sẽ sai).",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -4395,8 +4432,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "cpu_scheduling"
+      "hint": "Với FCFS, các tiến trình chạy hết theo thứ tự AT. Với RR (`q=2`), mô phỏng từng lát cắt 2ms và lưu ý thời điểm P2 (`t=1`), P3 (`t=3`) vào hàng đợi Ready để xem tiến trình nào hết BT trước.",
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Thiết bị nào sau đây yêu cầu device driver như một “translator” giữa phần cứng và ứng dụng/HĐH?",
@@ -4421,7 +4459,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "**Disk (Đĩa cứng)** là thiết bị ngoại vi I/O nên cần **device driver** đóng vai trò bộ phiên dịch (translator) giữa các lệnh chuẩn của HĐH và các thanh ghi/tín hiệu đặc thù của phần cứng điều khiển đĩa. Ngược lại, **Register, Cache và RAM** được CPU truy cập trực tiếp qua bus bộ nhớ/nội bộ mà không cần device driver.",
+      "explanation": "**Disk** là thiết bị ngoại vi I/O nên cần **device driver** đóng vai trò bộ phiên dịch giữa HĐH và thanh ghi phần cứng (chọn D). Register, Cache và RAM được CPU truy cập trực tiếp.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4432,8 +4470,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "io_software_spool_buffer"
+      "hint": "Phân biệt các thành phần bộ nhớ CPU truy cập trực tiếp qua bus nội bộ với thiết bị ngoại vi I/O cần phần mềm phiên dịch (device driver).",
+      "extId": "io_software_spool_buffer",
+      "refTable": "io_4layers"
     },
     {
       "question": "Lớp nào trong 4 lớp phần mềm Vào/Ra thực hiện “Kiểm tra user có được phép sử dụng thiết bị”?",
@@ -4458,7 +4497,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Việc kiểm tra quyền truy cập (bảo vệ — protection), đặt tên thiết bị thống nhất, định kích thước khối, quản lý bộ đệm (buffering) và cấp phát thiết bị thuộc trách nhiệm của lớp **Phần mềm độc lập với thiết bị (Device-Independent I/O Software)** (chọn D).",
+      "explanation": "Kiểm tra quyền truy cập (bảo vệ), đặt tên thống nhất, quản lý bộ đệm và định khối là chức năng của lớp **Phần mềm độc lập với thiết bị (Device-Independent I/O)** (chọn D).",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4469,8 +4508,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "io_software_spool_buffer"
+      "hint": "Xác định xem kiểm tra quyền sử dụng thiết bị (bảo vệ) là tác vụ chung cho mọi thiết bị hay phụ thuộc phần cứng cụ thể để chọn đúng lớp trong 4 lớp phần mềm I/O.",
+      "extId": "io_software_spool_buffer",
+      "refTable": "io_4layers"
     },
     {
       "question": "Lớp driver của phần mềm Vào/Ra thực hiện các chức năng:",
@@ -4495,7 +4535,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "**Device driver** làm việc trực tiếp với bộ điều khiển phần cứng: chuyển yêu cầu trừu tượng thành lệnh cụ thể, **thiết lập các thanh ghi điều khiển**, kiểm tra trạng thái thiết bị và kiểm tra kết quả sau khi thực hiện (chọn B). Định khối/bộ đệm/đặt tên/bảo vệ thuộc lớp độc lập thiết bị; lời gọi I/O mức người dùng thuộc lớp user-space.",
+      "explanation": "**Device driver** trực tiếp điều khiển phần cứng: thiết lập thanh ghi điều khiển, kiểm tra trạng thái thiết bị và kiểm tra kết quả (chọn B). Các chức năng còn lại thuộc lớp độc lập thiết bị và mức user.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4506,8 +4546,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "io_software_spool_buffer"
+      "hint": "Phân biệt nhiệm vụ 4 lớp phần mềm I/O: lớp driver đứng ngay trên phần cứng điều khiển thiết bị nên đảm nhận những thao tác mức nào?",
+      "extId": "io_software_spool_buffer",
+      "refTable": "io_4layers"
     },
     {
       "question": "Bit Modified (M) trong bảng trang nhằm mục đích:",
@@ -4532,7 +4573,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Bit **Modified (M / Dirty bit)** cho biết trang đã bị ghi sửa hay chưa. Khi lỗi trang cần thay trang, nếu M = 0 (trang sạch) thì HĐH bỏ qua bước ghi ngược trang ra đĩa, giúp **giảm đáng kể thời gian thay thế trang**.",
+      "explanation": "Bit **Modified (M)** cho biết trang đã bị sửa đổi hay chưa; nếu `M = 0` thì bỏ qua bước ghi ngược ra đĩa khi thay thế, giúp **giảm thời gian thay thế trang**.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -4543,8 +4584,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_fault_thrashing"
+      "hint": "Bit Modified (Dirty) theo dõi xem trang đã bị ghi sửa đổi kể từ khi nạp vào RAM hay chưa — hãy nghĩ điều này giúp tiết kiệm thao tác nào khi thay trang.",
+      "extId": "page_fault_thrashing",
+      "refTable": "pte_bits"
     },
     {
       "question": "Các trang nạp vào bộ nhớ theo thứ tự A B C D E F G H, bit R lần lượt: 1 1 0 1 1 0 1 1.\nNếu lỗi trang xảy ra, trang nào bị thay thế theo Second Chance?",
@@ -4581,7 +4623,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
       "hint": "Duyệt lần lượt từ trang đầu hàng đợi FIFO: nếu `R = 1` thì đặt lại `R = 0` và chuyển xuống cuối hàng đợi (tha mạng); trang **đầu tiên** gặp có `R = 0` sẽ bị thay thế.",
-      "extId": "page_replacement"
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Một tiến trình đang chạy ở user mode và gọi dịch vụ HĐH cần thực thi ______ để chuyển điều khiển sang HĐH.",
@@ -4617,7 +4660,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
+      "hint": "Nhớ cơ chế Dual-mode: tiến trình ở User mode không thể tự gọi thẳng hàm kernel mà phải kích hoạt cơ chế ngắt đồng bộ (ngắt mềm) nào để chuyển sang Kernel mode?",
       "extId": "process_pcb_state"
     },
     {
@@ -4692,8 +4735,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": true,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_replacement"
+      "hint": "Tìm các thuật toán cần kiểm tra xem trang có vừa được tham chiếu gần đây hay không (dùng bit R), loại trừ FIFO (dùng thứ tự nạp) và Optimal (dùng tương lai).",
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Tiến trình A có 4 threads, tiến trình B có 3 threads; local scheduling; quantum=50ms; mỗi thread chạy 10ms/CPU burst.\nThứ tự lập lịch threads ở mức user đúng là (chọn đáp án đúng nhất):",
@@ -4729,8 +4773,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
-      "extId": "threads_models"
+      "hint": "Với local scheduling (user-level thread), kernel cấp trọn `50ms` cho một tiến trình; mỗi thread chạy `10ms` nghĩa là có bao nhiêu lượt thread liên tiếp thuộc cùng 1 tiến trình trước khi đổi sang tiến trình kia?",
+      "extId": "threads_models",
+      "refTable": "thread_models"
     },
     {
       "question": "Phát biểu nào về data segment là đúng?",
@@ -4766,7 +4811,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Phân biệt vùng nhớ tiến trình: Text segment chứa mã lệnh thực thi (read-only, kích thước cố định); Data segment chứa biến toàn cục/tĩnh/chuỗi/mảng (có thể tăng/swap).",
+      "hint": "Phân biệt phân đoạn dữ liệu với phân đoạn mã lệnh (text segment): dữ liệu chương trình có cần quyền ghi, mở rộng kích thước hoặc swap ra đĩa không?",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -4804,7 +4849,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": true,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Magic number là vài byte nhận diện đặt ở đầu file thực thi (như ELF, PE) giúp HĐH nhận ra đúng loại file trước khi nạp chạy.",
       "extId": "fs_concepts_open"
     },
     {
@@ -4915,8 +4960,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 6: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "freespace_bitmap_linux"
+      "hint": "Đổi 1 đơn vị cấp phát (4 byte) sang số bit, rồi so sánh tỉ lệ giữa 1 bit quản lý trong bitmap với kích thước của 1 đơn vị cấp phát đó.",
+      "extId": "freespace_bitmap_linux",
+      "refTable": "free_space"
     },
     {
       "question": "Lệnh format mức cao (high-level format) trên mỗi partition nhằm mục đích:",
@@ -4952,7 +4998,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
-      "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
+      "hint": "Phân biệt format mức thấp (tạo track/sector vật lý trên đĩa) với format mức cao (khởi tạo cấu trúc logic của hệ thống tập tin trên từng phân vùng).",
       "extId": "fs_concepts_open"
     },
     {
@@ -5026,8 +5072,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "memory_allocation_fit"
+      "hint": "Đổi 4 bit đầu của địa chỉ ảo sang hệ 10 để tìm số hiệu trang ảo (VPN), sau đó tra cột P/A của trang đó trong bảng trang.",
+      "extId": "memory_allocation_fit",
+      "refTable": "pte_bits"
     },
     {
       "question": "Cho bảng trang, nếu CPU cố write lên trang ảo 25 (protection = R X) thì:",
@@ -5063,8 +5110,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "memory_allocation_fit"
+      "hint": "Quyền R X chỉ cho phép đọc (Read) và thực thi (Execute), không có quyền ghi (Write); hãy phân biệt lỗi vi phạm quyền với lỗi trang chưa nạp.",
+      "extId": "memory_allocation_fit",
+      "refTable": "pte_bits"
     },
     {
       "question": "Phương pháp nào được sử dụng để quản lý các block free trên đĩa?",
@@ -5100,8 +5148,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 6: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "freespace_bitmap_linux"
+      "hint": "Trong quản lý không gian trống trên đĩa, hệ điều hành có thể theo dõi các khối tự do bằng cấu trúc mảng bit hoặc móc nối các khối trống với nhau.",
+      "extId": "freespace_bitmap_linux",
+      "refTable": "free_space"
     },
     {
       "question": "Đĩa cứng có 16 head, 16384 sector/toàn bộ đĩa, mỗi sector 512 byte. Dung lượng đĩa là:",
@@ -5213,8 +5262,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": true,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "sync_busy_waiting"
+      "hint": "Khi nhiều tiến trình cùng thực thi và dùng chung tài nguyên, đồng bộ hóa giải quyết cả việc bảo vệ vùng găng (mutual exclusion), phối hợp thứ tự công việc và chia sẻ phần cứng an toàn.",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Có 5 tiến trình có thời gian CPU burst lần lượt: 10, 6, 5, 8, 15 (ms). Thứ tự nào cho thời gian chờ trung bình nhỏ nhất?",
@@ -5251,7 +5301,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
       "hint": "Định lý SJF (Shortest Job First): Sắp xếp các tiến trình theo thời gian CPU burst **tăng dần** luôn cho thời gian chờ trung bình nhỏ nhất.",
-      "extId": "cpu_scheduling"
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Để đọc file, MS-DOS trước tiên cần mở ____ để lần theo đường dẫn và tìm file.",
@@ -5287,7 +5338,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Trước khi biết file nằm ở cluster nào trên đĩa, HĐH phải tra cứu ánh xạ từ tên file sang thông tin quản lý của nó ở cấu trúc nào?",
       "extId": "fs_concepts_open"
     },
     {
@@ -5324,7 +5375,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Trong hệ thống tập tin, thành phần nào đóng vai trò như 'mục lục' lưu tên các tập tin kèm siêu dữ liệu/con trỏ tới chúng?",
       "extId": "fs_concepts_open"
     },
     {
@@ -5361,7 +5412,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt thực thể tĩnh (chương trình/mã nguồn lưu trên đĩa) với thực thể động đang được nạp vào bộ nhớ và CPU xử lý.",
       "extId": "process_pcb_state"
     },
     {
@@ -5387,7 +5438,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "**Round Robin (RR)** là thuật toán lập lịch **preemptive** (không độc quyền / có trưng dụng): khi tiến trình đang chạy dùng hết lượng tử thời gian (time quantum), ngắt đồng hồ sẽ thu hồi CPU để chuyển cho tiến trình tiếp theo. FCFS và SJF bản chuẩn là non-preemptive.",
+      "explanation": "**Round Robin (A)** là thuật toán **preemptive** vì HĐH thu hồi CPU khi tiến trình dùng hết lượng tử thời gian `q`, còn FCFS và SJF bản chuẩn đều là non-preemptive.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -5398,8 +5449,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "cpu_scheduling"
+      "hint": "Thuật toán preemptive (không độc quyền) cho phép HĐH thu hồi CPU giữa chừng khi tiến trình chưa xong (ví dụ khi hết lượng tử thời gian), ngược với các thuật toán chạy đến khi tự nhường CPU.",
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Hệ điều hành trên các máy tính mainframe có 3 loại dịch vụ:",
@@ -5424,7 +5476,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Theo Tanenbaum (Modern Operating Systems, mục 1.4.1), hệ điều hành máy tính lớn (Mainframe OS) cung cấp 3 loại dịch vụ chính: xử lý theo lô (Batch), xử lý giao dịch (Transaction processing) và chia sẻ thời gian (Time-sharing).\n📌 **So sánh:** Mainframe tập trung tối ưu hóa năng lực I/O khổng lồ cho ngân hàng, hàng không và doanh nghiệp lớn, khác với Real-time OS chuyên về ràng buộc thời gian thực.",
+      "explanation": "Theo Tanenbaum, Mainframe OS cung cấp 3 dịch vụ chính: xử lý lô (Batch), xử lý giao dịch (Transaction processing) và chia sẻ thời gian (Time-sharing) — không phải Real-time.",
       "examSets": [
         "de_lh_cki1"
       ],
@@ -5435,8 +5487,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "cpu_hw_interrupts"
+      "hint": "Theo Tanenbaum, Mainframe OS tối ưu cho xử lý dữ liệu/I/O quy mô lớn của doanh nghiệp (xử lý lô, giao dịch, chia sẻ thời gian), không chuyên về ràng buộc thời gian thực.",
+      "extId": "cpu_hw_interrupts",
+      "refTable": "os_types"
     },
     {
       "question": "Điều kiện deadlock nào tương ứng với mô tả: “một tài nguyên tại một thời điểm chỉ có thể được cấp cho một tiến trình”?",
@@ -5511,7 +5564,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": true,
-      "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
+      "hint": "Theo Tanenbaum, tiến trình mới được tạo ra trong 4 tình huống (boot hệ thống, lời gọi tạo con, yêu cầu người dùng, nạp batch job); loại trừ sự kiện kết thúc/tắt hệ thống.",
       "extId": "process_pcb_state"
     },
     {
@@ -5549,7 +5602,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
       "hint": "SCAN / Elevator / LOOK: Phục vụ hết các yêu cầu theo hướng đang đi trước (SCAN đi tới biên, LOOK dừng ở yêu cầu xa nhất), sau đó mới đảo chiều.",
-      "extId": "disk_scheduling"
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     },
     {
       "question": "Bộ điều khiển đĩa mềm dùng lệnh RECALIBRATE để:",
@@ -5585,7 +5639,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
-      "hint": "SCAN / Elevator / LOOK: Phục vụ hết các yêu cầu theo hướng đang đi trước (SCAN đi tới biên, LOOK dừng ở yêu cầu xa nhất), sau đó mới đảo chiều.",
+      "hint": "Trong điều khiển đĩa mềm, khi xảy ra lỗi định vị đầu từ (seek error), lệnh RECALIBRATE dùng để đưa đầu đọc/ghi về vị trí chuẩn gốc nào?",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -5659,7 +5713,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Thời gian truy xuất đĩa HDD gồm 3 thành phần: di chuyển cánh tay cơ học tới track (seek), chờ đĩa quay tới sector (rotational latency), và truyền dữ liệu — bước cơ học nào chậm nhất?",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -5697,7 +5751,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": true,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
+      "hint": "Phân biệt khái niệm File (đơn vị lưu trữ logic, gồm cả device file cho block/character trong UNIX) với Thư mục (nơi gom nhóm file), và lưu ý file không chỉ nằm trên ổ cứng.",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -5734,7 +5788,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
+      "hint": "Mục tiêu cốt lõi của bộ nhớ ảo là tách không gian địa chỉ logic của tiến trình khỏi giới hạn dung lượng RAM vật lý bằng cách chỉ nạp các trang đang cần.",
       "extId": "memory_allocation_fit"
     },
     {
@@ -5771,7 +5825,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
+      "hint": "Nhớ bài toán kinh điển Dining Philosophers của Dijkstra: có 5 triết gia ngồi quanh bàn tròn và giữa hai người kề nhau đặt 1 chiếc đũa (nĩa) dùng chung — tổng cộng có bao nhiêu chiếc đũa?",
       "extId": "semaphore_ipc"
     },
     {
@@ -5797,7 +5851,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Kiến trúc Superscalar CPU tích hợp nhiều đơn vị thực thi (nhiều ALU, FPU) và cơ chế nạp/giải mã song song để có thể phát hành và thực thi nhiều chỉ lệnh trong cùng một chu kỳ xung nhịp (IPC > 1).\n📌 **So sánh:** Khác với Pipeline thông thường (tối đa 1 lệnh/chu kỳ khi đầy ống), Superscalar kết hợp pipeline với thực thi ngoài thứ tự (out-of-order execution) để tăng thông lượng CPU.",
+      "explanation": "Superscalar CPU tích hợp nhiều đơn vị thực thi song song để phát hành và thực thi nhiều chỉ lệnh trong cùng một chu kỳ clock (IPC > 1), vượt trội hơn Pipeline thông thường.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -5808,8 +5862,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "cpu_hw_interrupts"
+      "hint": "So sánh kiến trúc Pipeline (tối đa 1 lệnh/chu kỳ) với Superscalar (tích hợp nhiều đơn vị thực thi ALU/FPU song song) về số lệnh hoàn thành mỗi chu kỳ xung nhịp.",
+      "extId": "cpu_hw_interrupts",
+      "refTable": "cpu_modes"
     },
     {
       "question": "Phát biểu nào sau đây về hệ điều hành Server là đúng?",
@@ -5847,8 +5902,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": true,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "os_intro_arch"
+      "hint": "Nghĩ đến vai trò cốt lõi của Server OS trong mạng máy tính: phần cứng triển khai, khả năng phục vụ đa người dùng và các dịch vụ cơ bản như in ấn, file, Web.",
+      "extId": "os_intro_arch",
+      "refTable": "os_types"
     },
     {
       "question": "Một tiến trình đang chạy ở chế độ user và gọi một system service, nó cần phải thực hiện ________ để chuyển điều khiển sang Hệ điều hành.",
@@ -5884,7 +5940,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
+      "hint": "Nhớ cơ chế Dual-mode: khi tiến trình ở User mode chủ động yêu cầu dịch vụ kernel, CPU cần thực thi lệnh ngắt mềm đồng bộ nào để chuyển sang Kernel mode?",
       "extId": "process_pcb_state"
     },
     {
@@ -5921,7 +5977,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
+      "hint": "Phân biệt lời gọi hệ thống kết thúc tiến trình bình thường trong Linux/UNIX với lệnh gửi tín hiệu (`kill`) và hàm Win32 API của Windows (`ExitProcess`).",
       "extId": "cpu_scheduling"
     },
     {
@@ -5958,7 +6014,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
+      "hint": "Trong UNIX/Linux, các tiến trình chạy nền (background) không gắn với terminal để phục vụ dịch vụ hệ thống có tên gọi đặc trưng nào (tương đương Services trên Windows)?",
       "extId": "process_pcb_state"
     },
     {
@@ -5995,8 +6051,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Đặc điểm kiến trúc HĐH: Monolithic chạy chung trong kernel; Microkernel tối giản kernel; Client-Server đặt các server dịch vụ ở user mode và giao tiếp qua message passing (phù hợp hệ phân tán).",
-      "extId": "os_intro_arch"
+      "hint": "Trong kiến trúc Client-Server, client và server chạy ở các không gian địa chỉ user mode tách biệt (có thể trên hai máy khác nhau qua mạng), nên chúng trao đổi dữ liệu theo cơ chế nào?",
+      "extId": "os_intro_arch",
+      "refTable": "os_arch"
     },
     {
       "question": "Phát biểu nào sau đây về BIOS là đúng?",
@@ -6107,7 +6164,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Nhớ tên viết tắt tiếng Anh của 'process status' trong dòng lệnh Linux/UNIX (đừng nhầm với lệnh `ls` dùng để liệt kê tập tin/thư mục).",
       "extId": "process_pcb_state"
     },
     {
@@ -6134,7 +6191,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "D"
       ],
-      "explanation": "Với **User-level threads (luồng mức người dùng)**: toàn bộ thư viện luồng chạy trong không gian người dùng nên **Kernel không biết sự hiện diện của user thread** (**D**), và hệ thống runtime ở user space tự duy trì bảng luồng / **TCB (Thread Control Block)** để lưu trạng thái từng luồng (**A**). Phương án B sai vì text và data thuộc về tiến trình chứ không riêng từng thread; phương án C mô tả Kernel-level thread.",
+      "explanation": "User-level thread do thư viện ở user space tự quản lý bằng bảng/TCB riêng (**A**) nên **Kernel không biết sự hiện diện của chúng** (**D**). B sai vì text/data thuộc tiến trình; C mô tả kernel thread.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6145,8 +6202,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Luồng (Threads) & Đa luồng",
       "multi": true,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
-      "extId": "threads_models"
+      "hint": "User-level thread được quản lý hoàn toàn bởi thư viện ở không gian người dùng (có bảng/khối điều khiển luồng riêng ở user space), nên nhân HĐH có biết sự tồn tại của chúng không?",
+      "extId": "threads_models",
+      "refTable": "thread_models"
     },
     {
       "question": "Lợi ích của multithread trong kernel là:",
@@ -6173,7 +6231,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "Theo Slide 30 Chương 2 (Tiến trình & Luồng): Đa luồng mức kernel do HĐH quản lý trực tiếp (C), tận dụng tốt kiến trúc đa bộ xử lý (B), và khi một luồng bị chặn sẽ không làm các luồng khác bị chặn (A). Việc khởi tạo và quản lý luồng kernel tốn kém/chậm hơn user thread nên D không phải lợi ích.",
+      "explanation": "Kernel-level thread do HĐH quản lý trực tiếp (**C**), tận dụng tốt đa bộ xử lý (**B**) và khi 1 luồng bị chặn không làm chặn các luồng khác (**A**). Tạo/quản lý luồng mức kernel tốn kém hơn user thread nên loại D.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6184,8 +6242,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Luồng (Threads) & Đa luồng",
       "multi": true,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
-      "extId": "threads_models"
+      "hint": "Với Kernel-level thread, HĐH trực tiếp quản lý và lập lịch từng luồng trên nhiều CPU; hãy cân nhắc ảnh hưởng khi 1 luồng bị chặn và chi phí tạo/quản lý luồng ở mức kernel.",
+      "extId": "threads_models",
+      "refTable": "thread_models"
     },
     {
       "question": "Có 5 tiến trình đang chờ để được chạy thực hiện, giả sử thời gian đốt cháy CPU lần lượt là 10, 6, 5, 8 và 15 mili giây. Giả sử các tiến trình không bị block trong quá trình thực thi. Thứ tự thực hiện sẽ như thế nào để thời gian chờ trung bình là nhỏ nhất?",
@@ -6222,7 +6281,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
       "hint": "Định lý SJF (Shortest Job First): Sắp xếp các tiến trình theo thời gian CPU burst **tăng dần** luôn cho thời gian chờ trung bình nhỏ nhất.",
-      "extId": "cpu_scheduling"
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Phát biểu nào sau đây về CMOS là không đúng?",
@@ -6284,7 +6344,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Lệnh phần cứng **Test-and-Set (TSL)** đảm bảo loại trừ tương hỗ nhưng không có cơ chế xếp hàng công bằng giữa các tiến trình đang chờ; do đó khi nhiều tiến trình liên tục tranh chấp vào Critical Section, một số tiến trình có thể bị chờ vô hạn dẫn đến **starvation**.",
+      "explanation": "Lệnh **Test-and-Set (TSL)** không đảm bảo Bounded Waiting (thiếu hàng đợi công bằng), nên một tiến trình có thể bị chờ vô hạn khi nhiều tiến trình tranh chấp — gây ra **starvation** (**B**).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6295,8 +6355,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "sync_busy_waiting"
+      "hint": "Test-and-Set đảm bảo loại trừ tương hỗ nhưng không đảm bảo thứ tự chờ công bằng (Bounded Waiting); hiện tượng một tiến trình có thể phải chờ mãi không vào được CS gọi là gì?",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Một Hệ điều hành sử dụng thuật toán lập lịch Shortest Remaining Time First (SRTF) cho các Tiến trình theo cơ chế không độc quyền (preemptive). Giả sử tập các Tiến trình với Arrival Time, Burst Time:\nP1: (0, 14), P2: (2, 4), P3: (3, 6), P4: (8, 5).\nHỏi thời gian chờ trung bình của các Tiến trình là ______ (ms).",
@@ -6333,7 +6394,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
       "hint": "SRTF (Preemptive SJF): Mỗi khi có tiến trình mới đến, so sánh thời gian *còn lại* để nhường CPU cho tiến trình có phần còn lại ngắn nhất.",
-      "extId": "cpu_scheduling"
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Đoạn code mà tiến trình có thể thay đổi biến dùng chung, ghi vào tập tin được gọi là ______.",
@@ -6369,7 +6431,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
+      "hint": "Đoạn mã truy cập/sửa đổi tài nguyên dùng chung mà tại một thời điểm chỉ cho phép tối đa một tiến trình thực thi được gọi là gì?",
       "extId": "process_pcb_state"
     },
     {
@@ -6410,7 +6472,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Khi RAM không đủ chứa đồng thời mọi tiến trình, HĐH tạm chuyển tiến trình chưa chạy ra đĩa và nạp tiến trình khác vào — cơ chế này gọi là gì?",
       "extId": "memory_allocation_fit"
     },
     {
@@ -6440,7 +6502,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "**FCFS (First-Come, First-Served)** là thuật toán lập lịch CPU cấp phát CPU cho tiến trình yêu cầu CPU sớm nhất (đến trước phục vụ trước). Trong lập lịch CPU, tên chuẩn của thuật toán là FCFS (và nó được cài đặt bằng cấu trúc hàng đợi FIFO).",
+      "explanation": "**FCFS (First-Come, First-Served)** là tên chuẩn của thuật toán lập lịch CPU cấp phát theo thứ tự yêu cầu đến trước (**B**); FIFO chỉ là tên cấu trúc hàng đợi cài đặt.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6451,8 +6513,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "cpu_scheduling"
+      "hint": "Hãy phân biệt tên chuẩn của thuật toán lập lịch CPU 'đến trước phục vụ trước' với tên cấu trúc dữ liệu hàng đợi dùng để cài đặt nó.",
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "fork(): Trạng thái nào sau đây được chia sẻ giữa tiến trình cha và tiến trình con?",
@@ -6488,7 +6551,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "fork() nhân bản tiến trình cha (tạo tổng 2^n tiến trình, tức thêm 2^n − 1 con mới). Kết thúc bình thường trong Linux dùng exit(). Tiến trình chạy nền là daemon.",
+      "hint": "Khi gọi `fork()`, tiến trình con có bản sao không gian địa chỉ riêng (Stack, Heap, PC độc lập với cha); chỉ vùng nhớ được thiết lập đặc biệt để dùng chung mới chia sẻ trực tiếp.",
       "extId": "fork_exit_zombie"
     },
     {
@@ -6525,7 +6588,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "fork() nhân bản tiến trình cha (tạo tổng 2^n tiến trình, tức thêm 2^n − 1 con mới). Kết thúc bình thường trong Linux dùng exit(). Tiến trình chạy nền là daemon.",
+      "hint": "Sau `fork()`, tiến trình cha và con có không gian địa chỉ độc lập (bản sao biến riêng biệt); thay đổi biến `value` ở tiến trình con có ảnh hưởng đến biến của tiến trình cha không?",
       "extId": "fork_exit_zombie"
     },
     {
@@ -6551,7 +6614,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Trong **Priority Scheduling** (lập lịch theo độ ưu tiên), mỗi tiến trình được gán một mức ưu tiên và **CPU luôn được cấp phát cho tiến trình sẵn sàng có độ ưu tiên cao nhất**. Nếu nhiều tiến trình cùng độ ưu tiên, chúng thường được lập lịch theo FCFS hoặc Round Robin.",
+      "explanation": "Trong **Priority Scheduling**, CPU luôn được cấp cho tiến trình sẵn sàng có **độ ưu tiên cao nhất** (**C**); các tiến trình cùng mức ưu tiên sẽ chạy theo FCFS hoặc RR.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6562,8 +6625,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "cpu_scheduling"
+      "hint": "Đúng như tên gọi (lập lịch theo độ ưu tiên), bộ lập lịch luôn chọn tiến trình sẵn sàng có mức ưu tiên như thế nào để cấp CPU?",
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "“System calls cho phép các tiến trình user-level yêu cầu các dịch vụ của hệ điều hành.” (Đúng/Sai)",
@@ -6592,7 +6656,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
-      "extId": "syscall_trap_shell"
+      "extId": "syscall_trap_shell",
+      "refTable": "cpu_modes"
     },
     {
       "question": "“Hệ điều hành định nghĩa không gian địa chỉ cho từng tiến trình để các tiến trình nghĩ rằng chúng có riêng CPU/RAM…” (Đúng/Sai)",
@@ -6620,7 +6685,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Liên hệ khái niệm ảo hóa tài nguyên (Extended Machine): HĐH có tạo ra không gian địa chỉ độc lập và ảo giác dùng riêng CPU/RAM cho mỗi tiến trình không?",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -6657,7 +6722,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt tên viết tắt các thanh ghi CPU: PC (Program Counter), IR (Instruction Register), PSW (Program Status Word) và thanh ghi quản lý ngăn xếp (Stack).",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -6695,7 +6760,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": true,
-      "hint": "Trong Bash: xóa thư mục cần cờ đệ quy `-r` và phải bọc ngoặc kép hoặc escape `\\ ` nếu tên có dấu cách; xem cả file ẩn (`.`) dùng `ls -a` kết hợp `-l`.",
+      "hint": "Trong Bash, lệnh liệt kê file là `ls`; tùy chọn `-a` hiện cả file ẩn (bắt đầu bằng `.`), `-l` hiện chi tiết, và các cờ ngắn có thể gộp hoặc tách riêng.",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -6732,7 +6797,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Trong Linux/UNIX, chương trình giao diện dòng lệnh nhận và thông dịch lệnh người dùng gửi cho kernel thực thi được gọi là gì?",
+      "hint": "Trên Windows, người dùng có thể xem danh sách tiến trình qua giao diện đồ họa, Command Prompt (CMD) lẫn PowerShell — hãy kiểm tra xem cả 3 công cụ nêu ra có đều hợp lệ không.",
       "extId": "process_pcb_state"
     },
     {
@@ -6769,7 +6834,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Xét vai trò cốt lõi nhất của HĐH ở góc độ hệ thống (Resource Manager): CPU, RAM, đĩa và thiết bị I/O được phân bổ và điều phối bởi thành phần nào?",
       "extId": "os_intro_arch"
     },
     {
@@ -6806,7 +6871,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Trong Linux/UNIX, chương trình giao diện dòng lệnh nhận và thông dịch lệnh người dùng gửi cho kernel thực thi được gọi là gì?",
+      "hint": "Đọc kỹ pipeline PowerShell: lấy danh sách tiến trình (`Get-Process`), sắp xếp giảm dần (`Sort ... -descending`) theo đúng cột tài nguyên đề hỏi (`CPU`), rồi chọn phần tử đầu tiên.",
       "extId": "process_pcb_state"
     },
     {
@@ -6848,7 +6913,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": true,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
+      "hint": "Trong Lottery Scheduling, tiến trình càng quan trọng sẽ nhận càng nhiều 'vé số' rồi bộ lập lịch bốc thăm ngẫu nhiên để chọn tiến trình chạy (không duyệt danh sách ưu tiên cố định).",
       "extId": "cpu_scheduling"
     },
     {
@@ -6875,7 +6940,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "D"
       ],
-      "explanation": "Có 2 cơ chế cơ bản giúp CPU nhận biết trạng thái/tín hiệu từ thiết bị I/O:\n- **A. Xử lý ngắt (Interrupt-driven I/O):** Thiết bị chủ động gửi tín hiệu ngắt (IRQ) báo cho CPU khi sẵn sàng hoặc hoàn tất.\n- **D. Quét dò định kỳ (Polling / Programmed I/O):** CPU chủ động đọc thanh ghi trạng thái thiết bị lặp đi lặp lại để kiểm tra.",
+      "explanation": "CPU nhận biết tín hiệu từ thiết bị I/O qua 2 kỹ thuật cơ bản: **Xử lý ngắt (Interrupt-driven I/O)** — thiết bị chủ động gửi IRQ (A), và **Quét dò định kỳ (Polling)** — CPU lặp kiểm tra thanh ghi trạng thái (D).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6886,8 +6951,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Quản lý Vào/Ra & Đĩa",
       "multi": true,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "dma_interrupt_polling"
+      "hint": "So sánh cách CPU nhận biết trạng thái hoàn tất của thiết bị I/O: thiết bị chủ động gửi tín hiệu báo về CPU hay CPU tự kiểm tra lặp lại thanh ghi trạng thái.",
+      "extId": "dma_interrupt_polling",
+      "refTable": "io_methods"
     },
     {
       "question": "Mỗi luồng đều có không gian địa chỉ riêng nó, và chúng bắt đầu từ 0 đến maximum kích thước của luồng.",
@@ -6904,7 +6970,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Phát biểu này là **Sai**. Các luồng (threads) thuộc cùng một tiến trình **dùng chung một không gian địa chỉ** của tiến trình cha, không có không gian địa chỉ riêng từ 0 đến max (đặc điểm không gian địa chỉ riêng từ 0 đến max là của **tiến trình — process**).",
+      "explanation": "**Sai (B)** — các luồng trong cùng tiến trình **dùng chung không gian địa chỉ** của tiến trình cha; không gian địa chỉ riêng từ 0 đến max là đặc điểm của **tiến trình (process)**.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6915,8 +6981,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Luồng (Threads) & Đa luồng",
       "multi": false,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
-      "extId": "threads_models"
+      "hint": "Hãy phân biệt giữa tiến trình (process) và luồng (thread): thực thể nào mới sở hữu không gian địa chỉ riêng biệt, còn các luồng trong cùng tiến trình thì sao?",
+      "extId": "threads_models",
+      "refTable": "thread_share"
     },
     {
       "question": "Thành phần nào sau đây của trạng thái chương trình được chia sẻ trên các luồng của một tiến trình đa luồng?",
@@ -6942,7 +7009,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "D"
       ],
-      "explanation": "Trong một tiến trình đa luồng, **bộ nhớ Heap (B)** và **biến toàn cục (D)** (cùng vùng Code và tệp mở) được chia sẻ chung giữa tất cả các luồng. Ngược lại, **giá trị thanh ghi (A)** và **bộ nhớ Stack (C)** là tài nguyên riêng của từng luồng.",
+      "explanation": "Các luồng cùng tiến trình chia sẻ **Heap (B)** và **biến toàn cục (D)** (cùng Code và tệp mở), còn **thanh ghi (A)** và **Stack (C)** là tài nguyên riêng của từng luồng.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6953,8 +7020,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Luồng (Threads) & Đa luồng",
       "multi": true,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
-      "extId": "threads_models"
+      "hint": "Phân biệt dữ liệu toàn cục/cấp phát động nằm chung trong không gian địa chỉ của tiến trình với ngữ cảnh thực thi riêng (ngăn xếp lời gọi hàm, thanh ghi CPU) của từng luồng.",
+      "extId": "threads_models",
+      "refTable": "thread_share"
     },
     {
       "question": "Trong Bash, lệnh nào sau đây để xóa thư mục tên: “Operating System”? (chọn tất cả đúng)",
@@ -6990,7 +7058,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": true,
-      "hint": "Trong Bash: xóa thư mục cần cờ đệ quy `-r` và phải bọc ngoặc kép hoặc escape `\\ ` nếu tên có dấu cách; xem cả file ẩn (`.`) dùng `ls -a` kết hợp `-l`.",
+      "hint": "Để xóa thư mục có khoảng trắng trong Bash, cần cờ đệ quy `-r` và dùng `\\ ` (hoặc ngoặc kép) để giữ dấu cách thuộc về cùng một tên.",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -7019,7 +7087,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Liên hệ định luật Linus về phần mềm mã nguồn mở: việc nhiều chuyên gia cùng rà soát mã nguồn ảnh hưởng thế nào đến tốc độ phát hiện và vá lỗ hổng?",
       "extId": "os_intro_arch"
     },
     {
@@ -7056,7 +7124,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Đặc điểm kiến trúc HĐH: Monolithic chạy chung trong kernel; Microkernel tối giản kernel; Client-Server đặt các server dịch vụ ở user mode và giao tiếp qua message passing (phù hợp hệ phân tán).",
+      "hint": "Trong kiến trúc phần cứng von Neumann (CPU, Bộ nhớ, I/O), hệ thống đường truyền chung mang địa chỉ, dữ liệu và tín hiệu điều khiển được gọi là gì?",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -7082,7 +7150,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Hai loại semaphore chuẩn là **Binary Semaphore** (chỉ nhận giá trị `0` hoặc `1`, thường dùng làm khóa loại trừ tương hỗ tương tự Mutex) và **Counting Semaphore** (nhận giá trị số nguyên không âm bất kỳ, dùng để quản lý số lượng tài nguyên hữu hạn gồm nhiều thực thể).",
+      "explanation": "Hai loại semaphore chuẩn là **Binary Semaphore** (giá trị `0`/`1`, tương tự Mutex) và **Counting Semaphore** (số nguyên không âm để quản lý nhiều thực thể tài nguyên) (**D**).",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -7093,8 +7161,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "semaphore_ipc"
+      "hint": "Semaphore được phân làm hai loại dựa theo miền giá trị số nguyên mà nó có thể nhận: loại chỉ nhận 0/1 (như khóa mutex) và loại đếm số lượng tài nguyên bất kỳ ≥ 0.",
+      "extId": "semaphore_ipc",
+      "refTable": "sync_methods"
     },
     {
       "question": "Nhận xét nào sau đây đúng về RAM?",
@@ -7130,8 +7199,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "cpu_hw_interrupts"
+      "hint": "Dựa vào tháp phân cấp bộ nhớ: so sánh tốc độ RAM với Cache, cách truy cập của RAM (ngẫu nhiên hay tuần tự) và tính khả biến (volatile) khi mất nguồn.",
+      "extId": "cpu_hw_interrupts",
+      "refTable": "mem_hierarchy"
     },
     {
       "question": "Cây thư mục: /home/userx/Pictures/{Dog,Cat}. Đang ở /home/userx/Pictures/Cat, muốn sang Dog (chọn tất cả đúng):",
@@ -7169,7 +7239,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": true,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Kiểm tra từng cách viết đường dẫn tới `Dog`: tương đối qua thư mục cha (`..`), từ thư mục home (`~`), hay tuyệt đối từ gốc (`/`).",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -7195,7 +7265,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "**Semaphore** là một **biến số nguyên** (được khởi tạo giá trị không âm) chỉ có thể truy cập thông qua hai thao tác nguyên tử `wait`/`P` và `signal`/`V` do HĐH hỗ trợ để giải quyết bài toán đồng bộ và tranh chấp tài nguyên.\n📌 **So sánh:** Khác với biến cờ thông thường ở user space, phép toán trên semaphore đảm bảo tính nguyên tử (atomic) và cho phép tiến trình ngủ chờ (block) thay vì busy waiting.",
+      "explanation": "**Semaphore** là một **biến số nguyên** (**C**) chỉ truy cập qua hai thao tác nguyên tử `wait`/`signal` để đồng bộ tiến trình mà không gây busy waiting.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -7206,8 +7276,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "semaphore_ipc"
+      "hint": "Về bản chất cấu trúc dữ liệu, semaphore là kiểu biến gì được khởi tạo giá trị không âm và chỉ thay đổi qua hai phép toán nguyên tử `wait`/`signal`?",
+      "extId": "semaphore_ipc",
+      "refTable": "sync_methods"
     },
     {
       "question": "Trong Linux, câu lệnh nào dùng để tạm ngừng tiến trình PID = 1010?",
@@ -7243,7 +7314,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "fork() nhân bản tiến trình cha (tạo tổng 2^n tiến trình, tức thêm 2^n − 1 con mới). Kết thúc bình thường trong Linux dùng exit(). Tiến trình chạy nền là daemon.",
+      "hint": "Phân biệt các tín hiệu Linux gửi qua lệnh `kill`: `CONT` (tiếp tục), `KILL` (buộc dừng hẳn), mặc định `SIGTERM` (kết thúc bình thường), và tín hiệu tương đương `Ctrl+Z` để tạm dừng.",
       "extId": "process_pcb_state"
     },
     {
@@ -7269,7 +7340,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "**Round Robin (RR)** thuộc loại **Preemptive scheduling** (lập lịch không độc quyền / có trưng dụng) vì mỗi tiến trình chỉ được chạy tối đa một lượng tử thời gian (time quantum `q`); hết `q` mà chưa xong sẽ bị ngắt đồng hồ thu hồi CPU và đưa về cuối hàng đợi Ready.",
+      "explanation": "**Round Robin** thuộc loại **Preemptive scheduling (D)** vì ngắt đồng hồ sẽ thu hồi CPU khi tiến trình hết lượng tử thời gian `q` để nhường cho tiến trình kế tiếp.",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -7280,8 +7351,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "cpu_scheduling"
+      "hint": "Trong Round Robin, khi tiến trình đang chạy dùng hết lát cắt thời gian (quantum `q`), HĐH có thu hồi CPU của nó hay để nó chạy đến xong?",
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Ba bước CPU: Fetch, Decode, Execute. Ở bước Execute, CPU sẽ làm gì? (chọn đúng)",
@@ -7327,7 +7399,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": true,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt 3 bước chu kỳ CPU: Fetch nạp lệnh, Decode giải mã, còn Execute trực tiếp thực hiện phép toán ALU, chuyển dữ liệu bộ nhớ hoặc nhảy địa chỉ.",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -7364,7 +7436,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "fork() nhân bản tiến trình cha (tạo tổng 2^n tiến trình, tức thêm 2^n − 1 con mới). Kết thúc bình thường trong Linux dùng exit(). Tiến trình chạy nền là daemon.",
+      "hint": "Tiến trình con tạo bởi `fork()` nhận bản sao độc lập của Stack, Heap và PC; chỉ vùng nhớ được ánh xạ dùng chung mới được chia sẻ trực tiếp giữa cha và con.",
       "extId": "fork_exit_zombie"
     },
     {
@@ -7405,7 +7477,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Khi RAM không đủ chứa tất cả tiến trình cùng lúc, HĐH tạm đưa tiến trình đang chờ ra đĩa (swap out) để nhường chỗ nạp tiến trình khác — đó là cơ chế nào?",
       "extId": "memory_allocation_fit"
     },
     {
@@ -7470,7 +7542,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "Giải pháp **Sleep và Wakeup** giúp **không lãng phí thời gian CPU** (**B**) bằng cách **chặn (block/sleep) tiến trình khi không thể vào vùng găng cho đến khi tiến trình khác đánh thức nó dậy** (**C**), thay vì chạy vòng lặp chờ tích cực (busy waiting).",
+      "explanation": "**Sleep & Wakeup** chặn tiến trình khi chưa vào được CS cho đến khi được đánh thức (**C**), nhờ đó tránh vòng lặp chờ tích cực và không lãng phí CPU (**B**).",
       "examSets": [
         "chi_thao"
       ],
@@ -7482,8 +7554,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": true,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "semaphore_ipc"
+      "hint": "Khác với chờ tích cực (busy waiting), cơ chế Sleep/Wakeup xử lý tiến trình chưa vào được CS như thế nào và tác động ra sao đến hiệu suất CPU?",
+      "extId": "semaphore_ipc",
+      "refTable": "sync_methods"
     },
     {
       "question": "Giả sử một máy tính với 4 page frame (0-3). Thời gian nạp (Loaded), thời gian truy cập sau cùng (Last Ref.), giá trị của bit R, M của mỗi trang được cho như hình (thời gian được tính là clock ticks). Hỏi trang nào sẽ được thay thế khi lỗi trang xảy ra nếu sử dụng thuật toán thay thế trang NRU (Hình QN51)?\n+------+--------+----------+---+---+\n| Page | Loaded | Last Ref. | R | M |\n+------+--------+----------+---+---+\n|  0   |  230   |   285    | 1 | 0 |\n|  1   |  120   |   285    | 0 | 0 |\n|  2   |  140   |   270    | 0 | 1 |\n|  3   |  110   |   280    | 1 | 1 |\n+------+--------+----------+---+---+",
@@ -7519,8 +7592,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_replacement"
+      "hint": "NRU phân trang thành 4 lớp ưu tiên theo cặp (R, M): lớp 0 (0,0) < lớp 1 (0,1) < lớp 2 (1,0) < lớp 3 (1,1), rồi chọn thay trang ở lớp thấp nhất khác rỗng.",
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Giả sử TLB (Translation Lookaside Buffer) được cho như hình sau. Điều gì sẽ xảy ra nếu CPU cố gắng thực hiện lệnh write lên trang ảo thứ 25? (Hình QN31)\n+-------+--------------+----------+------------+-------------------+\n| Valid | Virtual page  | Modified | Protection | Page frame number |\n+-------+--------------+----------+------------+-------------------+\n|   1   |     144       |    1     |    RW      |        35         |\n|   1   |      25       |    0     |    R X     |        45         |\n|   1   |     130       |    1     |    RW      |        52         |\n|   1   |     129       |    1     |    RW      |        55         |\n|   1   |      29       |    0     |    R X     |        44         |\n|   1   |      30       |    0     |    R X     |        33         |\n|   1   |     800       |    1     |    RW      |        75         |\n|   1   |     891       |    1     |    RW      |        15         |\n+-------+--------------+----------+------------+-------------------+",
@@ -7556,8 +7630,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_fault_thrashing"
+      "hint": "Tra dòng Virtual page = 25 trong bảng TLB và đối chiếu cột Protection (R X) với thao tác write của CPU để xác định loại lỗi phát sinh.",
+      "extId": "page_fault_thrashing",
+      "refTable": "pte_bits"
     },
     {
       "question": "Vấn đề với Test-and-Set khi nhiều tiến trình đang chờ để vào Critical Section, ________ có thể xảy ra vì các tiến trình chống lại việc truy cập vào tập tài nguyên.",
@@ -7582,7 +7657,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Khi nhiều tiến trình cùng chờ vào Critical Section bằng lệnh **Test-and-Set (TSL)** cơ bản, vì không có hàng đợi đảm bảo thứ tự công bằng (vi phạm Bounded Waiting), một tiến trình có thể bị chờ mãi không được vào vùng găng — hiện tượng **starvation**.",
+      "explanation": "**Test-and-Set (TSL)** không đảm bảo Bounded Waiting (thiếu hàng đợi công bằng), khiến một tiến trình có thể bị chờ vô hạn khi tranh chấp CS — dẫn đến **starvation** (**B**).",
       "examSets": [
         "chi_thao"
       ],
@@ -7594,8 +7669,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "sync_busy_waiting"
+      "hint": "Lệnh Test-and-Set cơ bản không có cơ chế xếp hàng công bằng (Bounded Waiting); nếu một tiến trình liên tục thua cuộc khi tranh khóa, hiện tượng gì sẽ xảy ra?",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Một tiến trình đang chạy thực hiện ở chế độ user và gọi 1 dịch vụ của hệ điều hành, nó cần phải thực thi ________ để chuyển điều khiển sang hệ điều hành.",
@@ -7631,7 +7707,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
+      "hint": "Để chuyển điều khiển đồng bộ từ User mode sang Kernel mode khi gọi dịch vụ HĐH, CPU cần thực thi loại lệnh ngắt mềm nào (phân biệt với ngắt cứng từ phần cứng)?",
       "extId": "process_pcb_state"
     },
     {
@@ -7706,7 +7782,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
-      "extId": "syscall_trap_shell"
+      "extId": "syscall_trap_shell",
+      "refTable": "cpu_modes"
     },
     {
       "question": "Giả sử rằng một máy tính với địa chỉ ảo 48 bits và địa chỉ vật lý 32 bits. Nếu kích thước 1 trang là 8KB thì số trang ảo sẽ là ____",
@@ -7780,7 +7857,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
       "hint": "SSTF: Ở mỗi bước, tính khoảng cách `|vị trí hiện tại − ứng viên|` và luôn chọn yêu cầu gần đầu từ nhất.",
-      "extId": "disk_scheduling"
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     },
     {
       "question": "Phát biểu nào sau đây về thiết bị block là sai (Có thể chọn nhiều đáp án)",
@@ -7806,7 +7884,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "Đề hỏi phát biểu **SAI** về thiết bị **block**:\n- **B (Sai → Chọn)** & **C (Sai → Chọn):** Lệnh `get`, `put` và lưu trữ theo dãy ký tự liên tiếp là đặc điểm của thiết bị **character**.\n- **A, D (Đúng):** Thiết bị block có kích thước khối từ 512B đến 64KB và có thể đọc/ghi độc lập từng block.",
+      "explanation": "Đề hỏi phát biểu **SAI** về thiết bị **block**: lệnh `get`/`put` (B) và lưu theo dãy ký tự (C) là đặc trưng của thiết bị **character** → chọn **B, C** (A và D đều đúng với block device).",
       "examSets": [
         "gg_form"
       ],
@@ -7817,8 +7895,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": true,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "io_software_spool_buffer"
+      "hint": "Chú ý câu hỏi tìm phát biểu SAI về thiết bị khối (block): hãy đối chiếu đặc điểm của block device với character device để lọc ra phương án sai.",
+      "extId": "io_software_spool_buffer",
+      "refTable": "block_vs_char"
     },
     {
       "question": "Giả sử rằng có các trang lần lượt nạp vào bộ nhớ theo thứ tự ABCDEFGH, bit R của các trang từ A đến H theo thứ tự như sau: 11011011. Nếu lỗi trang xảy ra thì trang nào sẽ được thay thế nếu sử dụng thuật toán Second chance?",
@@ -7855,7 +7934,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
       "hint": "Duyệt lần lượt từ trang đầu hàng đợi FIFO: nếu `R = 1` thì đặt lại `R = 0` và chuyển xuống cuối hàng đợi (tha mạng); trang **đầu tiên** gặp có `R = 0` sẽ bị thay thế.",
-      "extId": "page_replacement"
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Chống phân mảnh (defragmentation) là gì?",
@@ -7918,7 +7998,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "B"
       ],
-      "explanation": "Thiết bị **block** (như đĩa cứng, SSD, USB) có hai đặc trưng cơ bản:\n- **A (Đúng):** Lưu thông tin thành các khối kích thước cố định, thường từ 512 Bytes đến 64 KB.\n- **B (Đúng):** Mỗi block có địa chỉ riêng nên có thể đọc hoặc ghi độc lập từng block.\n- **C, D (Sai):** Là đặc điểm của thiết bị **character**.\n📌 **So sánh:** Phân loại thiết bị I/O theo Tanenbaum (MOS Ch.5.1.1): Block devices vs Character devices.",
+      "explanation": "Thiết bị **block** lưu dữ liệu theo khối cố định 512B–64KB (A đúng) và cho phép đọc/ghi độc lập từng block có địa chỉ riêng (B đúng). C và D là đặc trưng của thiết bị **character**.",
       "examSets": [
         "gg_form"
       ],
@@ -7929,8 +8009,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": true,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "io_software_spool_buffer"
+      "hint": "Nhớ đặc trưng của thiết bị khối (block device như đĩa cứng, USB): kích thước khối cố định, khả năng địa chỉ hóa từng khối so với dòng ký tự tuần tự.",
+      "extId": "io_software_spool_buffer",
+      "refTable": "block_vs_char"
     },
     {
       "question": "Một tiến trình thực thi code sau tạo thêm bao nhiêu tiến trình con mới (không tính tiến trình cha ban đầu)?\n#include <sys/types.h>\n#include<unistd.h>\nint main()\n{ fork();\n  fork();\n  return 0;\n}",
@@ -7966,7 +8047,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "fork() nhân bản tiến trình cha (tạo tổng 2^n tiến trình, tức thêm 2^n − 1 con mới). Kết thúc bình thường trong Linux dùng exit(). Tiến trình chạy nền là daemon.",
+      "hint": "Đọc kỹ câu hỏi: đề hỏi số tiến trình **con mới được tạo thêm** (không tính tiến trình cha ban đầu). Mỗi lệnh `fork()` sẽ nhân đôi tổng số tiến trình hiện có.",
       "extId": "sync_busy_waiting"
     },
     {
@@ -7992,7 +8073,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Cả 3 nhận xét đều đúng:\n- **1 đúng**: SRTF luôn ưu tiên tiến trình có thời gian còn lại ngắn nhất nên tiến trình dài có thể bị starvation.\n- **2 đúng**: Priority scheduling luôn ưu tiên tiến trình mức ưu tiên cao nên tiến trình mức ưu tiên thấp có thể bị starvation.\n- **3 đúng**: Kỹ thuật **Aging** tăng dần độ ưu tiên của các tiến trình phải chờ lâu trong hàng đợi Ready, đảm bảo cuối cùng chúng sẽ được cấp CPU.",
+      "explanation": "Cả 3 nhận xét đều đúng (**C**): **SRTF** và **Priority** đều có thể gây starvation cho tiến trình dài hoặc ưu tiên thấp (**1, 2**), còn **Aging** tăng dần độ ưu tiên theo thời gian chờ để khắc phục starvation (**3**).",
       "examSets": [
         "gg_form"
       ],
@@ -8003,8 +8084,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "cpu_scheduling"
+      "hint": "Kiểm tra cả 3 ý: SRTF và Priority có thể bỏ đói tiến trình dài/ưu tiên thấp không, và cơ chế tăng dần độ ưu tiên theo thời gian chờ (Aging) dùng để giải quyết vấn đề nào?",
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Phát biểu nào sau đây về BIOS là đúng? (Có thể chọn nhiều đáp án)",
@@ -8078,7 +8160,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Khi chuyển ngữ cảnh (Context Switch) giữa hai tiến trình, HĐH phải lưu trạng thái thanh ghi CPU (PC, SP, PSW...), còn TLB/bộ đệm hay dữ liệu không cần lưu vào PCB.",
+      "hint": "Khi context switch, HĐH bắt buộc lưu trạng thái thanh ghi thực thi của CPU vào PCB; còn bộ đệm dịch địa chỉ phần cứng có cần lưu vào PCB không hay sẽ bị xóa/đánh thẻ?",
       "extId": "process_pcb_state"
     },
     {
@@ -8104,7 +8186,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Cả 3 nhận xét I, II, III đều đúng: **SRTF** có thể gây starvation cho tiến trình dài (**I**); lập lịch **preemptive** (như SRTF, Preemptive Priority) có thể gây starvation (**II**); và **Round Robin** chia đều lát cắt CPU nên có thời gian phản hồi tốt hơn **FCFS** (**III**).",
+      "explanation": "Cả 3 nhận xét đều đúng (**C**): **SRTF** và lập lịch **preemptive** theo độ ưu tiên có thể gây starvation (**I, II**); **RR** chia lát cắt CPU nên có thời gian phản hồi tốt hơn **FCFS** (**III**).",
       "examSets": [
         "gg_form"
       ],
@@ -8115,8 +8197,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "cpu_scheduling"
+      "hint": "Đánh giá từng ý: thuật toán ưu tiên phần còn lại ngắn nhất và lập lịch có trưng dụng có thể gây đói CPU không, và chia lượng tử thời gian (RR) cải thiện thời gian phản hồi thế nào so với FCFS?",
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Giả sử trong hệ thống file của Linux, ta có cây thư mục sau:\n|-- home\n     |-- userx\n          |-- Pictures\n               |-- Dog\n               |-- Cat\n          |-- Documents\n|-- var\nNếu hiện tại thư mục hiện hành là /home/userx/Pictures/Dog, muốn thay đổi thư mục hiện hành sang Cat thì câu lệnh nào sau đây là sai?",
@@ -8152,7 +8235,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Chú ý dấu `/` ở đầu đường dẫn nghĩa là đi từ thư mục gốc (root); đối chiếu cây thư mục xem thư mục nào thực sự nằm ngay dưới `/`.",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -8189,7 +8272,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Đường dẫn bắt đầu bằng `/` được tính từ thư mục gốc; hãy kiểm tra xem `Pictures` nằm dưới `/` hay dưới `/home/userx`.",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -8228,8 +8311,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
-      "extId": "bios_mbr_boot"
+      "hint": "Trong 512 byte của MBR, có một cấu trúc 64 byte lưu thông tin của tối đa 4 phân vùng chính kèm cờ trạng thái khởi động — đó là cấu trúc nào?",
+      "extId": "bios_mbr_boot",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Magic number trên header của file thực thi nhằm để _____ và _____ (Có thể chọn nhiều đáp án)",
@@ -8266,7 +8350,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": true,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Suy nghĩ vai trò của mã nhận dạng (magic number) ở đầu file thực thi: giúp HĐH nhận diện định dạng hợp lệ và tránh chạy nhầm file rác/không đúng loại.",
       "extId": "fs_concepts_open"
     },
     {
@@ -8343,8 +8427,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": true,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_replacement"
+      "hint": "Xác định những thuật toán thay thế trang có sử dụng thông tin trang vừa được truy cập (bit R), và loại trừ FIFO cùng Optimal.",
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Hệ điều hành sử dụng FAT32 để quản lí các file trên đĩa. Nếu kích thước block là 4KB. Hỏi dung lượng của đĩa có thể lên đến bao nhiêu?",
@@ -8417,8 +8502,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "sync_busy_waiting"
+      "hint": "Thay giá trị khởi tạo `turn = 1` vào vòng lặp `while` của P0 và P1: tiến trình nào có điều kiện chờ sai ngay lập tức sẽ vào CS trước.",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Các yêu cầu truy xuất được gửi đến hàng đợi của đĩa theo thứ tự: 214, 154, 49, 126, 4, 23, và 70. Giả sử rằng đầu từ đang xuất phát ở cylinder 50. Tính tổng cộng đầu từ di chuyển qua bao nhiêu cylinder nếu sử dụng thuật toán SSF?",
@@ -8455,7 +8541,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
       "hint": "Tính tổng quãng đường đầu từ theo SSTF xuất phát từ `50`: luôn nhảy tới cylinder gần nhất rồi cộng dồn `|vị trí mới − vị trí cũ|`.",
-      "extId": "disk_scheduling"
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     },
     {
       "question": "Một máy tính cung cấp 65536 khung trang và kích thước của mỗi khung trang là 4096 bytes, địa chỉ vật lý sẽ là bao nhiêu bits?",
@@ -8517,7 +8604,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Cả 3 phát biểu A, B, C đều mô tả đúng bản chất thiết bị **character** (bàn phím, chuột, máy in, card mạng): lưu/truyền dãy ký tự liên tiếp, thao tác cơ bản `put`/`get`, không có thao tác tìm kiếm (`seek`) → chọn **D (Tất cả đều đúng)**.\n📌 **So sánh:** Ngược lại với character device, **block device** (đĩa cứng, USB) chia dữ liệu thành khối cố định 512B–64KB, có địa chỉ riêng và hỗ trợ `seek`.",
+      "explanation": "Thiết bị **character** truyền dãy ký tự liên tiếp (A), dùng thao tác `put`/`get` (B) và không có thao tác `seek` (C) → chọn **D (Tất cả đều đúng)**.",
       "examSets": [
         "gg_form",
         "de_album"
@@ -8530,8 +8617,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "io_software_spool_buffer"
+      "hint": "Kiểm tra cả 3 tiêu chí của thiết bị ký tự (character device): cấu trúc dòng dữ liệu, thao tác đọc/ghi mức thấp và khả năng tìm kiếm (seek).",
+      "extId": "io_software_spool_buffer",
+      "refTable": "block_vs_char"
     },
     {
       "question": "Một đĩa cứng HDD vật lý của máy IBM PC có 65536 cylinders, 16 heads, 63 sectors/ 1 track, và 512 bytes/ 1 sector. Kích thước của đĩa là bao nhiêu",
@@ -8642,7 +8730,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
       "hint": "SCAN / Elevator / LOOK: Phục vụ hết các yêu cầu theo hướng đang đi trước (SCAN đi tới biên, LOOK dừng ở yêu cầu xa nhất), sau đó mới đảo chiều.",
-      "extId": "disk_scheduling"
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     },
     {
       "question": "ISR - Interrupt Service Routine là một tiến trình dịch vụ ngắt được khởi tạo bởi ngắt phần cứng, lệnh ngắt phần mềm hoặc ngoại lệ và được sử dụng để triển khai trình điều khiển thiết bị (device drivers) hoặc chuyển đổi giữa các chế độ hoạt động được bảo vệ như lời gọi hệ thống(system calls). CPU thường thực thi tiến trình dịch vụ ngắt _____",
@@ -8678,7 +8767,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
+      "hint": "Nghĩ về tính toàn vẹn của lệnh máy trong chu kỳ lệnh: CPU có ngắt ngang giữa chừng một lệnh đang thực thi hay chờ hoàn tất lệnh hiện tại rồi mới kiểm tra ngắt?",
       "extId": "syscall_trap_shell"
     },
     {
@@ -8715,7 +8804,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
+      "hint": "Đi từ mức vật lý lên mức logic: trước hết tạo track/sector trên đĩa, sau đó chia phân vùng, cuối cùng mới tạo hệ thống tập tin cho từng phân vùng.",
       "extId": "fs_concepts_open"
     },
     {
@@ -8752,8 +8841,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 6: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "freespace_bitmap_linux"
+      "hint": "Đổi `4 bytes` ra bit rồi tính tỉ số giữa số bit của bitmap (`n bits`) và tổng số bit của bộ nhớ (`32n bits`).",
+      "extId": "freespace_bitmap_linux",
+      "refTable": "free_space"
     },
     {
       "question": "Một máy tính cung cấp 4 khung trang (0-3) cho mỗi chương trình. Lần lượt các khung trang được truy cập theo thứ tự : 0 2 1 3 2 0 1 3 thì lỗi trang xảy ra. Vậy khung trang nào sẽ được thay thế nếu sử dụng thuật toán LRU.",
@@ -8790,7 +8880,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
       "hint": "LRU (Least Recently Used) thay thế trang có lần tham chiếu gần nhất nằm xa hiện tại nhất (lâu chưa được dùng nhất).",
-      "extId": "page_replacement"
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Bộ điều khiển của đĩa mềm sử dụng lệnh RECALIBRATE để",
@@ -8818,7 +8909,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
+      "hint": "Khi bộ điều khiển đĩa mềm mất đồng bộ vị trí đầu từ (seek error), lệnh RECALIBRATE thực hiện thao tác đưa đầu từ về mốc chuẩn nào?",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -8844,7 +8935,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "**Disk (Đĩa)** là thiết bị ngoại vi I/O cần **device driver** đóng vai trò bộ chuyển dịch (translator) giữa các lời gọi I/O chuẩn của HĐH/ứng dụng và giao diện thanh ghi phần cứng của bộ điều khiển đĩa (chọn B). RAM, Register và Cache được CPU truy xuất trực tiếp bằng phần cứng.\n📌 **So sánh:** Device driver là lớp thứ 2 trong kiến trúc 4 lớp phần mềm I/O, giúp cô lập sự khác biệt phần cứng khỏi phần còn lại của HĐH.",
+      "explanation": "**Disk** là thiết bị ngoại vi I/O nên cần **device driver** làm bộ chuyển dịch giữa HĐH và thanh ghi phần cứng bộ điều khiển (chọn B). RAM, Register và Cache được CPU truy cập trực tiếp.",
       "examSets": [
         "gg_form"
       ],
@@ -8855,8 +8946,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "io_software_spool_buffer"
+      "hint": "Phân biệt các loại bộ nhớ được CPU truy cập trực tiếp bằng phần cứng với thiết bị ngoại vi I/O cần device driver làm bộ phiên dịch.",
+      "extId": "io_software_spool_buffer",
+      "refTable": "io_4layers"
     },
     {
       "question": "Lệnh format mức cao trên mỗi partition của đĩa, nhằm mục đích ________",
@@ -8892,7 +8984,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
-      "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
+      "hint": "Format mức cao diễn ra sau khi đã chia phân vùng, nhằm thiết lập các cấu trúc logic của hệ thống file trên partition (khác với định dạng track/sector vật lý).",
       "extId": "fs_concepts_open"
     },
     {
@@ -8929,7 +9021,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Phân biệt vùng nhớ tiến trình: Text segment chứa mã lệnh thực thi (read-only, kích thước cố định); Data segment chứa biến toàn cục/tĩnh/chuỗi/mảng (có thể tăng/swap).",
+      "hint": "So sánh Data segment với Text segment: vùng nhớ lưu dữ liệu biến/mảng của chương trình có đặc tính đọc-ghi, mở rộng kích thước và swap ra đĩa như thế nào?",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -9040,8 +9132,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_fault_thrashing"
+      "hint": "Kiểm tra dòng Virtual page = 25 trong TLB: bit Valid bằng 1 nhưng cột Protection chỉ ghi R X — thao tác write sẽ vi phạm điều gì?",
+      "extId": "page_fault_thrashing",
+      "refTable": "pte_bits"
     },
     {
       "question": "Giả sử một máy tính với 16 bits địa chỉ ảo sử dụng bảng trang một mức và 15 bits địa chỉ vật lý. Nội dung bảng trang được cho như hình. Địa chỉ vật lý ra sẽ được MMU ánh xạ là bao nhiêu với địa chỉ ảo vào là 1001 0000 0000 0100?\n\nBảng trang một mức (16 bit địa chỉ ảo → 15 bit địa chỉ vật lý):\nVirtual page | Page frame number | P/A\n0            | 010               | 1\n1            | 011               | 1\n2            | 100               | 1\n3..14        | 000               | 0\n15           | 111               | 1",
@@ -9077,8 +9170,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "paging_multilevel_tlb"
+      "hint": "Lấy 4 bit đầu của địa chỉ ảo làm số hiệu trang ảo (VPN), tra dòng tương ứng trong bảng trang và xem giá trị bit P/A.",
+      "extId": "paging_multilevel_tlb",
+      "refTable": "pte_bits"
     },
     {
       "question": "Bit Modified (M) được thiết kế trong Bảng trang nhằm mục đích _________",
@@ -9103,7 +9197,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Bit **Modified (M / Dirty bit)** đánh dấu trang có bị thay đổi nội dung hay không. Khi lỗi trang xảy ra và cần đuổi trang, nếu M = 0 thì không cần ghi trang ra đĩa, giúp **làm giảm thời gian thay thế trang**.\n📌 **So sánh:** Ghi một trang bẩn ra đĩa tốn thêm một thao tác disk I/O rất chậm so với chỉ đọc trang mới vào.",
+      "explanation": "Bit **Modified (M)** cho biết trang đã bị sửa đổi chưa; nếu `M = 0` thì không cần ghi ngược ra đĩa khi đuổi trang, giúp **giảm thời gian thay thế trang**.",
       "examSets": [
         "gg_form"
       ],
@@ -9114,8 +9208,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_fault_thrashing"
+      "hint": "Bit Modified (Dirty) đánh dấu trang đã bị ghi sửa hay chưa — hãy nghĩ xem khi thay trang sạch (chưa sửa), HĐH bỏ qua được bước tốn thời gian nào?",
+      "extId": "page_fault_thrashing",
+      "refTable": "pte_bits"
     },
     {
       "question": "Các yêu cầu truy xuất được gửi đến hàng đợi của đĩa theo thứ tự: 71, 147, 30, 4, 124, 23, 200, 76.\n   Giả sử rằng đầu từ đang xuất phát ở cylinder 60. Thứ tự thực hiện sẽ như thế nào nếu sử dụng thuật toán SSTF?",
@@ -9152,7 +9247,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
       "hint": "SSTF: Ở mỗi bước, tính khoảng cách `|vị trí hiện tại − ứng viên|` và luôn chọn yêu cầu gần đầu từ nhất.",
-      "extId": "disk_scheduling"
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     },
     {
       "question": "Phát biểu nào sau đây về mô hình Client-Server là KHÔNG đúng?",
@@ -9188,8 +9284,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Đặc điểm kiến trúc HĐH: Monolithic chạy chung trong kernel; Microkernel tối giản kernel; Client-Server đặt các server dịch vụ ở user mode và giao tiếp qua message passing (phù hợp hệ phân tán).",
-      "extId": "os_intro_arch"
+      "hint": "Xét cơ chế giao tiếp truyền thông điệp (message passing) trong mô hình Client-Server: tiến trình client và server có bắt buộc phải nằm trên cùng một máy vật lý không?",
+      "extId": "os_intro_arch",
+      "refTable": "os_arch"
     },
     {
       "question": "Phát biểu nào về data segment là đúng?",
@@ -9225,7 +9322,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Phân biệt vùng nhớ tiến trình: Text segment chứa mã lệnh thực thi (read-only, kích thước cố định); Data segment chứa biến toàn cục/tĩnh/chuỗi/mảng (có thể tăng/swap).",
+      "hint": "Nhớ sự khác nhau giữa Text segment (chỉ đọc, cố định) và Data segment trong không gian địa chỉ tiến trình để loại trừ các mệnh đề sai.",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -9288,7 +9385,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "**Lỗi trang (Page Fault)** xảy ra khi CPU tham chiếu tới một trang ảo hợp lệ nhưng trang đó **hiện chưa được nạp vào bộ nhớ chính (RAM)** (`bit Present/Absent = 0`, dữ liệu đang nằm trên đĩa cứng/swap). Cần phân biệt rõ: *'Không nằm trên thiết bị lưu trữ'* là bẫy đánh tráo giữa ổ đĩa với RAM; còn *'Vượt quá phạm vi bộ nhớ cấp phát'* gây lỗi bảo vệ bộ nhớ (**Segmentation Fault / Protection Fault**), không phải Page Fault thông thường.",
+      "explanation": "**Lỗi trang (Page Fault)** xảy ra khi CPU tham chiếu tới một trang hợp lệ nhưng hiện **chưa nằm trong bộ nhớ chính (RAM)** (`P/A = 0`). Truy cập vượt phạm vi cấp phát gây Protection/Segmentation Fault.",
       "examSets": [
         "de_album"
       ],
@@ -9299,8 +9396,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_fault_thrashing"
+      "hint": "Phân biệt lỗi trang (trang hợp lệ nhưng chưa có trong RAM) với lỗi bảo vệ bộ nhớ (truy cập vượt quá vùng cấp phát) và tránh nhầm RAM với ổ đĩa.",
+      "extId": "page_fault_thrashing",
+      "refTable": "pte_bits"
     },
     {
       "question": "Hệ điều hành sử dụng FAT32 để quản lý file trên đĩa. Nếu kích thước block = 4KB,\n    hỏi dung lượng tối đa của đĩa có thể lên đến bao nhiêu?",
@@ -9373,7 +9471,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Cân nhắc sự đánh đổi (trade-off) của kích thước block đĩa: block lớn làm tăng hay giảm phân mảnh nội ở block cuối mỗi tệp, và ảnh hưởng ra sao đến tốc độ đọc?",
       "extId": "os_intro_arch"
     },
     {
@@ -9399,7 +9497,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "**Trình điều khiển thiết bị (Device Driver)** là thành phần trung gian trực tiếp phiên dịch và điều phối giao tiếp giữa phần cứng thiết bị I/O cụ thể với CPU / nhân hệ điều hành.",
+      "explanation": "**Trình điều khiển thiết bị (Device Driver)** là lớp trung gian trực tiếp phiên dịch và điều phối giao tiếp giữa phần cứng thiết bị I/O với CPU/nhân HĐH (chọn C).",
       "examSets": [
         "de_album"
       ],
@@ -9411,8 +9509,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "io_software_spool_buffer"
+      "hint": "Xác định thành phần trung gian trong hệ thống I/O chịu trách nhiệm phiên dịch lệnh giữa CPU/nhân HĐH và từng thiết bị phần cứng cụ thể.",
+      "extId": "io_software_spool_buffer",
+      "refTable": "io_4layers"
     },
     {
       "question": "Các yêu cầu truy xuất đĩa theo thứ tự: 200, 171, 47, 126, 4, 124, 23, 500, 76.\n    Đầu từ xuất phát ở cylinder 50 và arm đang hướng ra xa. Tổng quãng đường di chuyển (Elevator/LOOK) là bao nhiêu cylinder?",
@@ -9449,7 +9548,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
       "hint": "Theo Elevator (LOOK) hướng tăng từ `50`: đi thẳng tới yêu cầu lớn nhất (`500`), rồi đảo chiều đi thẳng về yêu cầu nhỏ nhất (`4`).",
-      "extId": "disk_scheduling"
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     },
     {
       "question": "Hệ điều hành Ubuntu 22.x LTS đang sử dụng hệ thống file ____.",
@@ -9485,7 +9585,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Nhớ dòng hệ thống tập tin bản địa của Linux (ext2 → ext3 → ...): phiên bản mặc định hiện đại nhất trên các bản Ubuntu LTS gần đây là gì?",
       "extId": "fs_concepts_open"
     },
     {
@@ -9520,7 +9620,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
+      "hint": "Trong low-level format, ngoài vùng điều khiển (Preamble, ECC, gap), hãy nghĩ đến cách tính các sector dự phòng (spare sectors) vào dung lượng khả dụng.",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -9555,8 +9655,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_replacement"
+      "hint": "Theo NRU, chia các trang thành 4 lớp theo cặp (R, M): lớp 0 (0,0) < lớp 1 (0,1) < lớp 2 (1,0) < lớp 3 (1,1) và thay trang ở lớp thấp nhất khác rỗng.",
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Bit nào trong mục nhập bảng trang (page table entry) được sử dụng để xác định lỗi trang (page fault)?",
@@ -9581,7 +9682,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "**Bit có mặt/vắng mặt (Present/Absent bit)** cho biết trang ảo có đang được ánh xạ trong RAM không. Khi CPU truy cập trang có bit này bằng 0, MMU kích hoạt ngắt **lỗi trang (Page fault)**.",
+      "explanation": "**Present/Absent bit** cho biết trang ảo có đang nằm trong RAM hay không; khi bit này bằng 0, MMU phát sinh ngắt **lỗi trang (Page fault)**.",
       "examSets": [],
       "sources": [
         "HN14.docx"
@@ -9590,8 +9691,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_fault_thrashing"
+      "hint": "Để biết một trang ảo có đang hiện diện trong RAM hay cần phát sinh lỗi trang để nạp từ đĩa, MMU kiểm tra bit trạng thái nào trong PTE?",
+      "extId": "page_fault_thrashing",
+      "refTable": "pte_bits"
     },
     {
       "question": "Các yêu cầu truy xuất được gửi đến hàng đợi của đĩa theo thứ tự: 151, 47, 126, 4, 111, 23, 500 và 76. Giả sử rằng đầu từ đang xuất phát ở cylinder 50 và hướng di chuyển UP. Thứ tự thực hiện sẽ như thế nào nếu sử dụng thuật toán Elevator?",
@@ -9626,7 +9728,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
       "hint": "SCAN / Elevator / LOOK: Phục vụ hết các yêu cầu theo hướng đang đi trước (SCAN đi tới biên, LOOK dừng ở yêu cầu xa nhất), sau đó mới đảo chiều.",
-      "extId": "disk_scheduling"
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     },
     {
       "question": "Giả sử TLB (Translation Lookaside Buffer) được cho như hình sau. Điều gì sẽ xảy ra nếu CPU cố gắng thực hiện lệnh write lên trang ảo thứ 25? (Hình QN31)\nValid\nVirtual page\nModified\nProtection\nPage frame number\n1\n144\n1\nRW\n35\n1\n25\n0\nRX\n45\n1\n130\n1\nRW\n52\n1\n129\n1\nRW\n55\n1\n29\n0\nRX\n44\n1\n30\n0\nRX\n33\n1\n890\n1\nRW\n75\n1\n891\n1\nRW\n15",
@@ -9660,8 +9763,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_fault_thrashing"
+      "hint": "Tra dòng Virtual page = 25 trong TLB: bit Valid = 1 nhưng Protection là RX (không có quyền W) — hãy xác định loại lỗi khi CPU thực hiện write.",
+      "extId": "page_fault_thrashing",
+      "refTable": "pte_bits"
     },
     {
       "question": "Giả sử một máy tính với 16 bits địa chỉ ảo sử dụng bảng trang một mức như hình vẽ và 15 bits địa chỉ bộ nhớ vật lý. Địa chỉ vật lý nào sau đây sẽ được MMU ánh xạ nếu địa chỉ ảo vào là 1001 0000 0000 0100 ? (Hình QN30)\nVirtual page\nPage frame number\nP/A\n0\n010\n1\n1\n011\n1\n2\n100\n1\n3\n000\n0\n4\n000\n0\n5\n000\n0\n6\n000\n0\n7\n000\n0\n8\n000\n0\n9\n000\n0\n10\n000\n0\n11\n000\n0\n12\n000\n0\n13\n000\n0\n14\n000\n0\n15\n111\n1",
@@ -9695,8 +9799,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "paging_multilevel_tlb"
+      "hint": "Xác định số hiệu trang ảo (VPN) từ 4 bit đầu của địa chỉ ảo, sau đó tra cột P/A của trang đó trong bảng trang để biết có ánh xạ được không.",
+      "extId": "paging_multilevel_tlb",
+      "refTable": "pte_bits"
     },
     {
       "question": "Phát biểu nào sau đây không đúng về cấp phát liên tục của files?",
@@ -9730,8 +9835,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "fs_allocation_methods"
+      "hint": "Đánh giá ưu/nhược điểm của cấp phát liên tục (như trên CD-ROM): đơn giản, tốc độ đọc cao, và lưu ý cách đề thi đánh giá yếu tố phân mảnh.",
+      "extId": "fs_allocation_methods",
+      "refTable": "fs_alloc"
     },
     {
       "question": "Lời gọi hệ thống nào sau cho phép hệ điều hành thông báo một file đang đến và thiết lập thuộc tính cho file?",
@@ -9765,7 +9871,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
-      "hint": "Phân biệt: `CREATE` báo hệ thống tạo file mới & thiết lập thuộc tính ban đầu; `OPEN` nạp thuộc tính và danh sách địa chỉ đĩa của file vào RAM để truy cập nhanh.",
+      "hint": "Xác định lời gọi hệ thống dùng để khởi tạo một tập tin mới và gán các thuộc tính ban đầu (khác với lệnh mở file đã tồn tại).",
       "extId": "fs_concepts_open"
     },
     {
@@ -9800,7 +9906,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
-      "hint": "Phân biệt: `CREATE` báo hệ thống tạo file mới & thiết lập thuộc tính ban đầu; `OPEN` nạp thuộc tính và danh sách địa chỉ đĩa của file vào RAM để truy cập nhanh.",
+      "hint": "Lệnh `OPEN` không đọc hay ghi nội dung ngay, mà chuẩn bị siêu dữ liệu và vị trí các khối đĩa của file trong RAM để truy xuất nhanh về sau.",
       "extId": "fs_concepts_open"
     },
     {
@@ -9835,7 +9941,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Nghĩ về cách tổ chức thư mục quen thuộc trên Windows/Linux/macOS: có một thư mục gốc chứa nhiều tầng thư mục con phân nhánh.",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -9905,8 +10011,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_replacement"
+      "hint": "Theo dõi 3 khung trang theo thuật toán LRU (đổi trang lâu chưa được truy cập nhất khi đầy) và chú ý đếm cả các lần nạp trang ban đầu vào khung trống.",
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Trong kỹ thuật phân trang, khối dữ liệu có kích thước cố định của bộ nhớ vật lý được gọi là gì?",
@@ -9941,7 +10048,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Phân biệt trong Paging: không gian địa chỉ ảo chia thành **Page (trang)**, còn bộ nhớ vật lý (RAM) chia thành các khung kích thước tương ứng.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Đối với các thread cùng thuộc chung một tiến trình thì tài nguyên nào sau đây không được chia sẻ giữa các thread?",
@@ -9966,7 +10074,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Các thread cùng một tiến trình chia sẻ **Code**, **Data** (biến toàn cục, heap) và **tệp đang mở (quản lý file)**, nhưng không chia sẻ **Ngăn xếp (Stack)** — mỗi thread có Stack riêng để lưu địa chỉ trả về và biến cục bộ của các lời gọi hàm.",
+      "explanation": "Các thread cùng tiến trình chia sẻ Code, Data và quản lý file, nhưng không chia sẻ **Ngăn xếp (Stack)** vì mỗi thread cần stack riêng cho các lời gọi hàm độc lập (**A**).",
       "examSets": [],
       "sources": [
         "HN14.docx"
@@ -9975,8 +10083,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Luồng (Threads) & Đa luồng",
       "multi": false,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
-      "extId": "threads_models"
+      "hint": "Các luồng cùng tiến trình chia sẻ chung vùng mã lệnh, dữ liệu toàn cục và tệp đang mở; nhưng mỗi luồng cần vùng nhớ riêng nào để lưu biến cục bộ và ngữ cảnh gọi hàm?",
+      "extId": "threads_models",
+      "refTable": "thread_share"
     },
     {
       "question": "Chữ kí của hệ điều hành Windows là:",
@@ -10010,8 +10119,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "os_intro_arch"
+      "hint": "Nhớ 2 byte cuối (byte 510–511) ở cuối Master Boot Record / Boot Sector chuẩn IBM PC dùng để BIOS nhận diện ổ đĩa có thể boot.",
+      "extId": "os_intro_arch",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Kích thước Cluster có thể thay đổi:",
@@ -10037,7 +10147,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Cluster là đơn vị cấp phát logic gồm `2^k` sector liên tiếp; kích thước này có cố định cứng từ nhà sản xuất đĩa hay có thể chọn khi format?",
       "extId": "fs_allocation_methods"
     },
     {
@@ -10063,7 +10173,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Trong hệ thống tập tin FAT (FAT12/FAT16/FAT32), mỗi phần tử thư mục (Directory Entry / phần tử Root) có kích thước cố định là **32 bytes (32B)** (A), lưu tên file 8.3 (11B), thuộc tính (1B), ngày giờ tạo/truy cập/sửa đổi, số hiệu cluster đầu tiên và kích thước file (4B).",
+      "explanation": "Trong hệ thống FAT, mỗi phần tử thư mục (Directory Entry / phần tử Root) có kích thước cố định là **32 bytes (32B)** → chọn **A**.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10072,8 +10182,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
-      "extId": "root_hex_decode"
+      "hint": "Mỗi mục trong bảng thư mục (Directory Entry) của FAT chứa tên 8.3 (11B), thuộc tính, ngày giờ, cluster đầu và kích thước file (4B) — tổng cộng bao nhiêu byte?",
+      "extId": "root_hex_decode",
+      "refTable": "fat_dir_entry"
     },
     {
       "question": "Sự khác nhau giữa FAT12, FAT16, FAT32 là:",
@@ -10098,7 +10209,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Sự khác nhau cơ bản định nghĩa nên tên gọi FAT12, FAT16 và FAT32 là **kích thước của mỗi phần tử (entry) trong bảng FAT** (A): lần lượt là **12 bit**, **16 bit** và **32 bit** (trong đó FAT32 dùng 28 bit đánh địa chỉ cluster và 4 bit dự trữ).",
+      "explanation": "Con số 12, 16, 32 trong tên gọi chỉ **kích thước của mỗi phần tử (entry) trong bảng FAT** (lần lượt là 12 bit, 16 bit và 32 bit) → chọn **A**.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10107,8 +10218,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
-      "extId": "fat_system_details"
+      "hint": "Các con số `12`, `16`, `32` trong tên gọi FAT12/FAT16/FAT32 trực tiếp chỉ độ rộng (tính bằng bit) của thành phần nào?",
+      "extId": "fat_system_details",
+      "refTable": "fs_compare"
     },
     {
       "question": "Kích thước để quản lí một phân vùng chính trong Master Boot là:",
@@ -10142,8 +10254,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
-      "extId": "bios_mbr_boot"
+      "hint": "Bảng phân vùng (Partition Table) trong MBR có tổng kích thước 64 byte và quản lý tối đa 4 phân vùng chính — suy ra kích thước mỗi mục là bao nhiêu?",
+      "extId": "bios_mbr_boot",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Theo chuẩn IDE, trên track thường có bao nhiêu sector?",
@@ -10177,7 +10290,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Trong chuẩn địa chỉ vật lý CHS của IDE (BIOS INT 13h), trường số hiệu sector dài 6 bit và đánh số từ 1 — vậy tối đa có bao nhiêu sector trên mỗi track?",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -10203,7 +10316,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Bảng **FAT (File Allocation Table)** (D) lưu trữ danh sách liên kết các cluster tạo nên từng tập tin (mỗi ô `FAT[i]` chứa số hiệu cluster kế tiếp của cluster `i`, hoặc dấu hiệu kết thúc EOC). Root chỉ lưu số hiệu cluster đầu tiên, còn Data area lưu nội dung dữ liệu thực của tập tin.",
+      "explanation": "Bảng **FAT (File Allocation Table)** (D) lưu danh sách liên kết các cluster của từng file (Root chỉ lưu cluster đầu, còn Data area lưu nội dung file).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -10212,8 +10325,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
-      "extId": "fs_allocation_methods"
+      "hint": "Root chỉ giữ số hiệu cluster đầu tiên của file; bảng nào lưu chuỗi liên kết chỉ ra cluster kế tiếp cho tới hết file?",
+      "extId": "fs_allocation_methods",
+      "refTable": "fs_alloc"
     },
     {
       "question": "Lưu trữ thông tin về các phân vùng chính là:",
@@ -10247,8 +10361,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
-      "extId": "bios_mbr_boot"
+      "hint": "Phân biệt bản ghi khởi động nằm ở đầu toàn bộ ổ đĩa cứng (chứa bảng phân vùng) với Boot Sector nằm ở đầu từng phân vùng riêng lẻ.",
+      "extId": "bios_mbr_boot",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Để đọc dữ liệu của file thì thứ tự truy nhập là:",
@@ -10282,7 +10397,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Lần theo luồng tìm file trên hệ thống FAT: trước hết tìm tên file để lấy cluster đầu, rồi tra chuỗi cluster, cuối cùng mới đọc nội dung thực.",
       "extId": "fat_system_details"
     },
     {
@@ -10317,7 +10432,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Các tham số cấu trúc của phân vùng FAT (số byte/sector, số sector/cluster, số phần tử tối đa của Root...) được ghi trong bảng BPB ở vùng nào?",
       "extId": "fs_concepts_open"
     },
     {
@@ -10352,8 +10467,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
-      "extId": "fat_system_details"
+      "hint": "Chú ý phân biệt đơn vị `b` (bit) và `B` (Byte): con số `32` trong FAT32 là số bit hay số byte của một entry bảng FAT?",
+      "extId": "fat_system_details",
+      "refTable": "fs_compare"
     },
     {
       "question": "Hệ thống quản lí file bao gồm hệ thống truy nhập mức logic và hệ thống truy nhập mức vật lý?",
@@ -10379,7 +10495,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 6: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Hệ thống file vừa làm việc với tên file/bản ghi logic phía người dùng, vừa phải ánh xạ xuống block/sector trên đĩa — tương ứng với mấy tầng truy nhập?",
       "extId": "fs_concepts_open"
     },
     {
@@ -10414,7 +10530,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Theo Tanenbaum và giáo trình BKHN, HĐH có 2 vai trò song song: vừa quản lý tài nguyên (Resource Manager) vừa mở rộng máy giúp người dùng khai thác phần cứng dễ dàng.",
       "extId": "os_intro_arch"
     },
     {
@@ -10449,7 +10565,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt khái niệm 'chương trình' (tệp mã lệnh nằm tĩnh trên đĩa) với 'tiến trình' (thực thể động đang được nạp và thực thi trên hệ thống).",
       "extId": "process_pcb_state"
     },
     {
@@ -10484,8 +10600,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Luồng (Threads) & Đa luồng",
       "multi": false,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
-      "extId": "threads_models"
+      "hint": "Theo giáo trình Silberschatz, thread là đơn vị cơ bản sử dụng CPU bên trong tiến trình; hãy kiểm tra phương án nào liệt kê đầy đủ các thành phần thực thi (PC, thanh ghi, stack) của nó.",
+      "extId": "threads_models",
+      "refTable": "thread_share"
     },
     {
       "question": "Phương pháp dự báo và tránh tắc nghẽn thường được áp dụng với hệ thống có đặc điểm nào?",
@@ -10554,7 +10671,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Kiểm tra xem cả 3 góc nhìn (quản lý tài nguyên, tạo môi trường khai thác thuận lợi, giao diện giữa người dùng và phần cứng) có đều đúng với định nghĩa HĐH không.",
       "extId": "os_intro_arch"
     },
     {
@@ -10590,7 +10707,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
-      "extId": "syscall_trap_shell"
+      "extId": "syscall_trap_shell",
+      "refTable": "cpu_modes"
     },
     {
       "question": "Thành phần nào không phải là thành phần của hệ điều hành?",
@@ -10624,7 +10742,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
+      "hint": "Lưu ý góc nhìn giáo trình BKHN cổ điển (thời MS-DOS/IBM PC): nhóm quản lý tiến trình, bộ nhớ, tệp tin nằm trong nhân, còn thành phần gắn với phần cứng rời được tách riêng.",
       "extId": "os_intro_arch"
     },
     {
@@ -10659,7 +10777,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt các góc nhìn HĐH trong giáo trình BKHN: ai nhìn HĐH như lớp phần mềm phủ lên phần cứng vật lý để tạo máy logic mới, khác với góc nhìn đối thoại của lập trình viên?",
       "extId": "os_intro_arch"
     },
     {
@@ -10694,7 +10812,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Nhớ đủ 5 tính chất chung của HĐH theo giáo trình BKHN: Tin cậy & chuẩn xác, Bảo vệ, Hiệu quả, Thuận tiện, Kế thừa & thích nghi — loại trừ tính chất thừa.",
       "extId": "os_intro_arch"
     },
     {
@@ -10729,7 +10847,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Quản lý Vào/Ra & Đĩa",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Từ thế hệ thứ ba, để CPU không phải điều khiển trực tiếp phần cứng ngoại vi chậm, hệ thống chèn thêm tầng trung gian nào giữa CPU và thiết bị ngoại vi?",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -10764,7 +10882,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Từ khóa 'chia thành nhiều phần độc lập' và 'ghép nối qua đầu vào/đầu ra' tương ứng với nguyên lí thiết kế cấu trúc chia nhỏ nào của HĐH?",
       "extId": "os_intro_arch"
     },
     {
@@ -10799,7 +10917,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Để tách biệt phần mềm với đối tượng vật lý, HĐH quản lý gián tiếp mọi tài nguyên thông qua cấu trúc bảng mô tả nào?",
       "extId": "os_intro_arch"
     },
     {
@@ -10834,7 +10952,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Ví dụ sao chép tệp bằng lệnh, kéo thả hoặc phím tắt minh họa cho nguyên lí thiết kế nào (nhiều cách làm cho cùng một việc)?",
       "extId": "os_intro_arch"
     },
     {
@@ -10869,8 +10987,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
-      "extId": "fat_system_details"
+      "hint": "Trường lưu kích thước file trong một phần tử thư mục 32 byte của FAT rộng đúng `4 bytes = 32 bits` không dấu → giá trị lớn nhất `2^32 - 1` byte xấp xỉ bao nhiêu?",
+      "extId": "fat_system_details",
+      "refTable": "fs_compare"
     },
     {
       "question": "Một tiến trình phải có tối đa bao nhiêu luồng (thread)?",
@@ -10904,7 +11023,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Luồng (Threads) & Đa luồng",
       "multi": false,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
+      "hint": "Đọc kỹ từ khóa **'tối đa'** (đừng nhầm với 'tối thiểu' là 1 luồng): HĐH có cố định số luồng tối đa là 1 hay 3 không, hay phụ thuộc vào tài nguyên hệ thống?",
       "extId": "threads_models"
     },
     {
@@ -10931,7 +11050,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt hai góc nhìn quản lý bộ nhớ: bộ nhớ logic gắn với cách tổ chức cấu trúc chương trình, còn bộ nhớ vật lý gắn với cấp phát khung/vùng RAM.",
       "extId": "memory_allocation_fit"
     },
     {
@@ -10958,7 +11077,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
+      "hint": "Nhớ lại đặc điểm của cấu trúc chương trình tuyến tính (linear): toàn bộ mã lệnh và dữ liệu được gộp thành mấy khối khi biên tập và nạp vào RAM?",
       "extId": "segmentation_program_struct"
     },
     {
@@ -10993,7 +11112,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
+      "hint": "Cấu trúc nào gộp toàn bộ chương trình thành một khối duy nhất không tách rời nên không thể chia sẻ từng phần mã cho chương trình khác?",
       "extId": "segmentation_program_struct"
     },
     {
@@ -11028,7 +11147,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Trong cấu trúc module (theo giáo trình BKHN), công cụ nào đảm nhiệm tách mã nguồn thành các module độc lập (code, data, stack...) khi biên dịch?",
       "extId": "segmentation_program_struct"
     },
     {
@@ -11063,7 +11182,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Ai là thành phần chịu trách nhiệm khởi tạo và cập nhật Page Table cho từng tiến trình để ánh xạ trang logic sang khung trang vật lý?",
       "extId": "paging_multilevel_tlb"
     },
     {
@@ -11098,7 +11217,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Theo giáo trình BKHN, phân vùng cố định theo dõi các phân vùng chưa được cấp phát bằng cấu trúc danh sách hay bản đồ bit?",
       "extId": "memory_allocation_fit"
     },
     {
@@ -11133,7 +11252,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Khác với phân vùng cố định (có sẵn số phân vùng xác định), phân vùng động chia kích thước linh hoạt theo từng tiến trình nên số chương trình tối đa nạp được ra sao?",
       "extId": "memory_allocation_fit"
     },
     {
@@ -11168,7 +11287,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Ôn lại phân loại theo giáo trình BKHN giữa hai phương pháp quản lý vùng trống (Danh sách vùng tự do vs Bản đồ bitmap) cho phân vùng cố định và phân vùng động.",
       "extId": "memory_allocation_fit"
     },
     {
@@ -11203,8 +11322,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "segmentation_program_struct"
+      "hint": "Mỗi mục nhập (entry) trong bảng quản lý đoạn (Segment Table) đại diện cho một thành phần logic nào của chương trình?",
+      "extId": "segmentation_program_struct",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Kích thước một trang (máy 386) là:",
@@ -11238,7 +11358,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Kiến trúc Intel 80386 (x86 32-bit) dùng 12 bit offset cho địa chỉ trong trang — hãy tính 2^12 byte bằng bao nhiêu KB.",
       "extId": "paging_multilevel_tlb"
     },
     {
@@ -11273,7 +11393,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
+      "hint": "Khác với bảng trang thông thường (mỗi tiến trình có 1 bảng riêng), bảng trang ngược (Inverted Page Table) quản lý theo từng khung trang vật lý của toàn hệ thống.",
       "extId": "paging_multilevel_tlb"
     },
     {
@@ -11308,7 +11428,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
+      "hint": "Nhớ lại ví dụ phân trang nhiều cấp trong giáo trình BKHN (tương ứng kiến trúc 4 cấp như x86-64: PML4 → PDPT → PD → PT) để chọn số lượng bảng tương ứng.",
       "extId": "paging_multilevel_tlb"
     },
     {
@@ -11343,7 +11463,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
+      "hint": "Theo giáo trình BKHN, tài nguyên hệ thống gồm 4 nhóm: Bộ xử lý, Bộ nhớ, Thiết bị I/O và Thông tin (tệp tin/chương trình) — đối chiếu kỹ từng phương án xem có thiếu hay thừa HĐH không.",
       "extId": "os_intro_arch"
     },
     {
@@ -11378,7 +11498,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Nhớ mô hình phân tầng 4 thành phần kinh điển của một hệ thống máy tính (từ dưới lên trên: từ phần cứng đến người dùng cuối).",
       "extId": "os_intro_arch"
     },
     {
@@ -11448,8 +11568,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "segmentation_program_struct"
+      "hint": "Đếm các bước truy cập RAM khi không có TLB: (1) tra bảng đoạn → (2) tra bảng trang của đoạn → (3) truy cập dữ liệu thực tế.",
+      "extId": "segmentation_program_struct",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Sector có địa chỉ vật lí CHS (1,0,1) là sector có địa chỉ tuyệt đối trên ổ đĩa mềm là:",
@@ -11588,7 +11709,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Trong FAT16 (mỗi phần tử 16 bit = 4 chữ số hex), dải `0xFFF8..0xFFFF` đánh dấu kết thúc chuỗi cluster (EOC); giá trị chuẩn lớn nhất thường dùng là gì?",
       "extId": "fat_system_details"
     },
     {
@@ -11623,7 +11744,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Ưu điểm lớn nhất của việc chia chương trình thành nhiều module độc lập là các module có thể nạp vào các vùng RAM rời rạc hay bắt buộc phải nằm liên tục?",
       "extId": "segmentation_program_struct"
     },
     {
@@ -11658,7 +11779,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
+      "hint": "Nhớ 3 vai trò cốt lõi của phòng đệm (buffering) theo giáo trình: giảm số lần truy cập vật lý, đảm bảo độc lập trao đổi–xử lý, và thực hiện song song vào/ra với xử lý.",
       "extId": "io_software_spool_buffer"
     },
     {
@@ -11684,7 +11805,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Trong **FAT32**, vùng hệ thống (System Area) gồm **MB (Master Boot), BS (Boot Sector), FAT1, FAT2** (A) — **KHÔNG** có vùng ROOT cố định như FAT16, vì trong FAT32 thư mục gốc (Root Directory) là một chuỗi cluster linh hoạt nằm trong vùng **Data Area**.\n📌 **So sánh:** So sánh với FAT16 (`Q0323`): vùng hệ thống FAT16 gồm `MB, BS, FAT1, FAT2, ROOT` vì Root của FAT16 có kích thước cố định đặt ngay sau FAT2.",
+      "explanation": "Trong **FAT32**, vùng hệ thống gồm **MB, BS, FAT1, FAT2** (A) — **không** có vùng ROOT cố định vì Root Directory nằm linh hoạt trong vùng Data Area (khác với FAT16).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11693,8 +11814,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
-      "extId": "fat_system_details"
+      "hint": "Khác với FAT16 có thư mục gốc đặt cố định ngay sau FAT2, trong FAT32 thư mục gốc (ROOT) được đưa vào vùng dữ liệu (Data Area).",
+      "extId": "fat_system_details",
+      "refTable": "fs_compare"
     },
     {
       "question": "Đoạn găng là:",
@@ -11789,7 +11911,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo mô hình cơ bản của Tanenbaum (MOS Ch.2), một tiến trình tồn tại ở **3 trạng thái chính**:\n1. **Running** (Đang thực hiện — đang chiếm CPU).\n2. **Ready** (Sẵn sàng — đủ điều kiện chạy, đang chờ CPU).\n3. **Blocked / Waiting** (Bị chặn/Chờ — đang đợi I/O hoặc sự kiện bên ngoài).",
+      "explanation": "Theo mô hình cơ bản (Tanenbaum), tiến trình tồn tại ở **3 trạng thái chính** (**B**): **Running**, **Ready** và **Blocked**.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11798,8 +11920,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "process_pcb_state"
+      "hint": "Nhớ sơ đồ vòng đời tiến trình cơ bản của Tanenbaum: một tiến trình đang tồn tại chỉ ở một trong các trạng thái Đang chạy, Sẵn sàng, hoặc Bị chặn.",
+      "extId": "process_pcb_state",
+      "refTable": "proc_states"
     },
     {
       "question": "Chương trình nào không phải là chương trình hệ thống?",
@@ -11833,7 +11956,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Chương trình hệ thống hỗ trợ vận hành và phát triển phần mềm trên máy tính đa dụng (HĐH, trình dịch/biên dịch...); loại trừ loại phần mềm chạy trên chip nhúng chuyên dụng.",
       "extId": "os_intro_arch"
     },
     {
@@ -11859,7 +11982,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Không có chuyển đổi trực tiếp từ **Ready → Blocked** vì tiến trình ở trạng thái Ready **chưa được cấp CPU để thực hiện**, nên nó không thể tự phát sinh yêu cầu I/O hay yêu cầu tài nguyên khiến mình bị chặn. Chỉ tiến trình đang ở trạng thái **Running** mới có thể chuyển sang **Blocked**.",
+      "explanation": "Ở trạng thái Ready tiến trình **chưa được cấp CPU để thực hiện** (**B**) nên không thể tự phát sinh yêu cầu I/O/tài nguyên để bị chặn; chỉ từ **Running** mới sang **Blocked**.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -11868,8 +11991,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "process_pcb_state"
+      "hint": "Để chuyển sang Blocked, tiến trình phải đang thực thi lệnh yêu cầu I/O hoặc tài nguyên chưa sẵn sàng — ở trạng thái Ready tiến trình đã được chạy trên CPU chưa?",
+      "extId": "process_pcb_state",
+      "refTable": "proc_states"
     },
     {
       "question": "Tại sao không có chuyển đổi từ trạng thái Blocked sang trạng thái Running?",
@@ -11903,8 +12027,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "process_pcb_state"
+      "hint": "Khi sự kiện I/O hoàn tất, tiến trình đã có dữ liệu chờ nhưng vẫn thiếu tài nguyên quan trọng nào (phải chờ bộ lập lịch cấp phát qua hàng đợi Ready)?",
+      "extId": "process_pcb_state",
+      "refTable": "proc_states"
     },
     {
       "question": "Bộ nhớ phân phối cho chương trình trong IBM PC có mấy loại, là những loại nào?",
@@ -11938,7 +12063,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Trong chế độ bảo vệ (Protected Mode) của IBM PC, không gian địa chỉ của tiến trình được quản lý qua hai bảng mô tả GDT (toàn cục) và LDT (cục bộ).",
       "extId": "segmentation_program_struct"
     },
     {
@@ -12043,7 +12168,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Trong phân vùng cố định, mỗi phân vùng chứa tối đa 1 chương trình; số tiến trình chạy đồng thời tối đa trong bộ nhớ gọi là hệ số gì?",
       "extId": "memory_allocation_fit"
     },
     {
@@ -12083,7 +12208,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
       "hint": "First Fit duyệt từ đầu danh sách vùng trống và chọn **vùng đầu tiên** có kích thước `≥ 210K`.",
-      "extId": "memory_allocation_fit"
+      "extId": "memory_allocation_fit",
+      "refTable": "mem_fit"
     },
     {
       "question": "Trong cấu trúc Overlay, chương trình được tổ chức các lớp như sau:\nLớp 0: 80K\nLớp 1: 40K, 60K, 100K\nLớp 2: 50K, 70K, 80K\nLớp 3: 60K, 70K\nLớp 4: 90K, 10K, 20K, 40K\nKích thước bộ nhớ yêu cầu để tổ chức cấu trúc chương trình này là:",
@@ -12143,7 +12269,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo giáo trình Nguyên lý HĐH (BKHN), có **3 lớp giải thuật điều độ cấp thấp**:\n1. **Khóa trong** (các giải thuật phần mềm dùng biến cờ, luân phiên, Peterson).\n2. **Kiểm tra và xác lập** (lệnh phần cứng Test-and-Set / TSL).\n3. **Đèn báo (Semaphore)**.\n📌 **So sánh:** Cả 3 đều là công cụ cấp thấp được lập trình viên cài trực tiếp vào mã tiến trình; khác với công cụ cấp cao như Monitor.",
+      "explanation": "Theo giáo trình BKHN, có **3 lớp giải thuật điều độ cấp thấp** (**C**): **Khóa trong** (phần mềm), **Kiểm tra và xác lập** (Test-and-Set) và **Đèn báo** (Semaphore).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12152,8 +12278,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "sync_busy_waiting"
+      "hint": "Theo giáo trình Nguyên lý HĐH (BKHN), các giải thuật điều độ cấp thấp gồm nhóm khóa phần mềm (khóa trong), nhóm lệnh phần cứng (Test-and-Set) và nhóm đèn báo (Semaphore).",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Nhiệm vụ của trình biên tập (Edit/Linker) là gì?",
@@ -12187,7 +12314,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Sau khi trình biên dịch (Compiler) tạo ra các module đối tượng riêng lẻ, bước tiếp theo của Linker là ghép nối chúng lại thành chương trình hoàn chỉnh.",
       "extId": "segmentation_program_struct"
     },
     {
@@ -12226,7 +12353,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
+      "hint": "Cấu trúc nào nạp toàn bộ chương trình liên tục vào RAM một lần duy nhất, không tốn chi phí nạp động hay tra bảng ánh xạ địa chỉ?",
       "extId": "segmentation_program_struct"
     },
     {
@@ -12287,7 +12414,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "**Semaphore** cho phép tiến trình không vào được vùng găng chuyển sang trạng thái **Blocked (ngủ chờ)** trong hàng đợi của semaphore thay vì lặp liên tục chiếm CPU (không chờ đợi tích cực / no busy waiting). Ngược lại, **Khóa trong** và **Kiểm tra và xác lập (Test-and-Set)** đều dùng vòng lặp chờ tích cực (busy waiting).",
+      "explanation": "**Semaphore (A)** đưa tiến trình vào trạng thái Blocked (ngủ chờ) thay vì lặp chiếm CPU, còn Khóa trong và Kiểm tra & xác lập (TSL) đều gây chờ đợi tích cực (busy waiting).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12296,8 +12423,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "sync_busy_waiting"
+      "hint": "So sánh giữa nhóm khóa phần mềm/phần cứng (lặp liên tục kiểm tra cờ) với cơ chế cho phép tiến trình chuyển sang trạng thái Blocked (ngủ chờ) khi chưa vào được vùng găng.",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Cho bảng thông tin của các tiến trình\nThứ tự       Thời điểm kích hoạt          Thời gian hoạt động\np0                     0                              7\np1                     2                              5\np2                     5                             6\np3                     8                              4\nThời gian chờ đợi trung bình theo giải thuật FCFS là:",
@@ -12332,7 +12460,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
       "hint": "FCFS: `Waiting = Start − Arrival`. Lần lượt cộng dồn thời gian chạy của p0, p1, p2, p3 rồi tính trung bình.",
-      "extId": "cpu_scheduling"
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Cho bảng thông tin của các tiến trình\nThứ tự       Thời điểm kích hoạt          Thời gian hoạt động\np0                     0                              7\np1                     2                              5\np2                     4                              6\np3                     5                             4\nThời gian chờ đợi trung bình theo giải thuật SJF là:",
@@ -12367,7 +12496,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
       "hint": "SJF độc quyền (non-preemptive): `p0` đến ở `t=0` chạy hết `[0..7]`; tại `t=7` chọn tiến trình đã đến có thời gian hoạt động ngắn nhất chạy tiếp.",
-      "extId": "cpu_scheduling"
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Cho bảng thông tin của các tiến trình\nThứ tự       Thời điểm kích hoạt          Thời gian hoạt động\np0                     0                             7\np1                     2                              5\np2                     5                             6\nThời gian chờ đợi trung bình theo giải thuật Round Robin với thời gian lượng tử là 3 :",
@@ -12402,7 +12532,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
       "hint": "Vẽ Gantt cho RR (`q=3`): chú ý thời điểm `p1` đến (`t=2`) và `p2` đến (`t=5`) để xếp hàng đợi chính xác; `Waiting = Finish − Arrival − Burst`.",
-      "extId": "cpu_scheduling"
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Các tham số trong file win.ini, config.sys minh hoạ cho nguyên lí nào?",
@@ -12436,7 +12567,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Các tệp cấu hình lưu danh sách tham số để HĐH đọc khi khởi động mà không cần sửa mã nguồn minh họa cho nguyên lí thiết kế nào?",
       "extId": "os_intro_arch"
     },
     {
@@ -12498,7 +12629,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Nhớ nguyên tắc vòng bảo vệ (Protection Rings 0–3) trên x86: mức đặc quyền cao hơn (như Kernel ở Ring 0) có được phép truy cập vùng của mức thấp hơn không?",
       "extId": "segmentation_program_struct"
     },
     {
@@ -12533,7 +12664,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Trong cấu trúc Overlay gồm n lớp, các module cùng một lớp dùng chung vùng nhớ và ghi đè lên nhau — vậy tại một thời điểm mỗi lớp có tối đa bao nhiêu module trong RAM?",
       "extId": "segmentation_program_struct"
     },
     {
@@ -12568,7 +12699,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
+      "hint": "Cấu trúc tuyến tính bắt buộc nạp toàn bộ chương trình vào RAM trước khi chạy — hãy đối chiếu điều này với mức tiêu thụ bộ nhớ của nó.",
       "extId": "segmentation_program_struct"
     },
     {
@@ -12595,7 +12726,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 6: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Trong `FAT[1]` của FAT16, hai cờ trạng thái `BitShutdown` và `BitDiskError` mang giá trị `1` ở trạng thái bình thường (sạch/không lỗi) và `0` khi có sự cố.",
       "extId": "fat_system_details"
     },
     {
@@ -12630,8 +12761,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
-      "extId": "fs_concepts_open"
+      "hint": "Bảng FAT chỉ theo dõi trạng thái từng cluster (đang dùng cho file nào, tự do, hay bị hỏng); quyền truy cập/mở file thuộc tầng quản lý khác.",
+      "extId": "fs_concepts_open",
+      "refTable": "fs_alloc"
     },
     {
       "question": "Cấu trúc thư mục cây là của hệ thống nào?",
@@ -12665,7 +12797,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Phân biệt theo giáo trình: cấu trúc thư mục cây chặt chẽ (không chia sẻ liên kết giữa các nhánh) gắn với MS-DOS/IBM OS, khác với cấu trúc phân cấp mở rộng của UNIX.",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -12700,7 +12832,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Hệ điều hành kinh điển nào tổ chức thư mục theo cấu trúc phân cấp (hỗ trợ liên kết chia sẻ file qua i-node), phân biệt với cây thuần túy của MS-DOS/IBM OS?",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -12735,7 +12867,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
+      "hint": "Phân biệt offset trường kích thước FAT trong bảng BPB: FAT12/FAT16 (`BPB_FATSz16`, 2 byte) nằm sớm hơn FAT32 (`BPB_FATSz32`, 4 byte ở `24h`).",
       "extId": "root_hex_decode"
     },
     {
@@ -12770,7 +12902,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Phân biệt đơn vị vật lý của ổ đĩa (Track, Cylinder, Sector) với đơn vị cấp phát logic gồm nhiều sector liên tiếp mà hệ thống file dùng để phân phối cho file.",
       "extId": "fs_concepts_open"
     },
     {
@@ -12801,7 +12933,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 6: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Hệ thống quản lý file gồm tầng truy nhập logic và truy nhập vật lý; còn phần điều khiển trực tiếp phần cứng ổ đĩa thuộc hệ thống quản lý nào?",
       "extId": "fs_concepts_open"
     },
     {
@@ -12836,7 +12968,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt theo số lượng bộ đệm: phòng đệm đơn dùng 1, phòng đệm kép dùng 2; vậy phòng đệm vòng tròn (circular buffering) cần tối thiểu bao nhiêu phòng đệm để tạo vòng khép kín?",
       "extId": "io_software_spool_buffer"
     },
     {
@@ -12863,7 +12995,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Hệ quản trị CSDL (DBMS) thường phát sinh nhiều luồng đọc/ghi đĩa liên tục và không đều (bursty I/O) — kỹ thuật dùng nhiều bộ đệm xoay vòng có phù hợp không?",
       "extId": "io_software_spool_buffer"
     },
     {
@@ -12898,7 +13030,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Truy nhập phòng đệm theo giá trị phải sao chép (copy) dữ liệu giữa buffer hệ thống và vùng nhớ tiến trình — hãy suy ra ưu và nhược điểm về bộ nhớ, thời gian copy và tính song song.",
       "extId": "io_software_spool_buffer"
     },
     {
@@ -12933,7 +13065,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Truy nhập phòng đệm theo địa chỉ truyền trực tiếp con trỏ tới buffer hệ thống thay vì copy — điều này tiết kiệm bộ nhớ/thời gian nhưng ảnh hưởng thế nào đến tính vạn năng và song song?",
       "extId": "io_software_spool_buffer"
     },
     {
@@ -12968,7 +13100,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Trong kỹ thuật phòng đệm (buffering), tiến trình không đọc/ghi trực tiếp lên thiết bị ngoại vi chậm mà thao tác thông qua vùng nhớ trung gian nào?",
       "extId": "io_software_spool_buffer"
     },
     {
@@ -13003,7 +13135,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt trong 5 tính chất chung: kiểm tra tính đúng đắn thuộc về Tin cậy, còn ngăn chặn truy cập trái phép tài nguyên thuộc về tính chất nào?",
       "extId": "os_intro_arch"
     },
     {
@@ -13038,7 +13170,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Việc kiểm tra mọi thao tác nhằm đảm bảo hệ thống chạy đúng đắn, không sai lệch kết quả thể hiện tính chất nào trong 5 tính chất chung của HĐH?",
       "extId": "os_intro_arch"
     },
     {
@@ -13073,7 +13205,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt góc nhìn trong giáo trình BKHN: Nhà kỹ thuật xem HĐH là máy logic bao trùm phần cứng, còn ai coi HĐH là môi trường đối thoại giữa Máy – Thao tác viên – Người dùng?",
       "extId": "os_intro_arch"
     },
     {
@@ -13108,7 +13240,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Khi người dùng không chỉ định tham số, hệ thống tự dùng giá trị mặc định (default) để tránh phải khai báo lặp lại — đó là nguyên lí nào?",
       "extId": "os_intro_arch"
     },
     {
@@ -13143,7 +13275,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Nhân HĐH cần toàn quyền truy cập phần cứng, bộ nhớ hệ thống và thực thi các lệnh đặc quyền (Kernel mode) — trong tiếng Việt tương ứng với chế độ nào?",
       "extId": "process_pcb_state"
     },
     {
@@ -13178,7 +13310,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Nhớ khái niệm 'Extended Machine' (máy mở rộng/máy ảo) của Tanenbaum: HĐH che giấu phần cứng thô để tạo ra một cỗ máy dễ dùng hơn.",
       "extId": "os_intro_arch"
     },
     {
@@ -13205,7 +13337,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Nghĩ về cách tổ chức mảng của bảng FAT: mỗi phần tử trong cùng một bảng (FAT12, FAT16 hay FAT32) có cùng số bit hay thay đổi theo kích thước file?",
       "extId": "fat_system_details"
     },
     {
@@ -13241,7 +13373,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
       "hint": "Kích thước file nằm ở **4 byte cuối (byte 28..31)** của phần tử Root 32B, lưu theo chuẩn **Little-Endian** (đảo ngược byte trước khi đổi sang hệ 10).",
-      "extId": "root_hex_decode"
+      "extId": "root_hex_decode",
+      "refTable": "fat_dir_entry"
     },
     {
       "question": "Một phần tử Root có nội dung:\n424F4F54 20202020 494E4900 00000000\n00000000 0000198F 0AB50400 29A20000\n→ Tên của file là:",
@@ -13276,7 +13409,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
       "hint": "Tên file chuẩn 8.3 nằm ở **11 byte đầu** (`8 byte tên + 3 byte phần mở rộng`) mã ASCII (`0x20` là dấu cách).",
-      "extId": "root_hex_decode"
+      "extId": "root_hex_decode",
+      "refTable": "fat_dir_entry"
     },
     {
       "question": "Thông tin của 18 bytes đầu tiên của bảng FAT12 như sau:\nFF0 FFF 006 FFF 002 000 00A 10A 000 ABA 003 000\nDanh sách cluster tạo nên file là:",
@@ -13345,7 +13479,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Cô lập lỗi để sai sót vô tình hoặc hành vi cố ý của một chương trình không làm ảnh hưởng hệ thống thuộc tính chất nào trong 5 tính chất chung?",
       "extId": "os_intro_arch"
     },
     {
@@ -13380,7 +13514,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Nguyên lí nào cho phép hệ thống tự chọn sẵn các thiết lập mặc định (default) hợp lý để người dùng phổ thông không cần hiểu sâu bên trong vẫn dùng được?",
       "extId": "os_intro_arch"
     },
     {
@@ -13415,8 +13549,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
-      "extId": "fat_system_details"
+      "hint": "Khác với FAT32, trong FAT16 thư mục gốc (ROOT) có kích thước cố định và được đặt ngay sau hai bản sao bảng FAT trong vùng hệ thống.",
+      "extId": "fat_system_details",
+      "refTable": "fs_compare"
     },
     {
       "question": "Nguyên lí Giá trị chuẩn còn có cách gọi tên khác là Nguyên tắc ngầm định (default), đúng hay sai?",
@@ -13442,7 +13577,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Đối chiếu ý nghĩa cụm từ tiếng Anh 'Default value' với tên tiếng Việt 'Giá trị chuẩn' trong các nguyên lí thiết kế HĐH.",
       "extId": "os_intro_arch"
     },
     {
@@ -13477,7 +13612,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
+      "hint": "Xét kỹ 3 khía cạnh độc lập mà kỹ thuật phòng đệm (buffering) mang lại: giữa thông tin–vật mang, giữa lưu trữ–xử lý, và giữa bản ghi logic–vật lý.",
       "extId": "io_software_spool_buffer"
     },
     {
@@ -13516,7 +13651,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Đối chiếu 4 vai trò chuẩn của SPOOL trong giáo trình (khai thác tối ưu ngoại vi, tăng an toàn thông tin, không ràng buộc số lượng thiết bị, giảm số lần duyệt file) để loại phương án thừa.",
       "extId": "io_software_spool_buffer"
     },
     {
@@ -13543,7 +13678,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 6: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Trong `FAT[1]` của FAT16, cờ `BitShutdown` = `1` biểu thị ổ đĩa được đóng sạch (clean), còn `0` nghĩa là tắt đột ngột cần quét lỗi.",
       "extId": "fat_system_details"
     },
     {
@@ -13578,7 +13713,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Trong bảng FAT, `FAT[0]` lưu Media Descriptor và `FAT[1]` lưu cờ hệ thống/EOC — vậy cluster dữ liệu đầu tiên bắt đầu đánh số từ chỉ số nào?",
       "extId": "fat_system_details"
     },
     {
@@ -13613,8 +13748,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
-      "extId": "fat_system_details"
+      "hint": "Nhớ quy luật mã bad cluster của họ FAT (luôn kết thúc bằng chữ số hex `7`): FAT12 là `FF7`, FAT16 là `FFF7`, còn FAT32 dùng 28 bit hiệu dụng.",
+      "extId": "fat_system_details",
+      "refTable": "fs_compare"
     },
     {
       "question": "Với hệ thống FAT16, bảng phân vùng (Master Boot) bắt đầu từ địa chỉ nào?",
@@ -13648,7 +13784,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
+      "hint": "MBR dài 512 byte (`0x000..0x1FF`): 446 byte đầu là mã boot, 64 byte tiếp theo là Partition Table, 2 byte cuối là chữ ký `55 AA` — đổi `446` sang hệ 16.",
       "extId": "fat_system_details"
     },
     {
@@ -13683,7 +13819,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Kiến trúc bảo vệ của Intel x86 (IBM PC) sử dụng mô hình các vòng đặc quyền (Protection Rings) đánh số bắt đầu từ 0 (cao nhất cho Kernel).",
       "extId": "segmentation_program_struct"
     },
     {
@@ -13718,7 +13854,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
+      "hint": "Phân biệt các cấu trúc nạp chương trình: cấu trúc nào chỉ nạp module chính ban đầu và chỉ nạp thêm các module khác khi có lời gọi lúc chạy?",
       "extId": "segmentation_program_struct"
     },
     {
@@ -13753,7 +13889,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Vì cấu trúc động chỉ nạp module khi thực sự được gọi tới, hãy xác định đâu thực ra là ƯU ĐIỂM của nó thay vì nhược điểm.",
       "extId": "segmentation_program_struct"
     },
     {
@@ -13788,7 +13924,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Trong phần tử bảng phân vùng MBR, địa chỉ CHS chiếm 3 byte: 1 byte cho Head, 2 byte còn lại (16 bit) được chia giữa Sector (tối đa 63) và Cylinder (tối đa 1023) theo tỷ lệ nào?",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -13858,7 +13994,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Nhớ kích thước chuẩn truyền thống của một sector trên ổ đĩa x86/MBR (thường dùng trong các bài toán tính dung lượng đĩa CHS).",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -13893,7 +14029,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
+      "hint": "Trong mô hình phân đoạn kết hợp phân trang (giáo trình BKHN), mỗi mục bảng đoạn (SCB) quản lý một bảng trang (PCB) bắt đầu bằng cờ báo nạp, rồi tới vị trí và kích thước.",
       "extId": "segmentation_program_struct"
     },
     {
@@ -13932,8 +14068,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "PCB là cấu trúc dữ liệu quản lý tiến trình (PID, trạng thái, thanh ghi, con trỏ file, lập lịch...), không chứa mã khởi động (Bootstrap) hay dữ liệu bên ngoài tiến trình.",
-      "extId": "paging_multilevel_tlb"
+      "hint": "Các khung trang trong Paging có kích thước cố định và bằng nhau nên bộ nhớ có bị hiện tượng lỗ trống rải rác không ghép được (phân mảnh/phân đoạn ngoài) hay không?",
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Trong chế độ quản lí bộ nhớ theo module, để đọc/ghi dữ liệu cần mấy lần truy nhập?",
@@ -13967,8 +14104,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "segmentation_program_struct"
+      "hint": "Khi không có cache phần cứng, để đọc/ghi dữ liệu trong phân đoạn cần: (1) tra bảng đoạn để tìm địa chỉ nền, và (2) truy cập dữ liệu tại địa chỉ vật lý.",
+      "extId": "segmentation_program_struct",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Trong chế độ phân trang, để đọc/ghi dữ liệu cần mấy lần truy nhập?",
@@ -14002,8 +14140,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "paging_multilevel_tlb"
+      "hint": "Khi không có TLB, mỗi thao tác truy cập bộ nhớ trong phân trang 1 mức phải qua 2 bước: tra bảng trang trong RAM và truy cập dữ liệu tại khung trang vật lý.",
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Đâu là đặc điểm của chế độ quản lí bộ nhớ theo module?",
@@ -14041,8 +14180,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "segmentation_program_struct"
+      "hint": "Kiểm tra từng tính chất của phân đoạn (module): cấp phát rời rạc giữa các module, phân mảnh ngoài do kích thước khác nhau, phụ thuộc cấu trúc nguồn và dễ chia sẻ module.",
+      "extId": "segmentation_program_struct",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Cấu trúc một phần tử ROOT cho như sau:\n52454144 4D425220 43202020 003C865B\nA53EA53E 0000CF79 A53E402E BD0A0000\n→ Kích thước file là:",
@@ -14077,7 +14217,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
       "hint": "Lấy **4 byte cuối (`BD 0A 00 00`)** đảo ngược theo Little-Endian rồi đổi từ hệ 16 sang hệ 10.",
-      "extId": "root_hex_decode"
+      "extId": "root_hex_decode",
+      "refTable": "fat_dir_entry"
     },
     {
       "question": "Cấu trúc một phần tử ROOT cho như sau:\n52454144 4D425220 43202020 003C865B\nA53EA53E 0000CF79 A53E402E BD0A0000\n→ Số hiệu cluster bắt đầu là:",
@@ -14112,7 +14253,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
       "hint": "Số hiệu cluster bắt đầu (2 byte thấp) nằm ngay trước trường kích thước file (**byte 26..27**: `40 2E`), đọc theo Little-Endian.",
-      "extId": "root_hex_decode"
+      "extId": "root_hex_decode",
+      "refTable": "fat_dir_entry"
     },
     {
       "question": "Cấu trúc một phần tử ROOT cho như sau:\n52454144 4D425220 43202020 003C865B\nA53EA53E 0000CF79 A53E402E BD0A0000\n→ Thời điểm (h/m/s) tạo file:",
@@ -14146,8 +14288,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
-      "extId": "root_hex_decode"
+      "hint": "Giờ tạo file nằm ở **byte 14..15 (`86 5B`)**: đảo Little-Endian thành `0x5B86`, rồi tách 16 bit theo `5 bit Giờ | 6 bit Phút | 5 bit (Giây/2)`.",
+      "extId": "root_hex_decode",
+      "refTable": "fat_dir_entry"
     },
     {
       "question": "Cấu trúc một phần tử ROOT cho như sau:\n52454144 4D425220 43202020 003C865B\nA53EA53E 0000CF79 A53E402E BD0A0000\n→ Tên file là:",
@@ -14182,7 +14325,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
       "hint": "Đổi 8 byte đầu (tên chính) và 3 byte kế (phần mở rộng) từ mã hex ASCII sang ký tự (`0x20` là khoảng trắng).",
-      "extId": "root_hex_decode"
+      "extId": "root_hex_decode",
+      "refTable": "fat_dir_entry"
     },
     {
       "question": "Cấu trúc một phần tử ROOT cho như sau:\n52454144 4D425220 43202020 003C865B\nA53EA53E 0000CF79 A53E402E BD0A0000\n→ Ngày (d/m/y) truy nhập cuối là:",
@@ -14217,7 +14361,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
       "hint": "Trường ngày (`A5 3E`) đọc theo Little-Endian là `0x3EA5`; tách 16 bit theo `7 bit (Năm−1980) | 4 bit Tháng | 5 bit Ngày`.",
-      "extId": "root_hex_decode"
+      "extId": "root_hex_decode",
+      "refTable": "fat_dir_entry"
     },
     {
       "question": "Cấu trúc một phần tử ROOT cho như sau:\n52454144 4D425220 43202020 003C865B\nA53EA53E 0000CF79 A53E402E BD0A0000\n→ Ngày (d/m/y) tạo file là:",
@@ -14252,7 +14397,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
       "hint": "Trường ngày (`A5 3E`) đọc theo Little-Endian là `0x3EA5`; tách 16 bit theo `7 bit (Năm−1980) | 4 bit Tháng | 5 bit Ngày`.",
-      "extId": "root_hex_decode"
+      "extId": "root_hex_decode",
+      "refTable": "fat_dir_entry"
     },
     {
       "question": "Cấu trúc một phần tử ROOT cho như sau:\n52454144 4D425220 43202020 003C865B\nA53EA53E 0000CF79 A53E402E BD0A0000\n→ Thời điểm (h/m/s) cập nhật cuối là:",
@@ -14287,7 +14433,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
       "hint": "Giờ cập nhật cuối nằm ở **byte 22..23 (`CF 79`)**: đảo Little-Endian thành `0x79CF`, tách 16 bit theo `5 bit Giờ | 6 bit Phút | 5 bit (Giây/2)`.",
-      "extId": "root_hex_decode"
+      "extId": "root_hex_decode",
+      "refTable": "fat_dir_entry"
     },
     {
       "question": "Cấu trúc một phần tử ROOT cho như sau:\n52454144 4D425220 43202020 003C865B\nA53EA53E 0000CF79 A53E402E BD0A0000\n→ Ngày (d/m/y) cập nhật cuối là:",
@@ -14322,7 +14469,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
       "hint": "Trường ngày (`A5 3E`) đọc theo Little-Endian là `0x3EA5`; tách 16 bit theo `7 bit (Năm−1980) | 4 bit Tháng | 5 bit Ngày`.",
-      "extId": "root_hex_decode"
+      "extId": "root_hex_decode",
+      "refTable": "fat_dir_entry"
     },
     {
       "question": "Trong bảng tham số đĩa hệ thống FAT, Bootsector mở rộng luôn có giá trị là bao nhiêu?",
@@ -14356,7 +14504,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
-      "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
+      "hint": "Trong cấu trúc BPB mở rộng của Boot Sector hệ thống file FAT, phân biệt dấu hiệu Extended Boot Signature (ở offset 0x26/0x42) với chữ ký cuối sector 55AAh.",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -14392,7 +14540,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
       "hint": "Worst Fit duyệt toàn bộ danh sách vùng trống và chọn **vùng lớn nhất** để phần dư còn lại đủ lớn.",
-      "extId": "memory_allocation_fit"
+      "extId": "memory_allocation_fit",
+      "refTable": "mem_fit"
     },
     {
       "question": "Thông tin 18 bytes đầu tiên của bảng FAT12 như sau:\nFF0 FFF FF0 005 FFF 004 009 003 007 008 ABC FF3\nCho biết số hiệu cluster bắt đầu là 6. Danh sách cluster tạo nên file là:",
@@ -14461,7 +14610,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Chương trình dịch (Compiler) là ứng dụng/công cụ chạy ở không gian người dùng (User mode), không phải nhân HĐH — vậy nó chạy ở chế độ nào?",
       "extId": "process_pcb_state"
     },
     {
@@ -14496,7 +14645,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Trong 4 bit cao nhất `x, y, z, t` (từ bit 15 xuống bit 12) của `FAT[1]`: bit cao nhất (`15`) là cờ Shutdown, ngay kế sau (`14`) là cờ DiskError.",
       "extId": "fat_system_details"
     },
     {
@@ -14531,7 +14680,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Trong 4 bit cao nhất `x, y, z, t` (bit 15..12) của `FAT[1]`: cờ `BitShutdown` (`ClnShutBitMask`, mặt nạ `0x8000`) nằm ở bit cao nhất.",
       "extId": "fat_system_details"
     },
     {
@@ -14566,7 +14715,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Trong Boot Sector FAT32, trường `BPB_FATSz16` tại `16h` đặt bằng `0`; kích thước thực của bảng FAT (4 byte, `BPB_FATSz32`) được dời xuống offset nào?",
       "extId": "fat_system_details"
     },
     {
@@ -14593,7 +14742,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Nhớ nguyên tắc quản lý vòng đời trong tổ chức SPOOL: thành phần/tiến trình nào khởi tạo yêu cầu SPOOL thì ai chịu trách nhiệm dọn dẹp và xử lý kết thúc?",
       "extId": "io_software_spool_buffer"
     },
     {
@@ -14628,7 +14777,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
+      "hint": "SPOOL dùng đĩa trung gian để tách phép trao đổi I/O thành các công đoạn độc lập: (1) ngoại vi ↔ đĩa trung gian và (2) đĩa trung gian ↔ bộ nhớ chính → cần bao nhiêu chương trình kênh?",
       "extId": "io_software_spool_buffer"
     },
     {
@@ -14655,7 +14804,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Kỹ thuật SPOOL hoạt động ở mức hệ điều hành theo cơ chế trong suốt (transparent) — chương trình người dùng có cần sửa mã nguồn để làm việc với SPOOL không?",
       "extId": "io_software_spool_buffer"
     },
     {
@@ -14690,7 +14839,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Theo giáo trình Nguyên lý HĐH, chu trình hoạt động của SPOOL được chia thành mấy giai đoạn chính (gồm trao đổi qua đĩa trung gian và hoàn tất/giải phóng tài nguyên)?",
       "extId": "io_software_spool_buffer"
     },
     {
@@ -14725,7 +14874,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
+      "hint": "Trong giáo trình quản lý ngoại vi, phân biệt nguyên lý cấu hình phần cứng (bảng tham số điều khiển) với nguyên lý dịch lệnh trao đổi I/O chuẩn hóa mức cao.",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -14760,7 +14909,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Quản lý Vào/Ra & Đĩa",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Nhớ đặc điểm thiết bị ngoại vi thời kỳ máy tính thế hệ I–II (đầu đọc thẻ đục lỗ, băng từ sơ khai): xem xét cả tốc độ, sự đa dạng chủng loại và số lượng thiết bị.",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -14795,7 +14944,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Khi gõ lệnh trong HĐH, tham số có thể được nhận diện theo thứ tự xuất hiện (vd: `cp src dst`) hoặc kèm tên cờ (vd: `-o file`) — tương ứng 2 loại tham số nào?",
       "extId": "os_intro_arch"
     },
     {
@@ -14830,7 +14979,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Quản lý Vào/Ra & Đĩa",
       "multi": false,
-      "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
+      "hint": "Phân biệt nơi lưu mã khởi động cố định (ROM), bộ nhớ mất dữ liệu khi tắt nguồn (RAM), và bộ nhớ nuôi pin lưu bảng tham số cấu hình phần cứng có thể thay đổi.",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -14865,7 +15014,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Nguyên lí nào sử dụng bộ tiền xử lý/mở rộng vĩ lệnh (macro) để tự động sinh mã chương trình hoàn chỉnh rồi thực thi?",
       "extId": "os_intro_arch"
     },
     {
@@ -14900,7 +15049,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Cung cấp nhiều cách thức và công cụ khác nhau cho cùng một tác vụ nhằm tạo sự thuận tiện cho người dùng là vai trò của nguyên lí nào?",
       "extId": "os_intro_arch"
     },
     {
@@ -14935,7 +15084,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 6: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Đĩa thường chia thành 2 vùng lớn: vùng chứa siêu dữ liệu/cấu trúc hệ thống (Boot Sector, BPB, FAT...) và vùng chứa nội dung file của người dùng.",
       "extId": "fs_concepts_open"
     },
     {
@@ -14962,8 +15111,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "bios_mbr_boot"
+      "hint": "Theo giáo trình BKHN, xét chương trình mồi phần cứng nằm cố định trong BIOS ROM (POST/IPL đọc MBR): nó có phụ thuộc vào HĐH cài trên đĩa hay không?",
+      "extId": "bios_mbr_boot",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Kích thước của phần tử MCB trong chế độ Protected Mode là:",
@@ -14997,7 +15147,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "So sánh chế độ x86: Real Mode (MS-DOS) dùng khối MCB 16 byte, còn Protected Mode dùng Segment Descriptor (GDT/LDT) 64 bit tương đương bao nhiêu byte?",
       "extId": "os_intro_arch"
     },
     {
@@ -15067,7 +15217,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Phân biệt 2 hướng xây dựng HĐH trong giáo trình BKHN: nguyên lí 'Tập trung' (thiết kế quy chuẩn từ tổ chức chủ đạo) áp dụng cho các hệ thương mại/chuẩn hóa lớn nào?",
       "extId": "os_intro_arch"
     },
     {
@@ -15102,7 +15252,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Nguyên lí 'Thử và sai' (phát triển tiến hóa liên tục nhờ cộng đồng nguồn mở thử nghiệm và vá lỗi — mô hình Bazaar) là đặc trưng của hệ điều hành nào?",
       "extId": "os_intro_arch"
     },
     {
@@ -15137,7 +15287,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Trong kiến trúc IBM PC (x86), số hiệu ngắt được đánh bằng 1 byte từ INT 00h đến INT FFh — tổng cộng có bao nhiêu loại sự kiện/ngắt?",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -15172,8 +15322,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "cpu_hw_interrupts"
+      "hint": "Liên hệ 4 thế hệ HĐH: thế hệ nào bắt đầu dùng mạch tích hợp (IC), hỗ trợ đa chương (multiprogramming) nên cần cơ chế ngắt để CPU không chờ I/O?",
+      "extId": "cpu_hw_interrupts",
+      "refTable": "os_gen"
     },
     {
       "question": "Với người lập trình, chương trình và thực hiện chương trình là ánh xạ từ tên sang giá trị ?",
@@ -15199,7 +15350,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Trong góc nhìn lập trình của giáo trình BKHN, chương trình gồm các tên gọi (biến, hàm, tệp) còn lúc thực thi là quá trình gán/ánh xạ các tên đó sang giá trị cụ thể.",
       "extId": "os_intro_arch"
     },
     {
@@ -15226,7 +15377,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Xét theo quan điểm bộ nhớ ảo (giáo trình BKHN): không gian bộ nhớ logic của chương trình có bị ràng buộc bởi dung lượng RAM vật lý thực tế hay không?",
       "extId": "memory_allocation_fit"
     },
     {
@@ -15261,8 +15412,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "cpu_scheduling"
+      "hint": "Vẽ biểu đồ Gantt cho RR (`q=20ms`) bắt đầu từ `p1` ở `t=3`, theo dõi thời điểm `p2` (`t=10`) và `p3` (`t=24`) vào hàng đợi, rồi áp dụng `Waiting = Turnaround − Burst`.",
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Đâu không phải là đặc điểm của thuật giải FCFS (First Come – First Serve)?",
@@ -15287,7 +15439,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "**FCFS (First-Come, First-Served)** có ưu điểm là đơn giản (C), không cần tham số đầu vào bổ sung (B) và không gây starvation nên mọi tiến trình đều kết thúc được (D). Tuy nhiên, FCFS **không có thời gian chờ trung bình nhỏ** (**A**) vì dễ gặp **hiệu ứng đoàn tàu (convoy effect)** khi tiến trình dài chạy trước làm nhiều tiến trình ngắn phải chờ lâu.",
+      "explanation": "FCFS đơn giản, không cần tham số và không gây starvation, nhưng **không có thời gian chờ trung bình nhỏ** (**A**) vì dễ gặp hiệu ứng đoàn tàu (convoy effect).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -15296,8 +15448,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "cpu_scheduling"
+      "hint": "FCFS đơn giản và công bằng theo thứ tự đến, nhưng khi một tiến trình rất dài đến trước các tiến trình ngắn (hiệu ứng đoàn tàu — convoy effect) thì thời gian chờ trung bình ra sao?",
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Đâu không phải là đặc điểm của thuật giải SJF (Shortest Job First)?",
@@ -15322,7 +15475,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "**SJF (Shortest Job First)** bản chuẩn là thuật toán non-preemptive (A), cho thời gian chờ trung bình nhỏ nhất (D), nhưng tiến trình dài có nguy cơ bị đói CPU / starvation (C). Điểm **không phải** đặc điểm của SJF là **dễ dàng dự báo thời điểm phục vụ** (**B**), bởi trên thực tế rất khó biết trước chính xác độ dài CPU burst tiếp theo của tiến trình.",
+      "explanation": "SJF non-preemptive tối ưu thời gian chờ nhưng có thể gây starvation cho tiến trình dài; điểm **không đúng** là **dễ dự báo thời điểm phục vụ** (**B**) vì khó biết trước chính xác CPU burst.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -15331,8 +15484,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "cpu_scheduling"
+      "hint": "SJF tối ưu thời gian chờ trung bình nhưng có nhược điểm lớn nhất trên thực tế liên quan đến việc có biết trước chính xác độ dài CPU burst tiếp theo hay không.",
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Đâu là đặc điểm của thuật giải RR (Round Robin)?",
@@ -15357,7 +15511,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Đặc điểm đúng của **Round Robin (RR)** là **mọi tiến trình đều kết thúc được** (**A** — công bằng, không bị starvation vì mỗi tiến trình đều luân phiên nhận CPU theo lượng tử thời gian `q`). Các ý còn lại sai vì RR bắt buộc cần tham số lượng tử thời gian `q` (B sai), thuộc loại preemptive/không độc quyền (C sai), và không mặc nhiên có thời gian chờ lớn (D sai).",
+      "explanation": "**Round Robin** là thuật toán preemptive dùng lượng tử `q` giúp xoay vòng CPU công bằng nên **mọi tiến trình đều kết thúc được** (không starvation — **A**).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -15366,8 +15520,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "cpu_scheduling"
+      "hint": "Round Robin là thuật toán preemptive bắt buộc có tham số lượng tử thời gian `q` để xoay vòng CPU công bằng — điều này đảm bảo tính chất gì cho mọi tiến trình?",
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Đâu không phải là giải thuật điều độ cấp thấp?",
@@ -15392,7 +15547,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Ba giải thuật điều độ cấp thấp gồm: **Khóa trong** (A), **Kiểm tra và xác lập / Test-and-Set** (B) và **Semaphore** (C). Còn **Dự báo và phòng ngừa** (**D**) thuộc nhóm chiến lược xử lý **bế tắc (Deadlock)** (như phòng ngừa deadlock và tránh deadlock bằng thuật toán Banker), không phải giải thuật điều độ cấp thấp.\n📌 **So sánh:** Phân biệt 2 mảng kiến thức: Đồng bộ tiến trình (Synchronization: Locks, TSL, Semaphore, Monitor) và Xử lý bế tắc (Deadlock: Prevention, Avoidance, Detection & Recovery).",
+      "explanation": "Khóa trong, Kiểm tra & xác lập (TSL) và Semaphore đều là giải thuật điều độ cấp thấp; **Dự báo và phòng ngừa (D)** thuộc mảng xử lý **bế tắc (Deadlock)**.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -15401,8 +15556,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "sync_busy_waiting"
+      "hint": "Phân biệt nhóm công cụ đồng bộ tiến trình cấp thấp (khóa trong, TSL, Semaphore) với nhóm chiến lược xử lý bế tắc (Deadlock Prevention/Avoidance).",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Công cụ điều độ cấp cao nằm ngoài tiến trình được điều độ, do hệ thống đảm nhiệm ?",
@@ -15428,8 +15584,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "sync_busy_waiting"
+      "hint": "So sánh công cụ điều độ cấp thấp (lập trình viên tự chèn vào mã tiến trình) với công cụ cấp cao như Monitor (do trình biên dịch/hệ thống quản lý tự động).",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Công cụ điều độ cấp thấp được cài đặt ngay vào trong tiến trình được điều độ ?",
@@ -15455,8 +15612,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "sync_busy_waiting"
+      "hint": "Nghĩ xem các lệnh khóa trong, Test-and-Set hay `wait()`/`signal()` của Semaphore được đặt trực tiếp ở đâu so với vùng găng của tiến trình?",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Trong lớp giải thuật phòng ngừa, để chống tài nguyên găng ta có thể:",
@@ -15595,7 +15753,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt hai dòng máy trong giáo trình BKHN: IBM PC (x86) có bảng 256 vector ngắt, còn dòng mainframe cổ điển IBM 360/370 phân chia thành mấy nhóm sự kiện chính?",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -15630,7 +15788,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Hệ thống đa bộ xử lý (Multiprocessor) được phân loại theo nhiều mô hình tổ chức như Master–Slave (phân cấp), SMP (đẳng cấu) và liên kết lỏng/linh hoạt.",
       "extId": "process_pcb_state"
     },
     {
@@ -15665,7 +15823,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Nhớ các ngắt MS-DOS/BIOS hay thi: INT 11h (thiết bị), INT 13h (đĩa), INT 20h (kết thúc chương trình) — còn ngắt TSR (Terminate and Stay Resident) là số mấy?",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -15700,7 +15858,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Lưu ý lỗi đánh máy kinh điển trong đề BKHN ('kết thúc' bị chép thành 'kiểm tra'): ngắt MS-DOS dùng để kết thúc chương trình thông thường là ngắt nào?",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -15735,7 +15893,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Trong Real Mode (x86 16-bit), mỗi con trỏ địa chỉ trong bảng vector ngắt gồm 2 thành phần Segment (2 byte) và Offset (2 byte) — cộng lại bằng bao nhiêu?",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -15770,7 +15928,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Tính tổng kích thước bảng vector ngắt (IVT) của IBM PC: lấy số lượng ngắt (256 mục) nhân với kích thước mỗi con trỏ ngắt (4 byte).",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -15867,7 +16025,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Liên hệ cơ chế đồng bộ phần cứng Test-and-Set trên kiến trúc x86: lệnh nguyên tử kiểm tra và đặt bit khóa (Bit/Binary Test and Set) có viết tắt là BTS không?",
       "extId": "cpu_hw_interrupts"
     },
     {
@@ -15894,7 +16052,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Xét 2 mô hình cấp phát tài nguyên cho tiến trình con: HĐH quản lý tập trung toàn bộ tài nguyên chung, hoặc tiến trình cha chia sẻ/phân bổ lại một phần tài nguyên của mình cho con.",
       "extId": "fork_exit_zombie"
     },
     {
@@ -15929,7 +16087,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Nhớ vị trí của HĐH trong mô hình phân tầng hệ thống máy tính: lớp trung gian nối người dùng/ứng dụng ở trên với thành phần nào ở dưới?",
       "extId": "os_intro_arch"
     },
     {
@@ -15968,7 +16126,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 1: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt hệ đa bộ xử lý gắn kết chặt (dùng chung bus, đồng hồ, RAM) với hệ phân tán (mỗi máy có bộ nhớ và đồng hồ riêng, nối qua mạng).",
       "extId": "os_intro_arch"
     },
     {
@@ -16003,7 +16161,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "HĐH trừu tượng hóa mọi thiết bị lưu trữ vật lý (đĩa từ, SSD, băng từ...) thành một đơn vị lưu trữ logic thống nhất để ứng dụng đọc/ghi — đó là gì?",
       "extId": "fs_concepts_open"
     },
     {
@@ -16038,8 +16196,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
-      "extId": "syscall_trap_shell"
+      "hint": "Trong kiến trúc phân lớp (Layered), lớp nào nằm ngay sát trên phần cứng để tương tác trực tiếp với thiết bị và cung cấp system call cho các lớp phía trên?",
+      "extId": "syscall_trap_shell",
+      "refTable": "os_arch"
     },
     {
       "question": "Lời gọi hệ thống là lệnh do hệ điều hành cung cấp dùng để giao tiếp giữa hệ điều hành và:",
@@ -16073,7 +16232,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
+      "hint": "System call là giao diện lập trình mức nhân (ví dụ `read`, `fork`, `exit`) được gọi trực tiếp từ thực thể đang thực thi nào khi cần yêu cầu dịch vụ của HĐH?",
       "extId": "process_pcb_state"
     },
     {
@@ -16099,7 +16258,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Cấu trúc Client-Server (gắn với vi nhân Microkernel) tương thích dễ dàng nhất với hệ thống phân tán vì client và server giao tiếp bằng truyền thông điệp (message passing) độc lập với vị trí vật lý — có thể chạy trên cùng một máy hoặc trên các máy khác nhau qua mạng.\n📌 **So sánh:** So với kiến trúc nguyên khối (Monolithic) hay phân lớp (Layered), Client-Server tăng độ tin cậy và khả năng mở rộng mạng nhưng có chi phí truyền thông điệp cao hơn.",
+      "explanation": "Cấu trúc Client-Server tương thích tốt nhất với hệ phân tán vì client và server giao tiếp bằng truyền thông điệp (message passing), có thể chạy trên cùng một máy hoặc nhiều máy qua mạng.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16108,8 +16267,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 1,
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
-      "hint": "Đặc điểm kiến trúc HĐH: Monolithic chạy chung trong kernel; Microkernel tối giản kernel; Client-Server đặt các server dịch vụ ở user mode và giao tiếp qua message passing (phù hợp hệ phân tán).",
-      "extId": "os_intro_arch"
+      "hint": "So sánh các kiến trúc HĐH: mô hình nào tách dịch vụ thành các tiến trình độc lập giao tiếp bằng truyền thông điệp (message passing) nên dễ mở rộng qua nhiều máy nối mạng?",
+      "extId": "os_intro_arch",
+      "refTable": "os_arch"
     },
     {
       "question": "Câu nào sau đây là không chính xác :",
@@ -16151,7 +16311,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Phân biệt vùng nhớ tiến trình: Text segment chứa mã lệnh thực thi (read-only, kích thước cố định); Data segment chứa biến toàn cục/tĩnh/chuỗi/mảng (có thể tăng/swap).",
+      "hint": "Đề hỏi phát biểu **không chính xác**: kiểm tra xem trong HĐH đa nhiệm, tiến trình có tự quyết định khi nào nhường CPU không, và các tiến trình cô lập có tự liên lạc mà không qua HĐH được không?",
       "extId": "process_pcb_state"
     },
     {
@@ -16181,7 +16341,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Khi tiến trình đang thực thi (**Running**) yêu cầu tài nguyên chưa sẵn sàng hoặc chờ thao tác I/O / sự kiện hoàn tất, nó không thể tiếp tục dùng CPU nên chuyển sang trạng thái bị chặn (**Blocked**) → chuyển trạng thái **`Running -> Blocked`**.",
+      "explanation": "Tiến trình đang thực thi (**Running**) khi phải chờ I/O hoặc tài nguyên chưa sẵn sàng sẽ bị chặn sang **Blocked** → **`Running -> Blocked`** (**C**).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16190,8 +16350,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "process_pcb_state"
+      "hint": "Tiến trình đang chạy trên CPU gặp thao tác I/O hoặc tài nguyên chưa sẵn sàng thì không thể tiếp tục thực thi — nó phải chuyển từ trạng thái nào sang trạng thái nào?",
+      "extId": "process_pcb_state",
+      "refTable": "proc_states"
     },
     {
       "question": "Khi một tiến trình người dùng gọi đến một lời gọi hệ thống, tiến trình của hệ điều hành xử lí lời gọi này hoạt động theo chế độ:",
@@ -16221,7 +16382,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
+      "hint": "Khi xử lý lời gọi hệ thống (system call), nhân HĐH cần truy cập phần cứng và vùng nhớ hệ thống được bảo vệ — CPU lúc này phải chạy ở chế độ nào?",
       "extId": "process_pcb_state"
     },
     {
@@ -16247,7 +16408,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Đề hỏi phát biểu **không chính xác**: Hai tiểu trình (thread) B và C cùng thuộc tiến trình A có **con trỏ lệnh riêng** (A đúng), **tập thanh ghi riêng** (B đúng), **stack riêng** (C đúng), nhưng chúng **dùng chung không gian địa chỉ** của tiến trình A. Do đó **D** (\"không sử dụng chung không gian địa chỉ\") là **sai**.\n📌 **So sánh:** Đây là điểm khác biệt căn bản giữa tạo luồng (thread) và tạo tiến trình mới (process).",
+      "explanation": "Hai tiểu trình B, C cùng thuộc tiến trình A có PC, thanh ghi và stack riêng (A, B, C đúng), nhưng **dùng chung không gian địa chỉ** của A nên phát biểu **D** là không chính xác.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16256,8 +16417,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Luồng (Threads) & Đa luồng",
       "multi": false,
-      "hint": "Các thread trong cùng 1 tiến trình dùng chung Code, Data, Heap, file; nhưng MỖI thread có Stack và tập thanh ghi (PC, SP) riêng. User-level thread dùng Local scheduling.",
-      "extId": "threads_models"
+      "hint": "Đề hỏi câu **sai**: nhớ nguyên tắc cốt lõi của đa luồng — các luồng cùng một tiến trình có ngữ cảnh thực thi (PC, thanh ghi, stack) riêng, nhưng không gian địa chỉ thì thế nào?",
+      "extId": "threads_models",
+      "refTable": "thread_share"
     },
     {
       "question": "PCB (tài liệu gốc in nhầm DCB) là một vùng nhớ lưu trữ các thông tin mô tả về tiến trình, nó có nhiều thành phần. Thông tin về danh sách các tài nguyên hệ thống mà tiến trình đang sử dụng thuộc loại thành phần nào sau đây :",
@@ -16295,7 +16457,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "PCB là cấu trúc dữ liệu quản lý tiến trình (PID, trạng thái, thanh ghi, con trỏ file, lập lịch...), không chứa mã khởi động (Bootstrap) hay dữ liệu bên ngoài tiến trình.",
+      "hint": "Loại trừ các mục nhỏ hơn như định danh (PID), trạng thái (Ready/Running/Blocked) hay thống kê; danh sách tài nguyên (bộ nhớ, file, I/O) cùng thanh ghi thuộc nhóm thông tin tổng thể nào của tiến trình?",
       "extId": "process_pcb_state"
     },
     {
@@ -16334,7 +16496,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "PCB là cấu trúc dữ liệu quản lý tiến trình (PID, trạng thái, thanh ghi, con trỏ file, lập lịch...), không chứa mã khởi động (Bootstrap) hay dữ liệu bên ngoài tiến trình.",
+      "hint": "Khi tiến trình kết thúc, HĐH phải thu hồi tài nguyên và xóa khỏi các hàng đợi điều phối; nhưng thông tin định danh (PID) và mã thoát có cần hủy riêng biệt ngay hay được giải phóng cùng PCB sau `wait()`?",
       "extId": "fork_exit_zombie"
     },
     {
@@ -16369,7 +16531,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
+      "hint": "Phân biệt hai thành phần lập lịch: một bên chỉ *chọn* tiến trình tiếp theo (Scheduler / Bộ điều phối), còn bên nào trực tiếp *chuyển đổi ngữ cảnh* và trao CPU (Dispatcher)?",
       "extId": "process_pcb_state"
     },
     {
@@ -16404,7 +16566,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
+      "hint": "Thành phần nào của HĐH chịu trách nhiệm chọn tiến trình tiếp theo từ hàng đợi Ready theo chính sách lập lịch công bằng (phân biệt với Dispatcher chỉ làm nhiệm vụ chuyển ngữ cảnh)?",
       "extId": "cpu_scheduling"
     },
     {
@@ -16430,7 +16592,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "**Điều phối độc quyền (Non-preemptive scheduling)** (như FCFS, SJF) đơn giản, ít chi phí chuyển ngữ cảnh và dễ cài đặt, nhưng **không thích hợp với hệ thống nhiều người dùng / tương tác** vì một tiến trình chạy lâu có thể chiếm giữ CPU liên tục làm các người dùng khác phải chờ quá lâu.",
+      "explanation": "**Điều phối độc quyền (Non-preemptive — A)** đơn giản và ít chi phí chuyển ngữ cảnh, nhưng dễ để một tiến trình dài chiếm CPU quá lâu nên không phù hợp với hệ thống nhiều người dùng.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16439,8 +16601,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "process_pcb_state"
+      "hint": "So sánh điều phối độc quyền (non-preemptive — giữ CPU đến khi xong/tự nhường) và không độc quyền (preemptive — thu hồi CPU theo lát cắt) về độ đơn giản và khả năng đáp ứng cho nhiều người dùng.",
+      "extId": "process_pcb_state",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Nguyên lí phân phối độc quyền thường thích hợp với các hệ xử lí :",
@@ -16469,7 +16632,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "Nguyên lý phân phối **độc quyền (Non-preemptive)** cho phép tiến trình giữ CPU đến khi xong hoặc tự nhường (chờ I/O), giảm tối đa chi phí context switch nên phù hợp nhất với **hệ thống xử lý theo lô (Batch systems)** — nơi ưu tiên thông lượng (throughput) hơn thời gian phản hồi tức thời.\n📌 **So sánh:** Ngược lại, hệ thống tương tác (Interactive) và thời gian thực (Real-time) yêu cầu lập lịch không độc quyền (Preemptive).",
+      "explanation": "Phân phối độc quyền (non-preemptive) ưu tiên thông lượng và ít tốn chi phí context switch nên thích hợp nhất với **hệ thống xử lý theo lô (Batch — D)**, không hợp với hệ tương tác hay thời gian thực.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16478,8 +16641,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "cpu_scheduling"
+      "hint": "Phân phối độc quyền (non-preemptive) giảm chi phí chuyển ngữ cảnh và tối ưu thông lượng nhưng thời gian phản hồi kém — phù hợp nhất với loại hệ thống nào không đòi hỏi tương tác tức thời?",
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched"
     },
     {
       "question": "Tiến trình đang thực thi sẽ chuyển về loại danh sách nào khi xảy ra sự kiện đợi một thao tác nhập/xuất hoàn tất, yêu cầu tài nguyên dữ liệu chưa được thỏa mãn, yêu cầu tạm dừng:",
@@ -16513,7 +16677,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Quản lý Vào/Ra & Đĩa",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Liên hệ sơ đồ trạng thái tiến trình: khi đang Running mà phải chờ I/O hoàn tất hoặc chờ tài nguyên chưa sẵn sàng, tiến trình chuyển sang trạng thái Blocked và vào hàng đợi nào?",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -16552,8 +16716,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "process_pcb_state"
+      "hint": "Phân biệt hàng đợi chờ thiết bị (mỗi thiết bị ngoại vi có một hàng đợi riêng) với hàng đợi Ready chứa các tiến trình chỉ còn chờ CPU trên hệ thống đơn CPU chuẩn.",
+      "extId": "process_pcb_state",
+      "refTable": "proc_states"
     },
     {
       "question": "Chức năng điều phối tác vụ của hệ điều hành được kích hoạt khi :",
@@ -16591,7 +16756,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
+      "hint": "Phân biệt điều phối tác vụ dài hạn (Job/Long-term scheduler — quyết định nạp tiến trình vào RAM/bậc đa chương) với điều phối CPU ngắn hạn (chạy khi xảy ra ngắt).",
       "extId": "process_pcb_state"
     },
     {
@@ -16622,7 +16787,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Tiến trình chưa nạp được vào RAM thì chưa thể vào Ready list (chờ CPU) hay Waiting list (chờ I/O); nó nằm trên đĩa trong hàng đợi nào của bộ điều phối dài hạn?",
       "extId": "process_pcb_state"
     },
     {
@@ -16657,7 +16822,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phương pháp IPC nào cho phép các tiến trình đọc/ghi trực tiếp trên cùng vùng RAM vật lý mà không cần sao chép dữ liệu qua nhân HĐH ở mỗi lần trao đổi?",
       "extId": "semaphore_ipc"
     },
     {
@@ -16696,7 +16861,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Đặc điểm kiến trúc HĐH: Monolithic chạy chung trong kernel; Microkernel tối giản kernel; Client-Server đặt các server dịch vụ ở user mode và giao tiếp qua message passing (phù hợp hệ phân tán).",
+      "hint": "Trong hệ thống phân tán, các máy tính nằm cách xa nhau qua mạng và không có chung RAM hay cùng một nhân HĐH — những kỹ thuật IPC nào phụ thuộc vào bộ nhớ/nhân dùng chung trên 1 máy?",
       "extId": "semaphore_ipc"
     },
     {
@@ -16731,7 +16896,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 2: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Theo giáo trình gốc của ngân hàng câu hỏi, kỹ thuật IPC nào thiết lập kênh luồng dữ liệu nối thẳng đầu ghi của tiến trình này sang đầu đọc của tiến trình kia (như cha–con)?",
       "extId": "semaphore_ipc"
     },
     {
@@ -16757,7 +16922,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Theo Tanenbaum (MOS Ch.2), một giải pháp tốt cho bài toán miền găng phải thỏa mãn 4 điều kiện:\n1. Không có hai tiến trình cùng ở trong miền găng cùng lúc (A).\n2. **Không được đặt giả thiết nào về tốc độ hay số lượng CPU** (nên **B** nói ngược lại \"Phải giả thiết...\" là **sai / không cần thiết**).\n3. Tiến trình bên ngoài miền găng không được ngăn cản tiến trình khác vào miền găng (C).\n4. Không có tiến trình nào phải chờ vô hạn để vào miền găng (D).",
+      "explanation": "Theo Tanenbaum, giải pháp miền găng tốt **không được đặt giả thiết về tốc độ hay số lượng CPU**; do đó phương án **B** ('Phải giả thiết...') là sai / không cần thiết.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16766,8 +16931,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "sync_busy_waiting"
+      "hint": "Nhớ 4 điều kiện của giải pháp miền găng tốt (Tanenbaum): loại trừ tương hỗ, tiến trình ngoài CS không cản trở, không chờ vô hạn, và điều kiện về tốc độ/số lượng CPU là *có* hay *không* được giả thiết?",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Trong các giải pháp đồng bộ tiến trình sau, giải pháp nào vi phạm điều kiện “Không có hai tiến trình cùng ở trong miền găng cùng lúc”.",
@@ -16792,7 +16958,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Giải pháp **sử dụng biến cờ hiệu (Lock variable)** đơn giản (`while (lock != 0); lock = 1;`) **vi phạm điều kiện loại trừ tương hỗ**: tiến trình P0 có thể kiểm tra thấy `lock == 0`, nhưng trước khi kịp gán `lock = 1` thì bị chuyển ngữ cảnh sang P1; P1 cũng thấy `lock == 0`, gán `lock = 1` và vào CS, sau đó P0 chạy lại cũng gán `lock = 1` và cùng vào CS. Ngược lại, **luân phiên** (strict alternation) và **Peterson** đều đảm bảo loại trừ tương hỗ.",
+      "explanation": "**Sử dụng biến cờ hiệu (Lock variable — A)** vi phạm loại trừ tương hỗ vì hai tiến trình có thể cùng đọc thấy `lock == 0` trước khi kịp đặt `lock = 1` và cùng vào CS; còn luân phiên và Peterson đều đảm bảo điều kiện này.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16801,8 +16967,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "sync_busy_waiting"
+      "hint": "Xét thao tác kiểm tra rồi mới gán `while (lock != 0); lock = 1;` không nguyên tử: nếu chuyển ngữ cảnh xảy ra đúng giữa hai lệnh này thì có thể xảy ra điều gì?",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Trong các giải pháp đồng bộ tiến trình sau, giải pháp nào giải quyết được vấn đề truy xuất độc quyền trên các máy tính có một hay nhiều bộ xử lí chia sẻ một vùng nhớ chung",
@@ -16835,7 +17002,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "F"
       ],
-      "explanation": "Trên các máy tính đơn hoặc đa bộ xử lý chia sẻ vùng nhớ chung, **Monitor (B)** và **Semaphore (C)** đều giải quyết trọn vẹn bài toán truy xuất độc quyền (mutual exclusion) mà không bị busy waiting hay lost wakeup → chọn **F (Câu b, c là đúng)**. (Sleep và Wakeup đơn thuần gặp lỗi Lost Wakeup; Trao đổi thông điệp hướng tới hệ không dùng chung bộ nhớ / phân tán).",
+      "explanation": "Trên hệ đơn/đa bộ xử lý dùng chung bộ nhớ, **Monitor (B)** và **Semaphore (C)** giải quyết trọn vẹn truy xuất độc quyền (**F**). Sleep & Wakeup thuần dễ gặp Lost Wakeup, còn Trao đổi thông điệp hướng tới hệ phân tán.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16844,8 +17011,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "sync_busy_waiting"
+      "hint": "Loại trừ giải pháp gặp lỗi Lost Wakeup (Sleep/Wakeup thuần) và giải pháp hướng tới hệ phân tán không dùng chung bộ nhớ (Message Passing); chọn 2 công cụ đồng bộ chuẩn trên bộ nhớ dùng chung.",
+      "extId": "sync_busy_waiting",
+      "refTable": "sync_methods"
     },
     {
       "question": "Trong các giải pháp sau, giải pháp nào tiến trình đang chờ nhưng vẫn chiếm dụng CPU",
@@ -16874,7 +17042,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "D"
       ],
-      "explanation": "**Busy waiting (chờ tích cực / spinlock)** là kỹ thuật trong đó tiến trình liên tục kiểm tra điều kiện trong một vòng lặp (ví dụ `while (turn != 0);` hay vòng lặp TSL) nên vẫn **chiếm dụng CPU** dù đang chờ. Ngược lại, Sleep & Wakeup, Semaphore, Monitor và Trao đổi thông điệp đều đưa tiến trình vào trạng thái Blocked (ngủ) để nhường CPU cho tiến trình khác.",
+      "explanation": "**Busy waiting (D)** khiến tiến trình liên tục lặp kiểm tra điều kiện nên vẫn chiếm dụng CPU khi chờ; các cơ chế còn lại đều đưa tiến trình sang trạng thái Blocked để nhường CPU.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -16883,8 +17051,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 2,
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
-      "hint": "Phân biệt Busy Waiting (TSL, kiểm tra liên tục → tốn CPU) và Sleep/Wakeup (chặn tiến trình khi chưa vào CS → không tốn CPU). Semaphore gồm Binary và Counting.",
-      "extId": "process_pcb_state"
+      "hint": "Phân biệt kỹ thuật liên tục chạy vòng lặp kiểm tra điều kiện (tốn chu kỳ CPU) với các cơ chế đưa tiến trình vào trạng thái ngủ (Blocked) để nhường CPU.",
+      "extId": "process_pcb_state",
+      "refTable": "sync_methods"
     },
     {
       "question": "Trong các biện pháp ngăn chặn tắc nghẽn sau, biện pháp nào dễ ảnh hưởng đến việc bảo vệ tính toàn vẹn dữ liệu của hệ thống:",
@@ -17101,7 +17270,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt hai loại địa chỉ: CPU phát sinh địa chỉ logic (ảo), còn bộ điều khiển bộ nhớ (RAM) thao tác trực tiếp trên loại địa chỉ nào?",
       "extId": "memory_allocation_fit"
     },
     {
@@ -17136,7 +17305,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Một giá trị đơn lẻ là địa chỉ logic/vật lý, còn tập hợp toàn bộ các địa chỉ logic mà chương trình có thể sinh ra được gọi là gì?",
       "extId": "memory_allocation_fit"
     },
     {
@@ -17171,7 +17340,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Trong 3 thời điểm gắn kết địa chỉ (biên dịch, nạp, xử lý), chỉ có thời điểm nào mới dùng phần cứng MMU dịch địa chỉ động lúc chạy?",
       "extId": "memory_allocation_fit"
     },
     {
@@ -17206,7 +17375,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
+      "hint": "Để di chuyển (tái định vị động) tiến trình sang vùng RAM khác sau khi nạp mà không sửa mã lệnh, phần cứng cần cặp thanh ghi nền và giới hạn nào?",
       "extId": "memory_allocation_fit"
     },
     {
@@ -17241,8 +17410,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "memory_allocation_fit"
+      "hint": "Phân mảnh ngoài xảy ra khi tổng dung lượng các lỗ trống cộng lại vẫn đủ cho tiến trình mới, nhưng chúng bị chia cắt rời rạc ra sao?",
+      "extId": "memory_allocation_fit",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Trong kĩ thuật cấp phát vùng nhớ phân đoạn một địa chỉ ảo được thể hiện bởi:",
@@ -17276,8 +17446,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "segmentation_program_struct"
+      "hint": "Địa chỉ logic trong phân đoạn (Segmentation) gồm 2 thành phần: chỉ số xác định phân đoạn và độ lệch tương đối bên trong phân đoạn đó.",
+      "extId": "segmentation_program_struct",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Thuật toán chọn vùng trống đầu tiên đủ lớn để nạp tiến trình là:",
@@ -17302,7 +17473,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "**First-fit** duyệt danh sách các vùng trống từ đầu và chọn ngay **vùng trống đầu tiên đủ lớn** để chứa tiến trình. Thuật toán này nhanh nhưng dễ dồn nhiều mảnh trống nhỏ ở đầu bộ nhớ.\n📌 **So sánh:** So sánh: First-fit (đầu tiên đủ lớn), Next-fit (từ vị trí cấp phát trước), Best-fit (nhỏ nhất đủ lớn), Worst-fit (lớn nhất).",
+      "explanation": "**First-fit** duyệt danh sách vùng trống từ đầu và chọn ngay **vùng trống đầu tiên đủ lớn** để nạp tiến trình.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17311,8 +17482,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "memory_allocation_fit"
+      "hint": "Đối chiếu tên gọi tiếng Anh của các chiến lược cấp phát động theo tiêu chí chọn lỗ trống: đầu tiên đủ lớn, nhỏ nhất đủ lớn hay lớn nhất.",
+      "extId": "memory_allocation_fit",
+      "refTable": "mem_fit"
     },
     {
       "question": "Thuật toán chọn vùng trống đầu tự do nhỏ nhất nhưng đủ lớn để nạp tiến trình là:",
@@ -17337,7 +17509,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "**Best-fit** duyệt toàn bộ danh sách vùng trống (nếu chưa sắp xếp) để chọn **vùng trống nhỏ nhất nhưng vẫn đủ lớn** cho tiến trình, nhằm giữ lại các vùng lớn, nhưng thường để lại nhiều mảnh thừa quá nhỏ không dùng được.",
+      "explanation": "**Best-fit** chọn **vùng trống nhỏ nhất nhưng vẫn đủ lớn** để nạp tiến trình, thường để lại nhiều mảnh dư rất nhỏ.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17346,8 +17518,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "memory_allocation_fit"
+      "hint": "Chiến lược nào tìm kiếm lỗ trống khớp sát nhất với kích thước tiến trình (nhỏ nhất nhưng vẫn đủ chứa) để giảm phần dư lớn?",
+      "extId": "memory_allocation_fit",
+      "refTable": "mem_fit"
     },
     {
       "question": "Thuật toán chọn vùng trống đầu tự do lớn nhất để nạp tiến trình là:",
@@ -17372,7 +17545,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "**Worst-fit** luôn chọn **vùng trống lớn nhất** hiện có để nạp tiến trình, với kỳ vọng phần bộ nhớ thừa ra sau khi cắt vẫn đủ lớn để cấp phát cho tiến trình khác.",
+      "explanation": "**Worst-fit** luôn chọn **vùng trống lớn nhất** hiện có để phần thừa sau khi cắt vẫn đủ lớn tái sử dụng.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17381,8 +17554,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "memory_allocation_fit"
+      "hint": "Chiến lược nào luôn cắt từ lỗ trống lớn nhất hiện có với mục đích để phần bộ nhớ dư ra vẫn đủ lớn cho tiến trình sau?",
+      "extId": "memory_allocation_fit",
+      "refTable": "mem_fit"
     },
     {
       "question": "Trong kĩ thuật phân trang, nếu kích thước không gian địa chỉ là 2^m, kích thước trang là 2^n, câu nào sau đây phát biểu chính xác:",
@@ -17416,7 +17590,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Địa chỉ ảo gồm m bit: các bit thấp dùng để định vị byte bên trong trang (kích thước 2^n), còn các bit cao còn lại biểu diễn số hiệu trang.",
       "extId": "paging_multilevel_tlb"
     },
     {
@@ -17451,7 +17625,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
+      "hint": "Trong địa chỉ ảo <p, d>, thành phần nào dùng làm chỉ số tra cứu trong bảng trang để lấy ra số hiệu khung trang vật lý, còn thành phần nào giữ nguyên làm offset?",
       "extId": "paging_multilevel_tlb"
     },
     {
@@ -17477,7 +17651,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Paging chia bộ nhớ thành frame cố định nên loại bỏ phân mảnh ngoài nhưng gây phân mảnh nội. Cấp phát động (First/Best/Worst Fit) và Segmentation gây phân mảnh ngoài.\n→ Đáp án đúng: Phân trang..",
+      "explanation": "**Phân trang (Paging)** chia bộ nhớ thành các khung kích thước cố định nên loại bỏ hoàn toàn **phân mảnh ngoài** (chỉ còn phân mảnh nội ở trang cuối).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17486,8 +17660,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "memory_allocation_fit"
+      "hint": "Kỹ thuật nào chia bộ nhớ vật lý thành các khối cố định bằng nhau nên không bao giờ xuất hiện các lỗ trống kích thước lẻ không thể ghép nối?",
+      "extId": "memory_allocation_fit",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Giả sử bộ nhớ chính được phân vùng có kích thước theo thứ tự là 600k, 500k, 200k, 300k, các tiến trình theo thứ tự yêu cầu cấp phát có kích thước 212K, 417K, 112K, 426K .Nếu sử dụng thuật toán Best-fit quá trình cấp phát bộ nhớ sẽ như thể nào :",
@@ -17521,8 +17696,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "memory_allocation_fit"
+      "hint": "Áp dụng Best-fit cho từng tiến trình theo đúng thứ tự: chọn vùng trống nhỏ nhất có kích thước ≥ yêu cầu của tiến trình đó.",
+      "extId": "memory_allocation_fit",
+      "refTable": "mem_fit"
     },
     {
       "question": "Xét không gian địa chỉ có 8 trang, mỗi trang có kích thước 1K ánh xạ vào bộ nhớ có 32 khung trang, Hỏi phải dùng bao nhiêu bít để thể hiện địa chỉ logic của không gian địa chỉ này",
@@ -17622,8 +17798,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
-      "hint": "Phân biệt: Phân mảnh NỘI (lãng phí bên trong trang/khối cố định - Paging) vs Phân mảnh NGOÀI (trống rải rác - cấp phát động/Segmentation). Best Fit chọn ô nhỏ nhất đủ dùng; First Fit chọn ô đầu tiên.",
-      "extId": "segmentation_program_struct"
+      "hint": "Để hai tiến trình dùng chung một phân đoạn (như thư viện mã), hai bảng phân đoạn riêng biệt của chúng cần ánh xạ tới cùng một vùng nào trong RAM?",
+      "extId": "segmentation_program_struct",
+      "refTable": "paging_vs_seg"
     },
     {
       "question": "Thuật toán thay thế trang mà chọn trang lâu được sử dụng nhất trong tương lai thuộc loại :",
@@ -17657,8 +17834,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_replacement"
+      "hint": "Phân biệt tiêu chí các thuật toán thay thế trang: quá khứ gần nhất (LRU), thời điểm nạp (FIFO), cặp bit R/M (NRU) và dự đoán tương lai xa nhất.",
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Trong thuật toán thay thế trang “cơ hội thứ hai nâng cao” trang được chọn là trang :",
@@ -17692,8 +17870,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "page_replacement"
+      "hint": "Enhanced Second-Chance phân 4 lớp theo cặp (R, M) từ (0,0) đến (1,1) và duyệt vòng theo thứ tự đồng hồ để chọn trang đầu tiên ở lớp ưu tiên nào?",
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Thuật toán thay thế trang dùng thời điểm cuối cùng trang được truy xuất là thuật toán :",
@@ -17727,8 +17906,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_replacement"
+      "hint": "Thuật toán nào ghi nhận mốc thời gian truy cập gần nhất trong quá khứ để đuổi trang lâu chưa được dùng nhất?",
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Thuật toán thay thế trang dùng thời điểm trang sẽ được sử dụng là thuật toán :",
@@ -17753,7 +17933,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "**Thuật toán Tối ưu (Optimal)** sử dụng thông tin về thời điểm trang **sẽ được sử dụng trong tương lai**, chọn đuổi trang lâu được dùng lại nhất.\n📌 **So sánh:** So sánh: FIFO dùng thời điểm nạp; LRU dùng thời điểm truy cập gần nhất trong quá khứ; Optimal dùng thời điểm truy cập trong tương lai.",
+      "explanation": "**Thuật toán Tối ưu (Optimal)** dựa vào thời điểm trang **sẽ được sử dụng trong tương lai**, chọn đuổi trang lâu được dùng lại nhất.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17762,8 +17942,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_replacement"
+      "hint": "Chú ý từ khóa 'sẽ được sử dụng' (trong tương lai) — chỉ có thuật toán lý thuyết nào mới dựa vào chuỗi tham chiếu tương lai?",
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Bit Dirty trong cấu trúc của 1 phần tử bảng trang có ý nghĩa :",
@@ -17784,7 +17965,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "**Bit Dirty (Modified bit — M)** cho biết trang trong RAM đã bị ghi sửa nội dung kể từ khi nạp vào hay chưa. Nếu `M = 1`, HĐH bắt buộc phải ghi cập nhật trang ra đĩa trước khi thay thế; nếu `M = 0`, có thể bỏ qua bước ghi đĩa.",
+      "explanation": "**Bit Dirty (Modified — M)** cho biết trang trong RAM đã bị ghi sửa nội dung hay chưa (`M = 1` phải ghi cập nhật ra đĩa trước khi thay thế).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -17793,8 +17974,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
-      "extId": "page_fault_thrashing"
+      "hint": "Tên gọi 'Dirty' (bẩn) hay Modified ám chỉ trạng thái nội dung của trang trong RAM so với bản gốc lưu trên ổ đĩa.",
+      "extId": "page_fault_thrashing",
+      "refTable": "pte_bits"
     },
     {
       "question": "Gọi p là xác suất xảy ra 1 lỗi trang (0<p<1) p= 0: không có lỗi trang nào p=1: mỗi truy xuất sinh ra một lỗi trang ma : thời gian truy xuất bộ nhớ swapin, swapout là thời gian hoán chuyển trang Thời gian thực hiện 1 lần truy xuất bộ nhớ sẽ là :",
@@ -17828,7 +18010,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
+      "hint": "Khi không lỗi trang (xác suất 1 − p) chỉ tốn thời gian truy cập RAM (ma); khi xảy ra lỗi trang (xác suất p) tốn thời gian hoán chuyển trang từ đĩa.",
       "extId": "page_fault_thrashing"
     },
     {
@@ -17864,7 +18046,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
       "hint": "Với 3 khung trống ban đầu theo FIFO, trang nào vào RAM sớm nhất sẽ bị đuổi ra trước.",
-      "extId": "page_replacement"
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Với thuật toán thay thế trang LRU sử dụng 3 khung trang, số hiệu các trang đi vào lần lượt là: 7,0,1,2,0,3 như bảng sau 7 7 0 70 1 701 Số lỗi trang là",
@@ -17899,7 +18082,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
       "hint": "Theo dõi 3 khung trống ban đầu theo LRU: trang hit sẽ được cập nhật thành vừa dùng gần nhất.",
-      "extId": "page_replacement"
+      "extId": "page_replacement",
+      "refTable": "page_replace"
     },
     {
       "question": "Các thuật toán sau thuật toán nào thuộc loại thuật toán thống kê:",
@@ -17941,7 +18125,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
-      "hint": "Nhớ vai trò các bit trong Page Table Entry: P/A (có trong RAM hay gây Page Fault), R (vừa được tham chiếu), M (đã sửa đổi — nếu M=0 thì không cần ghi ra đĩa khi thay trang).",
+      "hint": "Thuật toán thay thế trang dạng thống kê (counting-based) dựa trên tần suất/số lần tham chiếu (Frequently Used) thay vì thời điểm gần nhất (Recently Used).",
       "extId": "page_replacement"
     },
     {
@@ -17976,7 +18160,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Đặc điểm kiến trúc HĐH: Monolithic chạy chung trong kernel; Microkernel tối giản kernel; Client-Server đặt các server dịch vụ ở user mode và giao tiếp qua message passing (phù hợp hệ phân tán).",
+      "hint": "Để một lệnh máy đơn lẻ thực thi xong mà không lặp vô hạn lỗi trang, tiến trình cần đủ khung trang cho lệnh và các toán hạng — yếu tố này do tập lệnh của ai quyết định?",
       "extId": "page_fault_thrashing"
     },
     {
@@ -18011,7 +18195,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Để tránh hiện tượng trì trệ hệ thống (thrashing) mà không làm mất dữ liệu tiến trình bằng cách hủy bỏ, HĐH xử lý thế nào để giải phóng khung trang?",
       "extId": "page_fault_thrashing"
     },
     {
@@ -18046,7 +18230,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 4,
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 4: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Các chiến lược cấp phát khung trang (frame allocation) chuẩn chia khung theo tỷ lệ đều, kích thước tiến trình hoặc độ ưu tiên — hãy loại trừ phương án thuộc lập lịch CPU.",
       "extId": "page_fault_thrashing"
     },
     {
@@ -18081,7 +18265,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Phân biệt hai loại tập tin thiết bị trong UNIX: thiết bị truyền dữ liệu tuần tự theo luồng ký tự (màn hình, máy in) vs thiết bị truy cập theo khối (ổ đĩa).",
       "extId": "fs_concepts_open"
     },
     {
@@ -18116,8 +18300,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
-      "extId": "freespace_bitmap_linux"
+      "hint": "Trong các HĐH quen thuộc, hệ thống nào coi `File.txt` và `file.txt` là hai tập tin khác nhau (case-sensitive), trái với MS-DOS/Windows?",
+      "extId": "freespace_bitmap_linux",
+      "refTable": "fs_compare"
     },
     {
       "question": "Loại thư mục nào dễ tổ chức và khai thác nhưng gây khó khăn khi đặt tên tập tin không trùng nhau và người sử dụng không thể phân nhóm cho tập tin và tìm kiếm chậm",
@@ -18151,7 +18336,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Nghĩ về cấu trúc thư mục đơn giản nhất: mọi tập tin của tất cả người dùng đều nằm chung trong duy nhất một thư mục gốc.",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -18186,8 +18371,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "So sánh 4 cách cấp phát file: Liên tục (nhanh, bị phân mảnh ngoài); Danh sách liên kết (không phân mảnh ngoài, không cần FAT, truy cập ngẫu nhiên chậm); FAT (bảng ở RAM); I-node/chỉ mục (tốt cho hệ thống lớn).",
-      "extId": "fat_system_details"
+      "hint": "Xét từng phương pháp cấp phát (liên tục, danh sách liên kết trên block, bảng chỉ mục/I-node): phương pháp nào cần tới bảng FAT tách riêng?",
+      "extId": "fat_system_details",
+      "refTable": "fs_alloc"
     },
     {
       "question": "Cách cài đặt hệ thống tập tin nào không bị lãng phí do phân mảnh ngoại vi, không cần dùng bảng FAT nhưng truy xuất ngẫu nhiên sẽ chậm và khó bảo vệ số hiệu khối tập tin",
@@ -18212,7 +18398,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "**Cấp phát không liên tục dùng danh sách liên kết (Linked list allocation)** (B) lưu con trỏ tới block kế tiếp ngay trong mỗi block dữ liệu, nên không bị phân mảnh ngoài và không cần bảng FAT; tuy nhiên **truy xuất ngẫu nhiên rất chậm** (phải đọc tuần tự từng block trên đĩa) và **kém tin cậy** (chỉ cần hỏng 1 con trỏ là mất cả phần sau của file).",
+      "explanation": "**Cấp phát bằng danh sách liên kết** (B) lưu con trỏ ngay trong mỗi block nên không bị phân mảnh ngoài và không cần FAT, nhưng truy xuất ngẫu nhiên rất chậm và dễ mất chuỗi nếu hỏng 1 con trỏ.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -18221,8 +18407,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "So sánh 4 cách cấp phát file: Liên tục (nhanh, bị phân mảnh ngoài); Danh sách liên kết (không phân mảnh ngoài, không cần FAT, truy cập ngẫu nhiên chậm); FAT (bảng ở RAM); I-node/chỉ mục (tốt cho hệ thống lớn).",
-      "extId": "fat_system_details"
+      "hint": "Phương pháp cấp phát nào đặt con trỏ tới khối kế tiếp ngay bên trong từng khối dữ liệu trên đĩa, khiến việc nhảy tới khối thứ `k` phải đọc tuần tự từ đầu?",
+      "extId": "fat_system_details",
+      "refTable": "fs_alloc"
     },
     {
       "question": "Cách cài đặt hệ thống tập tin nào sau đây hiệu quả cho việc quản lí những hệ thống tập tin lớn",
@@ -18247,7 +18434,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "**Cấu trúc I-node** (C) hiệu quả nhất cho hệ thống tập tin dung lượng lớn vì tại mỗi thời điểm, HĐH chỉ cần nạp i-node của **các tập tin đang mở** vào bộ nhớ RAM (thay vì phải nạp toàn bộ bảng FAT có kích thước tỉ lệ thuận với dung lượng đĩa), đồng thời hỗ trợ truy xuất ngẫu nhiên nhanh qua các con trỏ trực tiếp và gián tiếp.\n📌 **So sánh:** So sánh kích thước bộ nhớ RAM: với FAT, đĩa càng lớn bảng FAT càng phình to; với I-node, lượng RAM cần dùng chỉ phụ thuộc số file đang mở đồng thời.",
+      "explanation": "**Cấu trúc I-node** (C) tối ưu cho hệ thống tập tin lớn vì chỉ cần nạp i-node của các file đang mở vào RAM (thay vì toàn bộ bảng FAT tỉ lệ theo dung lượng đĩa) và hỗ trợ truy cập ngẫu nhiên nhanh.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -18256,8 +18443,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "So sánh 4 cách cấp phát file: Liên tục (nhanh, bị phân mảnh ngoài); Danh sách liên kết (không phân mảnh ngoài, không cần FAT, truy cập ngẫu nhiên chậm); FAT (bảng ở RAM); I-node/chỉ mục (tốt cho hệ thống lớn).",
-      "extId": "fs_allocation_methods"
+      "hint": "Với đĩa rất lớn, nạp toàn bộ bảng FAT vào RAM sẽ tốn cực nhiều bộ nhớ; kỹ thuật nào chỉ cần nạp cấu trúc địa chỉ của các file **đang mở** vào RAM?",
+      "extId": "fs_allocation_methods",
+      "refTable": "fs_alloc"
     },
     {
       "question": "Với một đĩa 1 Gb kích thước một khối là 4K, nếu quản lí khối trống dùng vector bit thì kích thước vector bit là bao nhiêu:",
@@ -18292,7 +18480,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Tính tổng số khối trên đĩa (`Dung lượng đĩa ÷ Kích thước khối`), mỗi khối tốn `1 bit` → đổi kích thước bitmap ra byte rồi chia cho `4KB`.",
-      "extId": "freespace_bitmap_linux"
+      "extId": "freespace_bitmap_linux",
+      "refTable": "free_space"
     },
     {
       "question": "Với một đĩa 20M kích thước một khối là 1K, nếu quản lí khối trống dùng DSLK cần bao nhiêu khối để quản lí đĩa này bao nhiêu:",
@@ -18326,8 +18515,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 6: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "freespace_bitmap_linux"
+      "hint": "Tính tổng số khối trên đĩa (`20 MB ÷ 1 KB`), xác định mỗi con trỏ địa chỉ khối cần tối thiểu bao nhiêu byte (16 bit = 2 byte), rồi quy đổi tổng dung lượng ra số khối.",
+      "extId": "freespace_bitmap_linux",
+      "refTable": "free_space"
     },
     {
       "question": "Trong hệ thống tập tin của MS-DOS sector đầu tiên, track 0, side 0 đối với đĩa cứng thông tin về :",
@@ -18361,7 +18551,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
+      "hint": "Phân biệt đĩa cứng (có chia phân vùng) và đĩa mềm: tại sector đầu tiên (LBA 0, Track 0, Side 0) của đĩa cứng, HĐH/BIOS lưu cấu trúc khởi động và phân vùng nào?",
       "extId": "fat_system_details"
     },
     {
@@ -18396,7 +18586,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Nhớ rằng cluster dữ liệu bắt đầu đánh số từ `2`: vậy các phần tử đầu tiên dành riêng trong bảng FAT (`FAT[0]`, `FAT[1]`) được dùng để lưu thông tin gì?",
       "extId": "fat_system_details"
     },
     {
@@ -18431,8 +18621,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
-      "extId": "fs_concepts_open"
+      "hint": "Khi mở file theo tên, MS-DOS cần tra cứu tên file để lấy thuộc tính, kích thước và cluster đầu tiên — thông tin này nằm ở bảng nào?",
+      "extId": "fs_concepts_open",
+      "refTable": "fat_dir_entry"
     },
     {
       "question": "Đối với tập tin của WINDOW NTFS Partition, với partition có kích thước từ 8->16 Gb thì số sector trên một cluster là :",
@@ -18466,7 +18657,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Theo bảng cluster mặc định của Windows NT 3.51 trong giáo trình: phân vùng 2–4 GB dùng 4 KB (8 sector) và mỗi bậc dung lượng tăng gấp đôi thì số sector/cluster cũng tăng gấp đôi.",
       "extId": "fs_allocation_methods"
     },
     {
@@ -18501,7 +18692,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
-      "hint": "Nhớ trình tự đọc file FAT: Root → FAT → Data. I-node lưu thuộc tính & địa chỉ đĩa (không lưu tên file). UNIX/Linux phân biệt chữ hoa/thường; đường dẫn `/` từ gốc, `..` là cha.",
+      "hint": "Trong NTFS, mọi tập tin và thư mục đều được mô tả như các bản ghi trong một bảng trung tâm duy nhất (tương tự vai trò kết hợp của bảng i-node và thư mục).",
       "extId": "freespace_bitmap_linux"
     },
     {
@@ -18540,7 +18731,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 6: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Các thao tác `create, delete, open, close, read, write` là nhóm lời gọi hệ thống đặc trưng cho thành phần quản lý nào của HĐH?",
       "extId": "fs_concepts_open"
     },
     {
@@ -18570,7 +18761,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "E"
       ],
-      "explanation": "**Đĩa (E)** là thiết bị **khối (block device)** hỗ trợ **truy cập ngẫu nhiên (random access)** theo từng địa chỉ sector/block độc lập, KHÔNG phải thiết bị nhập/xuất tuần tự. Màn hình, bàn phím, chuột và card mạng đều là các thiết bị **character** hoạt động theo dòng ký tự tuần tự.\n📌 **So sánh:** Block device (truy cập ngẫu nhiên, có `seek`) vs Character device (truy cập tuần tự, không `seek`).",
+      "explanation": "**Đĩa** (E) là thiết bị **khối (block device)** hỗ trợ truy cập ngẫu nhiên theo từng sector/block, không phải thiết bị tuần tự. Màn hình, bàn phím, chuột và card mạng đều là thiết bị **character** tuần tự.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -18579,8 +18770,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Quản lý Vào/Ra & Đĩa",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
-      "extId": "io_software_spool_buffer"
+      "hint": "Phân biệt thiết bị ký tự (nhập/xuất tuần tự theo dòng byte) với thiết bị khối (hỗ trợ truy cập ngẫu nhiên theo địa chỉ block/sector).",
+      "extId": "io_software_spool_buffer",
+      "refTable": "block_vs_char"
     },
     {
       "question": "Vân chuyển DMA được thực hiện bởi :",
@@ -18605,7 +18797,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Quá trình vận chuyển dữ liệu **DMA** (Direct Memory Access) được thực hiện trực tiếp bởi **Bộ điều khiển thiết bị / Bộ điều khiển DMA** (chọn A). CPU chỉ cần khởi tạo địa chỉ bộ nhớ, số byte và hướng truyền cho bộ điều khiển DMA, sau đó DMA tự trao đổi với RAM và chỉ báo ngắt CPU khi hoàn tất.",
+      "explanation": "Quá trình truyền dữ liệu **DMA** do **Bộ điều khiển thiết bị / DMA controller** trực tiếp thực hiện với RAM mà không cần CPU sao chép từng byte, chỉ báo ngắt CPU khi hoàn tất (chọn A).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -18614,8 +18806,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "dma_interrupt_polling"
+      "hint": "Trong cơ chế DMA (Direct Memory Access), CPU chỉ khởi tạo tham số ban đầu — thành phần phần cứng nào trực tiếp điều khiển quá trình chuyển dữ liệu giữa thiết bị và RAM?",
+      "extId": "dma_interrupt_polling",
+      "refTable": "io_methods"
     },
     {
       "question": "Ví dụ trong ngôn ngữ lập trình C câu lệnh Count = Write(fd,buffer,nbytes); thuộc phần mềm xuất nhập nào sau đây:",
@@ -18640,7 +18833,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Câu lệnh C `count = write(fd, buffer, nbytes);` gọi hàm bao (wrapper) trong thư viện chuẩn C liên kết trực tiếp vào chương trình người dùng, nên thuộc lớp **Phần mềm nhập xuất phạm vi người sử dụng (User-space I/O software)** (chọn B). Hàm thư viện này sẽ đưa tham số vào thanh ghi và phát lời gọi hệ thống (trap) xuống kernel.",
+      "explanation": "Lời gọi `write(fd, buffer, nbytes)` dùng hàm bao (wrapper) trong thư viện chuẩn C liên kết vào tiến trình ứng dụng, thuộc lớp **Phần mềm I/O mức người dùng (User-space I/O)** (chọn B).",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -18649,8 +18842,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
-      "hint": "Phân biệt 4 lớp phần mềm I/O: Interrupt Handler → Driver (nạp thanh ghi phần cứng) → Độc lập thiết bị (đặt tên, bảo vệ/quyền, đệm, định khối) → Mức User (API/spooling).",
-      "extId": "io_software_spool_buffer"
+      "hint": "Xác định vị trí của hàm thư viện chuẩn C (`write`, `read`, `printf`) trong kiến trúc 4 lớp phần mềm I/O: nó nằm trong kernel hay được liên kết ngay trong chương trình ứng dụng?",
+      "extId": "io_software_spool_buffer",
+      "refTable": "io_4layers"
     },
     {
       "question": "Trong hệ thống I/O đĩa thời gian để đầu đọc đến đúng khối cần thiết trên một track gọi là :",
@@ -18684,7 +18878,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt 3 thành phần thời gian truy xuất đĩa HDD: thời gian cánh tay di chuyển tới đúng track, thời gian đĩa quay đưa đúng khối/sector trên track tới dưới đầu từ, và thời gian truyền dữ liệu.",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -18719,7 +18913,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
-      "hint": "Hãy liên hệ kiến thức cốt lõi của Chương 5: xác định khái niệm trung tâm và loại trừ các phương án sai bản chất.",
+      "hint": "Phân biệt 3 thành phần thời gian truy xuất đĩa HDD: di chuyển cánh tay tới đúng track/cylinder, chờ đĩa quay tới đúng sector trên track, và thời gian truyền dữ liệu.",
       "extId": "disk_geometry_ssd"
     },
     {
@@ -18753,7 +18947,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "F"
       ],
-      "explanation": "Khi hệ thống có **khối lượng truy xuất đĩa lớn (heavy load)**, các thuật toán **SCAN** và **C-SCAN** (chọn **F — Câu c, d là đúng**) hiệu quả nhất vì chúng quét đầu từ có trật tự qua các cylinder, giảm thiểu quãng đường di chuyển lớn mà **không gây bỏ đói (starvation)** như SSTF hay di chuyển hỗn loạn như FCFS.\n📌 **So sánh:** So sánh lập lịch đĩa: FCFS (tốt khi tải nhẹ/liên tục), SSTF (seek ngắn nhưng dễ starvation), SCAN/C-SCAN (tối ưu cho hệ thống tải nặng, trong đó C-SCAN cho thời gian chờ đồng đều hơn).",
+      "explanation": "Khi hệ thống có **tải truy xuất đĩa nặng**, **SCAN** và **C-SCAN** (chọn **F — c, d đúng**) hiệu quả nhất vì quét đầu từ có trật tự qua các cylinder, giảm seek mà **không gây bỏ đói (starvation)** như SSTF.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -18762,8 +18956,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "disk_scheduling"
+      "hint": "So sánh các thuật toán lập lịch đĩa khi tải nặng (heavy load): thuật toán nào vừa giảm quãng đường seek vừa tránh được hiện tượng bỏ đói (starvation)?",
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     },
     {
       "question": "Khi hệ thống phải truy xuất dữ liệu có số khối liên tục thì thuật toán lập lịch nào sau đây là hiệu quả nhất:",
@@ -18796,7 +18991,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Khi hệ thống truy xuất các **khối dữ liệu nằm liên tục nhau** (sequential access), thứ tự đến trong hàng đợi đã thẳng hàng theo vị trí vật lý trên đĩa, nên **FCFS** (chọn A) phục vụ trực tiếp với tổng quãng đường seek tối ưu và chi phí tính toán lập lịch bằng 0.",
+      "explanation": "Khi truy xuất các **khối liên tục**, thứ tự yêu cầu đã thẳng hàng theo vị trí vật lý trên đĩa nên **FCFS** (chọn A) cho quãng đường seek tối ưu với chi phí lập lịch bằng 0.",
       "examSets": [],
       "sources": [
         "ngan_hang_414.pdf"
@@ -18805,8 +19000,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
-      "hint": "So sánh lập lịch CPU: FCFS đơn giản theo thứ tự đến; SJF/SRTF tối ưu thời gian chờ nhưng có thể gây Starvation cho tiến trình dài; RR dùng quantum đảm bảo công bằng.",
-      "extId": "disk_scheduling"
+      "hint": "Khi các khối dữ liệu cần đọc đã nằm liền kề nhau theo đúng thứ tự vật lý trên đĩa, thuật toán lập lịch đĩa đơn giản nhất nào cho kết quả tối ưu mà không tốn chi phí sắp xếp?",
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     },
     {
       "question": "Ví dụ cần đọc các khối sau 98, 183, 37, 122, 14, 124, 65, 67 đầu đọc tại vị trí 53, dùng thuật toán lập lịch SCAN thì đầu đọc sẽ lần lượt qua các khối có thứ tự nào sau đây:",
@@ -18848,8 +19044,9 @@ window.OS_QUIZ_DATA = {
       "chapter": 5,
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
-      "hint": "SCAN / Elevator / LOOK: Phục vụ hết các yêu cầu theo hướng đang đi trước (SCAN đi tới biên, LOOK dừng ở yêu cầu xa nhất), sau đó mới đảo chiều.",
-      "extId": "disk_scheduling"
+      "hint": "SCAN phục vụ hết các yêu cầu theo hướng đang đi trước rồi đảo chiều; chú ý đề không nêu hướng ban đầu nên cần xét cả hai chiều tăng (UP) và giảm (DOWN).",
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     },
     {
       "question": "Ví dụ cần đọc các khối sau 98, 183, 37, 122, 14, 124, 65, 67 đầu đọc tại vị trí 53, dùng thuật toán lập lịch C-SCAN thì đầu đọc sẽ lần lượt qua các khối có thứ tự nào sau đây:",
@@ -18892,7 +19089,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
       "hint": "C-SCAN: Quét một chiều tới biên đĩa, nhảy vòng về biên đầu kia không phục vụ lúc về, rồi quét tiếp cùng chiều.",
-      "extId": "disk_scheduling"
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     },
     {
       "question": "Ví dụ cần đọc các khối sau 98, 183, 37, 122, 14, 124, 65, 67 đầu đọc tại vị trí 53, dùng thuật toán lập lịch FCFS thì đầu đọc sẽ lần lượt qua các khối có thứ tự nào sau đây:",
@@ -18935,7 +19133,733 @@ window.OS_QUIZ_DATA = {
       "topic": "Thuật toán lập lịch đĩa (FCFS/SSTF/SCAN/LOOK)",
       "multi": false,
       "hint": "FCFS lập lịch đĩa: phục vụ các yêu cầu theo đúng thứ tự xuất hiện trong hàng đợi.",
-      "extId": "disk_scheduling"
+      "extId": "disk_scheduling",
+      "refTable": "disk_sched"
     }
-  ]
+  ],
+  "refTables": {
+    "os_gen": {
+      "caption": "So sánh 4 thế hệ Hệ điều hành",
+      "headers": [
+        "Thế hệ",
+        "Phần cứng",
+        "Đặc trưng HĐH"
+      ],
+      "rows": [
+        [
+          "**Thế hệ I** (1945–1955)",
+          "Đèn điện tử chân không",
+          "Chưa có HĐH; lập trình trực tiếp bằng bảng cắm / ngôn ngữ máy"
+        ],
+        [
+          "**Thế hệ II** (1955–1965)",
+          "Transistor",
+          "Hệ thống **xử lý lô (Batch)** dùng băng từ (FMS, IBSYS)"
+        ],
+        [
+          "**Thế hệ III** (1965–1980)",
+          "Mạch tích hợp (IC)",
+          "**Đa chương (Multiprogramming)**, Spooling, **Chia sẻ thời gian (Time-sharing)** (OS/360, MULTICS, UNIX)"
+        ],
+        [
+          "**Thế hệ IV** (1980–nay)",
+          "Vi mạch LSI/VLSI",
+          "Máy tính cá nhân (PC): CP/M, MS-DOS, Windows, Linux, macOS"
+        ]
+      ]
+    },
+    "os_types": {
+      "caption": "Phân biệt các loại Hệ điều hành",
+      "headers": [
+        "Loại HĐH",
+        "Đặc điểm chính",
+        "Ví dụ"
+      ],
+      "rows": [
+        [
+          "**Mainframe**",
+          "Tối ưu I/O cực lớn: xử lý lô, giao dịch, chia sẻ thời gian",
+          "OS/390"
+        ],
+        [
+          "**Server**",
+          "Phục vụ nhiều người dùng qua mạng, chia sẻ file/web/in ấn",
+          "Linux Server, Windows Server"
+        ],
+        [
+          "**Real-Time (RTOS)**",
+          "Ràng buộc **deadline** thời gian nghiêm ngặt (*Hard*: trễ là thất bại; *Soft*: cho phép trễ nhẹ)",
+          "VxWorks, QNX"
+        ],
+        [
+          "**Embedded / Smart Card**",
+          "Tài nguyên cực hạn, chạy trong ROM, chuyên dụng",
+          "Thiết bị IoT, thẻ thông minh"
+        ]
+      ]
+    },
+    "cpu_modes": {
+      "caption": "Chế độ CPU (Dual-Mode) & Kiến trúc Pipeline / Superscalar",
+      "headers": [
+        "Khái niệm",
+        "Đặc điểm cốt lõi"
+      ],
+      "rows": [
+        [
+          "**Kernel mode** (`bit = 0`)",
+          "Toàn quyền truy cập phần cứng và thực thi mọi lệnh đặc quyền (I/O, tắt ngắt, đổi bảng trang)"
+        ],
+        [
+          "**User mode** (`bit = 1`)",
+          "Bị giới hạn lệnh; muốn dùng dịch vụ HĐH phải gọi **System Call** qua lệnh **TRAP**"
+        ],
+        [
+          "**Pipeline**",
+          "Chia 1 lệnh thành nhiều công đoạn (*Fetch → Decode → Execute*) gối đầu nhau trên 1 luồng thực thi"
+        ],
+        [
+          "**Superscalar**",
+          "Có **nhiều đơn vị thực thi song song**, nạp và chạy đồng thời nhiều lệnh trong cùng 1 chu kỳ xung nhịp"
+        ]
+      ]
+    },
+    "mem_hierarchy": {
+      "caption": "Phân cấp Bộ nhớ (Từ trên xuống: Chậm dần · Rẻ dần · Dung lượng tăng dần)",
+      "headers": [
+        "Mức bộ nhớ",
+        "Tốc độ truy cập",
+        "Dung lượng",
+        "Đặc điểm"
+      ],
+      "rows": [
+        [
+          "**Thanh ghi (Registers)**",
+          "Nhanh nhất (~1 ns)",
+          "Nhỏ nhất (<1 KB)",
+          "Nằm trong CPU, quản lý bằng trình biên dịch"
+        ],
+        [
+          "**Bộ nhớ đệm (Cache)**",
+          "Rất nhanh (~2 ns)",
+          "Vài MB",
+          "SRAM; phần cứng quản lý theo nguyên lý cục bộ (locality)"
+        ],
+        [
+          "**Bộ nhớ chính (RAM)**",
+          "Trung bình (~10 ns)",
+          "Vài GB",
+          "DRAM; khả biến (mất dữ liệu khi mất điện)"
+        ],
+        [
+          "**Đĩa từ / Lưu trữ phụ**",
+          "Chậm (~ms)",
+          "Hàng trăm GB – TB",
+          "Không khả biến; lưu trữ lâu dài"
+        ]
+      ]
+    },
+    "boot_bios_cmos_mbr": {
+      "caption": "Phân biệt BIOS, CMOS, MBR & Quy trình Khởi động",
+      "headers": [
+        "Thành phần",
+        "Nơi lưu",
+        "Vai trò chính"
+      ],
+      "rows": [
+        [
+          "**BIOS**",
+          "ROM / Flash ROM",
+          "Chạy **POST** kiểm tra phần cứng, cung cấp trình điều khiển I/O mức thấp, đọc MBR vào RAM"
+        ],
+        [
+          "**CMOS**",
+          "RAM nhỏ nuôi bằng pin",
+          "Lưu cấu hình hệ thống (ngày giờ, thứ tự ổ đĩa khởi động — boot order)"
+        ],
+        [
+          "**MBR**",
+          "Sector 0 của đĩa boot (512B)",
+          "Chứa đoạn mã boot + **Partition Table (4 entry × 16B)** để tìm phân vùng **Active**"
+        ],
+        [
+          "**Boot Sector**",
+          "Sector đầu phân vùng Active",
+          "Nạp hạt nhân (kernel) của HĐH vào RAM và trao quyền điều khiển"
+        ]
+      ]
+    },
+    "os_arch": {
+      "caption": "So sánh các Kiến trúc Hệ điều hành",
+      "headers": [
+        "Kiến trúc",
+        "Cấu trúc",
+        "Ưu / Nhược điểm"
+      ],
+      "rows": [
+        [
+          "**Nguyên khối (Monolithic)**",
+          "Toàn bộ HĐH chạy chung trong Kernel mode",
+          "Nhanh (gọi hàm trực tiếp) nhưng khó bảo trì, 1 lỗi nhỏ làm treo toàn hệ thống"
+        ],
+        [
+          "**Phân lớp (Layered)**",
+          "Chia thành nhiều tầng chồng nhau (như hệ THE)",
+          "Dễ kiểm thử từng tầng; khó phân chia tầng gọn và tốn chi phí gọi xuyên tầng"
+        ],
+        [
+          "**Vi nhân (Microkernel)**",
+          "Chỉ giữ IPC, lập lịch cơ bản trong kernel; driver/FS chạy ở User mode",
+          "Độ tin cậy cao (1 dịch vụ lỗi không sập nhân); chậm hơn do tốn chuyển ngữ cảnh/IPC"
+        ],
+        [
+          "**Client–Server**",
+          "Tiến trình Client gửi thông điệp yêu cầu tới Server ở User mode",
+          "Dễ mở rộng sang hệ phân tán; dựa trên cơ chế truyền thông điệp"
+        ]
+      ]
+    },
+    "proc_states": {
+      "caption": "3 Trạng thái Tiến trình & 4 Chuyển đổi hợp lệ",
+      "headers": [
+        "Chuyển đổi",
+        "Nguyên nhân"
+      ],
+      "rows": [
+        [
+          "`Running → Blocked`",
+          "Tiến trình tự dừng để chờ sự kiện / I/O chưa sẵn sàng"
+        ],
+        [
+          "`Running → Ready`",
+          "Hết lượng tử thời gian (quantum) hoặc bị tiến trình ưu tiên cao hơn chiếm CPU"
+        ],
+        [
+          "`Ready → Running`",
+          "Bộ lập lịch (Scheduler) chọn tiến trình từ hàng đợi Ready cấp CPU"
+        ],
+        [
+          "`Blocked → Ready`",
+          "Sự kiện / I/O đang chờ đã hoàn tất (KHÔNG bao giờ nhảy thẳng `Blocked → Running`)"
+        ]
+      ]
+    },
+    "thread_share": {
+      "caption": "Thành phần Dùng chung (Tiến trình) vs Riêng tư (Mỗi Luồng)",
+      "headers": [
+        "Dùng CHUNG giữa các luồng trong cùng tiến trình",
+        "RIÊNG TƯ của từng luồng"
+      ],
+      "rows": [
+        [
+          "Không gian địa chỉ (Code/Text, Data, Heap)",
+          "**Program Counter (PC)** (vị trí lệnh đang chạy)"
+        ],
+        [
+          "Biến toàn cục (Global variables)",
+          "**Tập thanh ghi (Registers)** và Con trỏ ngăn xếp (**SP**)"
+        ],
+        [
+          "Tập tin đang mở (Open files), Tiến trình con, Tín hiệu",
+          "**Ngăn xếp (Stack)** riêng (biến cục bộ, địa chỉ trả về)"
+        ],
+        [
+          "Thông tin kế toán (Accounting), Báo thức (Alarms)",
+          "**Trạng thái (State)** của luồng (Running/Ready/Blocked)"
+        ]
+      ]
+    },
+    "thread_models": {
+      "caption": "So sánh Luồng mức User vs Luồng mức Kernel vs Lai (Hybrid)",
+      "headers": [
+        "Tiêu chí",
+        "User-level Threads",
+        "Kernel-level Threads",
+        "Hybrid (M:N)"
+      ],
+      "rows": [
+        [
+          "**Quản lý bảng luồng**",
+          "Thư viện mức user (kernel không biết)",
+          "Kernel quản lý trực tiếp",
+          "Kết hợp cả hai"
+        ],
+        [
+          "**Chuyển luồng**",
+          "Rất nhanh (không cần trap vào kernel)",
+          "Chậm hơn (phải qua system call)",
+          "Linh hoạt"
+        ],
+        [
+          "**1 luồng gọi blocking I/O**",
+          "**Chặn toàn bộ tiến trình**",
+          "Chỉ chặn luồng đó, luồng khác vẫn chạy",
+          "Không chặn toàn bộ"
+        ],
+        [
+          "**Tận dụng đa CPU**",
+          "Không (kernel chỉ thấy 1 tiến trình)",
+          "**Có** (chạy song song thật sự)",
+          "**Có**"
+        ]
+      ]
+    },
+    "cpu_sched": {
+      "caption": "So sánh các Thuật toán Lập lịch CPU",
+      "headers": [
+        "Thuật toán",
+        "Độc quyền?",
+        "Nguyên tắc chọn",
+        "Đặc điểm / Công thức"
+      ],
+      "rows": [
+        [
+          "**FCFS**",
+          "Không (Non-preemptive)",
+          "Đến trước chạy trước",
+          "Đơn giản, không đói tài nguyên; dễ gặp hiệu ứng đoàn xe (convoy effect)"
+        ],
+        [
+          "**SJF**",
+          "Không (Non-preemptive)",
+          "Burst time nhỏ nhất",
+          "Tối ưu thời gian chờ TB khi biết trước burst; tiến trình dài dễ bị đói"
+        ],
+        [
+          "**SRTF**",
+          "**Có** (Preemptive)",
+          "Thời gian còn lại ít nhất",
+          "Phiên bản độc quyền của SJF; tối ưu nhất về thời gian chờ TB"
+        ],
+        [
+          "**Round Robin (RR)**",
+          "**Có** (Preemptive)",
+          "Quay vòng theo lượng tử `q`",
+          "Công bằng cho hệ tương tác; `q` quá nhỏ → tốn context switch, `q` quá lớn → như FCFS"
+        ],
+        [
+          "**Priority**",
+          "Cả hai",
+          "Độ ưu tiên cao nhất",
+          "Dễ gây **Starvation** cho mức thấp → khắc phục bằng **Aging** (tăng dần ưu tiên)"
+        ]
+      ]
+    },
+    "sync_methods": {
+      "caption": "So sánh các Giải pháp Đồng bộ & Đoạn găng (Critical Section)",
+      "headers": [
+        "Giải pháp",
+        "Chờ bận?",
+        "Cơ chế & Đặc điểm chính"
+      ],
+      "rows": [
+        [
+          "**Biến Lock**",
+          "Có",
+          "**Sai** — vi phạm loại trừ tương hỗ do race condition giữa kiểm tra và gán"
+        ],
+        [
+          "**Luân phiên (Strict Alternation)**",
+          "Có",
+          "Đảm bảo loại trừ nhưng vi phạm điều kiện 3 (tiến trình chậm chặn tiến trình nhanh)"
+        ],
+        [
+          "**Peterson**",
+          "Có",
+          "Giải pháp phần mềm **đúng** cho 2 tiến trình (dùng `turn` + `interested[]`)"
+        ],
+        [
+          "**TSL (Test and Set Lock)**",
+          "Có",
+          "Lệnh **phần cứng nguyên tử** (khóa bus); đúng trên đa CPU nhưng gây Priority Inversion"
+        ],
+        [
+          "**Semaphore (`down`/`up`)**",
+          "**Không**",
+          "Dùng **Sleep/Wakeup** tránh lãng phí CPU; Binary Semaphore = Mutex, Counting = đếm tài nguyên"
+        ],
+        [
+          "**Monitor**",
+          "**Không**",
+          "Cấu trúc ngôn ngữ bậc cao: tại mỗi thời điểm chỉ **1 tiến trình** hoạt động trong Monitor; dùng biến điều kiện (`wait`/`signal`)"
+        ]
+      ]
+    },
+    "mem_fit": {
+      "caption": "So sánh các Thuật toán Cấp phát Bộ nhớ Động (Fit)",
+      "headers": [
+        "Thuật toán",
+        "Cách chọn vùng trống (Hole)",
+        "Đặc điểm"
+      ],
+      "rows": [
+        [
+          "**First Fit**",
+          "Chọn hole **đầu tiên** từ đầu bộ nhớ đủ lớn",
+          "Nhanh nhất; thường cho hiệu quả tốt"
+        ],
+        [
+          "**Next Fit**",
+          "Chọn hole đầu tiên đủ lớn tính từ **vị trí cấp phát trước**",
+          "Phân bố đều hơn nhưng hiệu quả hơi kém First Fit"
+        ],
+        [
+          "**Best Fit**",
+          "Chọn hole **nhỏ nhất** đủ lớn",
+          "Phải duyệt hết danh sách (chậm); dễ tạo nhiều mảnh vụn cực nhỏ không dùng được"
+        ],
+        [
+          "**Worst Fit**",
+          "Chọn hole **lớn nhất**",
+          "Tránh mảnh vụn quá nhỏ nhưng nhanh chóng phá vỡ các vùng trống lớn"
+        ]
+      ]
+    },
+    "pte_bits": {
+      "caption": "Các Bit quan trọng trong Page Table Entry (PTE)",
+      "headers": [
+        "Bit",
+        "Tên đầy đủ",
+        "Ý nghĩa khi = 1 / = 0"
+      ],
+      "rows": [
+        [
+          "**P / A**",
+          "Present / Absent",
+          "`1`: trang đang có trong RAM · `0`: trang chưa có → gây **Page Fault**"
+        ],
+        [
+          "**R**",
+          "Referenced",
+          "`1`: trang vừa được đọc/ghi gần đây (dùng cho NRU, Second-Chance, Clock)"
+        ],
+        [
+          "**M**",
+          "Modified (Dirty)",
+          "`1`: trang đã bị sửa → khi thay thế **phải ghi lại ra đĩa** · `0`: bỏ luôn không cần ghi"
+        ],
+        [
+          "**Protection**",
+          "Quyền truy cập",
+          "Quy định quyền Đọc (R), Ghi (W), Thực thi (X) cho trang"
+        ]
+      ]
+    },
+    "page_replace": {
+      "caption": "So sánh các Thuật toán Thay thế Trang",
+      "headers": [
+        "Thuật toán",
+        "Tiêu chí chọn trang nạn nhân",
+        "Đặc điểm nổi bật"
+      ],
+      "rows": [
+        [
+          "**Optimal (OPT)**",
+          "Trang lâu được dùng lại nhất trong tương lai",
+          "Số lỗi trang **ít nhất** (lý thuyết, không cài được thực tế, dùng làm chuẩn so sánh)"
+        ],
+        [
+          "**FIFO**",
+          "Trang nạp vào RAM **sớm nhất**",
+          "Đơn giản; có thể gặp **Nghịch lý Belady** (tăng số khung trang lại tăng lỗi trang)"
+        ],
+        [
+          "**Second-Chance / Clock**",
+          "Duyệt FIFO: `R=1` → đặt `R=0` & tha mạng; chọn trang đầu tiên có `R=0`",
+          "Cải tiến FIFO, tránh đẩy trang hay dùng"
+        ],
+        [
+          "**LRU**",
+          "Trang **lâu chưa được sử dụng nhất** trong quá khứ",
+          "Hiệu quả sát Optimal, không bị Belady; cài đặt tốn chi phí phần cứng"
+        ],
+        [
+          "**NRU**",
+          "Phân 4 lớp theo cặp bit `(R, M)`: lớp 0 `(0,0)` → 1 `(0,1)` → 2 `(1,0)` → 3 `(1,1)`",
+          "Chọn ngẫu nhiên trang ở lớp nhỏ nhất khác rỗng; định kỳ xóa bit `R`"
+        ]
+      ]
+    },
+    "paging_vs_seg": {
+      "caption": "So sánh Phân trang (Paging) vs Phân đoạn (Segmentation)",
+      "headers": [
+        "Tiêu chí",
+        "Phân trang (Paging)",
+        "Phân đoạn (Segmentation)"
+      ],
+      "rows": [
+        [
+          "**Kích thước đơn vị**",
+          "**Cố định** (theo phần cứng, VD 4 KB)",
+          "**Thay đổi** (theo cấu trúc logic: Code, Data, Stack)"
+        ],
+        [
+          "**Loại phân mảnh**",
+          "**Phân mảnh NỘI** (dư ở trang cuối), không có phân mảnh ngoại",
+          "**Phân mảnh NGOẠI** (trống rải rác giữa các đoạn), không có phân mảnh nội"
+        ],
+        [
+          "**Không gian địa chỉ**",
+          "1 chiều tuyến tính `(page, offset)`",
+          "Nhiều không gian 2 chiều `(segment, offset)`"
+        ],
+        [
+          "**Bảo vệ & Chia sẻ**",
+          "Khó tách biệt theo logic chương trình",
+          "Rất tự nhiên (mỗi đoạn có quyền R/W/X riêng)"
+        ]
+      ]
+    },
+    "block_vs_char": {
+      "caption": "Phân biệt Thiết bị Khối (Block Device) vs Thiết bị Ký tự (Character Device)",
+      "headers": [
+        "Tiêu chí",
+        "Thiết bị Khối (Block Device)",
+        "Thiết bị Ký tự (Character Device)"
+      ],
+      "rows": [
+        [
+          "**Đơn vị truyền**",
+          "Theo **khối (block)** kích thước cố định (512B – 32KB)",
+          "Theo **dòng ký tự (character stream)** tuần tự"
+        ],
+        [
+          "**Đánh địa chỉ & Seek**",
+          "**Có** địa chỉ riêng cho từng khối; hỗ trợ đọc/ghi ngẫu nhiên (`seek`)",
+          "**Không** đánh địa chỉ; **không** hỗ trợ `seek`"
+        ],
+        [
+          "**Thao tác cơ bản**",
+          "`read`, `write`, `seek`",
+          "`get`, `put` (hoặc đọc/ghi tuần tự)"
+        ],
+        [
+          "**Ví dụ tiêu biểu**",
+          "Đĩa cứng (HDD), SSD, USB, CD-ROM, đĩa mềm",
+          "Bàn phím, chuột, máy in, card mạng, cổng nối tiếp"
+        ]
+      ]
+    },
+    "io_methods": {
+      "caption": "So sánh 3 Phương pháp Truyền Dữ liệu I/O",
+      "headers": [
+        "Phương pháp",
+        "Ai chép dữ liệu vào RAM?",
+        "CPU làm gì khi thiết bị bận?",
+        "Đặc điểm"
+      ],
+      "rows": [
+        [
+          "**Programmed I/O (Polling)**",
+          "CPU chép từng byte",
+          "**Chờ bận (Busy waiting)** liên tục hỏi trạng thái",
+          "Đơn giản nhưng lãng phí CPU nghiêm trọng"
+        ],
+        [
+          "**Interrupt-Driven I/O**",
+          "CPU chép từng byte/từ",
+          "Làm việc khác; thiết bị xong thì phát **ngắt**",
+          "Tốt hơn Polling nhưng vẫn ngắt CPU sau mỗi ký tự/byte"
+        ],
+        [
+          "**DMA**",
+          "**Bộ điều khiển DMA** tự chép thẳng vào RAM",
+          "Làm việc khác; chỉ nhận **1 ngắt duy nhất** khi xong cả khối",
+          "Hiệu suất cao nhất cho thiết bị tốc độ cao (đĩa, mạng)"
+        ]
+      ]
+    },
+    "io_4layers": {
+      "caption": "Chức năng chính của 4 Lớp Phần mềm Vào/Ra (Từ thấp lên cao)",
+      "headers": [
+        "Lớp",
+        "Chức năng chính"
+      ],
+      "rows": [
+        [
+          "**1. Trình xử lý ngắt (Interrupt Handlers)**",
+          "Ẩn ngắt phần cứng; lưu thanh ghi, đọc trạng thái, **đánh thức (unblock) driver** đang ngủ rồi kết thúc ngắt"
+        ],
+        [
+          "**2. Trình điều khiển thiết bị (Device Drivers)**",
+          "Chứa mã phụ thuộc phần cứng: chuyển yêu cầu trừu tượng thành lệnh cụ thể, **nạp thanh ghi điều khiển**, kiểm tra trạng thái & xử lý lỗi thiết bị"
+        ],
+        [
+          "**3. Phần mềm độc lập thiết bị (Device-Independent I/O)**",
+          "Giao diện đồng nhất cho driver, **đặt tên thiết bị**, **bảo vệ/kiểm tra quyền truy cập**, định kích thước khối độc lập thiết bị, **đệm (buffering)**, cấp phát thiết bị dùng riêng & báo lỗi"
+        ],
+        [
+          "**4. Phần mềm mức User (User-Space I/O)**",
+          "Thư viện I/O (`printf`, `scanf`, `read`/`write`) định dạng dữ liệu và hệ thống **Spooling** (hàng đợi máy in, daemon)"
+        ]
+      ]
+    },
+    "disk_sched": {
+      "caption": "So sánh các Thuật toán Lập lịch Đầu từ Đĩa",
+      "headers": [
+        "Thuật toán",
+        "Quy tắc di chuyển đầu từ",
+        "Ưu / Nhược điểm"
+      ],
+      "rows": [
+        [
+          "**FCFS**",
+          "Phục vụ đúng thứ tự yêu cầu đến hàng đợi",
+          "Công bằng, đơn giản; quãng đường di chuyển rất lớn"
+        ],
+        [
+          "**SSTF (SSF)**",
+          "Luôn chọn yêu cầu có cylinder **gần vị trí hiện tại nhất**",
+          "Giảm seek time mạnh; có thể gây **đói (starvation)** cho cylinder ở xa"
+        ],
+        [
+          "**SCAN (Elevator)**",
+          "Quét hết 1 chiều **tới tận biên đĩa**, rồi đảo chiều quét ngược lại",
+          "Không bị đói; ưu ái vùng giữa hơn hai biên"
+        ],
+        [
+          "**LOOK**",
+          "Giống SCAN nhưng **chỉ đi tới yêu cầu xa nhất** theo chiều đó rồi quay đầu",
+          "Tiết kiệm quãng đường thừa ra tận biên"
+        ],
+        [
+          "**C-SCAN / C-LOOK**",
+          "Chỉ phục vụ theo **1 chiều cố định**; hết chiều thì quay về đầu kia quét lại",
+          "Thời gian chờ đồng đều nhất cho mọi cylinder"
+        ]
+      ]
+    },
+    "fs_alloc": {
+      "caption": "So sánh các Phương pháp Cấp phát Block cho File",
+      "headers": [
+        "Phương pháp",
+        "Truy cập ngẫu nhiên",
+        "Phân mảnh ngoại",
+        "Ưu / Nhược điểm chính"
+      ],
+      "rows": [
+        [
+          "**Liên tục (Contiguous)**",
+          "**Rất nhanh** (`start + k`)",
+          "**Có**",
+          "Đọc tuần tự & ngẫu nhiên cực nhanh; khó mở rộng kích thước file (dùng cho CD-ROM)"
+        ],
+        [
+          "**Danh sách liên kết (Linked List)**",
+          "**Rất chậm** (phải dò từ đầu)",
+          "Không",
+          "Không lãng phí chỗ trống; mất 1 phần block chứa con trỏ, kém tin cậy nếu hỏng 1 con trỏ"
+        ],
+        [
+          "**Bảng FAT trong RAM**",
+          "Nhanh (dò chuỗi trên RAM)",
+          "Không",
+          "Toàn bộ block lưu dữ liệu; nhược điểm: đĩa càng lớn bảng FAT chiếm RAM càng nhiều"
+        ],
+        [
+          "**Chỉ mục (I-node)**",
+          "**Nhanh** (trực tiếp + gián tiếp 1/2/3 mức)",
+          "Không",
+          "Chỉ cần nạp i-node của file đang mở vào RAM; hỗ trợ file cực lớn (UNIX/Linux)"
+        ]
+      ]
+    },
+    "fat_dir_entry": {
+      "caption": "Cấu trúc 1 Entry Thư mục 32-byte (MS-DOS / FAT — Little-Endian)",
+      "headers": [
+        "Offset (Hex)",
+        "Kích thước",
+        "Trường",
+        "Cách đọc / Ý nghĩa"
+      ],
+      "rows": [
+        [
+          "`0x00–0x07`",
+          "8 byte",
+          "File name",
+          "Tên file ASCII (đệm khoảng trắng `0x20`; byte đầu `0xE5` = đã xóa)"
+        ],
+        [
+          "`0x08–0x0A`",
+          "3 byte",
+          "Extension",
+          "Phần mở rộng 3 ký tự (chuẩn `8.3`)"
+        ],
+        [
+          "`0x0B`",
+          "1 byte",
+          "Attributes",
+          "Bit: `0x01` Read-only · `0x02` Hidden · `0x04` System · `0x08` Volume · `0x10` Subdir · `0x20` Archive"
+        ],
+        [
+          "`0x16–0x17`",
+          "2 byte",
+          "Time",
+          "Little-endian: 5 bit Giờ | 6 bit Phút | 5 bit Giây/2"
+        ],
+        [
+          "`0x18–0x19`",
+          "2 byte",
+          "Date",
+          "Little-endian: 7 bit Năm (+1980) | 4 bit Tháng | 5 bit Ngày"
+        ],
+        [
+          "`0x1A–0x1B`",
+          "2 byte",
+          "First cluster",
+          "Số hiệu cluster đầu tiên (little-endian: byte sau đứng trước)"
+        ],
+        [
+          "`0x1C–0x1F`",
+          "4 byte",
+          "File size",
+          "Kích thước file tính bằng byte (little-endian 32-bit)"
+        ]
+      ]
+    },
+    "free_space": {
+      "caption": "So sánh Quản lý Không gian Trống trên Đĩa",
+      "headers": [
+        "Phương pháp",
+        "Cấu trúc lưu trữ",
+        "Đặc điểm"
+      ],
+      "rows": [
+        [
+          "**Bitmap (Bản đồ bit)**",
+          "Mỗi block ứng với **1 bit** (`0` = trống, `1` = đã dùng; quy ước có thể đảo theo đề)",
+          "Kích thước cố định (`Tổng số block / 8` byte); dễ tìm dãy block trống liên tiếp"
+        ],
+        [
+          "**Danh sách liên kết (Linked List)**",
+          "Các block đĩa chứa danh sách địa chỉ block trống, móc nối với nhau",
+          "Chỉ cần giữ 1 block trong RAM; khi đĩa gần đầy danh sách co lại rất nhỏ"
+        ]
+      ]
+    },
+    "fs_compare": {
+      "caption": "So sánh các Hệ thống File thực tế",
+      "headers": [
+        "Hệ thống File",
+        "Cấp phát",
+        "Đặc điểm nổi bật"
+      ],
+      "rows": [
+        [
+          "**CD-ROM (ISO 9660)**",
+          "Liên tục (Contiguous)",
+          "Chỉ đọc (write-once), không cần quản lý danh sách trống; đường xoắn ốc liên tục"
+        ],
+        [
+          "**MS-DOS (FAT12/16/32)**",
+          "Bảng FAT (Linked List trong RAM)",
+          "Entry thư mục 32 byte, tên chuẩn `8.3`; số 12/16/32 là số bit địa chỉ cluster"
+        ],
+        [
+          "**UNIX V7 (I-node)**",
+          "Chỉ mục (I-node)",
+          "Entry thư mục chỉ gồm **2B số i-node + 14B tên file**; thuộc tính & con trỏ nằm trong i-node"
+        ]
+      ]
+    }
+  }
 };

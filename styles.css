@@ -1365,3 +1365,10 @@ button {
 .knowledge-figure { margin: 0; border: 1px solid var(--border, #e2e8f0); border-radius: 10px; overflow: hidden; background: #fff; }
 .knowledge-figure img { display: block; width: 100%; height: auto; cursor: zoom-in; }
 .knowledge-figure figcaption { padding: 0.4rem 0.6rem; font-size: 0.8rem; color: var(--text-muted, #64748b); background: rgba(100,116,139,0.08); line-height: 1.4; }
+
+/* Bảng so sánh gọn trong ô giải thích */
+.exp-table-wrap { margin-top: 0.65rem; }
+.exp-table-wrap .knowledge-table-caption { padding: 0.4rem 0.65rem; font-size: 0.82rem; }
+.exp-table-wrap .knowledge-table { font-size: 0.82rem; line-height: 1.4; }
+.exp-table-wrap .knowledge-table th,
+.exp-table-wrap .knowledge-table td { padding: 0.38rem 0.58rem; }
