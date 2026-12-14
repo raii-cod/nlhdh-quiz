@@ -922,6 +922,11 @@ window.OS_QUIZ_DATA = {
                 "**Bảng trang 2 mức**",
                 "`Tổng bit ảo = bit PT1 + bit PT2 + bit Offset`",
                 "⇒ `bit Offset = Tổng bit − PT1 − PT2`, suy ra `Kích thước trang = 2^(bit Offset)`"
+              ],
+              [
+                "**Đổi địa chỉ logic `L` (hệ 10) → Địa chỉ vật lý**",
+                "`p = ⌊L / PageSize⌋`, `d = L mod PageSize` → tra khung `f` → **`Địa chỉ vật lý = f × PageSize + d`**",
+                "Nhớ đổi `PageSize` ra **byte** (`4 KB = 4 × 1024 = 4096 B`) trước khi chia"
               ]
             ]
           }
@@ -12358,7 +12363,7 @@ window.OS_QUIZ_DATA = {
       "inSlide": false
     },
     {
-      "question": "Bảng quản lí trang của một chương trình được mô tả như sau:\nTrang                   Khung trang\n0                         4\n1                         7\n2                         5\n3                         6\n4\n5\n6\n7\nBiết kích thước trang là 4KB. Địa chỉ của dữ liệu trong chương trình là 5457. Địa chỉ vật lý của dữ liệu là:",
+      "question": "Bảng quản lí trang của một chương trình được mô tả như sau:\nTrang  | Khung trang\n0      | 4\n1      | 7\n2      | 5\n3      | 6\n4..7   | (chưa nạp)\nBiết kích thước trang là 4KB. Địa chỉ của dữ liệu trong chương trình là 5457. Địa chỉ vật lý của dữ liệu là:",
       "options": [
         {
           "key": "A",
@@ -12380,7 +12385,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "A"
       ],
-      "explanation": "Ta có `5457 = 1 × 4096 + 1361` → Trang `1`, offset `1361`. Tra bảng trang: Trang `1` nằm ở Khung `7` → Địa chỉ vật lý = `7 × 4096 + 1361 = 28672 + 1361 = 30033`.",
+      "explanation": "**Áp dụng 3 bước đổi địa chỉ logic `L` → địa chỉ vật lý:**\n- **Bước 1 (Đổi kích thước trang ra byte):** `PageSize = 4 KB = 4 × 1024 = 4096 byte`.\n- **Bước 2 (Tách số trang `p` và độ lệch `d`):** Lấy `5457` chia cho `4096`:\n  • Số trang `p = ⌊5457 / 4096⌋ = 1`\n  • Độ lệch `d = 5457 mod 4096 = 5457 − 4096 = 1361`\n- **Bước 3 (Tra bảng trang & tính địa chỉ vật lý):** Trang `1` nằm ở Khung `f = 7` ⇒\n  `Địa chỉ vật lý = f × PageSize + d = 7 × 4096 + 1361 = 28672 + 1361 = 30033` (chọn **A**).",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12390,10 +12395,11 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Chia địa chỉ logic cho `4096` (`4KB`): `Số trang p = Địa chỉ // 4096`, `Offset d = Địa chỉ % 4096`; sau đó `Địa chỉ vật lý = Khung × 4096 + d`.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_math"
     },
     {
-      "question": "Bảng quản lí trang được mô tả như sau:\nTrang                   Khung trang\n0                          4\n1                          6\n2                          7\n3                          6\n4\n5\n6\n7\nĐịa chỉ của dữ liệu trong chương trình là 6456. Địa chỉ vật lý của dữ liệu là (biết kích thước trang là 4KB):",
+      "question": "Bảng quản lí trang được mô tả như sau:\nTrang  | Khung trang\n0      | 4\n1      | 6\n2      | 7\n3      | 6\n4..7   | (chưa nạp)\nĐịa chỉ của dữ liệu trong chương trình là 6456. Địa chỉ vật lý của dữ liệu là (biết kích thước trang là 4KB):",
       "options": [
         {
           "key": "A",
@@ -12415,7 +12421,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Ta có `6456 = 1 × 4096 + 2360` → Trang `1`, offset `2360`. Tra bảng trang: Trang `1` thuộc Khung `6` → Địa chỉ vật lý = `6 × 4096 + 2360 = 24576 + 2360 = 26936`.",
+      "explanation": "**Áp dụng 3 bước đổi địa chỉ logic `L` → địa chỉ vật lý:**\n- **Bước 1 (Đổi kích thước trang ra byte):** `PageSize = 4 KB = 4 × 1024 = 4096 byte`.\n- **Bước 2 (Tách số trang `p` và độ lệch `d`):** Lấy `6456` chia cho `4096`:\n  • Số trang `p = ⌊6456 / 4096⌋ = 1`\n  • Độ lệch `d = 6456 mod 4096 = 6456 − 4096 = 2360`\n- **Bước 3 (Tra bảng trang & tính địa chỉ vật lý):** Trang `1` nằm ở Khung `f = 6` ⇒\n  `Địa chỉ vật lý = f × PageSize + d = 6 × 4096 + 2360 = 24576 + 2360 = 26936`.",
       "examSets": [],
       "sources": [
         "tonghop_BKHN.pdf"
@@ -12425,7 +12431,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Chia địa chỉ logic cho `4096` (`4KB`): `p = 6456 // 4096`, `d = 6456 % 4096`, rồi ánh xạ sang khung trang tương ứng.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_math"
     },
     {
       "question": "Trong kĩ thuật quản lí bộ nhớ phân vùng cố định thì số lượng chương trình có thể nạp vào bộ nhớ lớn nhất là\nbằng:",
@@ -21232,6 +21239,11 @@ window.OS_QUIZ_DATA = {
           "**Bảng trang 2 mức**",
           "`Tổng bit ảo = bit PT1 + bit PT2 + bit Offset`",
           "⇒ `bit Offset = Tổng bit − PT1 − PT2`, suy ra `Kích thước trang = 2^(bit Offset)`"
+        ],
+        [
+          "**Đổi địa chỉ logic `L` (hệ 10) → Địa chỉ vật lý**",
+          "`p = ⌊L / PageSize⌋`, `d = L mod PageSize` → tra khung `f` → **`Địa chỉ vật lý = f × PageSize + d`**",
+          "Nhớ đổi `PageSize` ra **byte** (`4 KB = 4 × 1024 = 4096 B`) trước khi chia"
         ]
       ]
     }
