@@ -883,6 +883,48 @@ window.OS_QUIZ_DATA = {
             "src": "images/c4_s29.jpg",
             "caption": "Phân trang có TLB (Slide 29)"
           }
+        ],
+        "tables": [
+          {
+            "caption": "Bảng công thức tính toán Phân trang (Paging)",
+            "headers": [
+              "Đại lượng cần tính",
+              "Công thức",
+              "Lưu ý hay gặp trong đề"
+            ],
+            "rows": [
+              [
+                "**Đổi kích thước trang về `2ⁿ`**",
+                "`1 KB = 2¹⁰ B` · `1 MB = 2²⁰ B` · `1 GB = 2³⁰ B`",
+                "VD: `4 KB = 2² × 2¹⁰ = 2¹² B`; `8 KB = 2³ × 2¹⁰ = 2¹³ B`"
+              ],
+              [
+                "**Số bit Offset (`n`)**",
+                "`n = log₂(Kích thước 1 trang)`",
+                "Nếu đánh địa chỉ theo từ nhớ (`w` byte/từ): `n = log₂(Kích thước khung / w)`"
+              ],
+              [
+                "**Số trang ảo**",
+                "`Số trang ảo = Không gian địa chỉ ảo / Kích thước trang = 2ᵐ / 2ⁿ = 2^(m − n)`",
+                "Chỉ dùng số bit **địa chỉ ảo (`m`)** — bỏ qua số bit địa chỉ vật lý nếu đề cho kèm!"
+              ],
+              [
+                "**Độ dài địa chỉ ảo (`m` bit)**",
+                "`m = log₂(Số trang ảo) + log₂(Kích thước 1 trang)`",
+                "Cấu trúc: `[ (m − n) bit số trang | n bit offset ]`"
+              ],
+              [
+                "**Độ dài địa chỉ vật lý (`k` bit)**",
+                "`k = log₂(Số khung trang) + log₂(Kích thước 1 khung)`",
+                "Không phụ thuộc số bit địa chỉ ảo"
+              ],
+              [
+                "**Bảng trang 2 mức**",
+                "`Tổng bit ảo = bit PT1 + bit PT2 + bit Offset`",
+                "⇒ `bit Offset = Tổng bit − PT1 − PT2`, suy ra `Kích thước trang = 2^(bit Offset)`"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -1931,7 +1973,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Không gian địa chỉ ảo = 2^48 byte. Kích thước trang = 8KB = 2^13 byte ⇒ số trang ảo = 2^(48−13) = 2^35.",
+      "explanation": "**Áp dụng công thức:** `Số trang ảo = Không gian địa chỉ ảo / Kích thước 1 trang = 2ᵐ / 2ⁿ = 2^(m − n)`\n- Địa chỉ ảo dài `m = 48 bit` ⇒ không gian địa chỉ ảo = `2^48 byte` *(lưu ý: địa chỉ vật lý `32 bits` là dữ kiện gây nhiễu, không dùng để tính số trang ảo)*.\n- Kích thước 1 trang = `8 KB = 8 × 1024 B = 2^3 × 2^10 B = 2^13 byte` ⇒ cần `n = 13 bit` cho phần offset.\n- Số bit đánh số trang ảo còn lại: `48 − 13 = 35 bit` ⇒ **Số trang ảo = `2^35`** (chọn **C**).",
       "examSets": [
         "thick"
       ],
@@ -1943,7 +1985,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Đổi kích thước 1 trang về lũy thừa của 2 (số bit offset = log2(kích thước trang)). Số trang ảo = 2^(số bit địa chỉ ảo − số bit offset).",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_math"
     },
     {
       "question": "Process Control Block (PCB) không chứa ________.",
@@ -2737,7 +2780,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Đổi địa chỉ hex thành chuỗi nhị phân 32 bit, rồi tách từ trái sang phải theo đúng số bit của PT1, PT2 và offset (offset = log2(kích thước trang)). Mẹo: 1 chữ số hex = 4 bit!",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_math"
     },
     {
       "question": "Nếu có 4096 pages và mỗi page có kích thước 4096 bytes. Độ dài của địa chỉ ảo là bao nhiêu?",
@@ -2777,7 +2821,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Độ dài địa chỉ ảo = `log2(Số trang ảo) + log2(Kích thước 1 trang)`.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_math"
     },
     {
       "question": "Các yêu cầu truy xuất được gửi đến hàng đợi của đĩa theo thứ tự: 151, 47, 126, 4, 111, 23, 500, và 76. Giả sử rằng đầu từ đang xuất phát ở cylinder 50, hướng di chuyển UP. Thứ tự thực hiện sẽ như thế nào nếu sử dụng thuật toán Elevator?",
@@ -2939,7 +2984,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Tổng số bit địa chỉ ảo = bit mức 1 + bit mức 2 + bit offset; kích thước 1 trang = 2^(số bit offset) byte.",
-      "extId": "memory_allocation_fit"
+      "extId": "memory_allocation_fit",
+      "refTable": "paging_math"
     },
     {
       "question": "Giả sử một máy tính với 4 page frame (0-3). Thời gian nạp (Loaded), thời gian truy cập sau cùng (Last Ref), giá trị của bit R, M của mỗi trang được cho như hình (thời gian được tính là clock ticks). Hỏi trang nào sẽ được thay thế khi lỗi trang xảy ra nếu sử dụng thuật toán thay thế trang NRU?\nBảng dữ liệu:\nPage | Loaded | Last Ref. | R | M\n0    | 230    | 285       | 1 | 0\n1    | 120    | 265       | 0 | 0\n2    | 140    | 270       | 0 | 1\n3    | 110    | 280       | 1 | 1",
@@ -4230,7 +4276,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Đổi tổng số đơn vị đánh địa chỉ (từ nhớ) ra lũy thừa của 2: `Số khung × (Kích thước khung ÷ Kích thước 1 từ)`.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_math"
     },
     {
       "question": "Sector 0 của đĩa cứng được gọi là ______. Nó dùng để boot máy tính.",
@@ -5179,7 +5226,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
       "hint": "Đổi địa chỉ hex thành chuỗi nhị phân 32 bit, rồi tách từ trái sang phải theo đúng số bit của PT1, PT2 và offset (offset = log2(kích thước trang)). Mẹo: 1 chữ số hex = 4 bit!",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_math"
     },
     {
       "question": "Máy tính có địa chỉ ảo 16 bits, dùng bảng trang; địa chỉ ảo vào: 1001 0000 0000 0100.\nKết quả sẽ là:\n\nBảng trang một mức (16 bit địa chỉ ảo → 15 bit địa chỉ vật lý):\nVirtual page | Page frame number | P/A\n0            | 010               | 1\n1            | 011               | 1\n2            | 100               | 1\n3..14        | 000               | 0\n15           | 111               | 1",
@@ -5369,7 +5417,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Số bit địa chỉ vật lý (theo word) = `log2(Số khung trang) + log2(Số word mỗi khung)`.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_math"
     },
     {
       "question": "Đồng bộ hóa giữa các tiến trình nhằm mục đích: (chọn nhiều đáp án)",
@@ -7911,7 +7960,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Đổi địa chỉ hex thành chuỗi nhị phân 32 bit, rồi tách từ trái sang phải theo đúng số bit của PT1, PT2 và offset (offset = log2(kích thước trang)). Mẹo: 1 chữ số hex = 4 bit!",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_math"
     },
     {
       "question": "Để thực thi một system call ở chế độ user, các bước thực hiện theo thứ tự nào?\n1. System call được xác định và thực hiện.\n2. Put các tham số của system call vào stack\n3. Ngắt xảy ra để chuyển từ chế độ user sang chế độ kernel.\n4. Sau khi hoàn tất, ngắt xảy ra lần nữa để chuyển sang chế độ user.\n5. Điều khiển được quay lại system call",
@@ -8758,7 +8808,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Địa chỉ vật lý (theo byte) = `log2(Số khung trang) + log2(Kích thước 1 khung trang)`.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_math"
     },
     {
       "question": "Phát biểu nào sau đây về thiết bị character là đúng?",
@@ -17930,7 +17981,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Địa chỉ ảo gồm m bit: các bit thấp dùng để định vị byte bên trong trang (kích thước 2^n), còn các bit cao còn lại biểu diễn số hiệu trang.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_math"
     },
     {
       "question": "Xét cơ chế MMU trong kĩ thuật phân trang với địa ảo có dạng <p,d> để chuyển đổi địa chỉ này sang địa chỉ vật lí, MMU dùng bảng trang, phát biểu nào sau đây là chính xác:",
@@ -18072,7 +18124,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Số bit địa chỉ logic = `log2(Số trang logic) + log2(Kích thước 1 trang)`.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_math"
     },
     {
       "question": "Xét không gian địa chỉ có 8 trang, mỗi trang có kích thước 1K ánh xạ vào bộ nhớ có 32 khung trang, Hỏi phải dùng bao nhiêu bít để thể hiện địa chỉ vật lí của không gian địa chỉ này",
@@ -18107,7 +18160,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Số bit địa chỉ vật lý = `log2(Số khung trang vật lý) + log2(Kích thước 1 khung)`.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "refTable": "paging_math"
     },
     {
       "question": "Điều kiện một phân đoạn có thể thuộc không gian địa chỉ của 2 tiến trình:",
@@ -21134,6 +21188,46 @@ window.OS_QUIZ_DATA = {
           "**SPOOL**",
           "1. Khai thác tối ưu thiết bị ngoại vi\n2. Tăng độ an toàn thông tin\n3. Giải phóng khỏi ràng buộc số lượng thiết bị ngoại vi\n4. Kỹ thuật lập trình mới giảm nhẹ thao tác vào/ra\n*(Không gồm \"Tăng hiệu suất hệ thống\")*",
           "• **Không** can thiệp vào chương trình người dùng\n• Gồm **2 giai đoạn**: *thực hiện* & *xử lý kết thúc*\n• **Ai tạo ra SPOOL thì người đó xử lý kết thúc**\n• Mỗi phép trao đổi vào/ra tạo **2 chương trình kênh**"
+        ]
+      ]
+    },
+    "paging_math": {
+      "caption": "Bảng công thức tính toán Phân trang (Paging)",
+      "headers": [
+        "Đại lượng cần tính",
+        "Công thức",
+        "Lưu ý hay gặp trong đề"
+      ],
+      "rows": [
+        [
+          "**Đổi kích thước trang về `2ⁿ`**",
+          "`1 KB = 2¹⁰ B` · `1 MB = 2²⁰ B` · `1 GB = 2³⁰ B`",
+          "VD: `4 KB = 2² × 2¹⁰ = 2¹² B`; `8 KB = 2³ × 2¹⁰ = 2¹³ B`"
+        ],
+        [
+          "**Số bit Offset (`n`)**",
+          "`n = log₂(Kích thước 1 trang)`",
+          "Nếu đánh địa chỉ theo từ nhớ (`w` byte/từ): `n = log₂(Kích thước khung / w)`"
+        ],
+        [
+          "**Số trang ảo**",
+          "`Số trang ảo = Không gian địa chỉ ảo / Kích thước trang = 2ᵐ / 2ⁿ = 2^(m − n)`",
+          "Chỉ dùng số bit **địa chỉ ảo (`m`)** — bỏ qua số bit địa chỉ vật lý nếu đề cho kèm!"
+        ],
+        [
+          "**Độ dài địa chỉ ảo (`m` bit)**",
+          "`m = log₂(Số trang ảo) + log₂(Kích thước 1 trang)`",
+          "Cấu trúc: `[ (m − n) bit số trang | n bit offset ]`"
+        ],
+        [
+          "**Độ dài địa chỉ vật lý (`k` bit)**",
+          "`k = log₂(Số khung trang) + log₂(Kích thước 1 khung)`",
+          "Không phụ thuộc số bit địa chỉ ảo"
+        ],
+        [
+          "**Bảng trang 2 mức**",
+          "`Tổng bit ảo = bit PT1 + bit PT2 + bit Offset`",
+          "⇒ `bit Offset = Tổng bit − PT1 − PT2`, suy ra `Kích thước trang = 2^(bit Offset)`"
         ]
       ]
     }
