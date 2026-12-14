@@ -19457,6 +19457,918 @@ window.OS_QUIZ_DATA = {
       "hint": "FCFS lập lịch đĩa: phục vụ các yêu cầu theo đúng thứ tự xuất hiện trong hàng đợi.",
       "extId": "disk_scheduling",
       "refTable": "disk_sched"
+    },
+    {
+      "id": "Q0481",
+      "chapter": 2,
+      "topic": "Tiến trình, Trạng thái & PCB",
+      "multi": false,
+      "extId": "process_pcb_state",
+      "refTable": "proc_states",
+      "inSlide": false,
+      "question": "Vòng đời của một Tiến trình gồm 5 trạng thái: New —(Admit)→ Ready ⇄(Dispatch / Time-out) Running —(Release)→ Exit, và Running —(Event Wait)→ Blocked —(Event Occurs)→ Ready.\nCông việc nào diễn ra trong bộ nhớ chính?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dispatcher, Time-out, Event Wait, Event Occur."
+        },
+        {
+          "key": "B",
+          "text": "Time-out, Event Wait."
+        },
+        {
+          "key": "C",
+          "text": "Admit, Time-out, Event Wait."
+        },
+        {
+          "key": "D",
+          "text": "Admit, Dispatcher, Time-out, Event Wait."
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "hint": "Các trạng thái Ready, Running, Blocked đều nằm trong RAM; riêng Admit là nạp tiến trình mới (New) vào RAM và Release là giải phóng ra Exit.",
+      "explanation": "**A đúng:** Các chuyển đổi giữa 3 trạng thái đang cư trú trong bộ nhớ chính (Ready, Running, Blocked) gồm **Dispatch (Dispatcher)**, **Time-out**, **Event Wait** và **Event Occurs**. Còn **Admit** là bước nạp tiến trình từ trạng thái New (ngoài RAM) vào bộ nhớ chính.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0482",
+      "chapter": 1,
+      "topic": "Khởi động hệ thống (BIOS/CMOS/MBR)",
+      "multi": false,
+      "extId": "bios_mbr_boot",
+      "refTable": "boot_bios_cmos_mbr",
+      "inSlide": false,
+      "question": "Hãy chỉ ra thứ tự đúng của các bước thực hiện diễn ra trong Tiến trình Boot máy tính:\n1. Khởi động cung cấp nguồn điện.\n2. Chạy Kernel và Tiến trình Init.\n3. BIOS/UEFI bắt đầu POST (Power-On Self-Test).\n4. Tải Boot Loader từ MBR hoặc UEFI.\n5. Login User và môi trường Desktop.\n6. Khởi tạo các Service và các Tiến trình ngầm của Hệ điều hành.",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 -> 3 -> 4 -> 2 -> 5 -> 6."
+        },
+        {
+          "key": "B",
+          "text": "1 -> 3 -> 4 -> 2 -> 6 -> 5."
+        },
+        {
+          "key": "C",
+          "text": "1 -> 4 -> 3 -> 2 -> 6 -> 5."
+        },
+        {
+          "key": "D",
+          "text": "1 -> 4 -> 3 -> 2 -> 5 -> 6."
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "hint": "Đi từ phần cứng lên người dùng: cấp nguồn → firmware kiểm tra POST → nạp bootloader → chạy kernel/Init → bật dịch vụ nền → màn hình đăng nhập.",
+      "explanation": "Thứ tự khởi động chuẩn: **(1)** Cấp nguồn → **(3)** BIOS/UEFI chạy POST → **(4)** Tải Boot Loader từ MBR/UEFI → **(2)** Nạp Kernel & tiến trình Init → **(6)** Khởi tạo các Service/daemon nền → **(5)** Login User và Desktop. Chọn **B**.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0483",
+      "chapter": 2,
+      "topic": "Lập lịch CPU (FCFS/SJF/SRTF/RR)",
+      "multi": false,
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched",
+      "question": "Giả sử rằng có 3 Tiến trình yêu cầu theo thứ tự cần 10, 20, 30 ms để chạy thực hiện và đến Ready List ở các thời điểm 0, 2, 6. Hỏi có bao nhiêu lần chuyển đổi ngữ cảnh nếu Hệ điều hành thực hiện thuật toán lập lịch SRTF? Không tính chuyển đổi ở thời điểm 0 và thời điểm kết thúc.",
+      "options": [
+        {
+          "key": "A",
+          "text": "1"
+        },
+        {
+          "key": "B",
+          "text": "3"
+        },
+        {
+          "key": "C",
+          "text": "2"
+        },
+        {
+          "key": "D",
+          "text": "4"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "hint": "So sánh thời gian còn lại (remaining time) của tiến trình đang chạy với burst time của tiến trình mới đến tại t=2 và t=6 để xem có bị chiếm quyền (preempt) không.",
+      "explanation": "- `t = 0`: P1 bắt đầu (còn 10ms).\n- `t = 2`: P2 đến (20ms), P1 còn 8ms < 20ms → **không chuyển**.\n- `t = 6`: P3 đến (30ms), P1 còn 4ms < 20ms < 30ms → **không chuyển**.\n- `t = 10`: P1 xong → **chuyển lần 1** sang P2 (20ms).\n- `t = 30`: P2 xong → **chuyển lần 2** sang P3 (30ms).\n- `t = 60`: P3 xong (không tính).\n⇒ Tổng cộng **2 lần** chuyển ngữ cảnh (chọn **C**).",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0484",
+      "chapter": 1,
+      "topic": "System Calls & Shell",
+      "multi": false,
+      "extId": "syscall_trap_shell",
+      "question": "Hệ điều hành Win32 không cung cấp system call link.",
+      "options": [
+        {
+          "key": "A",
+          "text": "True"
+        },
+        {
+          "key": "B",
+          "text": "False"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "hint": "Nhớ bảng đối chiếu POSIX/UNIX với Win32 API trong Slide Chương 1: Win32 có hỗ trợ `link`, `mount`, `umount`, `kill` không?",
+      "explanation": "**True (A):** Theo bảng đối chiếu UNIX – Win32 API trong giáo trình Tanenbaum / Slide Chương 1, Win32 không hỗ trợ trực tiếp các lời gọi kiểu UNIX như `link`, `mount`, `umount`, `kill` (cột Win32 ghi `(none)`).",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0485",
+      "chapter": 2,
+      "topic": "Lập lịch CPU (FCFS/SJF/SRTF/RR)",
+      "multi": true,
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched",
+      "question": "Các thuật toán lập lịch CPU nào sau đây thuộc kiểu lập lịch không độc quyền (Preemptive)? (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "Không có thuật toán nào."
+        },
+        {
+          "key": "B",
+          "text": "Priority Scheduling."
+        },
+        {
+          "key": "C",
+          "text": "SRTF, Round Robbin."
+        },
+        {
+          "key": "D",
+          "text": "FCFS"
+        }
+      ],
+      "correct": [
+        "B",
+        "C"
+      ],
+      "hint": "Lập lịch Preemptive cho phép thu hồi CPU giữa chừng khi hết quantum hoặc có tiến trình ưu tiên cao hơn / ngắn hơn xuất hiện; FCFS thì luôn chạy tới khi xong.",
+      "explanation": "**B, C đúng:** **SRTF**, **Round Robin** và **Priority Scheduling** (bản có chiếm quyền) đều thuộc nhóm lập lịch **Preemptive**. Ngược lại, **FCFS** luôn là Non-preemptive.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0486",
+      "chapter": 1,
+      "topic": "Kiến trúc & Phân loại HĐH",
+      "multi": true,
+      "extId": "os_intro_arch",
+      "refTable": "os_arch",
+      "question": "Đối với các Hệ điều hành có kiến trúc Microkernel. Công việc của Kernel: (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thực hiện giao tiếp giữa phần cứng với các ứng dụng của user."
+        },
+        {
+          "key": "B",
+          "text": "Thực hiện chuyển đổi ngữ cảnh khi cần, như scheduler pick process/thread để cho phép multitasking."
+        },
+        {
+          "key": "C",
+          "text": "Chạy tất cả các dịch vụ của Hệ điều hành."
+        },
+        {
+          "key": "D",
+          "text": "Thực thi các thao tác được yêu cầu như I/O, khởi tạo Tiến trình, cấp phát bộ nhớ."
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "hint": "Microkernel tối giản nhân: chỉ giữ lại giao tiếp (IPC) và lập lịch/chuyển ngữ cảnh cơ bản trong kernel; các dịch vụ (file, bộ nhớ, I/O server) chạy ở user mode.",
+      "explanation": "**A, B đúng:** Microkernel chỉ giữ phần tối thiểu trong nhân gồm **giao tiếp (IPC)** và **lập lịch/chuyển ngữ cảnh**. Các dịch vụ như quản lý tiến trình, bộ nhớ, file, I/O được đưa ra chạy dưới dạng server ở **user mode** (nên C, D sai).",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0487",
+      "chapter": 1,
+      "topic": "Phần cứng CPU, Ngắt & Bộ nhớ",
+      "multi": false,
+      "extId": "cpu_hw_interrupts",
+      "question": "Phát biểu nào sau nói về Processor là không đúng?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tất cả các CPU đều chứa một số các thanh ghi trong để lưu giữ các biến key và các kết quả tạm thời của chương trình."
+        },
+        {
+          "key": "B",
+          "text": "Một chu kỳ cơ bản của mỗi CPU là nạp lệnh đầu tiên từ memory, giải mã để xác định kiểu và các toán hạng, thực thi nó, và sau đó nạp, giải mã và thực thi các chỉ lệnh tiếp theo."
+        },
+        {
+          "key": "C",
+          "text": "Mỗi CPU có một tập các instruction riêng biệt mà nó có thể thực hiện."
+        },
+        {
+          "key": "D",
+          "text": "Một processor x86-64 có thể thực thi các chương trình ARM và một ARM có thể thực thi các chương trình x86-64."
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "hint": "Mỗi họ CPU (x86-64, ARM...) có kiến trúc tập lệnh (ISA) riêng biệt — liệu chúng có chạy trực tiếp mã máy của nhau được không?",
+      "explanation": "**D không đúng (→ Chọn):** Vì mỗi họ CPU có **tập lệnh (ISA) riêng biệt**, một bộ xử lý x86-64 không thể trực tiếp thực thi chương trình biên dịch cho ARM và ngược lại (trừ khi dùng trình giả lập/biên dịch động).",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0488",
+      "chapter": 1,
+      "topic": "Kiến trúc & Phân loại HĐH",
+      "multi": true,
+      "extId": "os_intro_arch",
+      "question": "Các vấn đề mà chúng ta đối mặt khi máy tính không có Hệ điều hành là gì? (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thiếu User Interface, khả năng điều khiển lỗi kém."
+        },
+        {
+          "key": "B",
+          "text": "Tất cả đáp án đều sai."
+        },
+        {
+          "key": "C",
+          "text": "Không có File System, không có Networking."
+        },
+        {
+          "key": "D",
+          "text": "Quản lý tài nguyên máy tính nghèo nàn."
+        }
+      ],
+      "correct": [
+        "A",
+        "C",
+        "D"
+      ],
+      "hint": "Liên hệ 2 vai trò cốt lõi của HĐH (máy mở rộng cung cấp giao diện/file/mạng + trình quản lý tài nguyên phần cứng).",
+      "explanation": "**A, C, D đúng:** Không có HĐH, máy tính thiếu giao diện người dùng & xử lý lỗi chuẩn, không có hệ thống file/mạng tích hợp và không có bộ quản lý phân phối tài nguyên phần cứng hiệu quả.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0489",
+      "chapter": 2,
+      "topic": "Lập lịch CPU (FCFS/SJF/SRTF/RR)",
+      "multi": false,
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched",
+      "question": "Một Hệ điều hành sử dụng thuật toán lập lịch Shortest Remaining Time First (SRTF). Giả sử thời điểm đến và thời gian đốt cháy CPU như sau và không có Tiến trình nào Blocked:\nProcess | Burst Time | Arrival Time\nP1      | 20 ms      | 0 ms\nP2      | 25 ms      | 15 ms\nP3      | 10 ms      | 30 ms\nP4      | 15 ms      | 45 ms\nHỏi Tiến trình P2 kết thúc ở ms thứ mấy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5"
+        },
+        {
+          "key": "B",
+          "text": "15"
+        },
+        {
+          "key": "C",
+          "text": "55"
+        },
+        {
+          "key": "D",
+          "text": "40"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "hint": "Vẽ biểu đồ Gantt theo SRTF: tại mỗi mốc có tiến trình mới đến (15, 30, 45), so sánh thời gian còn lại để xem P2 có bị P3 hoặc P4 chiếm quyền không.",
+      "explanation": "Lập biểu đồ Gantt theo **SRTF**:\n- `0 → 20`: **P1** chạy (tại `t=15` P2 đến 25ms nhưng P1 chỉ còn 5ms → P1 chạy tiếp đến xong lúc `20`).\n- `20 → 30`: **P2** chạy 10ms (còn 15ms).\n- `30 → 40`: **P3** đến (10ms < 15ms của P2) → P3 chiếm CPU và chạy xong lúc `40`.\n- `40 → 55`: **P2** chạy tiếp 15ms còn lại (tại `t=45` P4 đến 15ms nhưng P2 chỉ còn 10ms → P2 chạy tiếp đến xong lúc **`55`**).\n⇒ P2 kết thúc ở **55 ms** (chọn **C**).",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0490",
+      "chapter": 1,
+      "topic": "Kiến trúc & Phân loại HĐH",
+      "multi": true,
+      "extId": "os_intro_arch",
+      "question": "Phát biểu nào về Hệ điều hành là đúng? (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cung cấp các thư viện cho user khi cần."
+        },
+        {
+          "key": "B",
+          "text": "Quản lý khả năng ổn định của hệ thống và ngăn chặn truy cập tài nguyên bất hợp pháp."
+        },
+        {
+          "key": "C",
+          "text": "Một Hệ điều hành bao gồm kernel là nhân và các thành phần khác như giao diện user, quản lý hệ thống file, các dịch vụ mạng và các ứng dụng tiện ích khác cho phép các user tương tác với hệ thống."
+        },
+        {
+          "key": "D",
+          "text": "Hệ điều hành điều khiển các task như chạy thực hiện programs, truy cập file và kết nối đến các thiết bị như máy in, bàn phím, màn hình."
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "hint": "Kiểm tra từng phát biểu theo vai trò tổng thể của HĐH: nhân (kernel) + giao diện/thư viện/tiện ích + bảo vệ tài nguyên + điều khiển thực thi/I/O.",
+      "explanation": "**A, B, C, D đều đúng:** Hệ điều hành bao gồm nhân (kernel) cùng các thành phần giao diện, thư viện, quản lý file/mạng/thiết bị; đồng thời bảo vệ hệ thống, ngăn truy cập trái phép và điều phối thực thi chương trình.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0491",
+      "chapter": 2,
+      "topic": "Tiến trình, Trạng thái & PCB",
+      "multi": false,
+      "extId": "process_pcb_state",
+      "inSlide": false,
+      "question": "Khi Tiến trình khởi tạo, các trường của PCB cũng sẽ được khởi tạo, gồm các bước sau:\n1. PID và PPID, trạng thái của Tiến trình được set \"New\".\n2. Các thanh ghi của Processor khởi tạo bằng 0, ngoại trừ stack pointer và program counter.\n3. Gán Priority mặc định là thấp nhất, nhưng user có thể chỉ định bất kỳ mức ưu tiên trong quá trình khởi tạo.\n4. Hệ điều hành sẽ tạo ra data structure như log files hoặc các file accounting để lưu các hoạt động của Tiến trình.\n5. Hệ điều hành sẽ link tiến trình này đến hàng đợi Ready và Tiến trình chuyển sang trạng thái Ready.",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 -> 1 -> 3 -> 5 -> 4"
+        },
+        {
+          "key": "B",
+          "text": "1 -> 2 -> 3 -> 4 -> 5"
+        },
+        {
+          "key": "C",
+          "text": "1 -> 2 -> 4 -> 3 -> 5"
+        },
+        {
+          "key": "D",
+          "text": "2 -> 1 -> 5 -> 3 -> 4"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "hint": "Bước đầu tiên phải gán định danh PID/PPID và trạng thái New; bước cuối cùng mới đưa tiến trình vào hàng đợi Ready.",
+      "explanation": "Thứ tự khởi tạo các trường PCB: **(1)** Gán PID/PPID, trạng thái New → **(2)** Khởi tạo thanh ghi CPU (trừ SP, PC) → **(3)** Gán độ ưu tiên mặc định → **(4)** Tạo cấu trúc lưu log/accounting → **(5)** Gắn vào hàng đợi Ready và chuyển trạng thái sang Ready. Chọn **B**.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0492",
+      "chapter": 1,
+      "topic": "Phần cứng CPU, Ngắt & Bộ nhớ",
+      "multi": true,
+      "extId": "cpu_hw_interrupts",
+      "refTable": "cpu_modes",
+      "question": "Phát biểu nào sau đây là đúng? (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chế độ kernel mode có thể thực thi bất kỳ instructions machine."
+        },
+        {
+          "key": "B",
+          "text": "Các task chạy ở chế độ kernel mode có thể truy cập đến tất cả phần cứng của máy."
+        },
+        {
+          "key": "C",
+          "text": "Hầu hết các computer đều có 2 chế độ làm việc: kernel mode và user mode."
+        },
+        {
+          "key": "D",
+          "text": "Chế độ user mode còn được gọi là supervisor mode."
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "hint": "Kiểm tra khái niệm Dual-mode: chế độ nào mới được gọi là supervisor mode (chế độ giám sát)?",
+      "explanation": "**A, B, C đúng.** **D sai** vì **kernel mode** (không phải user mode) mới được gọi là *supervisor mode*.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0493",
+      "chapter": 2,
+      "topic": "Tiến trình, Trạng thái & PCB",
+      "multi": true,
+      "extId": "process_pcb_state",
+      "question": "Chọn phát biểu đúng về Process Table (PT)? (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "PT là cấu trúc dữ liệu chứa entry cho Process Control Block (PCB) của mỗi Tiến trình."
+        },
+        {
+          "key": "B",
+          "text": "PT không chỉ giới hạn ID và tham chiếu đến PCB mà trong một số HĐH vai trò chính của nó là ánh xạ PID đến PCB tương ứng."
+        },
+        {
+          "key": "C",
+          "text": "PT không được sử dụng bởi tool giám sát của Hệ điều hành."
+        },
+        {
+          "key": "D",
+          "text": "PT chứa toàn bộ thông tin của Tiến trình để tăng khả năng truy cập."
+        }
+      ],
+      "correct": [
+        "A",
+        "B"
+      ],
+      "hint": "Process Table ánh xạ PID tới các entry/PCB của từng tiến trình và là nơi các công cụ giám sát (như ps, top) tra cứu tiến trình.",
+      "explanation": "**A, B đúng:** Bảng tiến trình (Process Table) chứa các mục (entry) trỏ/ánh xạ từ PID tới PCB tương ứng của mỗi tiến trình. **C sai** (công cụ giám sát đọc trực tiếp từ PT) và **D sai** (chi tiết trạng thái nằm trong từng PCB).",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0494",
+      "chapter": 2,
+      "topic": "Tiến trình, Trạng thái & PCB",
+      "multi": true,
+      "extId": "fork_exit_zombie",
+      "question": "Khi Tiến trình kết thúc: (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "Processes Management cập nhật thời gian đã sử dụng CPU của Tiến trình."
+        },
+        {
+          "key": "B",
+          "text": "Tiến trình không còn trong Ready List."
+        },
+        {
+          "key": "C",
+          "text": "Processes Management kiểm tra trạng thái của Tiến trình."
+        },
+        {
+          "key": "D",
+          "text": "Processes Management thu hồi PID của Tiến trình."
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "hint": "Khi kết thúc một tiến trình, bộ quản lý tiến trình cần dọn dẹp mọi dấu vết của nó: hàng đợi Ready, thống kê CPU, trạng thái thoát và thu hồi định danh PID.",
+      "explanation": "**A, B, C, D đều đúng:** Khi tiến trình kết thúc, bộ quản lý tiến trình loại nó khỏi hàng đợi Ready, kiểm tra trạng thái kết thúc, cập nhật thống kê thời gian CPU đã dùng và thu hồi tài nguyên/PID.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0495",
+      "chapter": 2,
+      "topic": "Tiến trình, Trạng thái & PCB",
+      "multi": true,
+      "extId": "fork_exit_zombie",
+      "inSlide": false,
+      "question": "Giả sử Tiến trình Cha gọi lời gọi hệ thống fork() để tạo ra Tiến trình con. Tiến trình Cha kết thúc Tiến trình con liên quan đến các lý do/cơ chế sau: (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nhiệm vụ được giao cho Tiến trình con không còn cần thiết nữa."
+        },
+        {
+          "key": "B",
+          "text": "Tiến trình Cha gọi lời gọi hệ thống kill() để kết thúc tiến trình con."
+        },
+        {
+          "key": "C",
+          "text": "Tiến trình Cha gửi tín hiệu đặc biệt SIGKILL để hủy tiến trình con."
+        },
+        {
+          "key": "D",
+          "text": "Tiến trình con yêu cầu nhiều tài nguyên hơn giới hạn của nó."
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "hint": "Nhớ các lý do cha hủy tiến trình con (nhiệm vụ không còn cần, vượt quá tài nguyên) và cơ chế hủy trên UNIX/Linux (`kill()` / tín hiệu `SIGKILL`).",
+      "explanation": "**A, B, C, D đều đúng:** Tiến trình cha có thể hủy tiến trình con khi nhiệm vụ giao cho con không còn cần thiết (A) hoặc con dùng vượt tài nguyên cho phép (D), thông qua system call `kill()` (B) gửi tín hiệu như `SIGKILL` (C).",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0496",
+      "chapter": 1,
+      "topic": "Kiến trúc & Phân loại HĐH",
+      "multi": true,
+      "extId": "os_intro_arch",
+      "question": "Chức năng của Kernel của Hệ điều hành: (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "Quản lý Tiến trình; Lập lịch Tiến trình; Cân bằng hệ thống."
+        },
+        {
+          "key": "B",
+          "text": "Không có đáp án nào đúng."
+        },
+        {
+          "key": "C",
+          "text": "Quản lý Hệ thống File; Điều khiển truy cập và Security."
+        },
+        {
+          "key": "D",
+          "text": "Quản lý Bộ nhớ; Quản lý Thiết bị; Điều khiển lỗi."
+        }
+      ],
+      "correct": [
+        "A",
+        "C",
+        "D"
+      ],
+      "hint": "Liên hệ các thành phần quản lý cốt lõi của nhân HĐH: tiến trình, bộ nhớ, thiết bị I/O, hệ thống file và bảo mật.",
+      "explanation": "**A, C, D đúng:** Nhân (Kernel) đảm nhiệm các chức năng quản lý cốt lõi của hệ thống gồm quản lý & lập lịch tiến trình, quản lý bộ nhớ, quản lý thiết bị/lỗi, quản lý hệ thống file và kiểm soát truy cập/bảo mật.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0497",
+      "chapter": 1,
+      "topic": "System Calls & Shell",
+      "multi": true,
+      "extId": "syscall_trap_shell",
+      "question": "System call là gì? (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "Là thư viện của các ngôn ngữ lập trình."
+        },
+        {
+          "key": "B",
+          "text": "Nếu không có system call, mỗi chương trình sẽ có riêng cách truy cập đến phần cứng, thực hiện hệ thống không nhất quán và dễ mắc lỗi."
+        },
+        {
+          "key": "C",
+          "text": "Là cách mà chương trình tương tác với Hệ điều hành."
+        },
+        {
+          "key": "D",
+          "text": "Cung cấp các dịch vụ của hệ điều hành cho chương trình của người dùng."
+        }
+      ],
+      "correct": [
+        "B",
+        "C",
+        "D"
+      ],
+      "hint": "Phân biệt bản thân System Call (giao diện dịch vụ của HĐH) với thư viện ngôn ngữ lập trình (chỉ là hàm bọc gọi tới system call).",
+      "explanation": "**B, C, D đúng:** System call là giao diện chuẩn để chương trình người dùng tương tác và yêu cầu dịch vụ từ HĐH một cách an toàn, nhất quán. **A sai** vì thư viện ngôn ngữ lập trình (như libc) chỉ là lớp hàm bọc gọi xuống system call.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0498",
+      "chapter": 1,
+      "topic": "Phần cứng CPU, Ngắt & Bộ nhớ",
+      "multi": true,
+      "extId": "cpu_hw_interrupts",
+      "question": "Phát biểu nào sau đây là đúng? (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thanh ghi program counter chứa địa chỉ bộ nhớ của câu lệnh tiếp theo cần được nạp."
+        },
+        {
+          "key": "B",
+          "text": "Thanh ghi stack pointer mà CPU sử dụng để trỏ đến đỉnh của stack hiện hành trong bộ nhớ."
+        },
+        {
+          "key": "C",
+          "text": "Khi hệ điều hành tạm dừng một chương trình đang chạy để chuyển sang chạy một chương trình khác, hệ điều hành phải save tất cả các thanh ghi."
+        },
+        {
+          "key": "D",
+          "text": "Hệ điều hành không cần phải biết tất cả các thanh ghi của CPU."
+        }
+      ],
+      "correct": [
+        "A",
+        "B",
+        "C"
+      ],
+      "hint": "Nhớ vai trò của PC (Program Counter), SP (Stack Pointer) và yêu cầu lưu/khôi phục toàn bộ thanh ghi khi chuyển ngữ cảnh (Context Switch).",
+      "explanation": "**A, B, C đúng** theo kiến trúc CPU trong giáo trình Tanenbaum. **D sai** vì HĐH bắt buộc phải biết tất cả các thanh ghi của CPU để lưu lại và khôi phục chính xác khi chuyển đổi chương trình.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0499",
+      "chapter": 1,
+      "topic": "Phần cứng CPU, Ngắt & Bộ nhớ",
+      "multi": true,
+      "extId": "cpu_hw_interrupts",
+      "refTable": "cpu_modes",
+      "question": "Phát biểu nào sau đây là đúng về chế độ thực thi (Kernel mode / User mode)? (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "Phần còn lại của Hệ điều hành là phần mềm chạy thực thi ở chế độ user."
+        },
+        {
+          "key": "B",
+          "text": "Web browser chạy thực hiện ở chế độ kernel."
+        },
+        {
+          "key": "C",
+          "text": "User interface program chạy thực hiện ở chế độ kernel."
+        },
+        {
+          "key": "D",
+          "text": "Các thành phần cơ bản Hệ điều hành hầu hết là phần mềm, chạy thực hiện ở chế độ kernel."
+        }
+      ],
+      "correct": [
+        "A",
+        "D"
+      ],
+      "hint": "Chỉ phần nhân cốt lõi của HĐH chạy ở kernel mode; trình duyệt web, giao diện người dùng (UI) và các tiện ích còn lại đều chạy ở user mode.",
+      "explanation": "**A, D đúng:** Các thành phần cốt lõi (nhân) của HĐH chạy ở **kernel mode**, còn phần còn lại (tiện ích, giao diện người dùng, trình duyệt web...) đều chạy ở **user mode** (nên B, C sai).",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0500",
+      "chapter": 2,
+      "topic": "Luồng (Threads)",
+      "multi": true,
+      "extId": "threads_models",
+      "refTable": "thread_models",
+      "question": "Giả sử hiện tại có 3 tiến trình A, B, C đang chờ lập lịch. A có 3 thread (A1, A2, A3); B có 2 thread (B1, B2); C có 4 thread (C1, C2, C3, C4). Quantum=20ms, mỗi thread=5ms. Hỏi thứ tự lập lịch trong user thread có thể là: (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "B1,B2,A1,A2,C1,C2,A3,A1,B1,B2,C3,C4,..."
+        },
+        {
+          "key": "B",
+          "text": "A1,B1,A2,B2,C1,C2,C3,C4,A3,A1,B1,B2,..."
+        },
+        {
+          "key": "C",
+          "text": "A1,A2,A3,A1,B1,B2,B1,B2,C1,C2,C3,C4,..."
+        },
+        {
+          "key": "D",
+          "text": "B1,B2,B1,B2,C2,C1,C3,C4,A1,A2,A3,A1..."
+        }
+      ],
+      "correct": [
+        "C",
+        "D"
+      ],
+      "hint": "Với user-level thread, mỗi lần kernel cấp quantum 20ms cho 1 tiến trình thì chỉ các thread của CÙNG tiến trình đó được chạy liên tiếp `20 / 5 = 4` lượt rồi mới đổi sang tiến trình khác.",
+      "explanation": "Với **User-level threads**, kernel lập lịch theo **tiến trình** (mỗi quantum = 20ms ứng với `20 / 5 = 4` lượt chạy liên tiếp của các luồng thuộc **cùng 1 tiến trình**):\n- **C đúng:** `A1,A2,A3,A1` (4 lượt A) → `B1,B2,B1,B2` (4 lượt B) → `C1,C2,C3,C4` (4 lượt C).\n- **D đúng:** `B1,B2,B1,B2` (4 lượt B) → `C2,C1,C3,C4` (4 lượt C) → `A1,A2,A3,A1` (4 lượt A).\n- **A, B sai** vì xen kẽ luồng của các tiến trình khác nhau trước khi hết 4 lượt (20ms).",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0501",
+      "chapter": 2,
+      "topic": "Tiến trình, Trạng thái & PCB",
+      "multi": true,
+      "extId": "fork_exit_zombie",
+      "inSlide": false,
+      "question": "Các dịch vụ background được biết như các tiến trình daemon của Hệ điều hành, gồm: (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "GRUB"
+        },
+        {
+          "key": "B",
+          "text": "Networking services; Security services."
+        },
+        {
+          "key": "C",
+          "text": "Printing services; Graphical display manager."
+        },
+        {
+          "key": "D",
+          "text": "LILO"
+        }
+      ],
+      "correct": [
+        "B",
+        "C"
+      ],
+      "hint": "Phân biệt các dịch vụ chạy nền (daemon) khi HĐH đã khởi động với các bộ nạp khởi động (bootloader) như GRUB và LILO.",
+      "explanation": "**B, C đúng:** Các dịch vụ mạng, bảo mật, in ấn và trình quản lý hiển thị đồ họa chạy nền dưới dạng **daemon**. Còn **GRUB** (A) và **LILO** (D) là các **bootloader** (bộ nạp khởi động) trên Linux, không phải daemon.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0502",
+      "chapter": 2,
+      "topic": "Lập lịch CPU (FCFS/SJF/SRTF/RR)",
+      "multi": false,
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched",
+      "question": "Một Hệ điều hành sử dụng thuật toán lập lịch Shortest Remaining Time First (SRTF). Giả sử thời điểm đến và thời gian đốt cháy CPU như sau và không có Tiến trình nào blocked:\nProcess | Burst Time | Arrival Time\nP1      | 20 ms      | 0 ms\nP2      | 25 ms      | 15 ms\nP3      | 10 ms      | 30 ms\nP4      | 15 ms      | 45 ms\nHỏi tổng thời gian chờ của Tiến trình P2 là bao lâu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "55 ms"
+        },
+        {
+          "key": "B",
+          "text": "5 ms"
+        },
+        {
+          "key": "C",
+          "text": "40 ms"
+        },
+        {
+          "key": "D",
+          "text": "15 ms"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "hint": "Dùng công thức `Waiting = (Thời điểm kết thúc − Thời điểm đến) − Burst Time` sau khi vẽ biểu đồ Gantt theo SRTF.",
+      "explanation": "Theo biểu đồ Gantt SRTF: `0–20: P1`, `20–30: P2`, `30–40: P3`, `40–55: P2`, `55–70: P4`.\n- P2 đến lúc `15 ms`, kết thúc lúc `55 ms`, Burst = `25 ms`.\n- `Waiting(P2) = (55 − 15) − 25 = 40 − 25 = 15 ms` (gồm 5ms chờ P1 từ 15→20 và 10ms chờ P3 từ 30→40).\n⇒ Chọn **D (15 ms)**.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0503",
+      "chapter": 1,
+      "topic": "Khởi động hệ thống (BIOS/CMOS/MBR)",
+      "multi": true,
+      "extId": "bios_mbr_boot",
+      "refTable": "boot_bios_cmos_mbr",
+      "inSlide": false,
+      "question": "Với các máy tính IA-64 bits, BIOS không còn phù hợp, thay vào đó sử dụng UEFI. Vì sao BIOS không còn phù hợp? (chọn nhiều đáp án)",
+      "options": [
+        {
+          "key": "A",
+          "text": "UEFI tìm đọc sector thứ 2 trên HDD/SSD chứa GPT."
+        },
+        {
+          "key": "B",
+          "text": "UEFI tìm đọc MBR."
+        },
+        {
+          "key": "C",
+          "text": "Hệ thống sử dụng PT để quản lý các partitions của đĩa nên hạn chế về dung lượng của đĩa."
+        },
+        {
+          "key": "D",
+          "text": "BIOS chính nó không đủ chức năng đọc hệ thống file."
+        }
+      ],
+      "correct": [
+        "C",
+        "D"
+      ],
+      "hint": "Tập trung vào hai hạn chế cố hữu của BIOS truyền thống + MBR: giới hạn dung lượng ổ đĩa của bảng phân vùng (≤ 2 TB) và khả năng đọc hệ thống file trực tiếp.",
+      "explanation": "**C, D đúng:** BIOS truyền thống dùng bảng phân vùng MBR (Partition Table 32-bit) nên bị giới hạn dung lượng đĩa tối đa ~2 TB và số phân vùng chính (C), đồng thời bản thân BIOS không có trình điều khiển đọc trực tiếp hệ thống file (D) mà phải nạp từng sector qua bootloader.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0504",
+      "chapter": 2,
+      "topic": "Tiến trình, Trạng thái & PCB",
+      "multi": false,
+      "extId": "process_pcb_state",
+      "inSlide": false,
+      "question": "Chỉ ra thứ tự mà Hệ điều hành phải thực hiện khi tạo lập Tiến trình?\n1. Gán PID cho Tiến trình, chèn một entry mới trong Bảng Tiến trình.\n2. Khởi tạo các giá trị cho PCB.\n3. Yêu cầu không gian bộ nhớ cho các thành phần của Tiến trình như program, data, và stack, không gian cho PCB.",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 -> 2 -> 3"
+        },
+        {
+          "key": "B",
+          "text": "2 -> 3 -> 1"
+        },
+        {
+          "key": "C",
+          "text": "1 -> 3 -> 2"
+        },
+        {
+          "key": "D",
+          "text": "2 -> 1 -> 3"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "hint": "Muốn khởi tạo giá trị cho PCB (bước 2) thì trước đó phải cấp phát không gian bộ nhớ cho tiến trình & PCB (bước 3) trước!",
+      "explanation": "Thứ tự chuẩn khi HĐH tạo lập tiến trình: **(1)** Gán PID và thêm entry vào Bảng Tiến trình → **(3)** Cấp phát bộ nhớ cho chương trình, data, stack và PCB → **(2)** Khởi tạo các giá trị bên trong PCB. Chọn **C (`1 -> 3 -> 2`)**.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
+    },
+    {
+      "id": "Q0505",
+      "chapter": 2,
+      "topic": "Lập lịch CPU (FCFS/SJF/SRTF/RR)",
+      "multi": false,
+      "extId": "cpu_scheduling",
+      "refTable": "cpu_sched",
+      "question": "Giả sử có 3 Tiến trình P0, P1, P2 với Arrival Time, Burst Time, Priority (0 là ưu tiên nhất), không có Tiến trình nào Blocked như sau:\nProcess | Arrival time | Burst Time | Priority\nP0      | 0 ms         | 9 ms       | 1\nP1      | 1 ms         | 4 ms       | 0\nP2      | 2 ms         | 9 ms       | 2\nNếu Hệ điều hành sử dụng thuật toán lập lịch Round Robin kết hợp Priority, với quantum=4ms. Hỏi P0 kết thúc ở thời điểm nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "13"
+        },
+        {
+          "key": "B",
+          "text": "1"
+        },
+        {
+          "key": "C",
+          "text": "9"
+        },
+        {
+          "key": "D",
+          "text": "5"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "hint": "Lưu ý cột Priority (0 ưu tiên cao nhất): P1 (Pri 0) được chạy trước P0 (Pri 1), còn P0 (Pri 1) luôn ưu tiên hơn P2 (Pri 2) nên P0 chạy xong trước khi tới lượt P2!",
+      "explanation": "Vì **P1** có độ ưu tiên cao nhất (`0`), **P0** ưu tiên thứ hai (`1`), **P2** ưu tiên thấp nhất (`2`):\n- `0 → 1`: P0 chạy 1ms (còn 8ms), sau đó P1 đến (ưu tiên cao hơn) chiếm CPU chạy `1 → 5` (xong).\n- `5 → 13`: P0 có độ ưu tiên cao hơn P2 nên chạy hết 8ms còn lại (2 quantum 4ms) và kết thúc ở **`13 ms`**.\n*(Kể cả không chiếm giữa quantum: `0–4: P0`, `4–8: P1`, `8–13: P0` cũng kết thúc đúng tại **13 ms**.)* ⇒ Chọn **A**.",
+      "examSets": [],
+      "sources": [
+        "de_giua_ki.pdf"
+      ]
     }
   ],
   "refTables": {
