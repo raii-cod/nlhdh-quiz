@@ -18421,7 +18421,7 @@ window.OS_QUIZ_DATA = {
       "inSlide": false
     },
     {
-      "question": "Với thuật toán thay thế trang FIFO sử dụng 3 khung trang, số hiệu các trang đi vào lần lượt là: 1,2,3,4,1,2 như bảng sau 1 1 2 12 3 123 4 423 1 413 2 412 Số lỗi trang là",
+      "question": "Với thuật toán thay thế trang FIFO sử dụng 3 khung trang, số hiệu các trang đi vào lần lượt là: 1, 2, 3, 4, 1, 2 như bảng sau:\nTrang vào | 1 | 2 | 3 | 4 | 1 | 2\nKhung 1   | 1 | 1 | 1 | 4 | 4 | 4\nKhung 2   | - | 2 | 2 | 2 | 1 | 1\nKhung 3   | - | - | 3 | 3 | 3 | 2\nSố lỗi trang là:",
       "options": [
         {
           "key": "A",
@@ -18457,7 +18457,7 @@ window.OS_QUIZ_DATA = {
       "refTable": "page_replace"
     },
     {
-      "question": "Với thuật toán thay thế trang LRU sử dụng 3 khung trang, số hiệu các trang đi vào lần lượt là: 7,0,1,2,0,3 như bảng sau 7 7 0 70 1 701 Số lỗi trang là",
+      "question": "Với thuật toán thay thế trang LRU sử dụng 3 khung trang, số hiệu các trang đi vào lần lượt là: 7, 0, 1, 2, 0, 3 như bảng sau:\nTrang vào | 7 | 0 | 1 | 2 | 0 | 3\nKhung 1   | 7 | 7 | 7 | ? | ? | ?\nKhung 2   | - | 0 | 0 | ? | ? | ?\nKhung 3   | - | - | 1 | ? | ? | ?\nSố lỗi trang là:",
       "options": [
         {
           "key": "A",
