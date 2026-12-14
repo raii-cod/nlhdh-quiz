@@ -14,6 +14,7 @@
   };
 
   const QUESTIONS_BY_ID = Object.fromEntries(DATA.questions.map((q) => [q.id, q]));
+  const STUDY_QUESTIONS = DATA.questions.filter((q) => !q.hideInStudy);
   const CHAPTERS_BY_ID = Object.fromEntries(DATA.chapters.map((c) => [c.id, c]));
 
   const state = {
@@ -122,7 +123,7 @@
     }
 
     // Pick up to 3 related questions from the same conceptual group (prioritize wrong/unseen)
-    const siblings = DATA.questions
+    const siblings = STUDY_QUESTIONS
       .filter((x) => x.id !== q.id && x.extId === q.extId)
       .sort((a, b) => {
         const pa = state.progress[a.id];
@@ -264,7 +265,7 @@
   }
 
   function getChapterProgress(chapId) {
-    const qs = DATA.questions.filter((q) => q.chapter === chapId);
+    const qs = STUDY_QUESTIONS.filter((q) => q.chapter === chapId);
     let mastered = 0;
     let attempted = 0;
     let wrong = 0;
@@ -341,9 +342,9 @@
 
   // ==================== HOME VIEW ====================
   function renderHome() {
-    const totalQ = DATA.questions.length;
-    const totalMastered = Object.values(state.progress).filter((p) => p.status === "correct").length;
-    const totalWrong = Object.values(state.progress).filter((p) => p.status === "wrong").length;
+    const totalQ = STUDY_QUESTIONS.length;
+    const totalMastered = STUDY_QUESTIONS.filter((q) => state.progress[q.id]?.status === "correct").length;
+    const totalWrong = STUDY_QUESTIONS.filter((q) => state.progress[q.id]?.status === "wrong").length;
     const bestExam = state.history.length
       ? Math.max(...state.history.map((h) => h.score10)).toFixed(1)
       : "—";
@@ -445,7 +446,7 @@
   // ==================== STUDY VIEW ====================
   function computeStudyFilteredIds() {
     const qStr = state.studySearch.trim().toLowerCase();
-    const list = DATA.questions.filter((q) => {
+    const list = STUDY_QUESTIONS.filter((q) => {
       if (state.studyChapter !== 0 && q.chapter !== state.studyChapter) return false;
       if (state.studyTopic !== "all" && q.topic !== state.studyTopic) return false;
       const p = state.progress[q.id];
@@ -492,11 +493,11 @@
       ? { id: 0, code: "Tất cả chương", shortTitle: "Toàn bộ 6 chương", title: "Tổng hợp 6 Chương", color: "var(--primary)", description: "" }
       : CHAPTERS_BY_ID[state.studyChapter];
     const scopeQuestions = isAllChaps
-      ? DATA.questions
-      : DATA.questions.filter((q) => q.chapter === state.studyChapter);
+      ? STUDY_QUESTIONS
+      : STUDY_QUESTIONS.filter((q) => q.chapter === state.studyChapter);
     const chapTopics = [...new Set(scopeQuestions.map((q) => q.topic))];
-    const totalMasteredAll = Object.values(state.progress).filter((p) => p.status === "correct").length;
-    const allPct = DATA.questions.length ? Math.round((totalMasteredAll / DATA.questions.length) * 100) : 0;
+    const totalMasteredAll = STUDY_QUESTIONS.filter((q) => state.progress[q.id]?.status === "correct").length;
+    const allPct = STUDY_QUESTIONS.length ? Math.round((totalMasteredAll / STUDY_QUESTIONS.length) * 100) : 0;
 
     const sidebarHtml = `
       <aside class="study-sidebar">
@@ -506,7 +507,7 @@
             <button type="button" class="chapter-item-btn ${isAllChaps ? "active" : ""}" data-study-chap="0">
               <div class="chapter-item-top">
                 <span>📚 Tất cả 6 chương</span>
-                <span class="badge">${totalMasteredAll}/${DATA.questions.length}</span>
+                <span class="badge">${totalMasteredAll}/${STUDY_QUESTIONS.length}</span>
               </div>
               <div class="progress-bar" style="height:5px">
                 <div class="progress-fill" style="width:${allPct}%;background:var(--primary)"></div>
@@ -1052,10 +1053,10 @@
   // ==================== EXAM VIEW ====================
   function sampleBalancedQuestions(count) {
     // Proportional stratified sampling across all 6 chapters
-    const total = DATA.questions.length;
+    const total = STUDY_QUESTIONS.length;
     const byChap = {};
     for (const c of DATA.chapters) {
-      byChap[c.id] = shuffleArray(DATA.questions.filter((q) => q.chapter === c.id));
+      byChap[c.id] = shuffleArray(STUDY_QUESTIONS.filter((q) => q.chapter === c.id));
     }
     const picked = [];
     const leftovers = [];
@@ -1288,7 +1289,7 @@
           </button>
 
           ${(() => {
-            const weakIds = DATA.questions
+            const weakIds = STUDY_QUESTIONS
               .filter((q) => {
                 const p = state.progress[q.id];
                 return p && (p.status === "wrong" || p.bookmarked);
@@ -1602,7 +1603,7 @@
       if (weakBtn) {
         weakBtn.addEventListener("click", () => {
           const weakQs = shuffleArray(
-            DATA.questions.filter((q) => {
+            STUDY_QUESTIONS.filter((q) => {
               const p = state.progress[q.id];
               return p && (p.status === "wrong" || p.bookmarked);
             })
