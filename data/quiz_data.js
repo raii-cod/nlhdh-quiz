@@ -3618,15 +3618,15 @@ window.OS_QUIZ_DATA = {
       "refTable": "sync_methods"
     },
     {
-      "question": "Phát biểu nào sau đây không đúng về cấp phát liên tục (contiguous allocation) của file?",
+      "question": "Phát biểu nào sau đây là nhược điểm của cấp phát liên tục (contiguous allocation) cho file?",
       "options": [
         {
           "key": "A",
-          "text": "Được sử dụng rộng rãi bên CD-ROM."
+          "text": "Được sử dụng rộng rãi trên CD-ROM."
         },
         {
           "key": "B",
-          "text": "Đơn giản dễ thực hiện."
+          "text": "Đơn giản, dễ thực hiện."
         },
         {
           "key": "C",
@@ -3640,7 +3640,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo bộ đề ôn thi (All_DeQ, HN14, Hn33), đáp án được chọn là C (trong ngữ cảnh CD-ROM chỉ đọc, chiều dài cố định nên không bị phân mảnh). Lưu ý lý thuyết tổng quát: trên ổ đĩa ghi/xóa nhiều lần, cấp phát liên tục CÓ thể gây phân mảnh ngoài khi tạo/xóa file.",
+      "explanation": "Cấp phát liên tục có ưu điểm là đơn giản, dễ cài đặt (B), hiệu quả đọc tuần tự và ngẫu nhiên tuyệt vời (D), nên rất phù hợp và được dùng rộng rãi trên CD-ROM/DVD chỉ đọc (A). Nhược điểm lớn nhất của nó trên ổ đĩa ghi/xóa nhiều lần là gây phân mảnh đĩa (phân mảnh ngoài) khi tạo/xóa file (C). *(Lưu ý đi thi: một số bộ đề cũ All_DeQ, HN14, Hn33 ghi nhầm đề thành \"không đúng\" nhưng vẫn chọn đáp án C.)*",
       "examSets": [
         "de_q"
       ],
@@ -3651,7 +3651,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Xét đặc điểm cốt lõi của cấp phát liên tục (như trên CD-ROM): dễ cài đặt, đọc tuần tự/ngẫu nhiên rất nhanh, nhưng hãy chú ý cách đề thi nhìn nhận về phân mảnh đĩa.",
+      "hint": "Cấp phát liên tục rất đơn giản và đọc cực nhanh (hợp với CD-ROM), nhưng hãy nghĩ xem điều gì xảy ra với các khoảng trống trên đĩa khi tạo và xóa nhiều file kích thước khác nhau.",
       "extId": "fs_allocation_methods",
       "refTable": "fs_alloc"
     },
@@ -9979,7 +9979,7 @@ window.OS_QUIZ_DATA = {
       "refTable": "pte_bits"
     },
     {
-      "question": "Phát biểu nào sau đây không đúng về cấp phát liên tục của files?",
+      "question": "Phát biểu nào sau đây là nhược điểm của cấp phát liên tục cho files?",
       "options": [
         {
           "key": "A",
@@ -10001,7 +10001,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "C"
       ],
-      "explanation": "Theo bộ đề ôn thi (All_DeQ, HN14, Hn33), đáp án được chọn là C (trong ngữ cảnh CD-ROM chỉ đọc, chiều dài cố định nên không bị phân mảnh). Lưu ý lý thuyết tổng quát: trên ổ đĩa ghi/xóa nhiều lần, cấp phát liên tục CÓ thể gây phân mảnh ngoài khi tạo/xóa file.",
+      "explanation": "Cấp phát liên tục có ưu điểm là đơn giản, dễ cài đặt (B), hiệu quả đọc tuần tự và ngẫu nhiên tuyệt vời (D), nên rất phù hợp và được dùng rộng rãi trên CD-ROM/DVD chỉ đọc (A). Nhược điểm lớn nhất của nó trên ổ đĩa ghi/xóa nhiều lần là gây phân mảnh đĩa (phân mảnh ngoài) khi tạo/xóa file (C). *(Lưu ý đi thi: một số bộ đề cũ All_DeQ, HN14, Hn33 ghi nhầm đề thành \"không đúng\" nhưng vẫn chọn đáp án C.)*",
       "examSets": [],
       "sources": [
         "HN14.docx"
@@ -10010,7 +10010,7 @@ window.OS_QUIZ_DATA = {
       "chapter": 6,
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
-      "hint": "Đánh giá ưu/nhược điểm của cấp phát liên tục (như trên CD-ROM): đơn giản, tốc độ đọc cao, và lưu ý cách đề thi đánh giá yếu tố phân mảnh.",
+      "hint": "Cấp phát liên tục rất đơn giản và đọc cực nhanh (hợp với CD-ROM), nhưng hãy nghĩ xem điều gì xảy ra với các khoảng trống trên đĩa khi tạo và xóa nhiều file kích thước khác nhau.",
       "extId": "fs_allocation_methods",
       "refTable": "fs_alloc",
       "hideInStudy": true
