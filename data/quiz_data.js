@@ -231,6 +231,36 @@ window.OS_QUIZ_DATA = {
                 "Bền vững (Non-volatile)"
               ]
             ]
+          },
+          {
+            "caption": "So sánh BIOS vs CMOS (và MBR khi khởi động)",
+            "headers": [
+              "Tiêu chí",
+              "BIOS",
+              "CMOS"
+            ],
+            "rows": [
+              [
+                "**Bản chất & Nơi lưu**",
+                "Firmware lưu trong **Flash ROM / EEPROM** (không mất khi tắt máy)",
+                "Bộ nhớ **RAM dung lượng nhỏ nuôi bằng pin** (mất dữ liệu nếu tháo/hết pin)"
+              ],
+              [
+                "**Nội dung lưu trữ**",
+                "**Mã chương trình / Phần mềm I/O mức thấp** (bàn phím, màn hình, đĩa) & kiểm tra POST",
+                "**Dữ liệu cấu hình hệ thống** (thứ tự thiết bị boot, thông số ổ đĩa) & **ngày giờ hiện hành (RTC)** — **KHÔNG** lưu lệnh Assembly"
+              ],
+              [
+                "**Khả năng thay đổi**",
+                "**Có thể cập nhật (update / flash)** khi phát hiện lỗi (bug)",
+                "**Có thể thay đổi** trực tiếp qua màn hình thiết lập BIOS/CMOS Setup"
+              ],
+              [
+                "**Vai trò khi khởi động**",
+                "Chạy POST, **đọc danh sách thiết bị boot từ CMOS**, rồi nạp **MBR** (Sector 0 đĩa cứng — chứa Partition Table) vào RAM",
+                "Cung cấp danh sách thiết bị boot & tham số phần cứng cho BIOS tham chiếu"
+              ]
+            ]
           }
         ],
         "images": [
@@ -1005,6 +1035,36 @@ window.OS_QUIZ_DATA = {
                 "**Ví dụ tiêu biểu**",
                 "Đĩa cứng (HDD), SSD, CD-ROM, USB",
                 "Bàn phím, chuột, máy in, cổng nối tiếp RS-232, card mạng"
+              ]
+            ]
+          },
+          {
+            "caption": "So sánh BIOS vs CMOS (và MBR khi khởi động)",
+            "headers": [
+              "Tiêu chí",
+              "BIOS",
+              "CMOS"
+            ],
+            "rows": [
+              [
+                "**Bản chất & Nơi lưu**",
+                "Firmware lưu trong **Flash ROM / EEPROM** (không mất khi tắt máy)",
+                "Bộ nhớ **RAM dung lượng nhỏ nuôi bằng pin** (mất dữ liệu nếu tháo/hết pin)"
+              ],
+              [
+                "**Nội dung lưu trữ**",
+                "**Mã chương trình / Phần mềm I/O mức thấp** (bàn phím, màn hình, đĩa) & kiểm tra POST",
+                "**Dữ liệu cấu hình hệ thống** (thứ tự thiết bị boot, thông số ổ đĩa) & **ngày giờ hiện hành (RTC)** — **KHÔNG** lưu lệnh Assembly"
+              ],
+              [
+                "**Khả năng thay đổi**",
+                "**Có thể cập nhật (update / flash)** khi phát hiện lỗi (bug)",
+                "**Có thể thay đổi** trực tiếp qua màn hình thiết lập BIOS/CMOS Setup"
+              ],
+              [
+                "**Vai trò khi khởi động**",
+                "Chạy POST, **đọc danh sách thiết bị boot từ CMOS**, rồi nạp **MBR** (Sector 0 đĩa cứng — chứa Partition Table) vào RAM",
+                "Cung cấp danh sách thiết bị boot & tham số phần cứng cho BIOS tham chiếu"
               ]
             ]
           }
@@ -2012,7 +2072,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "BIOS dùng cấu hình (thường lưu trong CMOS/NVRAM) để chọn thiết bị boot; và cung cấp các dịch vụ I/O mức thấp. BIOS thường lưu trong flash ROM và có thể cập nhật (flash/update) ⇒ A, D sai.",
+      "explanation": "**B, C đúng:** BIOS chứa phần mềm I/O mức thấp và tra cứu danh sách thiết bị boot lưu trong CMOS. *(A, D sai vì BIOS lưu trong Flash ROM và cập nhật/flash được).* Xem bảng so sánh dưới đây:",
       "examSets": [
         "thick",
         "de_lh_cki1"
@@ -2026,7 +2086,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Vào/Ra & Đĩa",
       "multi": true,
       "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
-      "extId": "bios_mbr_boot"
+      "extId": "bios_mbr_boot",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Khi chuyển đổi giữa các tiến trình, phần nào sau đây không cần lưu lại?",
@@ -2363,7 +2424,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "D"
       ],
-      "explanation": "BIOS có dịch vụ I/O mức thấp và dùng thông tin cấu hình boot trong CMOS/NVRAM. BIOS thường nằm trong flash ROM và có thể cập nhật ⇒ B/C sai.",
+      "explanation": "**A, D đúng:** BIOS chứa các thủ tục I/O mức thấp và tra cứu danh sách thiết bị boot trong CMOS. *(B, C sai vì BIOS lưu trong Flash ROM và có thể cập nhật được).* Xem bảng so sánh dưới đây:",
       "examSets": [
         "thick"
       ],
@@ -2375,7 +2436,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Vào/Ra & Đĩa",
       "multi": true,
       "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
-      "extId": "bios_mbr_boot"
+      "extId": "bios_mbr_boot",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Giả sử trong hệ thống file của Linux… nếu hiện tại thư mục là /home/userx/Pictures/Cat, muốn đổi sang Dog thì câu lệnh nào sau đây là sai?",
@@ -6079,7 +6141,7 @@ window.OS_QUIZ_DATA = {
         "B",
         "C"
       ],
-      "explanation": "- **B (Đúng):** BIOS (Basic Input/Output System) chứa các thủ tục phần mềm I/O mức thấp để khởi tạo phần cứng và đọc/ghi cơ bản (bàn phím, màn hình, đĩa) trước khi nạp HĐH.\n- **C (Đúng):** BIOS tham chiếu thứ tự thiết bị khởi động (boot device) lưu trong bộ nhớ CMOS.\n- **A (Sai):** BIOS hiện đại được lưu trong Flash ROM/RAM (không mất dữ liệu khi tắt nguồn).\n- **D (Sai):** BIOS hoàn toàn có thể cập nhật (flash/update) khi phát hiện lỗi.",
+      "explanation": "**B, C đúng:** BIOS chứa phần mềm I/O mức thấp và đọc danh sách thiết bị boot từ CMOS. *(A, D sai vì BIOS lưu trong Flash ROM và cập nhật được).* Xem bảng so sánh dưới đây:",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6091,7 +6153,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": true,
       "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
-      "extId": "bios_mbr_boot"
+      "extId": "bios_mbr_boot",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Shell là ________.",
@@ -6307,7 +6370,7 @@ window.OS_QUIZ_DATA = {
       "correct": [
         "B"
       ],
-      "explanation": "Đề hỏi phát biểu **KHÔNG ĐÚNG** về **CMOS**:\n- **B (Sai → Chọn):** CMOS là bộ nhớ RAM dung lượng nhỏ nuôi bằng pin, chỉ dùng để lưu **dữ liệu cấu hình** và **đồng hồ thời gian thực (RTC)**, **không lưu các lệnh Assembly** (mã lệnh khởi động nằm trong BIOS Flash ROM).\n- **A, C, D (Đúng):** CMOS lưu tham số cấu hình (như thứ tự đĩa boot), lưu ngày giờ hiện hành và có thể thay đổi được.\n📌 **So sánh:** Phân biệt **BIOS** (chứa mã chương trình I/O mức thấp & POST, lưu trong Flash ROM) với **CMOS** (chứa dữ liệu cấu hình phần cứng & đồng hồ, lưu trong RAM nuôi bằng pin).",
+      "explanation": "**B sai (→ Chọn):** CMOS chỉ lưu **dữ liệu cấu hình** (thứ tự đĩa boot) và **ngày giờ hiện hành**, có thể thay đổi được — **không** lưu các lệnh Assembly (mã khởi động nằm trong BIOS Flash ROM). Xem bảng so sánh dưới đây:",
       "examSets": [
         "midterm_k22_k23"
       ],
@@ -6319,7 +6382,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
       "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
-      "extId": "bios_mbr_boot"
+      "extId": "bios_mbr_boot",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Vấn đề với Test-and-Set khi nhiều tiến trình đang chờ để vào Critical Section, ________ có thể xảy ra vì các tiến trình chồng lại việc truy cập vào tập tài nguyên.",
@@ -8112,7 +8176,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "D"
       ],
-      "explanation": "- **A (Đúng):** BIOS xác định thiết bị boot bằng cách đọc danh sách thiết bị lưu trong bộ nhớ CMOS.\n- **D (Đúng):** BIOS chứa các thủ tục I/O mức thấp (đọc bàn phím, xuất màn hình, đọc/ghi đĩa).\n- **B, C (Sai):** BIOS được lưu trong Flash ROM/RAM và có thể cập nhật (flash) để sửa lỗi.\n📌 **So sánh:** Phân biệt BIOS (mã I/O mức thấp & khởi động, lưu trong Flash ROM) và CMOS (tham số cấu hình & đồng hồ, lưu trong RAM có pin nuôi).",
+      "explanation": "**A, D đúng:** BIOS xác định thiết bị boot từ danh sách lưu trong CMOS và chứa các thủ tục I/O mức thấp. *(B, C sai vì BIOS lưu trong Flash ROM và cập nhật được).* Xem bảng so sánh dưới đây:",
       "examSets": [
         "gg_form"
       ],
@@ -8124,7 +8188,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Vào/Ra & Đĩa",
       "multi": true,
       "hint": "Phân biệt vai trò khi khởi động: BIOS (ROM/Flash) lo I/O mức thấp, CMOS lưu cấu hình & danh sách thiết bị boot, MBR (Sector 0) chứa Partition Table đánh dấu phân vùng Active.",
-      "extId": "bios_mbr_boot"
+      "extId": "bios_mbr_boot",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Khi chuyển đổi giữa các tiến trình, phần nào sau đây không cần lưu lại?",
@@ -14980,7 +15045,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Vào/Ra & Đĩa",
       "multi": false,
       "hint": "Phân biệt nơi lưu mã khởi động cố định (ROM), bộ nhớ mất dữ liệu khi tắt nguồn (RAM), và bộ nhớ nuôi pin lưu bảng tham số cấu hình phần cứng có thể thay đổi.",
-      "extId": "disk_geometry_ssd"
+      "extId": "disk_geometry_ssd",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Phát biểu sau là của nguyên lí nào: “Hệ thống tự tạo ra chương trình và thực hiện chương trình tạo ra”?",
@@ -18552,7 +18618,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Phân biệt đĩa cứng (có chia phân vùng) và đĩa mềm: tại sector đầu tiên (LBA 0, Track 0, Side 0) của đĩa cứng, HĐH/BIOS lưu cấu trúc khởi động và phân vùng nào?",
-      "extId": "fat_system_details"
+      "extId": "fat_system_details",
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Trong bảng FAT của hệ thống tập tin MS-DOS người ta mô tả loại đĩa bằng cách :",
@@ -19259,32 +19326,32 @@ window.OS_QUIZ_DATA = {
       ]
     },
     "boot_bios_cmos_mbr": {
-      "caption": "Phân biệt BIOS, CMOS, MBR & Quy trình Khởi động",
+      "caption": "So sánh BIOS vs CMOS (và MBR khi khởi động)",
       "headers": [
-        "Thành phần",
-        "Nơi lưu",
-        "Vai trò chính"
+        "Tiêu chí",
+        "BIOS",
+        "CMOS"
       ],
       "rows": [
         [
-          "**BIOS**",
-          "ROM / Flash ROM",
-          "Chạy **POST** kiểm tra phần cứng, cung cấp trình điều khiển I/O mức thấp, đọc MBR vào RAM"
+          "**Bản chất & Nơi lưu**",
+          "Firmware lưu trong **Flash ROM / EEPROM** (không mất khi tắt máy)",
+          "Bộ nhớ **RAM dung lượng nhỏ nuôi bằng pin** (mất dữ liệu nếu tháo/hết pin)"
         ],
         [
-          "**CMOS**",
-          "RAM nhỏ nuôi bằng pin",
-          "Lưu cấu hình hệ thống (ngày giờ, thứ tự ổ đĩa khởi động — boot order)"
+          "**Nội dung lưu trữ**",
+          "**Mã chương trình / Phần mềm I/O mức thấp** (bàn phím, màn hình, đĩa) & kiểm tra POST",
+          "**Dữ liệu cấu hình hệ thống** (thứ tự thiết bị boot, thông số ổ đĩa) & **ngày giờ hiện hành (RTC)** — **KHÔNG** lưu lệnh Assembly"
         ],
         [
-          "**MBR**",
-          "Sector 0 của đĩa boot (512B)",
-          "Chứa đoạn mã boot + **Partition Table (4 entry × 16B)** để tìm phân vùng **Active**"
+          "**Khả năng thay đổi**",
+          "**Có thể cập nhật (update / flash)** khi phát hiện lỗi (bug)",
+          "**Có thể thay đổi** trực tiếp qua màn hình thiết lập BIOS/CMOS Setup"
         ],
         [
-          "**Boot Sector**",
-          "Sector đầu phân vùng Active",
-          "Nạp hạt nhân (kernel) của HĐH vào RAM và trao quyền điều khiển"
+          "**Vai trò khi khởi động**",
+          "Chạy POST, **đọc danh sách thiết bị boot từ CMOS**, rồi nạp **MBR** (Sector 0 đĩa cứng — chứa Partition Table) vào RAM",
+          "Cung cấp danh sách thiết bị boot & tham số phần cứng cho BIOS tham chiếu"
         ]
       ]
     },
