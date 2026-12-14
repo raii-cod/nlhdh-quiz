@@ -10266,7 +10266,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Theo dõi 3 khung trang theo thuật toán LRU (đổi trang lâu chưa được truy cập nhất khi đầy) và chú ý đếm cả các lần nạp trang ban đầu vào khung trống.",
       "extId": "page_replacement",
-      "refTable": "page_replace"
+      "refTable": "page_replace",
+      "hideInStudy": true
     },
     {
       "question": "Trong kỹ thuật phân trang, khối dữ liệu có kích thước cố định của bộ nhớ vật lý được gọi là gì?",
@@ -11456,7 +11457,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Ai là thành phần chịu trách nhiệm khởi tạo và cập nhật Page Table cho từng tiến trình để ánh xạ trang logic sang khung trang vật lý?",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "inSlide": false
     },
     {
       "question": "Trong kĩ thuật quản lí bộ nhớ phân vùng cố định sử dụng phương pháp nào để quản lí bộ nhớ tự do:",
@@ -11563,7 +11565,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
       "hint": "Ôn lại phân loại theo giáo trình BKHN giữa hai phương pháp quản lý vùng trống (Danh sách vùng tự do vs Bản đồ bitmap) cho phân vùng cố định và phân vùng động.",
-      "extId": "memory_allocation_fit"
+      "extId": "memory_allocation_fit",
+      "inSlide": false
     },
     {
       "question": "Trong kĩ thuật phân đoạn, số lượng phần tử trong bảng quản lí đoạn là:",
@@ -14482,7 +14485,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Khi không có TLB, mỗi thao tác truy cập bộ nhớ trong phân trang 1 mức phải qua 2 bước: tra bảng trang trong RAM và truy cập dữ liệu tại khung trang vật lý.",
       "extId": "paging_multilevel_tlb",
-      "refTable": "paging_vs_seg"
+      "refTable": "paging_vs_seg",
+      "inSlide": false
     },
     {
       "question": "Đâu là đặc điểm của chế độ quản lí bộ nhớ theo module?",
