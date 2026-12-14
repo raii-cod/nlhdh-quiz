@@ -25,6 +25,8 @@
    - **7 bộ đề thi thực tế & ôn cuối kỳ** (giữ nguyên đủ 505 câu), được **sắp xếp theo tỷ lệ câu hỏi có trong slide giảm dần** (`100% → 86.7%`).
    - Đồng hồ đếm ngược, bảng điều hướng câu hỏi, đánh dấu xem lại, chấm điểm thang 10 và phân tích tỷ lệ đúng theo từng chương.
 
+- Giao diện **responsive** tối ưu cho máy tính, **tablet** và **điện thoại** (`@media` ≤1024px, ≤768px, ≤540px), hỗ trợ chế độ Sáng/Tối.
+
 ## Chạy cục bộ
 
 Mở trực tiếp `index.html` bằng trình duyệt hoặc chạy:
