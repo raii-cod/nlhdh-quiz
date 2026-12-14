@@ -23,7 +23,8 @@
   const CHAPTERS_BY_ID = Object.fromEntries(DATA.chapters.map((c) => [c.id, c]));
 
   const state = {
-    view: "home", // home | study | exam
+    view: "home", // home | study | compact | exam
+    homeMode: "compact", // compact | full
     theme: loadJSON(STORAGE_KEYS.theme, "light"),
     progress: loadJSON(STORAGE_KEYS.progress, {}),
     history: loadJSON(STORAGE_KEYS.history, []),
@@ -355,17 +356,21 @@
 
   // ==================== HOME VIEW ====================
   function renderHome() {
-    const totalQ = STUDY_QUESTIONS.length;
-    const totalMastered = STUDY_QUESTIONS.filter((q) => state.progress[q.id]?.status === "correct").length;
-    const totalWrong = STUDY_QUESTIONS.filter((q) => state.progress[q.id]?.status === "wrong").length;
+    const isHomeCompact = state.homeMode !== "full";
+    const activePool = isHomeCompact ? COMPACT_QUESTIONS : STUDY_QUESTIONS;
+    const activeChapters = isHomeCompact ? COMPACT_CHAPTERS : DATA.chapters;
+    const totalQ = activePool.length;
+    const totalMastered = activePool.filter((q) => state.progress[q.id]?.status === "correct").length;
+    const totalWrong = activePool.filter((q) => state.progress[q.id]?.status === "wrong").length;
     const bestExam = state.history.length
       ? Math.max(...state.history.map((h) => h.score10)).toFixed(1)
       : "—";
 
-    const chapterCardsHtml = DATA.chapters
+    const chapterCardsHtml = activeChapters
       .map((ch) => {
-        const st = getChapterProgress(ch.id);
+        const st = getChapterProgress(ch.id, activePool);
         const pct = st.total ? Math.round((st.mastered / st.total) * 100) : 0;
+        const chTitle = isHomeCompact && ch.slideTitle ? ch.slideTitle : ch.title;
         return `
           <div class="card chapter-card">
             <div>
@@ -373,7 +378,7 @@
                 <span class="chapter-pill" style="background:${ch.color}">${esc(ch.code)}</span>
                 <span class="badge">${st.total} câu hỏi</span>
               </div>
-              <h3>${esc(ch.title)}</h3>
+              <h3>${esc(chTitle)}</h3>
               <p>${esc(ch.description)}</p>
             </div>
             <div>
@@ -399,21 +404,22 @@
     return `
       <section class="hero">
         <div>
-          <span class="badge badge-primary" style="margin-bottom:0.75rem">Nguyên Lý Hệ Điều Hành • ${totalQ} câu đã kiểm chứng đáp án</span>
-          <h1>Học hiểu bản chất các Chương &amp; Thi thử Kết thúc Học phần</h1>
+          <span class="badge badge-primary" style="margin-bottom:0.75rem">Nguyên Lý Hệ Điều Hành • ${COMPACT_QUESTIONS.length} câu theo Slide · ${STUDY_QUESTIONS.length} câu đầy đủ</span>
+          <h1>Học hiểu bản chất theo Slide &amp; Thi thử Kết thúc Học phần</h1>
           <p>
-            Tổng hợp câu hỏi chuẩn từ ngân hàng đề &amp; bài giảng môn Nguyên lý Hệ điều hành.
-            Mỗi câu đều có <strong>Gợi ý tư duy</strong> trước khi chọn và <strong>Giải thích bản chất / công thức</strong> sau khi làm — giúp bạn hiểu sâu thay vì học vẹt.
+            Tổng hợp kiến thức từ <strong>5 bộ Slide môn học</strong> &amp; giáo trình <em>Modern Operating Systems</em> (kèm bảng so sánh, hình minh hoạ và <strong>Gợi ý tư duy</strong> không lộ đáp án).
+            Chọn <strong>Ôn tập tóm gọn</strong> để bám sát đúng đề thi theo slide, hoặc xem bản đầy đủ 6 chương.
           </p>
           <div class="hero-actions">
-            <button class="btn btn-primary" id="heroGoStudyBtn" type="button">🧠 Ôn kiến thức các chương</button>
+            <button class="btn btn-primary" id="heroGoCompactBtn" type="button">🎯 Ôn tập tóm gọn (Slide)</button>
+            <button class="btn btn-secondary" id="heroGoStudyBtn" type="button">🧠 Ôn đầy đủ 6 chương</button>
             <button class="btn btn-secondary" id="heroGoExamBtn" type="button">📝 Thi kết thúc học phần</button>
           </div>
         </div>
         <div class="hero-stats">
           <div class="stat-box">
             <div class="num">${totalQ}</div>
-            <div class="lbl">Câu hỏi đã chuẩn hóa</div>
+            <div class="lbl">${isHomeCompact ? "Câu trọng tâm theo Slide" : "Câu hỏi đã lọc trùng"}</div>
           </div>
           <div class="stat-box">
             <div class="num" style="color:var(--success)">${totalMastered}</div>
@@ -431,8 +437,14 @@
       </section>
 
       <div class="section-header">
-        <h2>Lộ trình 6 Chương Kiến Thức</h2>
-        <span style="font-size:0.86rem;color:var(--text-soft)">Chọn chương để đọc tóm tắt công thức hoặc luyện trắc nghiệm kèm gợi ý</span>
+        <div>
+          <h2>${isHomeCompact ? "Lộ trình 5 Chương theo Slide (1, 2, 4, 5, 6)" : "Lộ trình Đầy đủ 6 Chương"}</h2>
+          <span style="font-size:0.86rem;color:var(--text-soft)">Chọn chương để đọc tóm tắt bảng biểu &amp; hình slide hoặc luyện trắc nghiệm kèm gợi ý</span>
+        </div>
+        <div class="tab-bar">
+          <button type="button" class="tab-btn ${isHomeCompact ? "active" : ""}" data-home-mode="compact">🎯 Theo Slide (${COMPACT_QUESTIONS.length} câu)</button>
+          <button type="button" class="tab-btn ${!isHomeCompact ? "active" : ""}" data-home-mode="full">📚 Đầy đủ (${STUDY_QUESTIONS.length} câu)</button>
+        </div>
       </div>
 
       <section class="chapters-grid">
@@ -442,8 +454,15 @@
   }
 
   function bindHomeEvents() {
+    document.getElementById("heroGoCompactBtn").addEventListener("click", () => setView("compact"));
     document.getElementById("heroGoStudyBtn").addEventListener("click", () => setView("study"));
     document.getElementById("heroGoExamBtn").addEventListener("click", () => setView("exam"));
+    document.querySelectorAll("[data-home-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.homeMode = btn.dataset.homeMode;
+        render();
+      });
+    });
     document.querySelectorAll("[data-open-chapter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.studyChapter = Number(btn.dataset.openChapter);
@@ -451,7 +470,7 @@
         state.studyTopic = "all";
         state.studyStatus = "all";
         state.studyIndex = 0;
-        setView("study");
+        setView(state.homeMode !== "full" ? "compact" : "study");
       });
     });
   }
