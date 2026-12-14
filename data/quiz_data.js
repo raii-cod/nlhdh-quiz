@@ -1704,25 +1704,11 @@ window.OS_QUIZ_DATA = {
       "count": 22
     },
     {
-      "id": "de_lh_cki1",
-      "name": "Đề Cuối Kỳ HK1 (Bộ đầy đủ)",
-      "durationMin": 60,
-      "badge": "58 câu",
-      "count": 58
-    },
-    {
       "id": "gg_form",
       "name": "Đề Thực hành Google Form",
       "durationMin": 50,
       "badge": "50 câu",
       "count": 50
-    },
-    {
-      "id": "midterm_k22_k23",
-      "name": "Đề Tổng hợp K22–K23",
-      "durationMin": 50,
-      "badge": "Đa dạng",
-      "count": 47
     },
     {
       "id": "de_q",
@@ -1737,6 +1723,20 @@ window.OS_QUIZ_DATA = {
       "durationMin": 25,
       "badge": "21 câu",
       "count": 21
+    },
+    {
+      "id": "de_lh_cki1",
+      "name": "Đề Cuối Kỳ HK1 (Bộ đầy đủ)",
+      "durationMin": 60,
+      "badge": "58 câu",
+      "count": 58
+    },
+    {
+      "id": "midterm_k22_k23",
+      "name": "Đề Tổng hợp K22–K23",
+      "durationMin": 50,
+      "badge": "Đa dạng",
+      "count": 47
     },
     {
       "id": "de_album",
