@@ -7,7 +7,9 @@ window.OS_QUIZ_DATA = {
       "title": "Tổng quan về Hệ điều hành & Phần cứng",
       "shortTitle": "Tổng quan & Phần cứng",
       "description": "1.1 Giới thiệu (HĐH là máy mở rộng & trình quản lý tài nguyên, 4 thế hệ lịch sử, 7 loại HĐH) · 1.2 Phần cứng máy tính (CPU, Pipeline/Superscalar, Dual-mode, Phân cấp bộ nhớ & Caching, Base/Limit & MMU, ROM/BIOS/CMOS, I/O, Ngắt & DMA, Bus) · 1.3 Các khái niệm HĐH (Thành phần, 11 bước System Call POSIX/Win32, 5 kiến trúc HĐH).",
-      "color": "#3b82f6"
+      "color": "#3b82f6",
+      "slideTitle": "Giới thiệu",
+      "slideShortTitle": "Giới thiệu"
     },
     {
       "id": 2,
@@ -15,7 +17,9 @@ window.OS_QUIZ_DATA = {
       "title": "Tiến trình, Luồng, Lập lịch CPU & Đồng bộ",
       "shortTitle": "Tiến trình & Lập lịch",
       "description": "2.1 Tiến trình (Mô hình, tài nguyên, khởi tạo fork/exec, kết thúc, phân cấp, trạng thái & PCB, Context Switch) · 2.2 Luồng (Chia sẻ vs riêng tư, User-level, Kernel-level, Hybrid) · 2.3 Lập lịch CPU (Tiêu chí, Batch: FCFS/SJF/SRTF, Interactive: RR/Priority/Aging, Real-Time, Local vs Global) · 2.4 Giao tiếp & Đồng bộ IPC (Race Condition, Đoạn găng, Busy Waiting: Lock/Strict Alternation/Peterson/Interrupt/TSL, Sleep & Wakeup, Semaphore, Monitor, Message Passing, 3 bài toán kinh điển).",
-      "color": "#8b5cf6"
+      "color": "#8b5cf6",
+      "slideTitle": "Tiến trình và Luồng",
+      "slideShortTitle": "Tiến trình & Luồng"
     },
     {
       "id": 3,
@@ -31,7 +35,9 @@ window.OS_QUIZ_DATA = {
       "title": "Quản lý Bộ nhớ & Bộ nhớ ảo",
       "shortTitle": "Quản lý Bộ nhớ",
       "description": "4.1 Quản lý bộ nhớ cơ bản (Địa chỉ logic vs vật lý, phân vùng cố định, thanh ghi Base/Limit & MMU) · 4.2 Swapping & Cấp phát động (Phân mảnh nội/ngoại, Bitmap vs Linked List, First/Next/Best/Worst Fit) · 4.3 Bộ nhớ ảo & Phân trang (Paging, PTE, Bảng trang 2 mức, TLB, Lỗi trang & các thuật toán thay thế trang) · 4.4 Cách thực hiện (4 thời điểm, 10 bước xử lý lỗi trang, Khóa trang, Backing Store, Chính sách vs Cơ chế) · 4.5 Phân đoạn & Kết hợp Phân đoạn–Phân trang trên Pentium.",
-      "color": "#10b981"
+      "color": "#10b981",
+      "slideTitle": "Quản lý Bộ nhớ",
+      "slideShortTitle": "Quản lý Bộ nhớ"
     },
     {
       "id": 5,
@@ -39,7 +45,9 @@ window.OS_QUIZ_DATA = {
       "title": "Quản lý Vào/Ra (I/O) & Lập lịch đĩa",
       "shortTitle": "Vào/Ra & Đĩa",
       "description": "5.1 Nguyên lý phần cứng Vào/Ra (Block vs Character, Device Controller, I/O Port, Programmed I/O / Polling, Interrupt-Driven I/O, DMA) · 5.2 Nguyên lý phần mềm Vào/Ra (6 mục tiêu thiết kế, so sánh 3 kỹ thuật in chuỗi) · 5.3 4 lớp phần mềm Vào/Ra (Interrupt Handlers 9 bước, Device Drivers, Device-Independent I/O & Double Buffering, User-Space I/O & Spooling) · 5.4 Thiết bị Vào/Ra (Đĩa cứng, Hình học CHS/LBA, Lập lịch đầu từ).",
-      "color": "#f59e0b"
+      "color": "#f59e0b",
+      "slideTitle": "Vào/Ra",
+      "slideShortTitle": "Vào/Ra"
     },
     {
       "id": 6,
@@ -47,7 +55,9 @@ window.OS_QUIZ_DATA = {
       "title": "Hệ thống File & Thư mục",
       "shortTitle": "Hệ thống File",
       "description": "6.1 File (Cấu trúc byte/record/tree, kiểu file & Magic number, truy cập tuần tự/ngẫu nhiên, thuộc tính, 11 thao tác) · 6.2 Thư mục (1 mức, 2 mức, cây phân cấp, đường dẫn tuyệt đối/tương đối, 8 thao tác) · 6.3 Thực hiện Hệ thống File (Cấp phát liên tục/liên kết/FAT/chỉ mục I-node, thư mục In-line/Heap, Quản lý không gian trống & Block size) · 6.4 Ví dụ thực tế (CD-ROM ISO 9660, MS-DOS FAT12/16/32, UNIX V7 i-node).",
-      "color": "#06b6d4"
+      "color": "#06b6d4",
+      "slideTitle": "Hệ thống File",
+      "slideShortTitle": "Hệ thống File"
     }
   ],
   "knowledgeCards": {
@@ -1237,7 +1247,8 @@ window.OS_QUIZ_DATA = {
             ]
           }
         ],
-        "tip": "Mẹo làm câu hỏi loại trừ: cả ở Phòng đệm lẫn SPOOL, phương án **\"Tăng hiệu suất hệ thống\"** KHÔNG nằm trong danh sách vai trò định nghĩa chuẩn nên thường là đáp án loại trừ."
+        "tip": "Mẹo làm câu hỏi loại trừ: cả ở Phòng đệm lẫn SPOOL, phương án **\"Tăng hiệu suất hệ thống\"** KHÔNG nằm trong danh sách vai trò định nghĩa chuẩn nên thường là đáp án loại trừ.",
+        "extraOnly": true
       },
       {
         "section": "5.4 Các thiết bị Vào/Ra",
@@ -6284,7 +6295,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
       "hint": "Nhớ tên viết tắt tiếng Anh của 'process status' trong dòng lệnh Linux/UNIX (đừng nhầm với lệnh `ls` dùng để liệt kê tập tin/thư mục).",
-      "extId": "process_pcb_state"
+      "extId": "process_pcb_state",
+      "inSlide": false
     },
     {
       "question": "Phát biểu nào sau đây về user thread là đúng?",
@@ -6920,7 +6932,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
       "hint": "Trên Windows, người dùng có thể xem danh sách tiến trình qua giao diện đồ họa, Command Prompt (CMD) lẫn PowerShell — hãy kiểm tra xem cả 3 công cụ nêu ra có đều hợp lệ không.",
-      "extId": "process_pcb_state"
+      "extId": "process_pcb_state",
+      "inSlide": false
     },
     {
       "question": "Chức năng chính nhất của hệ điều hành là gì?",
@@ -6994,7 +7007,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
       "hint": "Đọc kỹ pipeline PowerShell: lấy danh sách tiến trình (`Get-Process`), sắp xếp giảm dần (`Sort ... -descending`) theo đúng cột tài nguyên đề hỏi (`CPU`), rồi chọn phần tử đầu tiên.",
-      "extId": "process_pcb_state"
+      "extId": "process_pcb_state",
+      "inSlide": false
     },
     {
       "question": "Điều nào sau đây đúng về lập lịch xổ số (lottery scheduling) của CPU?",
@@ -7036,7 +7050,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Lập lịch CPU (Scheduling)",
       "multi": true,
       "hint": "Trong Lottery Scheduling, tiến trình càng quan trọng sẽ nhận càng nhiều 'vé số' rồi bộ lập lịch bốc thăm ngẫu nhiên để chọn tiến trình chạy (không duyệt danh sách ưu tiên cố định).",
-      "extId": "cpu_scheduling"
+      "extId": "cpu_scheduling",
+      "inSlide": false
     },
     {
       "question": "Các kỹ thuật giúp CPU biết được tín hiệu từ I/O?",
@@ -7211,7 +7226,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Liên hệ định luật Linus về phần mềm mã nguồn mở: việc nhiều chuyên gia cùng rà soát mã nguồn ảnh hưởng thế nào đến tốc độ phát hiện và vá lỗ hổng?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Trong mô hình kiến trúc von Neumann, các thành phần kết nối và liên lạc với nhau thông qua gì?",
@@ -7438,7 +7454,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
       "hint": "Phân biệt các tín hiệu Linux gửi qua lệnh `kill`: `CONT` (tiếp tục), `KILL` (buộc dừng hẳn), mặc định `SIGTERM` (kết thúc bình thường), và tín hiệu tương đương `Ctrl+Z` để tạm dừng.",
-      "extId": "process_pcb_state"
+      "extId": "process_pcb_state",
+      "inSlide": false
     },
     {
       "question": "Thuật toán lập lịch Round Robin thuộc loại ________",
@@ -9621,7 +9638,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Cân nhắc sự đánh đổi (trade-off) của kích thước block đĩa: block lớn làm tăng hay giảm phân mảnh nội ở block cuối mỗi tệp, và ảnh hưởng ra sao đến tốc độ đọc?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Thành phần nào của hệ điều hành quản lý sự giao tiếp của thiết bị I/O và CPU?",
@@ -9735,7 +9753,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
       "hint": "Nhớ dòng hệ thống tập tin bản địa của Linux (ext2 → ext3 → ...): phiên bản mặc định hiện đại nhất trên các bản Ubuntu LTS gần đây là gì?",
-      "extId": "fs_concepts_open"
+      "extId": "fs_concepts_open",
+      "inSlide": false
     },
     {
       "question": "Thường dung lượng của đĩa sau khi format ở mức thấp sẽ thấp hơn 20% dung lượng đĩa so với chưa format. Lý do là gì?",
@@ -10280,7 +10299,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Nhớ 2 byte cuối (byte 510–511) ở cuối Master Boot Record / Boot Sector chuẩn IBM PC dùng để BIOS nhận diện ổ đĩa có thể boot.",
       "extId": "os_intro_arch",
-      "refTable": "boot_bios_cmos_mbr"
+      "refTable": "boot_bios_cmos_mbr",
+      "inSlide": false
     },
     {
       "question": "Kích thước Cluster có thể thay đổi:",
@@ -10307,7 +10327,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Cluster là đơn vị cấp phát logic gồm `2^k` sector liên tiếp; kích thước này có cố định cứng từ nhà sản xuất đĩa hay có thể chọn khi format?",
-      "extId": "fs_allocation_methods"
+      "extId": "fs_allocation_methods",
+      "inSlide": false
     },
     {
       "question": "Kích thước của một phần tử Root là:",
@@ -10415,7 +10436,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Bảng phân vùng (Partition Table) trong MBR có tổng kích thước 64 byte và quản lý tối đa 4 phân vùng chính — suy ra kích thước mỗi mục là bao nhiêu?",
       "extId": "bios_mbr_boot",
-      "refTable": "boot_bios_cmos_mbr"
+      "refTable": "boot_bios_cmos_mbr",
+      "inSlide": false
     },
     {
       "question": "Theo chuẩn IDE, trên track thường có bao nhiêu sector?",
@@ -10450,7 +10472,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
       "hint": "Trong chuẩn địa chỉ vật lý CHS của IDE (BIOS INT 13h), trường số hiệu sector dài 6 bit và đánh số từ 1 — vậy tối đa có bao nhiêu sector trên mỗi track?",
-      "extId": "disk_geometry_ssd"
+      "extId": "disk_geometry_ssd",
+      "inSlide": false
     },
     {
       "question": "Lưu trữ thông tin về danh sách các cluster của file là:",
@@ -10592,7 +10615,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Các tham số cấu trúc của phân vùng FAT (số byte/sector, số sector/cluster, số phần tử tối đa của Root...) được ghi trong bảng BPB ở vùng nào?",
-      "extId": "fs_concepts_open"
+      "extId": "fs_concepts_open",
+      "inSlide": false
     },
     {
       "question": "Kích thước một phần tử trong FAT32 là:",
@@ -10655,7 +10679,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
       "hint": "Hệ thống file vừa làm việc với tên file/bản ghi logic phía người dùng, vừa phải ánh xạ xuống block/sector trên đĩa — tương ứng với mấy tầng truy nhập?",
-      "extId": "fs_concepts_open"
+      "extId": "fs_concepts_open",
+      "inSlide": false
     },
     {
       "question": "Chức năng chính của hệ điều hành:",
@@ -10902,7 +10927,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Lưu ý góc nhìn giáo trình BKHN cổ điển (thời MS-DOS/IBM PC): nhóm quản lý tiến trình, bộ nhớ, tệp tin nằm trong nhân, còn thành phần gắn với phần cứng rời được tách riêng.",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "“Hệ điều hành là hệ thống chương trình bao trùm lên máy tính vật lí tạo ra máy logic với những tài nguyên và\nkhả năng mới” là cách nhìn của:",
@@ -10937,7 +10963,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Phân biệt các góc nhìn HĐH trong giáo trình BKHN: ai nhìn HĐH như lớp phần mềm phủ lên phần cứng vật lý để tạo máy logic mới, khác với góc nhìn đối thoại của lập trình viên?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Tính chất nào không phải tính chất chung của hệ điều hành?",
@@ -10972,7 +10999,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Nhớ đủ 5 tính chất chung của HĐH theo giáo trình BKHN: Tin cậy & chuẩn xác, Bảo vệ, Hiệu quả, Thuận tiện, Kế thừa & thích nghi — loại trừ tính chất thừa.",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Trong quản lí thiết bị ngoại vi, các máy tính thế hệ thứ ba trở đi làm việc theo nguyên tắc phân cấp nào?",
@@ -11007,7 +11035,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Vào/Ra & Đĩa",
       "multi": false,
       "hint": "Từ thế hệ thứ ba, để CPU không phải điều khiển trực tiếp phần cứng ngoại vi chậm, hệ thống chèn thêm tầng trung gian nào giữa CPU và thiết bị ngoại vi?",
-      "extId": "disk_geometry_ssd"
+      "extId": "disk_geometry_ssd",
+      "inSlide": false
     },
     {
       "question": "Phát biểu sau là của nguyên lí nào của HĐH: “Hệ điều hành được chia thành nhiều phần, các thành phần có thể\nghép nối với nhau thông qua đầu vào và đầu ra”:",
@@ -11042,7 +11071,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Từ khóa 'chia thành nhiều phần độc lập' và 'ghép nối qua đầu vào/đầu ra' tương ứng với nguyên lí thiết kế cấu trúc chia nhỏ nào của HĐH?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Phát biểu sau là của nguyên lí nào của HĐH: “Hệ thống không bao giờ tham chiếu trực tiếp tới đối tượng vật lí”:",
@@ -11077,7 +11107,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Để tách biệt phần mềm với đối tượng vật lý, HĐH quản lý gián tiếp mọi tài nguyên thông qua cấu trúc bảng mô tả nào?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Phát biểu sau là của nguyên lí nào của HĐH: “Mỗi công việc trong hệ thống thường có thể được thực hiện bằng\nnhiều cách khác nhau và bằng nhiều công cụ khác nhau”:",
@@ -11112,7 +11143,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Ví dụ sao chép tệp bằng lệnh, kéo thả hoặc phím tắt minh họa cho nguyên lí thiết kế nào (nhiều cách làm cho cùng một việc)?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Trong FAT32 kích thước file lớn nhất là bao nhiêu?",
@@ -11210,7 +11242,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Phân biệt hai góc nhìn quản lý bộ nhớ: bộ nhớ logic gắn với cách tổ chức cấu trúc chương trình, còn bộ nhớ vật lý gắn với cấp phát khung/vùng RAM.",
-      "extId": "memory_allocation_fit"
+      "extId": "memory_allocation_fit",
+      "inSlide": false
     },
     {
       "question": "Cấu trúc tuyến tính là một module chương trình chứa đầy đủ thông tin về chương trình?",
@@ -11237,7 +11270,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Nhớ lại đặc điểm của cấu trúc chương trình tuyến tính (linear): toàn bộ mã lệnh và dữ liệu được gộp thành mấy khối khi biên tập và nạp vào RAM?",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "Cấu trúc chương trình nào không thể thực hiện được việc chia sẻ dùng chung module?",
@@ -11272,7 +11306,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Cấu trúc nào gộp toàn bộ chương trình thành một khối duy nhất không tách rời nên không thể chia sẻ từng phần mã cho chương trình khác?",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "Việc phân chia module trong chương trình có cấu trúc module do cái gì thực hiện?",
@@ -11307,7 +11342,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Trong cấu trúc module (theo giáo trình BKHN), công cụ nào đảm nhiệm tách mã nguồn thành các module độc lập (code, data, stack...) khi biên dịch?",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "Trong cấu trúc phân trang, bảng quản lí trang được tạo ra bởi:",
@@ -11377,7 +11413,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
       "hint": "Theo giáo trình BKHN, phân vùng cố định theo dõi các phân vùng chưa được cấp phát bằng cấu trúc danh sách hay bản đồ bit?",
-      "extId": "memory_allocation_fit"
+      "extId": "memory_allocation_fit",
+      "inSlide": false
     },
     {
       "question": "Trong kĩ thuật quản lí bộ nhớ phân vùng động, số lượng chương trình có thể nạp vào bộ nhớ lớn nhất là:",
@@ -11412,7 +11449,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Khác với phân vùng cố định (có sẵn số phân vùng xác định), phân vùng động chia kích thước linh hoạt theo từng tiến trình nên số chương trình tối đa nạp được ra sao?",
-      "extId": "memory_allocation_fit"
+      "extId": "memory_allocation_fit",
+      "inSlide": false
     },
     {
       "question": "Trong kĩ thuật quản lí bộ nhớ phân vùng động, cách thức quản lí bộ nhớ tự do bằng:",
@@ -11483,7 +11521,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Mỗi mục nhập (entry) trong bảng quản lý đoạn (Segment Table) đại diện cho một thành phần logic nào của chương trình?",
       "extId": "segmentation_program_struct",
-      "refTable": "paging_vs_seg"
+      "refTable": "paging_vs_seg",
+      "inSlide": false
     },
     {
       "question": "Kích thước một trang (máy 386) là:",
@@ -11518,7 +11557,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Kiến trúc Intel 80386 (x86 32-bit) dùng 12 bit offset cho địa chỉ trong trang — hãy tính 2^12 byte bằng bao nhiêu KB.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "inSlide": false
     },
     {
       "question": "Trong kĩ thuật giảm bớt số phần tử của bảng trang, nếu sử dụng kĩ thuật bảng trang ngược thì số bảng phải\ndùng là:",
@@ -11553,7 +11593,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Khác với bảng trang thông thường (mỗi tiến trình có 1 bảng riêng), bảng trang ngược (Inverted Page Table) quản lý theo từng khung trang vật lý của toàn hệ thống.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "inSlide": false
     },
     {
       "question": "Trong kĩ thuật giảm bớt số phần tử của bảng trang, nếu sử dụng kĩ thuật phân trang nhiều cấp thì số bảng phải\ndùng là:",
@@ -11588,7 +11629,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Nhớ lại ví dụ phân trang nhiều cấp trong giáo trình BKHN (tương ứng kiến trúc 4 cấp như x86-64: PML4 → PDPT → PD → PT) để chọn số lượng bảng tương ứng.",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "inSlide": false
     },
     {
       "question": "Tài nguyên của hệ thống bao gồm:",
@@ -11729,7 +11771,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Đếm các bước truy cập RAM khi không có TLB: (1) tra bảng đoạn → (2) tra bảng trang của đoạn → (3) truy cập dữ liệu thực tế.",
       "extId": "segmentation_program_struct",
-      "refTable": "paging_vs_seg"
+      "refTable": "paging_vs_seg",
+      "inSlide": false
     },
     {
       "question": "Sector có địa chỉ vật lí CHS (1,0,1) là sector có địa chỉ tuyệt đối trên ổ đĩa mềm là:",
@@ -11799,7 +11842,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
       "hint": "Chuẩn IDE có `63 sectors/track` (256 heads): chia địa chỉ tuyệt đối `LBA` cho `63`: thương là tổng số track `(C × 256 + H)`, số dư `+ 1` là `Sector S`.",
-      "extId": "disk_geometry_ssd"
+      "extId": "disk_geometry_ssd",
+      "inSlide": false
     },
     {
       "question": "Sector có địa chỉ tuyệt đối 4960 có địa chỉ vật lí CHS (đối với chuẩn IDE) bằng:",
@@ -11834,7 +11878,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
       "hint": "Chuẩn IDE có `63 sectors/track` (256 heads): chia địa chỉ tuyệt đối `LBA` cho `63`: thương là tổng số track `(C × 256 + H)`, số dư `+ 1` là `Sector S`.",
-      "extId": "disk_geometry_ssd"
+      "extId": "disk_geometry_ssd",
+      "inSlide": false
     },
     {
       "question": "Giá trị của phần tử trong bảng FAT16 là bao nhiêu thì chỉ ra cluster kết thúc?",
@@ -11869,7 +11914,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Trong FAT16 (mỗi phần tử 16 bit = 4 chữ số hex), dải `0xFFF8..0xFFFF` đánh dấu kết thúc chuỗi cluster (EOC); giá trị chuẩn lớn nhất thường dùng là gì?",
-      "extId": "fat_system_details"
+      "extId": "fat_system_details",
+      "inSlide": false
     },
     {
       "question": "Đặc điểm nào không phải là của cấu trúc chương trình module?",
@@ -11904,7 +11950,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Ưu điểm lớn nhất của việc chia chương trình thành nhiều module độc lập là các module có thể nạp vào các vùng RAM rời rạc hay bắt buộc phải nằm liên tục?",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "Phát biểu nào sau đây không phải là vai trò của phòng đệm?",
@@ -11940,7 +11987,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Nhớ 3 vai trò cốt lõi của phòng đệm (buffering) theo giáo trình: giảm số lần truy cập vật lý, đảm bảo độc lập trao đổi–xử lý, và thực hiện song song vào/ra với xử lý.",
       "extId": "io_software_spool_buffer",
-      "refTable": "buffer_vs_spool"
+      "refTable": "buffer_vs_spool",
+      "inSlide": false
     },
     {
       "question": "Trong FAT32, vùng hệ thống bao gồm:",
@@ -11976,7 +12024,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Khác với FAT16 có thư mục gốc đặt cố định ngay sau FAT2, trong FAT32 thư mục gốc (ROOT) được đưa vào vùng dữ liệu (Data Area).",
       "extId": "fat_system_details",
-      "refTable": "fs_compare"
+      "refTable": "fs_compare",
+      "inSlide": false
     },
     {
       "question": "Đoạn găng là:",
@@ -12224,7 +12273,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Trong chế độ bảo vệ (Protected Mode) của IBM PC, không gian địa chỉ của tiến trình được quản lý qua hai bảng mô tả GDT (toàn cục) và LDT (cục bộ).",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "Bảng quản lí trang của một chương trình được mô tả như sau:\nTrang                   Khung trang\n0                         4\n1                         7\n2                         5\n3                         6\n4\n5\n6\n7\nBiết kích thước trang là 4KB. Địa chỉ của dữ liệu trong chương trình là 5457. Địa chỉ vật lý của dữ liệu là:",
@@ -12329,7 +12379,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Trong phân vùng cố định, mỗi phân vùng chứa tối đa 1 chương trình; số tiến trình chạy đồng thời tối đa trong bộ nhớ gọi là hệ số gì?",
-      "extId": "memory_allocation_fit"
+      "extId": "memory_allocation_fit",
+      "inSlide": false
     },
     {
       "question": "Trong kĩ thuật quản lí phân chương (vùng) động, các vùng nhớ sau còn trống có kích thước như sau:\n100k, 250k, 260k, 300k, 200k, 260k. Vùng nhớ nào sẽ được chọn để nạp chương trình có kích thước 210k theo giải\nthuật First Fit:",
@@ -12404,7 +12455,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
       "hint": "Trong cấu trúc Overlay, mỗi lớp chỉ nạp tối đa 1 module lớn nhất tại một thời điểm → Tổng bộ nhớ cần = Tổng `max(kích thước module)` của từng lớp.",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "Có mấy lớp giải thuật điều độ cấp thấp?",
@@ -12440,7 +12492,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Theo giáo trình Nguyên lý HĐH (BKHN), các giải thuật điều độ cấp thấp gồm nhóm khóa phần mềm (khóa trong), nhóm lệnh phần cứng (Test-and-Set) và nhóm đèn báo (Semaphore).",
       "extId": "sync_busy_waiting",
-      "refTable": "sync_methods"
+      "refTable": "sync_methods",
+      "inSlide": false
     },
     {
       "question": "Nhiệm vụ của trình biên tập (Edit/Linker) là gì?",
@@ -12475,7 +12528,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Sau khi trình biên dịch (Compiler) tạo ra các module đối tượng riêng lẻ, bước tiếp theo của Linker là ghép nối chúng lại thành chương trình hoàn chỉnh.",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "Chương trình biên tập theo cấu trúc nào có tốc độ thưc hiện nhanh nhất?",
@@ -12514,7 +12568,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Cấu trúc nào nạp toàn bộ chương trình liên tục vào RAM một lần duy nhất, không tốn chi phí nạp động hay tra bảng ánh xạ địa chỉ?",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "Yêu cầu nào không phải là yêu cầu của giải thuật điều độ tiến trình?",
@@ -12728,7 +12783,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Các tệp cấu hình lưu danh sách tham số để HĐH đọc khi khởi động mà không cần sửa mã nguồn minh họa cho nguyên lí thiết kế nào?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Lớp giải thuật phòng ngừa thường áp dụng với những hệ thống:",
@@ -12790,7 +12846,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Nhớ nguyên tắc vòng bảo vệ (Protection Rings 0–3) trên x86: mức đặc quyền cao hơn (như Kernel ở Ring 0) có được phép truy cập vùng của mức thấp hơn không?",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "Đặc điểm nào không phải là của cấu trúc chương trình overlay:",
@@ -12825,7 +12882,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát bộ nhớ, Phân mảnh & Phân đoạn",
       "multi": false,
       "hint": "Trong cấu trúc Overlay gồm n lớp, các module cùng một lớp dùng chung vùng nhớ và ghi đè lên nhau — vậy tại một thời điểm mỗi lớp có tối đa bao nhiêu module trong RAM?",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "Đặc điểm nào không phải là của cấu trúc chương trình tuyến tính:",
@@ -12860,7 +12918,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Cấu trúc tuyến tính bắt buộc nạp toàn bộ chương trình vào RAM trước khi chạy — hãy đối chiếu điều này với mức tiêu thụ bộ nhớ của nó.",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "BitDiskError = 1 khi không có lỗi truy cập đĩa ở lần truy cập cuối cùng:",
@@ -12887,7 +12946,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Trong `FAT[1]` của FAT16, hai cờ trạng thái `BitShutdown` và `BitDiskError` mang giá trị `1` ở trạng thái bình thường (sạch/không lỗi) và `0` khi có sự cố.",
-      "extId": "fat_system_details"
+      "extId": "fat_system_details",
+      "inSlide": false
     },
     {
       "question": "Chức năng nào không phải của FAT:",
@@ -12923,7 +12983,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Bảng FAT chỉ theo dõi trạng thái từng cluster (đang dùng cho file nào, tự do, hay bị hỏng); quyền truy cập/mở file thuộc tầng quản lý khác.",
       "extId": "fs_concepts_open",
-      "refTable": "fs_alloc"
+      "refTable": "fs_alloc",
+      "inSlide": false
     },
     {
       "question": "Cấu trúc thư mục cây là của hệ thống nào?",
@@ -12958,7 +13019,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
       "hint": "Phân biệt theo giáo trình: cấu trúc thư mục cây chặt chẽ (không chia sẻ liên kết giữa các nhánh) gắn với MS-DOS/IBM OS, khác với cấu trúc phân cấp mở rộng của UNIX.",
-      "extId": "freespace_bitmap_linux"
+      "extId": "freespace_bitmap_linux",
+      "inSlide": false
     },
     {
       "question": "Cấu trúc thư mục phân cấp là của hệ thống nào?",
@@ -12993,7 +13055,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
       "hint": "Hệ điều hành kinh điển nào tổ chức thư mục theo cấu trúc phân cấp (hỗ trợ liên kết chia sẻ file qua i-node), phân biệt với cây thuần túy của MS-DOS/IBM OS?",
-      "extId": "freespace_bitmap_linux"
+      "extId": "freespace_bitmap_linux",
+      "inSlide": false
     },
     {
       "question": "Trong bảng tham số của Bootsector của FAT16, trường lưu thông tin kích thước của FAT có offset:",
@@ -13028,7 +13091,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Phân biệt offset trường kích thước FAT trong bảng BPB: FAT12/FAT16 (`BPB_FATSz16`, 2 byte) nằm sớm hơn FAT32 (`BPB_FATSz32`, 4 byte ở `24h`).",
-      "extId": "root_hex_decode"
+      "extId": "root_hex_decode",
+      "inSlide": false
     },
     {
       "question": "Hệ điều hành phân phối bộ nhớ ngoài cho người dùng với đơn vị là:",
@@ -13063,7 +13127,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Phân biệt đơn vị vật lý của ổ đĩa (Track, Cylinder, Sector) với đơn vị cấp phát logic gồm nhiều sector liên tiếp mà hệ thống file dùng để phân phối cho file.",
-      "extId": "fs_concepts_open"
+      "extId": "fs_concepts_open",
+      "inSlide": false
     },
     {
       "question": "Thành phần nào không nằm trong hệ thống quản lí file:",
@@ -13094,7 +13159,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
       "hint": "Hệ thống quản lý file gồm tầng truy nhập logic và truy nhập vật lý; còn phần điều khiển trực tiếp phần cứng ổ đĩa thuộc hệ thống quản lý nào?",
-      "extId": "fs_concepts_open"
+      "extId": "fs_concepts_open",
+      "inSlide": false
     },
     {
       "question": "Phòng đệm vòng tròn có mấy phòng đệm?",
@@ -13130,7 +13196,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Phân biệt theo số lượng bộ đệm: phòng đệm đơn dùng 1, phòng đệm kép dùng 2; vậy phòng đệm vòng tròn (circular buffering) cần tối thiểu bao nhiêu phòng đệm để tạo vòng khép kín?",
       "extId": "io_software_spool_buffer",
-      "refTable": "buffer_vs_spool"
+      "refTable": "buffer_vs_spool",
+      "inSlide": false
     },
     {
       "question": "Phòng đệm vòng tròn thường được áp dụng cho các hệ quản trị cơ sở dữ liệu?",
@@ -13158,7 +13225,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Hệ quản trị CSDL (DBMS) thường phát sinh nhiều luồng đọc/ghi đĩa liên tục và không đều (bursty I/O) — kỹ thuật dùng nhiều bộ đệm xoay vòng có phù hợp không?",
       "extId": "io_software_spool_buffer",
-      "refTable": "buffer_vs_spool"
+      "refTable": "buffer_vs_spool",
+      "inSlide": false
     },
     {
       "question": "Đặc điểm nào không phải của Phòng đệm truy nhập theo giá trị?",
@@ -13194,7 +13262,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Truy nhập phòng đệm theo giá trị phải sao chép (copy) dữ liệu giữa buffer hệ thống và vùng nhớ tiến trình — hãy suy ra ưu và nhược điểm về bộ nhớ, thời gian copy và tính song song.",
       "extId": "io_software_spool_buffer",
-      "refTable": "buffer_vs_spool"
+      "refTable": "buffer_vs_spool",
+      "inSlide": false
     },
     {
       "question": "Đâu là đặc điểm của Phòng đệm truy nhập theo địa chỉ?",
@@ -13230,7 +13299,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Truy nhập phòng đệm theo địa chỉ truyền trực tiếp con trỏ tới buffer hệ thống thay vì copy — điều này tiết kiệm bộ nhớ/thời gian nhưng ảnh hưởng thế nào đến tính vạn năng và song song?",
       "extId": "io_software_spool_buffer",
-      "refTable": "buffer_vs_spool"
+      "refTable": "buffer_vs_spool",
+      "inSlide": false
     },
     {
       "question": "Trong kĩ thuật phòng đệm của hệ điều hành thì dữ liệu được đọc và ghi từ:",
@@ -13266,7 +13336,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Trong kỹ thuật phòng đệm (buffering), tiến trình không đọc/ghi trực tiếp lên thiết bị ngoại vi chậm mà thao tác thông qua vùng nhớ trung gian nào?",
       "extId": "io_software_spool_buffer",
-      "refTable": "buffer_vs_spool"
+      "refTable": "buffer_vs_spool",
+      "inSlide": false
     },
     {
       "question": "Phát biểu sau là tính chất nào của hệ điều hành: “Hạn chế truy nhập không hợp thức”?",
@@ -13301,7 +13372,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Phân biệt trong 5 tính chất chung: kiểm tra tính đúng đắn thuộc về Tin cậy, còn ngăn chặn truy cập trái phép tài nguyên thuộc về tính chất nào?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Phát biểu sau là tính chất nào của hệ điều hành: “Mọi công việc trong hệ thống đều phải có kiểm tra”?",
@@ -13336,7 +13408,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Việc kiểm tra mọi thao tác nhằm đảm bảo hệ thống chạy đúng đắn, không sai lệch kết quả thể hiện tính chất nào trong 5 tính chất chung của HĐH?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "“Hệ điều hành là môi trường đối thoại giữa Máy – Thao tác viên – Người sử dụng” là cách nhìn của:",
@@ -13371,7 +13444,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Phân biệt góc nhìn trong giáo trình BKHN: Nhà kỹ thuật xem HĐH là máy logic bao trùm phần cứng, còn ai coi HĐH là môi trường đối thoại giữa Máy – Thao tác viên – Người dùng?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Phát biểu sau liên quan tới nguyên lí nào của HĐH: “Không phải nhắc lại tới các giá trị thường dùng”?",
@@ -13406,7 +13480,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Khi người dùng không chỉ định tham số, hệ thống tự dùng giá trị mặc định (default) để tránh phải khai báo lặp lại — đó là nguyên lí nào?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Hệ điều hành thực hiện ở chế độ:",
@@ -13441,7 +13516,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
       "hint": "Nhân HĐH cần toàn quyền truy cập phần cứng, bộ nhớ hệ thống và thực thi các lệnh đặc quyền (Kernel mode) — trong tiếng Việt tương ứng với chế độ nào?",
-      "extId": "process_pcb_state"
+      "extId": "process_pcb_state",
+      "inSlide": false
     },
     {
       "question": "Hệ điều hành được coi như là:",
@@ -13610,7 +13686,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Trong FAT12, mỗi phần tử chiếm **12 bit (3 chữ số hex)** đánh chỉ số từ `0, 1, 2...`. Từ cluster đầu, tra giá trị tại chỉ số đó để nhảy tiếp tới khi gặp `FFF` (EOC).",
-      "extId": "root_hex_decode"
+      "extId": "root_hex_decode",
+      "inSlide": false
     },
     {
       "question": "Phát biểu sau là tính chất nào của HĐH: “Hạn chế ảnh hưởng sai sót vô tình hay cố ý”?",
@@ -13645,7 +13722,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Cô lập lỗi để sai sót vô tình hoặc hành vi cố ý của một chương trình không làm ảnh hưởng hệ thống thuộc tính chất nào trong 5 tính chất chung?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Vai trò dưới đây là của nguyên lí nào của HĐH: “Người dùng không cần biết đầy đủ hoặc sâu về hệ thống”?",
@@ -13680,7 +13758,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Nguyên lí nào cho phép hệ thống tự chọn sẵn các thiết lập mặc định (default) hợp lý để người dùng phổ thông không cần hiểu sâu bên trong vẫn dùng được?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Trong FAT16, vùng hệ thống (system area) bao gồm:",
@@ -13716,7 +13795,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Khác với FAT32, trong FAT16 thư mục gốc (ROOT) có kích thước cố định và được đặt ngay sau hai bản sao bảng FAT trong vùng hệ thống.",
       "extId": "fat_system_details",
-      "refTable": "fs_compare"
+      "refTable": "fs_compare",
+      "inSlide": false
     },
     {
       "question": "Nguyên lí Giá trị chuẩn còn có cách gọi tên khác là Nguyên tắc ngầm định (default), đúng hay sai?",
@@ -13743,7 +13823,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Đối chiếu ý nghĩa cụm từ tiếng Anh 'Default value' với tên tiếng Việt 'Giá trị chuẩn' trong các nguyên lí thiết kế HĐH.",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Trong vai trò đảm bảo độc lập của Phòng đệm, ‘độc lập’ ở đây bao gồm:",
@@ -13779,7 +13860,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Xét kỹ 3 khía cạnh độc lập mà kỹ thuật phòng đệm (buffering) mang lại: giữa thông tin–vật mang, giữa lưu trữ–xử lý, và giữa bản ghi logic–vật lý.",
       "extId": "io_software_spool_buffer",
-      "refTable": "buffer_vs_spool"
+      "refTable": "buffer_vs_spool",
+      "inSlide": false
     },
     {
       "question": "Đâu không phải là vai trò của SPOOL:",
@@ -13819,7 +13901,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Đối chiếu 4 vai trò chuẩn của SPOOL trong giáo trình (khai thác tối ưu ngoại vi, tăng an toàn thông tin, không ràng buộc số lượng thiết bị, giảm số lần duyệt file) để loại phương án thừa.",
       "extId": "io_software_spool_buffer",
-      "refTable": "buffer_vs_spool"
+      "refTable": "buffer_vs_spool",
+      "inSlide": false
     },
     {
       "question": "BitShutdown = 1 nếu ra khỏi hệ thống đúng cách, đúng hay sai?",
@@ -13846,7 +13929,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Trong `FAT[1]` của FAT16, cờ `BitShutdown` = `1` biểu thị ổ đĩa được đóng sạch (clean), còn `0` nghĩa là tắt đột ngột cần quét lỗi.",
-      "extId": "fat_system_details"
+      "extId": "fat_system_details",
+      "inSlide": false
     },
     {
       "question": "Từ phần tử thứ mấy trở đi, mỗi phần tử trong FAT tương ứng với một cluster và ngược lại?",
@@ -13881,7 +13965,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Trong bảng FAT, `FAT[0]` lưu Media Descriptor và `FAT[1]` lưu cờ hệ thống/EOC — vậy cluster dữ liệu đầu tiên bắt đầu đánh số từ chỉ số nào?",
-      "extId": "fat_system_details"
+      "extId": "fat_system_details",
+      "inSlide": false
     },
     {
       "question": "Giá trị của phần tử trong bảng FAT32 là bao nhiêu thì chỉ ra bad cluster?",
@@ -13917,7 +14002,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Nhớ quy luật mã bad cluster của họ FAT (luôn kết thúc bằng chữ số hex `7`): FAT12 là `FF7`, FAT16 là `FFF7`, còn FAT32 dùng 28 bit hiệu dụng.",
       "extId": "fat_system_details",
-      "refTable": "fs_compare"
+      "refTable": "fs_compare",
+      "inSlide": false
     },
     {
       "question": "Với hệ thống FAT16, bảng phân vùng (Master Boot) bắt đầu từ địa chỉ nào?",
@@ -13952,7 +14038,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "MBR dài 512 byte (`0x000..0x1FF`): 446 byte đầu là mã boot, 64 byte tiếp theo là Partition Table, 2 byte cuối là chữ ký `55 AA` — đổi `446` sang hệ 16.",
-      "extId": "fat_system_details"
+      "extId": "fat_system_details",
+      "inSlide": false
     },
     {
       "question": "Quản lý bộ nhớ trong IBM PC có mấy mức ưu tiên (Privilege Levels) và mức thấp nhất/cao nhất là?",
@@ -13987,7 +14074,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Kiến trúc bảo vệ của Intel x86 (IBM PC) sử dụng mô hình các vòng đặc quyền (Protection Rings) đánh số bắt đầu từ 0 (cao nhất cho Kernel).",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "“Từng module được biên tập riêng biệt, khi thực hiện chỉ việc nạp module đầu tiên vào bộ nhớ” là đặc điểm của\ncấu trúc chương trình nào?",
@@ -14022,7 +14110,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Phân biệt các cấu trúc nạp chương trình: cấu trúc nào chỉ nạp module chính ban đầu và chỉ nạp thêm các module khác khi có lời gọi lúc chạy?",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "Ý kiến nào không phải là nhược điểm của cấu trúc động?",
@@ -14057,7 +14146,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Vì cấu trúc động chỉ nạp module khi thực sự được gọi tới, hãy xác định đâu thực ra là ƯU ĐIỂM của nó thay vì nhược điểm.",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "Trong cấu trúc phần tử của bảng phân vùng, khi đánh địa chỉ vật lí đầu, cần sử dụng bao nhiêu bit để đánh số\nhiệu sector/cylinder?",
@@ -14092,7 +14182,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
       "hint": "Trong phần tử bảng phân vùng MBR, địa chỉ CHS chiếm 3 byte: 1 byte cho Head, 2 byte còn lại (16 bit) được chia giữa Sector (tối đa 63) và Cylinder (tối đa 1023) theo tỷ lệ nào?",
-      "extId": "disk_geometry_ssd"
+      "extId": "disk_geometry_ssd",
+      "inSlide": false
     },
     {
       "question": "Cấu trúc một phần tử của bảng phân vùng như sau, tính số sector của phân vùng này:\n800001F9 0BFEBF30 B9093D00 387B4C00",
@@ -14127,7 +14218,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
       "hint": "Trong phần tử Partition Table 16 byte, **4 byte cuối cùng** (Little-Endian) biểu diễn tổng số sector của phân vùng.",
-      "extId": "disk_geometry_ssd"
+      "extId": "disk_geometry_ssd",
+      "inSlide": false
     },
     {
       "question": "Kích thước một sector thường là bao nhiêu?",
@@ -14197,7 +14289,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Trong mô hình phân đoạn kết hợp phân trang (giáo trình BKHN), mỗi mục bảng đoạn (SCB) quản lý một bảng trang (PCB) bắt đầu bằng cờ báo nạp, rồi tới vị trí và kích thước.",
-      "extId": "segmentation_program_struct"
+      "extId": "segmentation_program_struct",
+      "inSlide": false
     },
     {
       "question": "Đâu không phải đặc điểm của chế độ phân trang?",
@@ -14237,7 +14330,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Các khung trang trong Paging có kích thước cố định và bằng nhau nên bộ nhớ có bị hiện tượng lỗ trống rải rác không ghép được (phân mảnh/phân đoạn ngoài) hay không?",
       "extId": "paging_multilevel_tlb",
-      "refTable": "paging_vs_seg"
+      "refTable": "paging_vs_seg",
+      "inSlide": false
     },
     {
       "question": "Trong chế độ quản lí bộ nhớ theo module, để đọc/ghi dữ liệu cần mấy lần truy nhập?",
@@ -14273,7 +14367,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Khi không có cache phần cứng, để đọc/ghi dữ liệu trong phân đoạn cần: (1) tra bảng đoạn để tìm địa chỉ nền, và (2) truy cập dữ liệu tại địa chỉ vật lý.",
       "extId": "segmentation_program_struct",
-      "refTable": "paging_vs_seg"
+      "refTable": "paging_vs_seg",
+      "inSlide": false
     },
     {
       "question": "Trong chế độ phân trang, để đọc/ghi dữ liệu cần mấy lần truy nhập?",
@@ -14349,7 +14444,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Kiểm tra từng tính chất của phân đoạn (module): cấp phát rời rạc giữa các module, phân mảnh ngoài do kích thước khác nhau, phụ thuộc cấu trúc nguồn và dễ chia sẻ module.",
       "extId": "segmentation_program_struct",
-      "refTable": "paging_vs_seg"
+      "refTable": "paging_vs_seg",
+      "inSlide": false
     },
     {
       "question": "Cấu trúc một phần tử ROOT cho như sau:\n52454144 4D425220 43202020 003C865B\nA53EA53E 0000CF79 A53E402E BD0A0000\n→ Kích thước file là:",
@@ -14457,7 +14553,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Giờ tạo file nằm ở **byte 14..15 (`86 5B`)**: đảo Little-Endian thành `0x5B86`, rồi tách 16 bit theo `5 bit Giờ | 6 bit Phút | 5 bit (Giây/2)`.",
       "extId": "root_hex_decode",
-      "refTable": "fat_dir_entry"
+      "refTable": "fat_dir_entry",
+      "inSlide": false
     },
     {
       "question": "Cấu trúc một phần tử ROOT cho như sau:\n52454144 4D425220 43202020 003C865B\nA53EA53E 0000CF79 A53E402E BD0A0000\n→ Tên file là:",
@@ -14529,7 +14626,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Trường ngày (`A5 3E`) đọc theo Little-Endian là `0x3EA5`; tách 16 bit theo `7 bit (Năm−1980) | 4 bit Tháng | 5 bit Ngày`.",
       "extId": "root_hex_decode",
-      "refTable": "fat_dir_entry"
+      "refTable": "fat_dir_entry",
+      "inSlide": false
     },
     {
       "question": "Cấu trúc một phần tử ROOT cho như sau:\n52454144 4D425220 43202020 003C865B\nA53EA53E 0000CF79 A53E402E BD0A0000\n→ Ngày (d/m/y) tạo file là:",
@@ -14565,7 +14663,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Trường ngày (`A5 3E`) đọc theo Little-Endian là `0x3EA5`; tách 16 bit theo `7 bit (Năm−1980) | 4 bit Tháng | 5 bit Ngày`.",
       "extId": "root_hex_decode",
-      "refTable": "fat_dir_entry"
+      "refTable": "fat_dir_entry",
+      "inSlide": false
     },
     {
       "question": "Cấu trúc một phần tử ROOT cho như sau:\n52454144 4D425220 43202020 003C865B\nA53EA53E 0000CF79 A53E402E BD0A0000\n→ Thời điểm (h/m/s) cập nhật cuối là:",
@@ -14601,7 +14700,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Giờ cập nhật cuối nằm ở **byte 22..23 (`CF 79`)**: đảo Little-Endian thành `0x79CF`, tách 16 bit theo `5 bit Giờ | 6 bit Phút | 5 bit (Giây/2)`.",
       "extId": "root_hex_decode",
-      "refTable": "fat_dir_entry"
+      "refTable": "fat_dir_entry",
+      "inSlide": false
     },
     {
       "question": "Cấu trúc một phần tử ROOT cho như sau:\n52454144 4D425220 43202020 003C865B\nA53EA53E 0000CF79 A53E402E BD0A0000\n→ Ngày (d/m/y) cập nhật cuối là:",
@@ -14637,7 +14737,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Trường ngày (`A5 3E`) đọc theo Little-Endian là `0x3EA5`; tách 16 bit theo `7 bit (Năm−1980) | 4 bit Tháng | 5 bit Ngày`.",
       "extId": "root_hex_decode",
-      "refTable": "fat_dir_entry"
+      "refTable": "fat_dir_entry",
+      "inSlide": false
     },
     {
       "question": "Trong bảng tham số đĩa hệ thống FAT, Bootsector mở rộng luôn có giá trị là bao nhiêu?",
@@ -14672,7 +14773,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phần cứng đĩa cứng & Tính dung lượng",
       "multi": false,
       "hint": "Trong cấu trúc BPB mở rộng của Boot Sector hệ thống file FAT, phân biệt dấu hiệu Extended Boot Signature (ở offset 0x26/0x42) với chữ ký cuối sector 55AAh.",
-      "extId": "disk_geometry_ssd"
+      "extId": "disk_geometry_ssd",
+      "inSlide": false
     },
     {
       "question": "Trong kĩ thuật quản lí phân chương (vùng) động, các vùng nhớ sau còn trống có kích thước như sau:\n100k, 250k, 260k, 300k, 200k, 260k. Vùng nhớ nào sẽ được chọn để nạp chương trình có kích thước 210k theo giải\nthuật Worst Fit:",
@@ -14743,7 +14845,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Đánh số thứ tự từng cụm 3 chữ số hex từ `0` (`FAT[0], FAT[1], ...`), bắt đầu từ `FAT[6]` và lần theo con trỏ tới khi gặp `FFF`.",
-      "extId": "root_hex_decode"
+      "extId": "root_hex_decode",
+      "inSlide": false
     },
     {
       "question": "Chương trình dịch thực hiện ở chế độ:",
@@ -14778,7 +14881,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
       "hint": "Chương trình dịch (Compiler) là ứng dụng/công cụ chạy ở không gian người dùng (User mode), không phải nhân HĐH — vậy nó chạy ở chế độ nào?",
-      "extId": "process_pcb_state"
+      "extId": "process_pcb_state",
+      "inSlide": false
     },
     {
       "question": "Trong FAT16, BitDiskError là bit nào trong xyztFF8 (x,y,z,t là các bit)",
@@ -14813,7 +14917,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Trong 4 bit cao nhất `x, y, z, t` (từ bit 15 xuống bit 12) của `FAT[1]`: bit cao nhất (`15`) là cờ Shutdown, ngay kế sau (`14`) là cờ DiskError.",
-      "extId": "fat_system_details"
+      "extId": "fat_system_details",
+      "inSlide": false
     },
     {
       "question": "Trong FAT16, BitShutdown là bit nào trong xyztFF8 (x,y,z,t là các bit)",
@@ -14848,7 +14953,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Trong 4 bit cao nhất `x, y, z, t` (bit 15..12) của `FAT[1]`: cờ `BitShutdown` (`ClnShutBitMask`, mặt nạ `0x8000`) nằm ở bit cao nhất.",
-      "extId": "fat_system_details"
+      "extId": "fat_system_details",
+      "inSlide": false
     },
     {
       "question": "Trong phần tử FAT32, trường lưu thông tin kích thước của FAT có offset:",
@@ -14883,7 +14989,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Trong Boot Sector FAT32, trường `BPB_FATSz16` tại `16h` đặt bằng `0`; kích thước thực của bảng FAT (4 byte, `BPB_FATSz32`) được dời xuống offset nào?",
-      "extId": "fat_system_details"
+      "extId": "fat_system_details",
+      "inSlide": false
     },
     {
       "question": "Ai tạo ra SPOOL, người đó xử lí kết thúc, đúng hay sai?",
@@ -14911,7 +15018,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Nhớ nguyên tắc quản lý vòng đời trong tổ chức SPOOL: thành phần/tiến trình nào khởi tạo yêu cầu SPOOL thì ai chịu trách nhiệm dọn dẹp và xử lý kết thúc?",
       "extId": "io_software_spool_buffer",
-      "refTable": "buffer_vs_spool"
+      "refTable": "buffer_vs_spool",
+      "inSlide": false
     },
     {
       "question": "Trong tổ chức SPOOL, với mỗi phép trao đổi vào ra, hệ thống tạo ra mấy chương trình kênh?",
@@ -14947,7 +15055,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "SPOOL dùng đĩa trung gian để tách phép trao đổi I/O thành các công đoạn độc lập: (1) ngoại vi ↔ đĩa trung gian và (2) đĩa trung gian ↔ bộ nhớ chính → cần bao nhiêu chương trình kênh?",
       "extId": "io_software_spool_buffer",
-      "refTable": "buffer_vs_spool"
+      "refTable": "buffer_vs_spool",
+      "inSlide": false
     },
     {
       "question": "SPOOL có can thiệp vào chương trình người dùng không?",
@@ -14975,7 +15084,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Kỹ thuật SPOOL hoạt động ở mức hệ điều hành theo cơ chế trong suốt (transparent) — chương trình người dùng có cần sửa mã nguồn để làm việc với SPOOL không?",
       "extId": "io_software_spool_buffer",
-      "refTable": "buffer_vs_spool"
+      "refTable": "buffer_vs_spool",
+      "inSlide": false
     },
     {
       "question": "SPOOL có mấy giai đoạn, là những giai đoạn nào?",
@@ -15011,7 +15121,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Theo giáo trình Nguyên lý HĐH, chu trình hoạt động của SPOOL được chia thành mấy giai đoạn chính (gồm trao đổi qua đĩa trung gian và hoàn tất/giải phóng tài nguyên)?",
       "extId": "io_software_spool_buffer",
-      "refTable": "buffer_vs_spool"
+      "refTable": "buffer_vs_spool",
+      "inSlide": false
     },
     {
       "question": "Phép trao đổi vào ra của các thiết bị ngoại vi được thực hiện thao nguyên lí nào?",
@@ -15046,7 +15157,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
       "hint": "Trong giáo trình quản lý ngoại vi, phân biệt nguyên lý cấu hình phần cứng (bảng tham số điều khiển) với nguyên lý dịch lệnh trao đổi I/O chuẩn hóa mức cao.",
-      "extId": "disk_geometry_ssd"
+      "extId": "disk_geometry_ssd",
+      "inSlide": false
     },
     {
       "question": "Thiết bị ngoại vi trong các máy tính thế hệ I và II có hạn chế gì?",
@@ -15081,7 +15193,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Vào/Ra & Đĩa",
       "multi": false,
       "hint": "Nhớ đặc điểm thiết bị ngoại vi thời kỳ máy tính thế hệ I–II (đầu đọc thẻ đục lỗ, băng từ sơ khai): xem xét cả tốc độ, sự đa dạng chủng loại và số lượng thiết bị.",
-      "extId": "disk_geometry_ssd"
+      "extId": "disk_geometry_ssd",
+      "inSlide": false
     },
     {
       "question": "Nguyên lí hai loại tham số gồm hai tham số nào?",
@@ -15116,7 +15229,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Khi gõ lệnh trong HĐH, tham số có thể được nhận diện theo thứ tự xuất hiện (vd: `cp src dst`) hoặc kèm tên cờ (vd: `-o file`) — tương ứng 2 loại tham số nào?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Theo nguyên lí bảng tham số điều khiển, bảng tham số cấu hình hệ thống được lưu trữ ở đâu?",
@@ -15152,7 +15266,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Phân biệt nơi lưu mã khởi động cố định (ROM), bộ nhớ mất dữ liệu khi tắt nguồn (RAM), và bộ nhớ nuôi pin lưu bảng tham số cấu hình phần cứng có thể thay đổi.",
       "extId": "disk_geometry_ssd",
-      "refTable": "boot_bios_cmos_mbr"
+      "refTable": "boot_bios_cmos_mbr",
+      "inSlide": false
     },
     {
       "question": "Phát biểu sau là của nguyên lí nào: “Hệ thống tự tạo ra chương trình và thực hiện chương trình tạo ra”?",
@@ -15187,7 +15302,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Nguyên lí nào sử dụng bộ tiền xử lý/mở rộng vĩ lệnh (macro) để tự động sinh mã chương trình hoàn chỉnh rồi thực thi?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "“Đảm bảo thuận tiện cho người dùng” là vai trò của nguyên lí nào của HĐH:",
@@ -15222,7 +15338,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Cung cấp nhiều cách thức và công cụ khác nhau cho cùng một tác vụ nhằm tạo sự thuận tiện cho người dùng là vai trò của nguyên lí nào?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Với các đĩa từ, CD, bảng tham số được ghi ở đâu?",
@@ -15257,7 +15374,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc File & Hệ thống tập tin",
       "multi": false,
       "hint": "Đĩa thường chia thành 2 vùng lớn: vùng chứa siêu dữ liệu/cấu trúc hệ thống (Boot Sector, BPB, FAT...) và vùng chứa nội dung file của người dùng.",
-      "extId": "fs_concepts_open"
+      "extId": "fs_concepts_open",
+      "inSlide": false
     },
     {
       "question": "Chương trình mồi là như nhau với mỗi hệ điều hành?",
@@ -15320,7 +15438,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "So sánh chế độ x86: Real Mode (MS-DOS) dùng khối MCB 16 byte, còn Protected Mode dùng Segment Descriptor (GDT/LDT) 64 bit tương đương bao nhiêu byte?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Có mấy lớp giải thuật chống bế tắc, là những giải thuật nào?",
@@ -15390,7 +15509,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Phân biệt 2 hướng xây dựng HĐH trong giáo trình BKHN: nguyên lí 'Tập trung' (thiết kế quy chuẩn từ tổ chức chủ đạo) áp dụng cho các hệ thương mại/chuẩn hóa lớn nào?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Trong thiết kế và xây dựng hệ thống, nguyên lí Thử và sai là của hệ thống nào?",
@@ -15425,7 +15545,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Nguyên lí 'Thử và sai' (phát triển tiến hóa liên tục nhờ cộng đồng nguồn mở thử nghiệm và vá lỗi — mô hình Bazaar) là đặc trưng của hệ điều hành nào?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Trong IBM PC có bao nhiêu loại sự kiện?",
@@ -15460,7 +15581,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Trong kiến trúc IBM PC (x86), số hiệu ngắt được đánh bằng 1 byte từ INT 00h đến INT FFh — tổng cộng có bao nhiêu loại sự kiện/ngắt?",
-      "extId": "cpu_hw_interrupts"
+      "extId": "cpu_hw_interrupts",
+      "inSlide": false
     },
     {
       "question": "Cơ chế “sự kiện và ngắt” được áp dụng cho các máy tính từ thế hệ thứ mấy?",
@@ -15496,7 +15618,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Liên hệ 4 thế hệ HĐH: thế hệ nào bắt đầu dùng mạch tích hợp (IC), hỗ trợ đa chương (multiprogramming) nên cần cơ chế ngắt để CPU không chờ I/O?",
       "extId": "cpu_hw_interrupts",
-      "refTable": "os_gen"
+      "refTable": "os_gen",
+      "inSlide": false
     },
     {
       "question": "Với người lập trình, chương trình và thực hiện chương trình là ánh xạ từ tên sang giá trị ?",
@@ -15523,7 +15646,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Trong góc nhìn lập trình của giáo trình BKHN, chương trình gồm các tên gọi (biến, hàm, tệp) còn lúc thực thi là quá trình gán/ánh xạ các tên đó sang giá trị cụ thể.",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "inSlide": false
     },
     {
       "question": "Bộ nhớ logic bị giới hạn về kích thước ?",
@@ -15550,7 +15674,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Quản lý Bộ nhớ",
       "multi": false,
       "hint": "Xét theo quan điểm bộ nhớ ảo (giáo trình BKHN): không gian bộ nhớ logic của chương trình có bị ràng buộc bởi dung lượng RAM vật lý thực tế hay không?",
-      "extId": "memory_allocation_fit"
+      "extId": "memory_allocation_fit",
+      "inSlide": false
     },
     {
       "question": "Cho bảng thông tin của các tiến trình\nThứ tự      Thời điểm kích hoạt           Thời gian hoạt động (ms)\np1                   3                              37\np2                   10                             20\np3                   24                             14\nThời gian chờ đợi trung bình (ms) theo giải thuật Round Robin với thời gian lượng tử 20ms là:",
@@ -15730,7 +15855,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Phân biệt nhóm công cụ đồng bộ tiến trình cấp thấp (khóa trong, TSL, Semaphore) với nhóm chiến lược xử lý bế tắc (Deadlock Prevention/Avoidance).",
       "extId": "sync_busy_waiting",
-      "refTable": "sync_methods"
+      "refTable": "sync_methods",
+      "inSlide": false
     },
     {
       "question": "Công cụ điều độ cấp cao nằm ngoài tiến trình được điều độ, do hệ thống đảm nhiệm ?",
@@ -15758,7 +15884,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "So sánh công cụ điều độ cấp thấp (lập trình viên tự chèn vào mã tiến trình) với công cụ cấp cao như Monitor (do trình biên dịch/hệ thống quản lý tự động).",
       "extId": "sync_busy_waiting",
-      "refTable": "sync_methods"
+      "refTable": "sync_methods",
+      "inSlide": false
     },
     {
       "question": "Công cụ điều độ cấp thấp được cài đặt ngay vào trong tiến trình được điều độ ?",
@@ -15786,7 +15913,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Nghĩ xem các lệnh khóa trong, Test-and-Set hay `wait()`/`signal()` của Semaphore được đặt trực tiếp ở đâu so với vùng găng của tiến trình?",
       "extId": "sync_busy_waiting",
-      "refTable": "sync_methods"
+      "refTable": "sync_methods",
+      "inSlide": false
     },
     {
       "question": "Trong lớp giải thuật phòng ngừa, để chống tài nguyên găng ta có thể:",
@@ -15926,7 +16054,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Phân biệt hai dòng máy trong giáo trình BKHN: IBM PC (x86) có bảng 256 vector ngắt, còn dòng mainframe cổ điển IBM 360/370 phân chia thành mấy nhóm sự kiện chính?",
-      "extId": "cpu_hw_interrupts"
+      "extId": "cpu_hw_interrupts",
+      "inSlide": false
     },
     {
       "question": "Trong các đáp án dưới đây, đâu là cấu hình trong hệ thống nhiều processor?",
@@ -15961,7 +16090,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
       "hint": "Hệ thống đa bộ xử lý (Multiprocessor) được phân loại theo nhiều mô hình tổ chức như Master–Slave (phân cấp), SMP (đẳng cấu) và liên kết lỏng/linh hoạt.",
-      "extId": "process_pcb_state"
+      "extId": "process_pcb_state",
+      "inSlide": false
     },
     {
       "question": "Trong xử lý ngắt của IBM PC, ngắt thường trú chương trình là?",
@@ -15996,7 +16126,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Nhớ các ngắt MS-DOS/BIOS hay thi: INT 11h (thiết bị), INT 13h (đĩa), INT 20h (kết thúc chương trình) — còn ngắt TSR (Terminate and Stay Resident) là số mấy?",
-      "extId": "cpu_hw_interrupts"
+      "extId": "cpu_hw_interrupts",
+      "inSlide": false
     },
     {
       "question": "Trong xử lý ngắt của IBM PC, ngắt kiểm tra chương trình là?",
@@ -16031,7 +16162,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Lưu ý lỗi đánh máy kinh điển trong đề BKHN ('kết thúc' bị chép thành 'kiểm tra'): ngắt MS-DOS dùng để kết thúc chương trình thông thường là ngắt nào?",
-      "extId": "cpu_hw_interrupts"
+      "extId": "cpu_hw_interrupts",
+      "inSlide": false
     },
     {
       "question": "Trong xử lý ngắt của IBM PC, kích thước một con trỏ ngắt là?",
@@ -16066,7 +16198,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Trong Real Mode (x86 16-bit), mỗi con trỏ địa chỉ trong bảng vector ngắt gồm 2 thành phần Segment (2 byte) và Offset (2 byte) — cộng lại bằng bao nhiêu?",
-      "extId": "cpu_hw_interrupts"
+      "extId": "cpu_hw_interrupts",
+      "inSlide": false
     },
     {
       "question": "Trong xử lý ngắt của IBM PC, kích thước một vector ngắt là?",
@@ -16101,7 +16234,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Tính tổng kích thước bảng vector ngắt (IVT) của IBM PC: lấy số lượng ngắt (256 mục) nhân với kích thước mỗi con trỏ ngắt (4 byte).",
-      "extId": "cpu_hw_interrupts"
+      "extId": "cpu_hw_interrupts",
+      "inSlide": false
     },
     {
       "question": "“Khi chuyển lớp, cần phải giải phóng tài nguyên lớp cũ” là cách gọi của nguyên tắc nào trong lớp giải thuật\nphòng ngừa?",
@@ -16198,7 +16332,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Liên hệ cơ chế đồng bộ phần cứng Test-and-Set trên kiến trúc x86: lệnh nguyên tử kiểm tra và đặt bit khóa (Bit/Binary Test and Set) có viết tắt là BTS không?",
-      "extId": "cpu_hw_interrupts"
+      "extId": "cpu_hw_interrupts",
+      "inSlide": false
     },
     {
       "question": "Quản lý tài nguyên cho tiến trình con bao gồm Hệ thống quản lý tài nguyên tập trung và Hệ thống quản lý tài\nnguyên phân tán?",
@@ -16225,7 +16360,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
       "hint": "Xét 2 mô hình cấp phát tài nguyên cho tiến trình con: HĐH quản lý tập trung toàn bộ tài nguyên chung, hoặc tiến trình cha chia sẻ/phân bổ lại một phần tài nguyên của mình cho con.",
-      "extId": "fork_exit_zombie"
+      "extId": "fork_exit_zombie",
+      "inSlide": false
     },
     {
       "question": "Hệ điều hành là chương trình hoạt động giữa người sử dụng với :",
@@ -16995,7 +17131,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
       "hint": "Phương pháp IPC nào cho phép các tiến trình đọc/ghi trực tiếp trên cùng vùng RAM vật lý mà không cần sao chép dữ liệu qua nhân HĐH ở mỗi lần trao đổi?",
-      "extId": "semaphore_ipc"
+      "extId": "semaphore_ipc",
+      "inSlide": false
     },
     {
       "question": "Kĩ thuật nào sau đây không thể áp dụng hiệu quả trong hệ thống phân tán",
@@ -17034,7 +17171,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
       "hint": "Trong hệ thống phân tán, các máy tính nằm cách xa nhau qua mạng và không có chung RAM hay cùng một nhân HĐH — những kỹ thuật IPC nào phụ thuộc vào bộ nhớ/nhân dùng chung trên 1 máy?",
-      "extId": "semaphore_ipc"
+      "extId": "semaphore_ipc",
+      "inSlide": false
     },
     {
       "question": "Kĩ thuật nào sau đây là liên lạc trực tiếp giữa hai tiến trình",
@@ -17069,7 +17207,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Đồng bộ tiến trình & IPC",
       "multi": false,
       "hint": "Theo giáo trình gốc của ngân hàng câu hỏi, kỹ thuật IPC nào thiết lập kênh luồng dữ liệu nối thẳng đầu ghi của tiến trình này sang đầu đọc của tiến trình kia (như cha–con)?",
-      "extId": "semaphore_ipc"
+      "extId": "semaphore_ipc",
+      "inSlide": false
     },
     {
       "question": "Khi giải quyết bài toán miền găng, điều kiện nào sau đây là không cần thiết:",
@@ -17513,7 +17652,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Trong 3 thời điểm gắn kết địa chỉ (biên dịch, nạp, xử lý), chỉ có thời điểm nào mới dùng phần cứng MMU dịch địa chỉ động lúc chạy?",
-      "extId": "memory_allocation_fit"
+      "extId": "memory_allocation_fit",
+      "inSlide": false
     },
     {
       "question": "Trong việc cấp phát vùng nhớ liên tục cho tiến trình, mô hình nào cho phép di chuyển tiến trình trong bộ nhớ sau khi nạp :",
@@ -18044,7 +18184,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Enhanced Second-Chance phân 4 lớp theo cặp (R, M) từ (0,0) đến (1,1) và duyệt vòng theo thứ tự đồng hồ để chọn trang đầu tiên ở lớp ưu tiên nào?",
       "extId": "page_replacement",
-      "refTable": "page_replace"
+      "refTable": "page_replace",
+      "inSlide": false
     },
     {
       "question": "Thuật toán thay thế trang dùng thời điểm cuối cùng trang được truy xuất là thuật toán :",
@@ -18183,7 +18324,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
       "hint": "Khi không lỗi trang (xác suất 1 − p) chỉ tốn thời gian truy cập RAM (ma); khi xảy ra lỗi trang (xác suất p) tốn thời gian hoán chuyển trang từ đĩa.",
-      "extId": "page_fault_thrashing"
+      "extId": "page_fault_thrashing",
+      "inSlide": false
     },
     {
       "question": "Với thuật toán thay thế trang FIFO sử dụng 3 khung trang, số hiệu các trang đi vào lần lượt là: 1,2,3,4,1,2 như bảng sau 1 1 2 12 3 123 4 423 1 413 2 412 Số lỗi trang là",
@@ -18298,7 +18440,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Bộ nhớ ảo & Thay thế trang",
       "multi": false,
       "hint": "Thuật toán thay thế trang dạng thống kê (counting-based) dựa trên tần suất/số lần tham chiếu (Frequently Used) thay vì thời điểm gần nhất (Recently Used).",
-      "extId": "page_replacement"
+      "extId": "page_replacement",
+      "inSlide": false
     },
     {
       "question": "Số khung trang tối thiểu cần cấp phát cho một tiến trình được quy định bởi :",
@@ -18333,7 +18476,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Để một lệnh máy đơn lẻ thực thi xong mà không lặp vô hạn lỗi trang, tiến trình cần đủ khung trang cho lệnh và các toán hạng — yếu tố này do tập lệnh của ai quyết định?",
-      "extId": "page_fault_thrashing"
+      "extId": "page_fault_thrashing",
+      "inSlide": false
     },
     {
       "question": "Nếu tổng số khung trang yêu cầu của các tiến trình trong hệ thống vượt quá số khung trang có thể sử dụng, hệ điều hành sẽ :",
@@ -18368,7 +18512,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Để tránh hiện tượng trì trệ hệ thống (thrashing) mà không làm mất dữ liệu tiến trình bằng cách hủy bỏ, HĐH xử lý thế nào để giải phóng khung trang?",
-      "extId": "page_fault_thrashing"
+      "extId": "page_fault_thrashing",
+      "inSlide": false
     },
     {
       "question": "Trong các thuật toán sau thuật toán nào không là thuật toán cấp phát khung trang",
@@ -18403,7 +18548,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Các chiến lược cấp phát khung trang (frame allocation) chuẩn chia khung theo tỷ lệ đều, kích thước tiến trình hoặc độ ưu tiên — hãy loại trừ phương án thuộc lập lịch CPU.",
-      "extId": "page_fault_thrashing"
+      "extId": "page_fault_thrashing",
+      "inSlide": false
     },
     {
       "question": "Kiểu tập tin nào liên quan đến nhập xuất thông qua các thiết bị nhập xuất tuần tự như màn hình, máy in, card mạng",
@@ -18760,7 +18906,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Nhớ rằng cluster dữ liệu bắt đầu đánh số từ `2`: vậy các phần tử đầu tiên dành riêng trong bảng FAT (`FAT[0]`, `FAT[1]`) được dùng để lưu thông tin gì?",
-      "extId": "fat_system_details"
+      "extId": "fat_system_details",
+      "inSlide": false
     },
     {
       "question": "Đối với hệ thống mở một tập tin, MS-DOS tìm các thông tin về tập tin ở:",
@@ -18831,7 +18978,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Theo bảng cluster mặc định của Windows NT 3.51 trong giáo trình: phân vùng 2–4 GB dùng 4 KB (8 sector) và mỗi bậc dung lượng tăng gấp đôi thì số sector/cluster cũng tăng gấp đôi.",
-      "extId": "fs_allocation_methods"
+      "extId": "fs_allocation_methods",
+      "inSlide": false
     },
     {
       "question": "Trong cấu trúc partition của WINDOW NTFS thông tin về tập tin và thư mục trên partition này được lưu trong:",
@@ -18866,7 +19014,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
       "hint": "Trong NTFS, mọi tập tin và thư mục đều được mô tả như các bản ghi trong một bảng trung tâm duy nhất (tương tự vai trò kết hợp của bảng i-node và thư mục).",
-      "extId": "freespace_bitmap_linux"
+      "extId": "freespace_bitmap_linux",
+      "inSlide": false
     },
     {
       "question": "Tạo, huỷ, mở ,đóng, đọc, ghi … là các tác vụ cần thiết để hệ điều hành:",

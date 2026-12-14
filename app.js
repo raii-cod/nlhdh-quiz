@@ -15,6 +15,11 @@
 
   const QUESTIONS_BY_ID = Object.fromEntries(DATA.questions.map((q) => [q.id, q]));
   const STUDY_QUESTIONS = DATA.questions.filter((q) => !q.hideInStudy);
+  const COMPACT_CHAPTERS = DATA.chapters.filter((c) => Number(c.id) !== 3);
+  const COMPACT_QUESTIONS = STUDY_QUESTIONS.filter((q) => Number(q.chapter) !== 3 && q.inSlide !== false);
+  const isCompactMode = () => state.view === "compact";
+  const getActiveStudyPool = () => (isCompactMode() ? COMPACT_QUESTIONS : STUDY_QUESTIONS);
+  const getActiveStudyChapters = () => (isCompactMode() ? COMPACT_CHAPTERS : DATA.chapters);
   const CHAPTERS_BY_ID = Object.fromEntries(DATA.chapters.map((c) => [c.id, c]));
 
   const state = {
@@ -123,7 +128,7 @@
     }
 
     // Pick up to 3 related questions from the same conceptual group (prioritize wrong/unseen)
-    const siblings = STUDY_QUESTIONS
+    const siblings = getActiveStudyPool()
       .filter((x) => x.id !== q.id && x.extId === q.extId)
       .sort((a, b) => {
         const pa = state.progress[a.id];
@@ -264,8 +269,8 @@
     return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
   }
 
-  function getChapterProgress(chapId) {
-    const qs = STUDY_QUESTIONS.filter((q) => q.chapter === chapId);
+  function getChapterProgress(chapId, pool = STUDY_QUESTIONS) {
+    const qs = pool.filter((q) => q.chapter === chapId);
     let mastered = 0;
     let attempted = 0;
     let wrong = 0;
@@ -294,7 +299,15 @@
 
   // Navigation
   function setView(view) {
+    const prev = state.view;
     state.view = view;
+    if (view === "compact" && state.studyChapter === 3) {
+      state.studyChapter = 1;
+    }
+    if ((view === "study" || view === "compact") && prev !== view) {
+      state.studyTopic = "all";
+      state.studyIndex = 0;
+    }
     document.querySelectorAll(".nav-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.view === view);
     });
@@ -446,7 +459,7 @@
   // ==================== STUDY VIEW ====================
   function computeStudyFilteredIds() {
     const qStr = state.studySearch.trim().toLowerCase();
-    const list = STUDY_QUESTIONS.filter((q) => {
+    const list = getActiveStudyPool().filter((q) => {
       if (state.studyChapter !== 0 && q.chapter !== state.studyChapter) return false;
       if (state.studyTopic !== "all" && q.topic !== state.studyTopic) return false;
       const p = state.progress[q.id];
@@ -484,43 +497,51 @@
   }
 
   function renderStudy() {
+    const compact = isCompactMode();
+    const activePool = getActiveStudyPool();
+    const activeChapters = getActiveStudyChapters();
+    if (compact && state.studyChapter === 3) {
+      state.studyChapter = 1;
+    }
     if (state.studyChapter === 0 && state.studyTab === "notes") {
       state.studyTab = "quiz";
     }
     computeStudyFilteredIds();
     const isAllChaps = state.studyChapter === 0;
     const chap = isAllChaps
-      ? { id: 0, code: "Tất cả chương", shortTitle: "Toàn bộ 6 chương", title: "Tổng hợp 6 Chương", color: "var(--primary)", description: "" }
+      ? { id: 0, code: "Tất cả chương", shortTitle: compact ? "Toàn bộ 5 chương (Slide)" : "Toàn bộ 6 chương", title: compact ? "Tổng hợp 5 Chương theo Slide" : "Tổng hợp 6 Chương", color: "var(--primary)", description: "" }
       : CHAPTERS_BY_ID[state.studyChapter];
+    const chapDisplayTitle = compact && chap.slideTitle ? chap.slideTitle : chap.title;
     const scopeQuestions = isAllChaps
-      ? STUDY_QUESTIONS
-      : STUDY_QUESTIONS.filter((q) => q.chapter === state.studyChapter);
+      ? activePool
+      : activePool.filter((q) => q.chapter === state.studyChapter);
     const chapTopics = [...new Set(scopeQuestions.map((q) => q.topic))];
-    const totalMasteredAll = STUDY_QUESTIONS.filter((q) => state.progress[q.id]?.status === "correct").length;
-    const allPct = STUDY_QUESTIONS.length ? Math.round((totalMasteredAll / STUDY_QUESTIONS.length) * 100) : 0;
+    const totalMasteredAll = activePool.filter((q) => state.progress[q.id]?.status === "correct").length;
+    const allPct = activePool.length ? Math.round((totalMasteredAll / activePool.length) * 100) : 0;
 
     const sidebarHtml = `
       <aside class="study-sidebar">
         <div class="card" style="padding:1rem">
-          <div style="font-weight:700;margin-bottom:0.65rem;font-size:0.95rem">Chọn Chương ôn tập</div>
+          <div style="font-weight:700;margin-bottom:0.65rem;font-size:0.95rem">${compact ? "Ôn tập bản tóm gọn (Slide)" : "Chọn Chương ôn tập"}</div>
           <div class="chapter-list">
             <button type="button" class="chapter-item-btn ${isAllChaps ? "active" : ""}" data-study-chap="0">
               <div class="chapter-item-top">
-                <span>📚 Tất cả 6 chương</span>
-                <span class="badge">${totalMasteredAll}/${STUDY_QUESTIONS.length}</span>
+                <span>${compact ? "📘 Tất cả 5 chương (Slide)" : "📚 Tất cả 6 chương"}</span>
+                <span class="badge">${totalMasteredAll}/${activePool.length}</span>
               </div>
               <div class="progress-bar" style="height:5px">
                 <div class="progress-fill" style="width:${allPct}%;background:var(--primary)"></div>
               </div>
             </button>
-            ${DATA.chapters
+            ${activeChapters
               .map((c) => {
-                const st = getChapterProgress(c.id);
+                const st = getChapterProgress(c.id, activePool);
                 const pct = st.total ? Math.round((st.mastered / st.total) * 100) : 0;
+                const label = compact && c.slideShortTitle ? c.slideShortTitle : c.shortTitle;
                 return `
                   <button type="button" class="chapter-item-btn ${c.id === state.studyChapter ? "active" : ""}" data-study-chap="${c.id}">
                     <div class="chapter-item-top">
-                      <span>${esc(c.code)}: ${esc(c.shortTitle)}</span>
+                      <span>${esc(c.code)}: ${esc(label)}</span>
                       <span class="badge">${st.mastered}/${st.total}</span>
                     </div>
                     <div class="progress-bar" style="height:5px">
@@ -573,7 +594,8 @@
 
     let mainHtml = "";
     if (state.studyTab === "notes") {
-      const cards = DATA.knowledgeCards[state.studyChapter] || [];
+      const rawCards = DATA.knowledgeCards[state.studyChapter] || [];
+      const cards = compact ? rawCards.filter((c) => !c.extraOnly) : rawCards;
       const hasSections = cards.some((c) => c.section);
       const tocHtml = hasSections
         ? `
@@ -591,7 +613,7 @@
       mainHtml = `
         <div class="knowledge-grid">
           <div class="card" style="border-left:4px solid ${chap.color}">
-            <h2 style="margin:0 0 0.35rem;font-size:1.2rem">${esc(chap.code)}: ${esc(chap.title)}</h2>
+            <h2 style="margin:0 0 0.35rem;font-size:1.2rem">${esc(chap.code)}: ${esc(chapDisplayTitle)}</h2>
             <p style="margin:0;color:var(--text-muted);font-size:0.92rem;line-height:1.55">${esc(chap.description)}</p>
             ${tocHtml}
           </div>
@@ -808,7 +830,7 @@
               }
               <button type="button" class="tab-btn ${state.studyTab === "quiz" ? "active" : ""}" data-study-tab="quiz">🧠 Luyện tập có Gợi ý (${scopeQuestions.length} câu)</button>
             </div>
-            <span class="badge" style="border-color:${chap.color};color:${chap.color}">${esc(chap.code)}: ${esc(chap.shortTitle)}</span>
+            <span class="badge" style="border-color:${chap.color};color:${chap.color}">${esc(chap.code)}: ${esc(compact && chap.slideShortTitle ? chap.slideShortTitle : chap.shortTitle)}</span>
           </div>
           ${mainHtml}
         </div>
@@ -1794,7 +1816,7 @@
     const optIndex =
       "123456".includes(e.key) ? Number(e.key) - 1 : "ABCDEF".includes(keyUp) && keyUp.length === 1 ? "ABCDEF".indexOf(keyUp) : -1;
 
-    if (state.view === "study" && state.studyTab === "quiz" && state.studyFilteredIds.length) {
+    if ((state.view === "study" || state.view === "compact") && state.studyTab === "quiz" && state.studyFilteredIds.length) {
       const qid = state.studyFilteredIds[state.studyIndex];
       const q = QUESTIONS_BY_ID[qid];
       const dispOpts = getStudyOptionsForQuestion(q);
@@ -1886,7 +1908,7 @@
     if (state.view === "home") {
       main.innerHTML = renderHome();
       bindHomeEvents();
-    } else if (state.view === "study") {
+    } else if (state.view === "study" || state.view === "compact") {
       main.innerHTML = renderStudy();
       bindStudyEvents();
     } else if (state.view === "exam") {
