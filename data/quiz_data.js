@@ -1201,6 +1201,45 @@ window.OS_QUIZ_DATA = {
         ]
       },
       {
+        "section": "5.3b Kỹ thuật Phòng đệm & SPOOL",
+        "title": "Kỹ thuật Phòng đệm (Buffering) & Tổ chức SPOOL",
+        "summary": "Hai kỹ thuật cốt lõi giúp tách biệt tốc độ giữa CPU và thiết bị ngoại vi, cho phép thực hiện song song giữa xử lý và trao đổi vào/ra.",
+        "points": [
+          "**3 vai trò của Phòng đệm (Buffering)**: **(1)** Giảm số lần truy cập vật lý; **(2)** Thực hiện song song giữa trao đổi vào/ra và xử lý; **(3)** Đảm bảo tính **độc lập** (độc lập giữa *thông tin và phương tiện mang*, giữa *lưu trữ và xử lý*, giữa *bản ghi logic và bản ghi vật lý*). Trong kỹ thuật phòng đệm, dữ liệu được đọc/ghi thông qua **Buffer**.",
+          "**Phòng đệm vòng tròn (Circular Buffer)**: Gồm **3 phòng đệm**, thường áp dụng cho các **hệ quản trị cơ sở dữ liệu (DBMS)**.",
+          "**4 vai trò của SPOOL**: **(1)** Khai thác tối ưu thiết bị ngoại vi; **(2)** Tăng độ an toàn thông tin; **(3)** Giải phóng hệ thống khỏi sự ràng buộc về số lượng thiết bị ngoại vi; **(4)** Tạo kỹ thuật lập trình mới giúp đơn giản hóa vào/ra.",
+          "**Tổ chức thực hiện SPOOL**: **Không** can thiệp vào chương trình người dùng; gồm **2 giai đoạn** (*thực hiện* và *xử lý kết thúc*); **ai tạo ra SPOOL thì người đó xử lý kết thúc**; với mỗi phép trao đổi vào/ra, hệ thống tạo ra **2 chương trình kênh**."
+        ],
+        "tables": [
+          {
+            "caption": "So sánh Phòng đệm truy nhập theo Giá trị vs theo Địa chỉ",
+            "headers": [
+              "Tiêu chí",
+              "Truy nhập theo Giá trị",
+              "Truy nhập theo Địa chỉ"
+            ],
+            "rows": [
+              [
+                "**Tính vạn năng**",
+                "**Vạn năng**",
+                "Kém vạn năng"
+              ],
+              [
+                "**Hệ số song song**",
+                "**Cao**",
+                "Thấp"
+              ],
+              [
+                "**Bộ nhớ & thời gian chép**",
+                "**Tốn** bộ nhớ và thời gian chuyển thông tin",
+                "**Không tốn** bộ nhớ và thời gian chuyển thông tin"
+              ]
+            ]
+          }
+        ],
+        "tip": "Mẹo làm câu hỏi loại trừ: cả ở Phòng đệm lẫn SPOOL, phương án **\"Tăng hiệu suất hệ thống\"** KHÔNG nằm trong danh sách vai trò định nghĩa chuẩn nên thường là đáp án loại trừ."
+      },
+      {
         "section": "5.4 Các thiết bị Vào/Ra",
         "title": "Đĩa cứng: Hình học CHS/LBA & Lập lịch đầu từ",
         "summary": "Kiến thức trọng tâm về các thiết bị I/O thực tế trong slide và bài tập thi cuối kỳ:",
@@ -11900,7 +11939,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
       "hint": "Nhớ 3 vai trò cốt lõi của phòng đệm (buffering) theo giáo trình: giảm số lần truy cập vật lý, đảm bảo độc lập trao đổi–xử lý, và thực hiện song song vào/ra với xử lý.",
-      "extId": "io_software_spool_buffer"
+      "extId": "io_software_spool_buffer",
+      "refTable": "buffer_vs_spool"
     },
     {
       "question": "Trong FAT32, vùng hệ thống bao gồm:",
@@ -13089,7 +13129,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
       "hint": "Phân biệt theo số lượng bộ đệm: phòng đệm đơn dùng 1, phòng đệm kép dùng 2; vậy phòng đệm vòng tròn (circular buffering) cần tối thiểu bao nhiêu phòng đệm để tạo vòng khép kín?",
-      "extId": "io_software_spool_buffer"
+      "extId": "io_software_spool_buffer",
+      "refTable": "buffer_vs_spool"
     },
     {
       "question": "Phòng đệm vòng tròn thường được áp dụng cho các hệ quản trị cơ sở dữ liệu?",
@@ -13116,7 +13157,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
       "hint": "Hệ quản trị CSDL (DBMS) thường phát sinh nhiều luồng đọc/ghi đĩa liên tục và không đều (bursty I/O) — kỹ thuật dùng nhiều bộ đệm xoay vòng có phù hợp không?",
-      "extId": "io_software_spool_buffer"
+      "extId": "io_software_spool_buffer",
+      "refTable": "buffer_vs_spool"
     },
     {
       "question": "Đặc điểm nào không phải của Phòng đệm truy nhập theo giá trị?",
@@ -13151,7 +13193,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
       "hint": "Truy nhập phòng đệm theo giá trị phải sao chép (copy) dữ liệu giữa buffer hệ thống và vùng nhớ tiến trình — hãy suy ra ưu và nhược điểm về bộ nhớ, thời gian copy và tính song song.",
-      "extId": "io_software_spool_buffer"
+      "extId": "io_software_spool_buffer",
+      "refTable": "buffer_vs_spool"
     },
     {
       "question": "Đâu là đặc điểm của Phòng đệm truy nhập theo địa chỉ?",
@@ -13186,7 +13229,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
       "hint": "Truy nhập phòng đệm theo địa chỉ truyền trực tiếp con trỏ tới buffer hệ thống thay vì copy — điều này tiết kiệm bộ nhớ/thời gian nhưng ảnh hưởng thế nào đến tính vạn năng và song song?",
-      "extId": "io_software_spool_buffer"
+      "extId": "io_software_spool_buffer",
+      "refTable": "buffer_vs_spool"
     },
     {
       "question": "Trong kĩ thuật phòng đệm của hệ điều hành thì dữ liệu được đọc và ghi từ:",
@@ -13221,7 +13265,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
       "hint": "Trong kỹ thuật phòng đệm (buffering), tiến trình không đọc/ghi trực tiếp lên thiết bị ngoại vi chậm mà thao tác thông qua vùng nhớ trung gian nào?",
-      "extId": "io_software_spool_buffer"
+      "extId": "io_software_spool_buffer",
+      "refTable": "buffer_vs_spool"
     },
     {
       "question": "Phát biểu sau là tính chất nào của hệ điều hành: “Hạn chế truy nhập không hợp thức”?",
@@ -13733,7 +13778,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
       "hint": "Xét kỹ 3 khía cạnh độc lập mà kỹ thuật phòng đệm (buffering) mang lại: giữa thông tin–vật mang, giữa lưu trữ–xử lý, và giữa bản ghi logic–vật lý.",
-      "extId": "io_software_spool_buffer"
+      "extId": "io_software_spool_buffer",
+      "refTable": "buffer_vs_spool"
     },
     {
       "question": "Đâu không phải là vai trò của SPOOL:",
@@ -13772,7 +13818,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
       "hint": "Đối chiếu 4 vai trò chuẩn của SPOOL trong giáo trình (khai thác tối ưu ngoại vi, tăng an toàn thông tin, không ràng buộc số lượng thiết bị, giảm số lần duyệt file) để loại phương án thừa.",
-      "extId": "io_software_spool_buffer"
+      "extId": "io_software_spool_buffer",
+      "refTable": "buffer_vs_spool"
     },
     {
       "question": "BitShutdown = 1 nếu ra khỏi hệ thống đúng cách, đúng hay sai?",
@@ -14863,7 +14910,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
       "hint": "Nhớ nguyên tắc quản lý vòng đời trong tổ chức SPOOL: thành phần/tiến trình nào khởi tạo yêu cầu SPOOL thì ai chịu trách nhiệm dọn dẹp và xử lý kết thúc?",
-      "extId": "io_software_spool_buffer"
+      "extId": "io_software_spool_buffer",
+      "refTable": "buffer_vs_spool"
     },
     {
       "question": "Trong tổ chức SPOOL, với mỗi phép trao đổi vào ra, hệ thống tạo ra mấy chương trình kênh?",
@@ -14898,7 +14946,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
       "hint": "SPOOL dùng đĩa trung gian để tách phép trao đổi I/O thành các công đoạn độc lập: (1) ngoại vi ↔ đĩa trung gian và (2) đĩa trung gian ↔ bộ nhớ chính → cần bao nhiêu chương trình kênh?",
-      "extId": "io_software_spool_buffer"
+      "extId": "io_software_spool_buffer",
+      "refTable": "buffer_vs_spool"
     },
     {
       "question": "SPOOL có can thiệp vào chương trình người dùng không?",
@@ -14925,7 +14974,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
       "hint": "Kỹ thuật SPOOL hoạt động ở mức hệ điều hành theo cơ chế trong suốt (transparent) — chương trình người dùng có cần sửa mã nguồn để làm việc với SPOOL không?",
-      "extId": "io_software_spool_buffer"
+      "extId": "io_software_spool_buffer",
+      "refTable": "buffer_vs_spool"
     },
     {
       "question": "SPOOL có mấy giai đoạn, là những giai đoạn nào?",
@@ -14960,7 +15010,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Nguyên lý I/O, DMA & 4 lớp phần mềm",
       "multi": false,
       "hint": "Theo giáo trình Nguyên lý HĐH, chu trình hoạt động của SPOOL được chia thành mấy giai đoạn chính (gồm trao đổi qua đĩa trung gian và hoàn tất/giải phóng tài nguyên)?",
-      "extId": "io_software_spool_buffer"
+      "extId": "io_software_spool_buffer",
+      "refTable": "buffer_vs_spool"
     },
     {
       "question": "Phép trao đổi vào ra của các thiết bị ngoại vi được thực hiện thao nguyên lí nào?",
@@ -19980,6 +20031,26 @@ window.OS_QUIZ_DATA = {
           "**UNIX V7 (I-node)**",
           "Chỉ mục (I-node)",
           "Entry thư mục chỉ gồm **2B số i-node + 14B tên file**; thuộc tính & con trỏ nằm trong i-node"
+        ]
+      ]
+    },
+    "buffer_vs_spool": {
+      "caption": "Tổng hợp nhanh: Kỹ thuật Phòng đệm (Buffering) & SPOOL",
+      "headers": [
+        "Kỹ thuật",
+        "Vai trò chuẩn (hay hỏi loại trừ)",
+        "Đặc điểm tổ chức cần nhớ"
+      ],
+      "rows": [
+        [
+          "**Phòng đệm (Buffering)**",
+          "1. Giảm số lần truy cập vật lý\n2. Song song giữa trao đổi vào/ra và xử lý\n3. Đảm bảo **độc lập** (thông tin–phương tiện mang; lưu trữ–xử lý; bản ghi logic–vật lý)\n*(Không gồm \"Tăng hiệu suất hệ thống\")*",
+          "• Đọc/ghi qua **Buffer**\n• **Phòng đệm vòng tròn**: **3** phòng đệm, dùng cho **hệ quản trị CSDL**\n• **Theo giá trị**: vạn năng, song song cao, tốn bộ nhớ/chép\n• **Theo địa chỉ**: kém vạn năng, song song thấp, không tốn bộ nhớ/chép"
+        ],
+        [
+          "**SPOOL**",
+          "1. Khai thác tối ưu thiết bị ngoại vi\n2. Tăng độ an toàn thông tin\n3. Giải phóng khỏi ràng buộc số lượng thiết bị ngoại vi\n4. Kỹ thuật lập trình mới giảm nhẹ thao tác vào/ra\n*(Không gồm \"Tăng hiệu suất hệ thống\")*",
+          "• **Không** can thiệp vào chương trình người dùng\n• Gồm **2 giai đoạn**: *thực hiện* & *xử lý kết thúc*\n• **Ai tạo ra SPOOL thì người đó xử lý kết thúc**\n• Mỗi phép trao đổi vào/ra tạo **2 chương trình kênh**"
         ]
       ]
     }
