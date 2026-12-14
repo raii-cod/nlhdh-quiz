@@ -8,7 +8,7 @@
 
 1. **Tổng quan**
    - Hiển thị tiến độ học tập, điểm thi cao nhất và nút chuyển nhanh giữa **Ôn tập tóm gọn (Slide)**, **Ôn đầy đủ 6 chương** và **Thi kết thúc học phần**.
-   - Có nút chuyển đổi lộ trình ngay trên trang chủ giữa **5 chương theo Slide (288 câu)** *(mặc định)* và **Đầy đủ 6 chương (450 câu)**.
+   - Có nút chuyển đổi lộ trình ngay trên trang chủ giữa **5 chương theo Slide (295 câu)** *(mặc định)* và **Đầy đủ 6 chương (450 câu)**.
 
 2. **Ôn kiến thức các chương (Bản đầy đủ)**
    - Thẻ tóm tắt kiến thức cốt lõi, công thức, **bảng so sánh** và **59 hình minh hoạ từ slide** (chỉ giữ nội dung có câu hỏi liên quan).
@@ -18,7 +18,7 @@
 
 3. **Ôn tập tóm gọn (Bám sát 5 bộ Slide)**
    - Chỉ gồm **5 chương học theo đúng tiêu đề slide**: Chương 1 (*Giới thiệu*), Chương 2 (*Tiến trình và Luồng*), Chương 4 (*Quản lý Bộ nhớ*), Chương 5 (*Vào/Ra*), Chương 6 (*Hệ thống File*) — bỏ Chương 3 và toàn bộ kiến thức/câu hỏi ngoài slide.
-   - **288 câu hỏi** trọng tâm theo slide, đồng bộ tiến độ đúng/sai trực tiếp với bản đầy đủ.
+   - **295 câu hỏi** trọng tâm theo slide, đồng bộ tiến độ đúng/sai trực tiếp với bản đầy đủ.
 
 4. **Thi kết thúc học phần**
    - Đề thi thử ngẫu nhiên cân đối (`25 / 40 / 50 / 60` câu, bốc từ 450 câu đã lọc trùng).

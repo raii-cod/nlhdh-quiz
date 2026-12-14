@@ -192,7 +192,8 @@ window.OS_QUIZ_DATA = {
         "points": [
           "**Nguyên lý Caching**: Sao chép tạm dữ liệu hay dùng từ kho chậm sang kho nhanh hơn. Khi cần dữ liệu, kiểm tra Cache trước: nếu có (**Cache Hit**) dùng ngay; nếu không (**Cache Miss**) nạp từ bộ nhớ chậm lên Cache rồi dùng. 2 bài toán thiết kế cốt lõi: kích thước cache và chính sách thay thế.",
           "**Các bộ nhớ đặc biệt khác**: **ROM** (chỉ đọc, không mất khi tắt nguồn), **EEPROM / Flash** (xóa ghi bằng điện — lưu **BIOS**), **CMOS** (dùng pin nuôi — lưu **đồng hồ thời gian thực RTC** và thông tin cấu hình phần cứng như ổ đĩa khởi động).",
-          "**Cấu trúc Đĩa từ (Hard Disk)**: Gồm nhiều đĩa quay (**Platter**), mỗi mặt có các vòng đồng tâm (**Track**), mỗi track chia thành cung nhỏ (**Sector**, chuẩn 512 byte), tập hợp các track cùng bán kính trên mọi mặt đĩa tạo thành một hình trụ (**Cylinder**)."
+          "**Cấu trúc Đĩa từ (Hard Disk)**: Gồm nhiều đĩa quay (**Platter**), mỗi mặt có các vòng đồng tâm (**Track**), mỗi track chia thành cung nhỏ (**Sector**, chuẩn 512 byte), tập hợp các track cùng bán kính trên mọi mặt đĩa tạo thành một hình trụ (**Cylinder**).",
+          "**Tiến trình Boot 6 bước & BIOS vs UEFI/GPT**: Thứ tự khởi động chuẩn: **(1)** Cấp nguồn điện → **(2)** BIOS/UEFI chạy **POST** → **(3)** Tải Boot Loader từ MBR/UEFI → **(4)** Chạy **Kernel & tiến trình Init** → **(5)** Khởi tạo các **Service & tiến trình ngầm** → **(6)** **Login User & Desktop**. Trên máy **IA-64 bits**, BIOS không còn phù hợp và được thay bằng **UEFI** (đọc **GPT** ở sector thứ 2) vì: (a) bảng phân vùng MBR/PT của BIOS **hạn chế dung lượng đĩa** (~2 TB); (b) bản thân BIOS **không đủ chức năng đọc trực tiếp hệ thống file**."
         ],
         "tables": [
           {
@@ -406,7 +407,8 @@ window.OS_QUIZ_DATA = {
           "**4 sự kiện khởi tạo tiến trình**: (1) Khởi động hệ thống (*System initialization* — tạo tiến trình nền **daemon** & foreground); (2) Tiến trình đang chạy gọi System Call tạo tiến trình mới (VD: `fork()` trên UNIX, `CreateProcess()` trên Windows); (3) Người dùng yêu cầu mở ứng dụng; (4) Khởi chạy một công việc xử lý lô (*Batch job*).",
           "**Cơ chế UNIX `fork()` & `exec()`**: `fork()` tạo tiến trình con là **bản sao giống hệt không gian địa chỉ của cha** (trả về `0` ở con, trả về `PID của con` ở cha). Sau đó con thường gọi `exec()` để **thay thế toàn bộ không gian bộ nhớ** bằng chương trình mới.",
           "**4 điều kiện kết thúc tiến trình**: (1) Kết thúc bình thường (*Normal exit* — **tự nguyện**, gọi `exit()`); (2) Kết thúc do lỗi phát hiện được (*Error exit* — **tự nguyện**, VD không mở được file); (3) Lỗi nghiêm trọng (*Fatal error* — **không tự nguyện**, VD chia cho 0, truy cập bộ nhớ trái phép); (4) Bị tiến trình khác hủy (*Killed* — **không tự nguyện**, gọi `kill()`).",
-          "**Phân cấp tiến trình**: **UNIX** quản lý theo **cây tiến trình** (gốc là `init`) và nhóm tiến trình (**process group** — 1 tín hiệu có thể gửi tới cả nhóm). **Windows** **không có khái niệm phân cấp tiến trình** — mọi tiến trình đều ngang hàng (cha chỉ nhận được một *handle* điều khiển con và có thể truyền handle này đi)."
+          "**Phân cấp tiến trình**: **UNIX** quản lý theo **cây tiến trình** (gốc là `init`) và nhóm tiến trình (**process group** — 1 tín hiệu có thể gửi tới cả nhóm). **Windows** **không có khái niệm phân cấp tiến trình** — mọi tiến trình đều ngang hàng (cha chỉ nhận được một *handle* điều khiển con và có thể truyền handle này đi).",
+          "**Tạo lập nội bộ, Hủy tiến trình con & Phân biệt Daemon vs Bootloader**: • **3 bước HĐH tạo lập tiến trình**: **(1)** Gán PID & chèn entry vào Bảng Tiến trình → **(2)** Cấp phát không gian bộ nhớ (program, data, stack, PCB) → **(3)** Khởi tạo các giá trị cho PCB. • **Tiến trình cha hủy tiến trình con**: khi nhiệm vụ không còn cần thiết hoặc con dùng vượt giới hạn tài nguyên — thực hiện bằng `kill()` / gửi tín hiệu **`SIGKILL`**. • **Daemon vs Bootloader**: Các dịch vụ chạy nền (*Networking, Security, Printing, Graphical display manager*) là **daemon**; còn **`GRUB`**, **`LILO`** là **bootloader** (bộ nạp khởi động), KHÔNG phải daemon."
         ],
         "images": [
           {
@@ -427,7 +429,8 @@ window.OS_QUIZ_DATA = {
           "**Mô hình 3 trạng thái cốt lõi (MOS)**: **Running** (đang chiếm CPU), **Ready** (đủ điều kiện chạy, đang chờ đến lượt CPU), **Blocked / Waiting** (bị chặn chờ sự kiện bên ngoài như I/O xong, không thể chạy dù CPU rảnh). *(Mô hình mở rộng 5 trạng thái thêm **New** và **Terminated**)*.",
           "**4 chuyển đổi trạng thái hợp lệ**: (1) `Running → Blocked` (tiến trình tự gọi I/O hoặc chờ sự kiện); (2) `Running → Ready` (hết quantum thời gian hoặc bị tiến trình ưu tiên cao hơn chiếm quyền); (3) `Ready → Running` (bộ lập lịch chọn chạy); (4) `Blocked → Ready` (sự kiện/I/O hoàn tất). **Lưu ý**: KHÔNG có chuyển đổi trực tiếp `Blocked → Running` hay `Ready → Blocked`!",
           "**Khối điều khiển tiến trình (PCB — Process Control Block / Process Table Entry)**: Mảng cấu trúc trong kernel lưu 3 nhóm thông tin: **(a) Quản lý tiến trình** (Thanh ghi, PC, PSW, SP, trạng thái, độ ưu tiên, PID, PPID); **(b) Quản lý bộ nhớ** (con trỏ tới đoạn Text/Data/Stack hoặc bảng trang); **(c) Quản lý File** (thư mục gốc, thư mục hiện hành, bảng mô tả file đang mở, UID/GID).",
-          "**Chuyển đổi ngữ cảnh (Context Switch)**: Khi chuyển CPU từ tiến trình P0 sang P1, kernel phải lưu toàn bộ trạng thái P0 vào `PCB0` và nạp lại trạng thái từ `PCB1`. Context Switch là **chi phí thuần túy (pure overhead)** — CPU không làm việc hữu ích nào trong lúc chuyển."
+          "**Chuyển đổi ngữ cảnh (Context Switch)**: Khi chuyển CPU từ tiến trình P0 sang P1, kernel phải lưu toàn bộ trạng thái P0 vào `PCB0` và nạp lại trạng thái từ `PCB1`. Context Switch là **chi phí thuần túy (pure overhead)** — CPU không làm việc hữu ích nào trong lúc chuyển.",
+          "**Vòng đời 5 trạng thái & 5 bước khởi tạo PCB**: • Trong mô hình 5 trạng thái (`New —Admit→ Ready ⇄ Running —Release→ Exit`, `Running ⇄ Blocked`), các chuyển đổi diễn ra **trong bộ nhớ chính (RAM)** là **Dispatcher (Dispatch), Time-out, Event Wait, Event Occurs** *(còn `Admit` là nạp tiến trình từ `New` ngoài RAM vào bộ nhớ chính)*. • **5 bước khởi tạo trường PCB**: **(1)** Gán PID/PPID, đặt trạng thái `New` → **(2)** Khởi tạo thanh ghi CPU bằng 0 (trừ SP và PC) → **(3)** Gán Priority mặc định thấp nhất (user có thể chỉ định) → **(4)** Tạo cấu trúc log/accounting → **(5)** Gắn vào hàng đợi Ready và chuyển sang trạng thái `Ready`."
         ],
         "tables": [
           {
@@ -19465,7 +19468,6 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "extId": "process_pcb_state",
       "refTable": "proc_states",
-      "inSlide": false,
       "question": "Vòng đời của một Tiến trình gồm 5 trạng thái: New —(Admit)→ Ready ⇄(Dispatch / Time-out) Running —(Release)→ Exit, và Running —(Event Wait)→ Blocked —(Event Occurs)→ Ready.\nCông việc nào diễn ra trong bộ nhớ chính?",
       "options": [
         {
@@ -19502,7 +19504,6 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "extId": "bios_mbr_boot",
       "refTable": "boot_bios_cmos_mbr",
-      "inSlide": false,
       "question": "Hãy chỉ ra thứ tự đúng của các bước thực hiện diễn ra trong Tiến trình Boot máy tính:\n1. Khởi động cung cấp nguồn điện.\n2. Chạy Kernel và Tiến trình Init.\n3. BIOS/UEFI bắt đầu POST (Power-On Self-Test).\n4. Tải Boot Loader từ MBR hoặc UEFI.\n5. Login User và môi trường Desktop.\n6. Khởi tạo các Service và các Tiến trình ngầm của Hệ điều hành.",
       "options": [
         {
@@ -19821,7 +19822,6 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, Trạng thái & PCB",
       "multi": false,
       "extId": "process_pcb_state",
-      "inSlide": false,
       "question": "Khi Tiến trình khởi tạo, các trường của PCB cũng sẽ được khởi tạo, gồm các bước sau:\n1. PID và PPID, trạng thái của Tiến trình được set \"New\".\n2. Các thanh ghi của Processor khởi tạo bằng 0, ngoại trừ stack pointer và program counter.\n3. Gán Priority mặc định là thấp nhất, nhưng user có thể chỉ định bất kỳ mức ưu tiên trong quá trình khởi tạo.\n4. Hệ điều hành sẽ tạo ra data structure như log files hoặc các file accounting để lưu các hoạt động của Tiến trình.\n5. Hệ điều hành sẽ link tiến trình này đến hàng đợi Ready và Tiến trình chuyển sang trạng thái Ready.",
       "options": [
         {
@@ -19969,7 +19969,6 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, Trạng thái & PCB",
       "multi": true,
       "extId": "fork_exit_zombie",
-      "inSlide": false,
       "question": "Giả sử Tiến trình Cha gọi lời gọi hệ thống fork() để tạo ra Tiến trình con. Tiến trình Cha kết thúc Tiến trình con liên quan đến các lý do/cơ chế sau: (chọn nhiều đáp án)",
       "options": [
         {
@@ -20193,7 +20192,6 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, Trạng thái & PCB",
       "multi": true,
       "extId": "fork_exit_zombie",
-      "inSlide": false,
       "question": "Các dịch vụ background được biết như các tiến trình daemon của Hệ điều hành, gồm: (chọn nhiều đáp án)",
       "options": [
         {
@@ -20267,7 +20265,6 @@ window.OS_QUIZ_DATA = {
       "multi": true,
       "extId": "bios_mbr_boot",
       "refTable": "boot_bios_cmos_mbr",
-      "inSlide": false,
       "question": "Với các máy tính IA-64 bits, BIOS không còn phù hợp, thay vào đó sử dụng UEFI. Vì sao BIOS không còn phù hợp? (chọn nhiều đáp án)",
       "options": [
         {
@@ -20304,7 +20301,6 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, Trạng thái & PCB",
       "multi": false,
       "extId": "process_pcb_state",
-      "inSlide": false,
       "question": "Chỉ ra thứ tự mà Hệ điều hành phải thực hiện khi tạo lập Tiến trình?\n1. Gán PID cho Tiến trình, chèn một entry mới trong Bảng Tiến trình.\n2. Khởi tạo các giá trị cho PCB.\n3. Yêu cầu không gian bộ nhớ cho các thành phần của Tiến trình như program, data, và stack, không gian cho PCB.",
       "options": [
         {
