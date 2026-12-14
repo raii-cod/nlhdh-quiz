@@ -2380,7 +2380,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Thay giá trị khởi tạo `turn = 1` vào điều kiện vòng lặp `while` của từng tiến trình: tiến trình nào có điều kiện lặp sai ngay lập tức sẽ thoát vòng chờ để vào CS.",
       "extId": "sync_busy_waiting",
-      "refTable": "sync_methods"
+      "refTable": "sync_methods",
+      "hideInStudy": true
     },
     {
       "question": "ISR (Interrupt Service Routine)… CPU thường thực thi tiến trình dịch vụ ngắt _________.",
@@ -2417,7 +2418,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Xét 4 bước chu kỳ lệnh (Fetch → Decode → Execute → Check Interrupt): CPU cần đảm bảo lệnh hiện tại chạy trọn vẹn trước khi chuyển ngữ cảnh sang ISR.",
-      "extId": "cpu_hw_interrupts"
+      "extId": "cpu_hw_interrupts",
+      "hideInStudy": true
     },
     {
       "question": "Thực thi đoạn code sau hệ điều hành sẽ tạo ra bao nhiêu tiến trình?\n#include <sys/types.h>\n#include <unistd.h>\nint main(){\n    fork();\n    fork();\n    return 0;\n}",
@@ -2614,7 +2616,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
       "hint": "Khi xóa thư mục có khoảng trắng trong tên bằng `rm`, cần đủ hai yếu tố: cờ đệ quy để xóa thư mục và cách xử lý dấu cách để Bash không tách thành 2 tên.",
-      "extId": "freespace_bitmap_linux"
+      "extId": "freespace_bitmap_linux",
+      "hideInStudy": true
     },
     {
       "question": "Sau khi phân vùng đĩa được định dạng lần đầu tiên, bitmap sẽ như sau: 1000 0000 0000 0000 0000 (block đầu tiên được dùng cho root directory). Hệ thống file sử dụng kỹ thuật cấp phát liên tục và luôn luôn tìm block xuất phát free có số nhỏ nhất, sau đó lần lượt: Ghi file A - kích thước 6 block; ghi file B - kích thước 5 block; xóa file A; ghi file C - kích thước 8 block; xóa file B. Hỏi bitmap bây giờ có nội dung?",
@@ -3256,7 +3259,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Bit Modified (Dirty) cho biết trang có bị ghi thay đổi kể từ lúc nạp vào RAM hay chưa — hãy suy nghĩ ảnh hưởng của nó tới thao tác ghi đĩa khi thay trang.",
       "extId": "page_fault_thrashing",
-      "refTable": "pte_bits"
+      "refTable": "pte_bits",
+      "hideInStudy": true
     },
     {
       "question": "Với kích thước 1 trang là 8KB và không gian địa chỉ ảo 48 bits. Vậy số trang ảo sẽ là:",
@@ -3296,7 +3300,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Đổi kích thước 1 trang về lũy thừa của 2 (số bit offset = log2(kích thước trang)). Số trang ảo = 2^(số bit địa chỉ ảo − số bit offset).",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "hideInStudy": true
     },
     {
       "question": "Giả sử rằng có các trang lần lượt nạp vào bộ nhớ theo thứ tự ABCDEFGH, bit R của các trang từ A đến H theo thứ tự như sau: 11110011. Trang nào sẽ được thay thế nếu sử dụng thuật toán Second chance?",
@@ -3728,7 +3733,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Tách 4 bit đầu của địa chỉ ảo làm số hiệu trang ảo (VPN), tra dòng tương ứng trong bảng trang và kiểm tra bit hiện diện P/A trước khi ghép khung trang.",
       "extId": "paging_multilevel_tlb",
-      "refTable": "pte_bits"
+      "refTable": "pte_bits",
+      "hideInStudy": true
     },
     {
       "question": "Giả sử TLB (Translation Lookaside Buffer) được cho như hình. CPU cố gắng thực hiện lệnh write lên trang ảo thứ 25? (hình QN31)\n\nTLB (Translation Lookaside Buffer):\nValid | Virtual page | Modified | Protection | Page frame number\n1     | 144          | 1        | RW         | 35\n1     | 25           | 0        | R X        | 45\n1     | 130          | 1        | RW         | 52\n1     | 129          | 1        | RW         | 55",
@@ -4069,7 +4075,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Thay `turn = 1` vào điều kiện vòng lặp chờ `while (turn != ...)` của P0 và P1: tiến trình nào không thỏa điều kiện lặp sẽ lập tức bước vào CS.",
       "extId": "sync_busy_waiting",
-      "refTable": "sync_methods"
+      "refTable": "sync_methods",
+      "hideInStudy": true
     },
     {
       "question": "Nhận xét nào sau đây là đúng?\nI. SRTF có thể dẫn tới starvation CPU\nII. Lập lịch preemptive có thể dẫn tới starvation CPU\nIII. RR cho thời gian phản hồi tốt hơn FCFS",
@@ -4488,7 +4495,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Để giữ tính nguyên tử của từng lệnh máy và lưu trạng thái (PC, PSW) sạch sẽ, CPU chỉ kiểm tra cờ ngắt ở thời điểm nào trong chu kỳ lệnh?",
-      "extId": "cpu_hw_interrupts"
+      "extId": "cpu_hw_interrupts",
+      "hideInStudy": true
     },
     {
       "question": "Trong Bash, lệnh nào sau đây xóa được thư mục tên “Operating System”?",
@@ -4754,7 +4762,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Duyệt lần lượt từ trang đầu hàng đợi FIFO: nếu `R = 1` thì đặt lại `R = 0` và chuyển xuống cuối hàng đợi (tha mạng); trang **đầu tiên** gặp có `R = 0` sẽ bị thay thế.",
       "extId": "page_replacement",
-      "refTable": "page_replace"
+      "refTable": "page_replace",
+      "hideInStudy": true
     },
     {
       "question": "Một tiến trình đang chạy ở user mode và gọi dịch vụ HĐH cần thực thi ______ để chuyển điều khiển sang HĐH.",
@@ -5018,7 +5027,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Phân trang & Ánh xạ địa chỉ",
       "multi": false,
       "hint": "Đổi kích thước 1 trang về lũy thừa của 2 (số bit offset = log2(kích thước trang)). Số trang ảo = 2^(số bit địa chỉ ảo − số bit offset).",
-      "extId": "paging_multilevel_tlb"
+      "extId": "paging_multilevel_tlb",
+      "hideInStudy": true
     },
     {
       "question": "Bitmap ban đầu: 1000 0000 0000 0000 0000 (block 0 dùng cho root directory). Cấp phát liên tục, luôn chọn block bắt đầu free nhỏ nhất.\nLần lượt: ghi file A (6 block), ghi file B (5 block), xóa file A, ghi file C (8 block), xóa file B.\nBitmap cuối cùng là:",
@@ -5055,7 +5065,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấp phát file, FAT, I-node & Bitmap",
       "multi": false,
       "hint": "Vẽ 20 bit (bit 0 = `1` cho Root). Khi ghi file liên tục, tìm cụm bit `0` liên tiếp **đầu tiên** đủ độ dài; khi xóa file, trả các bit của file đó về `0`.",
-      "extId": "freespace_bitmap_linux"
+      "extId": "freespace_bitmap_linux",
+      "hideInStudy": true
     },
     {
       "question": "Allocation unit = 4 byte, bộ nhớ 32n bits. Mỗi unit cần 1 bit trong bitmap. Bitmap cần bao nhiêu bộ nhớ (tính theo n)?",
@@ -5093,7 +5104,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Đổi 1 đơn vị cấp phát (4 byte) sang số bit, rồi so sánh tỉ lệ giữa 1 bit quản lý trong bitmap với kích thước của 1 đơn vị cấp phát đó.",
       "extId": "freespace_bitmap_linux",
-      "refTable": "free_space"
+      "refTable": "free_space",
+      "hideInStudy": true
     },
     {
       "question": "Lệnh format mức cao (high-level format) trên mỗi partition nhằm mục đích:",
@@ -5205,7 +5217,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Đổi 4 bit đầu của địa chỉ ảo sang hệ 10 để tìm số hiệu trang ảo (VPN), sau đó tra cột P/A của trang đó trong bảng trang.",
       "extId": "memory_allocation_fit",
-      "refTable": "pte_bits"
+      "refTable": "pte_bits",
+      "hideInStudy": true
     },
     {
       "question": "Cho bảng trang, nếu CPU cố write lên trang ảo 25 (protection = R X) thì:",
@@ -5243,7 +5256,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Quyền R X chỉ cho phép đọc (Read) và thực thi (Execute), không có quyền ghi (Write); hãy phân biệt lỗi vi phạm quyền với lỗi trang chưa nạp.",
       "extId": "memory_allocation_fit",
-      "refTable": "pte_bits"
+      "refTable": "pte_bits",
+      "hideInStudy": true
     },
     {
       "question": "Phương pháp nào được sử dụng để quản lý các block free trên đĩa?",
@@ -5433,7 +5447,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Định lý SJF (Shortest Job First): Sắp xếp các tiến trình theo thời gian CPU burst **tăng dần** luôn cho thời gian chờ trung bình nhỏ nhất.",
       "extId": "cpu_scheduling",
-      "refTable": "cpu_sched"
+      "refTable": "cpu_sched",
+      "hideInStudy": true
     },
     {
       "question": "Để đọc file, MS-DOS trước tiên cần mở ____ để lần theo đường dẫn và tìm file.",
@@ -6072,7 +6087,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
       "hint": "Nhớ cơ chế Dual-mode: khi tiến trình ở User mode chủ động yêu cầu dịch vụ kernel, CPU cần thực thi lệnh ngắt mềm đồng bộ nào để chuyển sang Kernel mode?",
-      "extId": "process_pcb_state"
+      "extId": "process_pcb_state",
+      "hideInStudy": true
     },
     {
       "question": "Sau khi một tiến trình được khởi tạo, bắt đầu được lập lịch và thực hiện công việc của nó, ngay sau đó nó sẽ kết thúc. Hầu hết các tiến trình kết thúc vì đã hoàn tất công việc. Nếu một chương trình đang sử dụng compiler, compiler thực hiện xong việc compile, tiếp theo compiler thực hiện một system call để báo cho hệ điều hành biết rằng nó đã thực hiện xong. Trong Linux, system call nào sau sẽ được gọi?",
@@ -6261,7 +6277,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Trong Linux/UNIX, chương trình giao diện dòng lệnh nhận và thông dịch lệnh người dùng gửi cho kernel thực thi được gọi là gì?",
-      "extId": "syscall_trap_shell"
+      "extId": "syscall_trap_shell",
+      "hideInStudy": true
     },
     {
       "question": "Trong Linux, sử dụng lệnh nào sau để liệt danh sách các tiến trình đang chạy?",
@@ -6973,7 +6990,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Xét vai trò cốt lõi nhất của HĐH ở góc độ hệ thống (Resource Manager): CPU, RAM, đĩa và thiết bị I/O được phân bổ và điều phối bởi thành phần nào?",
-      "extId": "os_intro_arch"
+      "extId": "os_intro_arch",
+      "hideInStudy": true
     },
     {
       "question": "PowerShell: câu lệnh trả về tiến trình dùng nhiều CPU nhất?",
@@ -8392,7 +8410,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Thư mục, Đường dẫn Linux & Phân quyền",
       "multi": false,
       "hint": "Chú ý dấu `/` ở đầu đường dẫn nghĩa là đi từ thư mục gốc (root); đối chiếu cây thư mục xem thư mục nào thực sự nằm ngay dưới `/`.",
-      "extId": "freespace_bitmap_linux"
+      "extId": "freespace_bitmap_linux",
+      "hideInStudy": true
     },
     {
       "question": "Giả sử trong hệ thống file của Linux, ta có cây thư mục sau:\n|-- home\n     |-- userx\n          |-- Pictures\n               |-- Dog\n               |-- Cat\n          |-- Documents\n|-- var\nNếu hiện tại thư mục hiện hành là /home/userx/Pictures/Cat, muốn thay đổi thư mục hiện hành sang Dog thì câu lệnh nào sau đây là sai?",
@@ -9042,7 +9061,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "LRU (Least Recently Used) thay thế trang có lần tham chiếu gần nhất nằm xa hiện tại nhất (lâu chưa được dùng nhất).",
       "extId": "page_replacement",
-      "refTable": "page_replace"
+      "refTable": "page_replace",
+      "hideInStudy": true
     },
     {
       "question": "Bộ điều khiển của đĩa mềm sử dụng lệnh RECALIBRATE để",
@@ -9146,7 +9166,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Cấu trúc Root, Boot Sector & Hex",
       "multi": false,
       "hint": "Format mức cao diễn ra sau khi đã chia phân vùng, nhằm thiết lập các cấu trúc logic của hệ thống file trên partition (khác với định dạng track/sector vật lý).",
-      "extId": "fs_concepts_open"
+      "extId": "fs_concepts_open",
+      "hideInStudy": true
     },
     {
       "question": "Phát biểu nào về data segment là đúng?",
@@ -9866,7 +9887,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Để biết một trang ảo có đang hiện diện trong RAM hay cần phát sinh lỗi trang để nạp từ đĩa, MMU kiểm tra bit trạng thái nào trong PTE?",
       "extId": "page_fault_thrashing",
-      "refTable": "pte_bits"
+      "refTable": "pte_bits",
+      "hideInStudy": true
     },
     {
       "question": "Các yêu cầu truy xuất được gửi đến hàng đợi của đĩa theo thứ tự: 151, 47, 126, 4, 111, 23, 500 và 76. Giả sử rằng đầu từ đang xuất phát ở cylinder 50 và hướng di chuyển UP. Thứ tự thực hiện sẽ như thế nào nếu sử dụng thuật toán Elevator?",
@@ -9976,7 +9998,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Xác định số hiệu trang ảo (VPN) từ 4 bit đầu của địa chỉ ảo, sau đó tra cột P/A của trang đó trong bảng trang để biết có ánh xạ được không.",
       "extId": "paging_multilevel_tlb",
-      "refTable": "pte_bits"
+      "refTable": "pte_bits",
+      "hideInStudy": true
     },
     {
       "question": "Phát biểu nào sau đây là nhược điểm của cấp phát liên tục cho files?",
@@ -10753,7 +10776,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
       "hint": "Phân biệt khái niệm 'chương trình' (tệp mã lệnh nằm tĩnh trên đĩa) với 'tiến trình' (thực thể động đang được nạp và thực thi trên hệ thống).",
-      "extId": "process_pcb_state"
+      "extId": "process_pcb_state",
+      "hideInStudy": true
     },
     {
       "question": "Tuyến (thread) là gì?",
@@ -18260,7 +18284,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Chú ý từ khóa 'sẽ được sử dụng' (trong tương lai) — chỉ có thuật toán lý thuyết nào mới dựa vào chuỗi tham chiếu tương lai?",
       "extId": "page_replacement",
-      "refTable": "page_replace"
+      "refTable": "page_replace",
+      "hideInStudy": true
     },
     {
       "question": "Bit Dirty trong cấu trúc của 1 phần tử bảng trang có ý nghĩa :",
@@ -18946,7 +18971,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Khi mở file theo tên, MS-DOS cần tra cứu tên file để lấy thuộc tính, kích thước và cluster đầu tiên — thông tin này nằm ở bảng nào?",
       "extId": "fs_concepts_open",
-      "refTable": "fat_dir_entry"
+      "refTable": "fat_dir_entry",
+      "hideInStudy": true
     },
     {
       "question": "Đối với tập tin của WINDOW NTFS Partition, với partition có kích thước từ 8->16 Gb thì số sector trên một cluster là :",
