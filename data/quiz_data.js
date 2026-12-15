@@ -15804,7 +15804,8 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Vẽ biểu đồ Gantt cho RR (`q=20ms`) bắt đầu từ `p1` ở `t=3`, theo dõi thời điểm `p2` (`t=10`) và `p3` (`t=24`) vào hàng đợi, rồi áp dụng `Waiting = Turnaround − Burst`.",
       "extId": "cpu_scheduling",
-      "refTable": "cpu_sched"
+      "refTable": "cpu_sched",
+      "inSlide": false
     },
     {
       "question": "Đâu không phải là đặc điểm của thuật giải FCFS (First Come – First Serve)?",
@@ -16898,7 +16899,8 @@ window.OS_QUIZ_DATA = {
       "topic": "Tiến trình, PCB & Trạng thái",
       "multi": false,
       "hint": "Khi tiến trình kết thúc, HĐH phải thu hồi tài nguyên và xóa khỏi các hàng đợi điều phối; nhưng thông tin định danh (PID) và mã thoát có cần hủy riêng biệt ngay hay được giải phóng cùng PCB sau `wait()`?",
-      "extId": "fork_exit_zombie"
+      "extId": "fork_exit_zombie",
+      "inSlide": false
     },
     {
       "question": "Hệ điều hành sử dụng các thành phần nào sau đây của nó để chuyển đổi ngữ cảnh và trao CPU cho một tiến trình khác (đối với tiến trình đang thực thi)",
