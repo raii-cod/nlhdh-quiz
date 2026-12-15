@@ -3175,7 +3175,7 @@ window.OS_QUIZ_DATA = {
         "A",
         "D"
       ],
-      "explanation": "**Second-Chance** dùng hàng đợi FIFO kết hợp **bit Reference (R)**: nếu `R = 0` thì thay ngay, nếu `R = 1` thì đặt lại `R = 0` và chuyển trang xuống cuối hàng đợi (chọn **A** và **D**; **B** là Clock, **C** sai bit).",
+      "explanation": "**Second-Chance** dùng hàng đợi **FIFO** kết hợp **bit Reference (R)**: nếu `R = 0` thì thay ngay, nếu `R = 1` thì đặt lại `R = 0` và **di chuyển trang đó xuống cuối hàng đợi FIFO** để tránh thay thế.\n*(Phân biệt: dùng **danh sách liên kết vòng** là thuật toán **Clock** — phiên bản cải tiến của Second-Chance để khỏi phải dời nút trên danh sách; còn **bit Modified** là sai bit.)*",
       "examSets": [
         "de_q",
         "chi_thao"
