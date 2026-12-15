@@ -2393,7 +2393,7 @@ window.OS_QUIZ_DATA = {
       "hideInStudy": true
     },
     {
-      "question": "(Mutual exclusion – biến turn) Với int turn = 1. P0 chờ: while(turn != 0); P1 chờ: while(turn != 1);\nTiến trình nào sẽ vào CS trước?",
+      "question": "Giải pháp mutual-exclusion cho 2 tiến trình P0 và P1 dùng biến turn (khởi tạo turn = 1). Tiến trình nào sẽ vào CS trước?\n\nint turn = 1;              | (khởi tạo dùng chung)\nTiến trình P0              | Tiến trình P1\nwhile (turn != 0); // wait | while (turn != 1); // wait\nCS;                        | CS;\nturn = 1;                  | turn = 0;",
       "options": [
         {
           "key": "A",
@@ -4091,7 +4091,7 @@ window.OS_QUIZ_DATA = {
       "hideInStudy": true
     },
     {
-      "question": "Giải pháp mutual-exclusion cho 2 tiến trình P0 và P1 dùng biến turn: P0 vào CS khi turn=0, P1 vào CS khi turn=1. Với đoạn mã của P1:\nwhile (turn != 1);  // chờ nếu không phải lượt của P1\nCS;                // vào CS\nturn = 0;          // chuyển lượt cho P0\nTiến trình nào sẽ vào CS trước (giả sử turn khởi tạo = 1)?",
+      "question": "Giải pháp mutual-exclusion cho 2 tiến trình P0 và P1 dùng biến turn (khởi tạo turn = 1). Tiến trình nào sẽ vào CS trước?\n\nint turn = 1;              | (khởi tạo dùng chung)\nTiến trình P0              | Tiến trình P1\nwhile (turn != 0); // wait | while (turn != 1); // wait\nCS;                        | CS;\nturn = 1;                  | turn = 0;",
       "options": [
         {
           "key": "A",
@@ -8702,7 +8702,7 @@ window.OS_QUIZ_DATA = {
       "hideInStudy": true
     },
     {
-      "question": "Giả sử giải pháp để giải quyết vấn đề mutual-exclusion cho 2 tiến trình P0 và P1 có mức ưu tiên như nhau được mô tả như Hình. Tiến trình P0 vào CS khi turn = 0 và tiến trình P1 vào CS khi turn = 1. Tiến trình nào sẽ vào CS trước?\n\nMã giả (turn khởi tạo = 1):\nP0: while (turn != 0); CS(); turn = 1;\nP1: while (turn != 1); CS(); turn = 0;",
+      "question": "Giả sử giải pháp để giải quyết vấn đề mutual-exclusion cho 2 tiến trình P0 và P1 có mức ưu tiên như nhau được mô tả như sau. Tiến trình P0 vào CS khi turn = 0 và tiến trình P1 vào CS khi turn = 1. Tiến trình nào sẽ vào CS trước?\n\nint turn = 1;              | (khởi tạo dùng chung)\nTiến trình P0              | Tiến trình P1\nwhile (turn != 0); // wait | while (turn != 1); // wait\nCS;                        | CS;\nturn = 1;                  | turn = 0;",
       "options": [
         {
           "key": "A",
