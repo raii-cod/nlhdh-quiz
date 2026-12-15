@@ -1093,15 +1093,15 @@
 
   // ==================== EXAM VIEW ====================
   function sampleBalancedQuestions(count) {
-    // Proportional stratified sampling across all 6 chapters
-    const total = STUDY_QUESTIONS.length;
+    // Proportional stratified sampling across the 5 compact (slide) chapters
+    const total = COMPACT_QUESTIONS.length;
     const byChap = {};
-    for (const c of DATA.chapters) {
-      byChap[c.id] = shuffleArray(STUDY_QUESTIONS.filter((q) => q.chapter === c.id));
+    for (const c of COMPACT_CHAPTERS) {
+      byChap[c.id] = shuffleArray(COMPACT_QUESTIONS.filter((q) => q.chapter === c.id));
     }
     const picked = [];
     const leftovers = [];
-    for (const c of DATA.chapters) {
+    for (const c of COMPACT_CHAPTERS) {
       const target = Math.max(1, Math.round((byChap[c.id].length / total) * count));
       const take = Math.min(target, byChap[c.id].length);
       picked.push(...byChap[c.id].slice(0, take));
@@ -1295,10 +1295,10 @@
 
       <div class="exam-lobby-grid">
         <div class="card">
-          <span class="badge badge-primary" style="margin-bottom:0.5rem">Tự động cân đối 6 chương</span>
+          <span class="badge badge-primary" style="margin-bottom:0.5rem">Tự động cân đối 5 chương (Bản tóm gọn)</span>
           <h3 style="margin:0 0 0.35rem">Đề Thi Thử Ngẫu Nhiên Chuẩn Cấu Trúc</h3>
           <p style="margin:0;color:var(--text-muted);font-size:0.88rem">
-            Hệ thống bốc ngẫu nhiên câu hỏi phân bổ đều trên cả 6 chương để kiểm tra năng lực tổng thể.
+            Hệ thống bốc ngẫu nhiên từ ${COMPACT_QUESTIONS.length} câu trọng tâm theo Slide (Chương 1, 2, 4, 5, 6) để kiểm tra năng lực bám sát đề thi.
           </p>
 
           <div class="preset-grid">
@@ -1330,7 +1330,7 @@
           </button>
 
           ${(() => {
-            const weakIds = STUDY_QUESTIONS
+            const weakIds = COMPACT_QUESTIONS
               .filter((q) => {
                 const p = state.progress[q.id];
                 return p && (p.status === "wrong" || p.bookmarked);
@@ -1644,7 +1644,7 @@
       if (weakBtn) {
         weakBtn.addEventListener("click", () => {
           const weakQs = shuffleArray(
-            STUDY_QUESTIONS.filter((q) => {
+            COMPACT_QUESTIONS.filter((q) => {
               const p = state.progress[q.id];
               return p && (p.status === "wrong" || p.bookmarked);
             })

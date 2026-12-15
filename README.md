@@ -21,7 +21,7 @@
    - **260 câu hỏi** trọng tâm theo slide, đồng bộ tiến độ đúng/sai trực tiếp với bản đầy đủ.
 
 4. **Thi kết thúc học phần**
-   - Đề thi thử ngẫu nhiên cân đối (`25 / 40 / 50 / 60` câu, bốc từ 423 câu đã lọc trùng).
+   - Đề thi thử ngẫu nhiên cân đối (`25 / 40 / 50 / 60` câu, bốc cân đối 5 chương từ 260 câu bản tóm gọn theo Slide).
    - **7 bộ đề thi thực tế & ôn cuối kỳ** (giữ nguyên đủ 505 câu), được **sắp xếp theo tỷ lệ câu hỏi có trong slide giảm dần** (`100% → 86.7%`).
    - Đồng hồ đếm ngược, bảng điều hướng câu hỏi, đánh dấu xem lại, chấm điểm thang 10 và phân tích tỷ lệ đúng theo từng chương.
 
