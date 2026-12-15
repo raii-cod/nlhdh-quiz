@@ -23,7 +23,7 @@
 4. **Thi kết thúc học phần**
    - Đề thi thử ngẫu nhiên cân đối (`25 / 40 / 50 / 60` câu, bốc cân đối 5 chương từ 260 câu bản tóm gọn theo Slide).
    - **7 bộ đề thi thực tế & ôn cuối kỳ** (giữ nguyên đủ 505 câu), được **sắp xếp theo tỷ lệ câu hỏi có trong slide giảm dần** (`100% → 86.7%`).
-   - Đồng hồ đếm ngược, bảng điều hướng câu hỏi, đánh dấu xem lại, chấm điểm thang 10 và phân tích tỷ lệ đúng theo từng chương.
+   - Đồng hồ đếm ngược, bảng điều hướng câu hỏi, đánh dấu xem lại, chấm điểm thang 10 và phân tích tỷ lệ đúng theo từng chương và **xem lại bài làm / ôn tập đáp án** ngay từ bảng *Lịch sử thi gần đây*.
 
 - Giao diện **responsive** tối ưu cho máy tính, **tablet** và **điện thoại** (`@media` ≤1024px, ≤768px, ≤540px), hỗ trợ chế độ Sáng/Tối.
 

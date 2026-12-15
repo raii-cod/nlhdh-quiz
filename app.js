@@ -1223,6 +1223,12 @@
       totalCount,
       elapsedSec,
       chapStats,
+      reviewSnapshot: reviewItems.map((it) => ({
+        id: it.q.id,
+        selected: it.selected,
+        isCorrect: it.isCorrect,
+        flagged: it.flagged,
+      })),
     };
     state.history = [record, ...state.history].slice(0, 30);
     saveJSON(STORAGE_KEYS.history, state.history);
@@ -1230,6 +1236,54 @@
     state.examResult = { ...record, autoSubmitted, reviewItems };
     state.activeExam = null;
     saveJSON(STORAGE_KEYS.activeExam, null);
+    state.examMode = "result";
+    state.examReviewFilter = "all";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function canReviewHistoryRecord(h) {
+    if (h.reviewSnapshot && h.reviewSnapshot.length) return true;
+    return DATA.examSets.some((es) => es.name === h.title);
+  }
+
+  function openHistoryReview(hid) {
+    const rec = state.history.find((x) => x.id === hid);
+    if (!rec) return;
+    let reviewItems = [];
+    if (rec.reviewSnapshot && rec.reviewSnapshot.length) {
+      reviewItems = rec.reviewSnapshot
+        .map((snap) => {
+          const q = QUESTIONS_BY_ID[snap.id];
+          if (!q) return null;
+          return {
+            q,
+            displayOptions: buildDisplayOptions(q, false),
+            selected: snap.selected || [],
+            isCorrect: !!snap.isCorrect,
+            flagged: !!snap.flagged,
+          };
+        })
+        .filter(Boolean);
+    } else {
+      const es = DATA.examSets.find((x) => x.name === rec.title);
+      if (es) {
+        const qs = DATA.questions.filter((q) => q.examSets.includes(es.id));
+        reviewItems = qs.map((q) => {
+          const prog = state.progress[q.id];
+          const sel = prog?.selected || [];
+          return {
+            q,
+            displayOptions: buildDisplayOptions(q, false),
+            selected: sel,
+            isCorrect: sel.length ? isAnswerCorrect(q, sel) : false,
+            flagged: !!prog?.bookmarked,
+          };
+        });
+      }
+    }
+    if (!reviewItems.length) return;
+    state.examResult = { ...rec, autoSubmitted: false, reviewItems };
     state.examMode = "result";
     state.examReviewFilter = "all";
     render();
@@ -1260,6 +1314,7 @@
                   <th>Số câu đúng</th>
                   <th>Thời gian</th>
                   <th>Điểm (/10)</th>
+                  <th>Xem lại</th>
                 </tr>
               </thead>
               <tbody>
@@ -1272,6 +1327,13 @@
                     <td>${h.correctCount}/${h.totalCount}</td>
                     <td>${formatDuration(h.elapsedSec)}</td>
                     <td><span class="badge ${h.score10 >= 5 ? "badge-success" : "badge-danger"}">${h.score10.toFixed(1)}</span></td>
+                    <td>
+                      ${
+                        canReviewHistoryRecord(h)
+                          ? `<button type="button" class="btn btn-secondary btn-sm" data-review-history="${esc(h.id)}">📖 Xem đáp án</button>`
+                          : `<span style="color:var(--text-soft);font-size:0.8rem">Bản cũ</span>`
+                      }
+                    </td>
                   </tr>
                 `
                   )
@@ -1675,6 +1737,12 @@
         });
       });
 
+      document.querySelectorAll("[data-review-history]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openHistoryReview(btn.dataset.reviewHistory);
+        });
+      });
+
       const clrHist = document.getElementById("clearHistoryBtn");
       if (clrHist) {
         clrHist.addEventListener("click", () => {
@@ -1780,8 +1848,11 @@
             state.examResult.reviewItems.filter((x) => !x.isCorrect).map((x) => x.q)
           );
           if (!wrongQs.length) return;
+          const baseTitle = state.examResult.title
+            .replace(/^(Làm lại câu sai — )+/g, "")
+            .replace(/( \(\d+ câu\))+$/g, "");
           startExam({
-            title: `Làm lại câu sai — ${state.examResult.title} (${wrongQs.length} câu)`,
+            title: `Làm lại câu sai — ${baseTitle} (${wrongQs.length} câu)`,
             questions: wrongQs,
             durationMin: Math.max(10, Math.ceil(wrongQs.length * 1.2)),
             useTimer: state.examUseTimer,
