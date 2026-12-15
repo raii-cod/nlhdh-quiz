@@ -10627,8 +10627,7 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Phân biệt bản ghi khởi động nằm ở đầu toàn bộ ổ đĩa cứng (chứa bảng phân vùng) với Boot Sector nằm ở đầu từng phân vùng riêng lẻ.",
       "extId": "bios_mbr_boot",
-      "refTable": "boot_bios_cmos_mbr",
-      "inSlide": false
+      "refTable": "boot_bios_cmos_mbr"
     },
     {
       "question": "Để đọc dữ liệu của file thì thứ tự truy nhập là:",
@@ -10798,8 +10797,7 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Theo Tanenbaum và giáo trình BKHN, HĐH có 2 vai trò song song: vừa quản lý tài nguyên (Resource Manager) vừa mở rộng máy giúp người dùng khai thác phần cứng dễ dàng.",
-      "extId": "os_intro_arch",
-      "inSlide": false
+      "extId": "os_intro_arch"
     },
     {
       "question": "Tiến trình (process) là gì?",
@@ -10978,8 +10976,7 @@ window.OS_QUIZ_DATA = {
       "multi": false,
       "hint": "Nhớ cơ chế Dual-mode: Tiến trình ở User mode (bit=1) không thể tự gọi thẳng hàm kernel mà phải phát lệnh ngắt mềm (trap) để chuyển sang Kernel mode (bit=0).",
       "extId": "syscall_trap_shell",
-      "refTable": "cpu_modes",
-      "inSlide": false
+      "refTable": "cpu_modes"
     },
     {
       "question": "Thành phần nào không phải là thành phần của hệ điều hành?",
@@ -11790,8 +11787,7 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Nhớ mô hình phân tầng 4 thành phần kinh điển của một hệ thống máy tính (từ dưới lên trên: từ phần cứng đến người dùng cuối).",
-      "extId": "os_intro_arch",
-      "inSlide": false
+      "extId": "os_intro_arch"
     },
     {
       "question": "Shell là gì?",
@@ -12259,8 +12255,7 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Chương trình hệ thống hỗ trợ vận hành và phát triển phần mềm trên máy tính đa dụng (HĐH, trình dịch/biên dịch...); loại trừ loại phần mềm chạy trên chip nhúng chuyên dụng.",
-      "extId": "os_intro_arch",
-      "inSlide": false
+      "extId": "os_intro_arch"
     },
     {
       "question": "Tại sao không có chuyển đổi từ trạng thái Ready sang trạng thái Blocked?",
@@ -13648,8 +13643,7 @@ window.OS_QUIZ_DATA = {
       "topic": "Tổng quan HĐH, System Call & Phần cứng",
       "multi": false,
       "hint": "Nhớ khái niệm 'Extended Machine' (máy mở rộng/máy ảo) của Tanenbaum: HĐH che giấu phần cứng thô để tạo ra một cỗ máy dễ dùng hơn.",
-      "extId": "os_intro_arch",
-      "inSlide": false
+      "extId": "os_intro_arch"
     },
     {
       "question": "Phát biểu sau đúng hay sai: “FAT là tập hợp các phần tử có kích thước bằng nhau”?",
